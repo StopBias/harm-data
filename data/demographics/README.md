@@ -68,7 +68,7 @@ When a listed area is in the current group, the map uses no-score grey `#b9bfc4`
 
 The `views` array in `../demographics.json` defines the groupings used by both the map and the ranked list. The tab code only reads that array; new groups should be added there, not in the JavaScript. The current views are:
 
-1. **Geographic region.** UN M49 continents and official geoscheme subregions (for example Northern America), taken from the `region` column of `country_pool_map.csv`.
+1. **Geographic region.** UN M49 continents and official geoscheme subregions (for example Northern America), taken from the `region` column of `country_pool_map.csv`. Oceania is offered as a single filter option (the 23 official M49 Oceania members), labelled Australia, New Zealand and Pacific Islands; the official Oceania subregions (Australia and New Zealand, Melanesia, Micronesia, Polynesia) are not shown as separate drop-down options.
 2. **Founding populations.** Countries grouped by `primary_pool` from the same mapping file, for example “All countries founded by ethnic Europeans”. The dropdown keeps the EUR, MENA, SAS, EAS, SEA and SSA pools, and includes the Anglosphere (the United States, the United Kingdom, Canada, Australia, New Zealand and Ireland) as an option in that same list. North American Indigenous, Amerindian and Pacific Islander are not shown as filter options. The Caucasus pool (CAU) is not a filter option either. Georgia and Armenia use it as their primary pool and are not in the ethnic European filter. There is no separate Data availability view.
 
 ## Sources
