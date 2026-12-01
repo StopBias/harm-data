@@ -11,6 +11,76 @@
   const DATA_URL = "data/municipal_finances.json";
   const HASH_BASE = "#finances/municipalities";
 
+  // Who-gets-more colours for the Ethnic funding by city view only.
+  // Not the Media purple-cyan thermometer (that stays on Regional / Compare Groups).
+  // Colour-blind-safe Okabe-Ito pair (bluish green / vermillion).
+  // One-line swap: exchange the two hex values below to reverse the provisional assignment.
+  const CITY_HIGHER_COLORS = { ethnicEuropeanHigher: "#009E73", nonEuropeanHigher: "#D55E00" };
+  const CITY_HIGHER_NEUTRAL = "#9aa3ad";
+
+  function cityHigherKind(result) {
+    if (!result) return "no-data";
+    if (result.mapStatus === "no-data") return "no-data";
+    if (result.mapStatus === "zero") return "zero";
+    const a = result.aGroup, b = result.bGroup;
+    if (!a || !b) return "no-data";
+    if (a.id !== "european" && b.id !== "european") return "no-european";
+    if (a.currency && b.currency && a.currency !== b.currency) return "no-data";
+    const usePc = a.per_person != null && isFinite(Number(a.per_person))
+      && b.per_person != null && isFinite(Number(b.per_person));
+    const eur = a.id === "european" ? (usePc ? Number(a.per_person) : Number(a.amount))
+      : (usePc ? Number(b.per_person) : Number(b.amount));
+    const other = a.id === "european" ? (usePc ? Number(b.per_person) : Number(b.amount))
+      : (usePc ? Number(a.per_person) : Number(a.amount));
+    if (!isFinite(eur) || !isFinite(other)) return "no-data";
+    if (eur === other) return "equal";
+    return eur > other ? "ethnicEuropeanHigher" : "nonEuropeanHigher";
+  }
+
+  function cityHigherColor(kind) {
+    if (kind === "ethnicEuropeanHigher") return CITY_HIGHER_COLORS.ethnicEuropeanHigher;
+    if (kind === "nonEuropeanHigher") return CITY_HIGHER_COLORS.nonEuropeanHigher;
+    if (kind === "zero") return "#5c6b7a";
+    return CITY_HIGHER_NEUTRAL;
+  }
+
+  const CITY_HIGHER_LABELS = {
+    ethnicEuropeanHigher: "Ethnic European higher",
+    nonEuropeanHigher: "Non-European higher",
+    "no-european": "Colour applies to comparisons with Ethnic European.",
+    zero: "Both 0",
+    equal: "1 to 1",
+    "no-data": "No data"
+  };
+  const CITY_HIGHER_I18N = {
+    ethnicEuropeanHigher: "higher_european",
+    nonEuropeanHigher: "higher_non_european",
+    "no-european": "higher_no_european"
+  };
+
+  function cityHigherLabel(kind) {
+    const fallback = CITY_HIGHER_LABELS[kind] || CITY_HIGHER_LABELS["no-data"];
+    const key = CITY_HIGHER_I18N[kind];
+    const tr = (typeof window !== "undefined" && window.t) ? window.t : null;
+    if (tr && key) {
+      const s = tr("municipal_finances." + key);
+      if (s && s !== "municipal_finances." + key && s !== key) return s;
+    }
+    return fallback;
+  }
+
+  function cityHigherEscape(v) {
+    return String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  }
+
+  // Swatch is never shown without its text label.
+  function cityHigherChip(kind) {
+    const color = cityHigherColor(kind);
+    const label = cityHigherLabel(kind);
+    return `<span class="mf-higher-chip"><span class="fv-map-swatch" style="background:${cityHigherEscape(color)}" aria-hidden="true"></span><span>${cityHigherEscape(label)}</span></span>`;
+  }
+
+
   function byId(list, id) {
     if (!Array.isArray(list)) return null;
     for (let i = 0; i < list.length; i++) {
@@ -132,7 +202,12 @@
       c && c.id && c.lat != null && c.lon != null && isFinite(Number(c.lat)) && isFinite(Number(c.lon))
     ).map(c => {
       const result = Cmp ? Cmp.compareEntity(c, p.a, p.b) : null;
-      const money = (n) => (c.currency ? (Cmp && result ? String(n) : String(n)) : String(n));
+      const kind = cityHigherKind(result);
+      const higherColor = cityHigherColor(kind);
+      const higherLabel = cityHigherLabel(kind);
+      const baseTip = result && Cmp
+        ? Cmp.tooltipText(result, c.label || c.id)
+        : (c.label || c.id);
       return {
         type: "Feature",
         geometry: { type: "Point", coordinates: [Number(c.lon), Number(c.lat)] },
@@ -141,10 +216,9 @@
           name: c.label || c.id,
           country: countryOf(c),
           compareStatus: result ? result.mapStatus : "",
-          compareColor: result ? result.color : "#0b3a6e",
-          compareTooltip: result && Cmp
-            ? Cmp.tooltipText(result, c.label || c.id)
-            : (c.label || c.id)
+          compareColor: higherColor,
+          compareHigher: kind,
+          compareTooltip: (baseTip ? baseTip + " — " : "") + higherLabel
         }
       };
     });
@@ -195,7 +269,8 @@
     byId, cities, defaultCity, sectionFromHash, cityFromHash, hashForCity,
     sideOf, classOf, hasSourcedAmount, classCell, sideTotal, filterCities,
     pieSlices, slicePercents, roundTo, i18nKey, HASH_BASE,
-    countryOf, countriesOf, citiesInCountry, cityFeatures, hashForCitySlug
+    countryOf, countriesOf, citiesInCountry, cityFeatures, hashForCitySlug,
+    CITY_HIGHER_COLORS, cityHigherKind, cityHigherColor, cityHigherLabel, cityHigherChip
   };
 
   if (typeof module !== "undefined" && module.exports) {
@@ -444,7 +519,7 @@
     const pair = Cmp ? Cmp.getPair() : { a: "jewish", b: "european" };
     const bIsEuropean = pair.b === "european";
     const bGroup = Cmp ? Cmp.resolveGroup(Cmp.groupsFromEntity(city), pair.b, pair.a) : null;
-    const bLabel = (bGroup && bGroup.label) || "ethnic European";
+    const bLabel = (bGroup && bGroup.label) || "Ethnic European";
     const showVsB = !bIsEuropean;
     const rows = sides.map(side => {
       const tot = sideTotal(city, side.id);
@@ -467,7 +542,7 @@
         <th scope="row">${esc(sideLabel(city, side))}</th>
         <td class="num">${hasPp ? esc(fmtPerCapita(tot.per_person, 2, currency)) : na}</td>
         <td class="num">${hasPpx ? esc(fmtPerCapita(tot.per_person_excl_religious, 2, currency)) : na}</td>
-        <td class="num">${hasRatio ? esc(fmtRatio(ratioVal)) : na}</td>
+        <td class="num">${hasRatio ? esc(fmtRatio(ratioVal)) + (side.id === "european" ? "" : " " + cityHigherChip(Number(ratioVal) > 1 ? "nonEuropeanHigher" : Number(ratioVal) < 1 ? "ethnicEuropeanHigher" : "equal")) : na}</td>
         ${exclCell}
         <td>${popLinks(pop, city)}</td>
       </tr>`;
@@ -988,11 +1063,15 @@
     if (!Cmp || !city) return "";
     const pair = Cmp.getPair();
     const present = Cmp.presentIdsFromSides(city.sides);
+    const groups = Cmp.groupsFromEntity(city);
     const result = Cmp.compareEntity(city, pair.a, pair.b);
     const currency = city.currency || "CAD";
     const tr = (k, fb) => {
       const s = t(k);
-      return (s && s !== k) ? s : fb;
+      if (s && s !== k && s !== "municipal_finances." + k) return s;
+      const fin = (typeof window !== "undefined" && window.t) ? window.t("finances." + k) : null;
+      if (fin && fin !== "finances." + k && fin !== k) return fin;
+      return fb;
     };
     const fmt = {
       t: tr,
@@ -1005,7 +1084,10 @@
         return String(Math.round(v * 10) / 10);
       }
     };
-    return Cmp.renderControls("mf-compare", pair, present, tr) + Cmp.renderResult(result, fmt);
+    const kind = cityHigherKind(result);
+    fmt.scheme = "city";
+    fmt.higherChip = `<div class="mf-higher-line">${cityHigherChip(kind)}</div>`;
+    return Cmp.renderControls("mf-compare", pair, present, tr, groups) + Cmp.renderResult(result, fmt);
   }
 
   function pushMunicipalCities() {
@@ -1030,16 +1112,11 @@
     const aLabel = Cmp.knownLabel(pair.a);
     const bLabel = Cmp.knownLabel(pair.b);
     el.hidden = false;
-    el.innerHTML = `<div class="fv-map-legend" aria-label="Comparator map colours">
-      <span class="fv-map-swatch" style="background:${Cmp.COLOR_NODATA}"></span>
-      <span>No data</span>
-      <span class="fv-map-swatch" style="background:${Cmp.COLOR_ZERO}"></span>
-      <span>Both 0</span>
-      <span class="fv-map-swatch" style="background:#0b3a6e"></span>
-      <span>${Cmp.escapeHtml(bLabel)} higher</span>
-      <span class="fv-map-swatch fv-map-swatch-scale"></span>
-      <span class="fv-map-swatch" style="background:#c01010"></span>
-      <span>${Cmp.escapeHtml(aLabel)} higher</span>
+    el.innerHTML = `<div class="fv-map-legend" aria-label="Ethnic funding by city colours">
+      ${cityHigherChip("no-data")}
+      ${cityHigherChip("zero")}
+      ${cityHigherChip("ethnicEuropeanHigher")}
+      ${cityHigherChip("nonEuropeanHigher")}
     </div>`;
   }
 

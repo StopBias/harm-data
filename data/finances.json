@@ -687,23 +687,6 @@
           "in_source_table": true
         },
         {
-          "id": "european_heritage-410547795",
-          "name": "Sons of Norway",
-          "amount": 27538133,
-          "currency": "USD",
-          "year": "2024",
-          "ein": "41-0547795",
-          "ein_raw": 410547795,
-          "source_url": "https://projects.propublica.org/nonprofits/organizations/410547795",
-          "source_label": "Form 990 via ProPublica",
-          "country": "US",
-          "bucket": "european_heritage",
-          "tags": [
-            "ins"
-          ],
-          "in_source_table": true
-        },
-        {
           "id": "european_heritage-521071723",
           "name": "National Italian American Foundation",
           "amount": 6065803,
@@ -779,108 +762,6 @@
           "in_source_table": true
         },
         {
-          "id": "european_heritage-250687190",
-          "name": "National Slovak Society",
-          "amount": 325199717,
-          "currency": "USD",
-          "year": "2024",
-          "ein": "25-0687190",
-          "ein_raw": 250687190,
-          "source_url": "https://projects.propublica.org/nonprofits/organizations/250687190",
-          "source_label": "Form 990 via ProPublica",
-          "country": "US",
-          "bucket": "european_heritage",
-          "tags": [
-            "ins"
-          ],
-          "in_source_table": true
-        },
-        {
-          "id": "european_heritage-361150880",
-          "name": "KSKJ Life (American Slovenian Catholic Union)",
-          "amount": 104362157,
-          "currency": "USD",
-          "year": "2023",
-          "ein": "36-1150880",
-          "ein_raw": 361150880,
-          "source_url": "https://projects.propublica.org/nonprofits/organizations/361150880",
-          "source_label": "Form 990 via ProPublica",
-          "country": "US",
-          "bucket": "european_heritage",
-          "tags": [
-            "ins"
-          ],
-          "in_source_table": true
-        },
-        {
-          "id": "european_heritage-340220540",
-          "name": "First Catholic Slovak Ladies Assn",
-          "amount": 70952159,
-          "currency": "USD",
-          "year": "2024",
-          "ein": "34-0220540",
-          "ein_raw": 340220540,
-          "source_url": "https://projects.propublica.org/nonprofits/organizations/340220540",
-          "source_label": "Form 990 via ProPublica",
-          "country": "US",
-          "bucket": "european_heritage",
-          "tags": [
-            "ins"
-          ],
-          "in_source_table": true
-        },
-        {
-          "id": "european_heritage-250856580",
-          "name": "William Penn Association (Hungarian)",
-          "amount": 70565517,
-          "currency": "USD",
-          "year": "2024",
-          "ein": "25-0856580",
-          "ein_raw": 250856580,
-          "source_url": "https://projects.propublica.org/nonprofits/organizations/250856580",
-          "source_label": "Form 990 via ProPublica",
-          "country": "US",
-          "bucket": "european_heritage",
-          "tags": [
-            "ins"
-          ],
-          "in_source_table": true
-        },
-        {
-          "id": "european_heritage-250426430",
-          "name": "Croatian Fraternal Union",
-          "amount": 40141017,
-          "currency": "USD",
-          "year": "2024",
-          "ein": "25-0426430",
-          "ein_raw": 250426430,
-          "source_url": "https://projects.propublica.org/nonprofits/organizations/250426430",
-          "source_label": "Form 990 via ProPublica",
-          "country": "US",
-          "bucket": "european_heritage",
-          "tags": [
-            "ins"
-          ],
-          "in_source_table": true
-        },
-        {
-          "id": "european_heritage-361635425",
-          "name": "Polish Roman Catholic Union of America",
-          "amount": 39474542,
-          "currency": "USD",
-          "year": "2024",
-          "ein": "36-1635425",
-          "ein_raw": 361635425,
-          "source_url": "https://projects.propublica.org/nonprofits/organizations/361635425",
-          "source_label": "Form 990 via ProPublica",
-          "country": "US",
-          "bucket": "european_heritage",
-          "tags": [
-            "ins"
-          ],
-          "in_source_table": true
-        },
-        {
           "id": "european_heritage-274734593",
           "name": "Order of AHEPA (Greek)",
           "amount": 19242112,
@@ -893,74 +774,6 @@
           "country": "US",
           "bucket": "european_heritage",
           "tags": [],
-          "in_source_table": true
-        },
-        {
-          "id": "european_heritage-221172212",
-          "name": "Ukrainian National Association",
-          "amount": 17395116,
-          "currency": "USD",
-          "year": "2024",
-          "ein": "22-1172212",
-          "ein_raw": 221172212,
-          "source_url": "https://projects.propublica.org/nonprofits/organizations/221172212",
-          "source_label": "Form 990 via ProPublica",
-          "country": "US",
-          "bucket": "european_heritage",
-          "tags": [
-            "ins"
-          ],
-          "in_source_table": true
-        },
-        {
-          "id": "european_heritage-250786950",
-          "name": "Serb National Federation",
-          "amount": 16601694,
-          "currency": "USD",
-          "year": "2024",
-          "ein": "25-0786950",
-          "ein_raw": 250786950,
-          "source_url": "https://projects.propublica.org/nonprofits/organizations/250786950",
-          "source_label": "Form 990 via ProPublica",
-          "country": "US",
-          "bucket": "european_heritage",
-          "tags": [
-            "ins"
-          ],
-          "in_source_table": true
-        },
-        {
-          "id": "european_heritage-360971620",
-          "name": "CSA Fraternal Life (Czech/Slovak)",
-          "amount": 16575080,
-          "currency": "USD",
-          "year": "2024",
-          "ein": "36-0971620",
-          "ein_raw": 360971620,
-          "source_url": "https://projects.propublica.org/nonprofits/organizations/360971620",
-          "source_label": "Form 990 via ProPublica",
-          "country": "US",
-          "bucket": "european_heritage",
-          "tags": [
-            "ins"
-          ],
-          "in_source_table": true
-        },
-        {
-          "id": "european_heritage-221288010",
-          "name": "Slovak Catholic Sokol",
-          "amount": 11045144,
-          "currency": "USD",
-          "year": "2024",
-          "ein": "22-1288010",
-          "ein_raw": 221288010,
-          "source_url": "https://projects.propublica.org/nonprofits/organizations/221288010",
-          "source_label": "Form 990 via ProPublica",
-          "country": "US",
-          "bucket": "european_heritage",
-          "tags": [
-            "ins"
-          ],
           "in_source_table": true
         },
         {
@@ -1021,23 +834,6 @@
           "country": "US",
           "bucket": "european_heritage",
           "tags": [],
-          "in_source_table": true
-        },
-        {
-          "id": "european_heritage-250734610",
-          "name": "Polish Falcons of America",
-          "amount": 3701833,
-          "currency": "USD",
-          "year": "2024",
-          "ein": "25-0734610",
-          "ein_raw": 250734610,
-          "source_url": "https://projects.propublica.org/nonprofits/organizations/250734610",
-          "source_label": "Form 990 via ProPublica",
-          "country": "US",
-          "bucket": "european_heritage",
-          "tags": [
-            "ins"
-          ],
           "in_source_table": true
         },
         {
@@ -1453,19 +1249,20 @@
           "label": "Jewish political 501(c)(4) groups",
           "bucket": "jewish_political",
           "expected_sum": 156987730,
-          "in_pies": false
+          "in_pies": false,
+          "expected_sum_exact": 156987730.0
         },
         {
           "id": "european_heritage_gross",
-          "label": "Ethnic European heritage organizations (36)",
+          "label": "Ethnic European heritage organizations (24)",
           "bucket": "european_heritage",
           "exclude_tags": [],
-          "expected_sum": 806661632,
-          "expected_sum_exact": 806661632.0
+          "expected_sum": 63109523,
+          "expected_sum_exact": 63109523.0
         },
         {
           "id": "european_heritage_adjusted",
-          "label": "Ethnic European heritage organizations, excluding fraternal insurers",
+          "label": "Ethnic European heritage organizations",
           "bucket": "european_heritage",
           "exclude_tags": [
             "ins"
@@ -1478,7 +1275,8 @@
           "label": "Armenian organizations",
           "bucket": "armenian",
           "expected_sum": 45922051,
-          "in_pies": false
+          "in_pies": false,
+          "expected_sum_exact": 45922051.0
         },
         {
           "id": "heritage_narrow",
@@ -1491,21 +1289,22 @@
             "european_heritage-362083825"
           ],
           "expected_sum": 8959444,
-          "in_pies": true
+          "in_pies": true,
+          "expected_sum_exact": 8959444.0
         },
         {
           "id": "heritage_broad",
-          "label": "Ethnic European heritage groups (6 US groups)",
+          "label": "Ethnic European heritage groups (5 US groups)",
           "org_ids": [
-            "european_heritage-410547795",
             "european_heritage-521071723",
             "european_heritage-136219868",
             "european_heritage-231523015",
             "european_heritage-237063968",
             "european_heritage-362083825"
           ],
-          "expected_sum": 36497577,
-          "in_pies": true
+          "expected_sum": 8959444,
+          "in_pies": true,
+          "expected_sum_exact": 8959444.0
         },
         {
           "id": "identity_advocacy",
@@ -1517,7 +1316,8 @@
           ],
           "expected_sum": 1534065,
           "in_pies": false,
-          "source_table_note": "Table only in the JFNA-only view; not included in the pies"
+          "source_table_note": "Table only in the JFNA-only view; not included in the pies",
+          "expected_sum_exact": 1534065.0
         }
       ],
       "comparisons": [
@@ -1550,7 +1350,7 @@
             },
             {
               "id": "adjusted",
-              "subtitle": "Adjusted / Excludes donor-advised funds, the ADL and HIAS foundations, and JFNA pass-throughs (Jewish); excludes fraternal insurers (heritage)",
+              "subtitle": "Adjusted / Excludes donor-advised funds, the ADL and HIAS foundations, and JFNA pass-throughs (Jewish). Fraternal insurers are excluded from both heritage totals (they are insurance businesses, not advocacy or communal giving).",
               "slices": [
                 {
                   "from": {
@@ -1602,7 +1402,7 @@
               "population_id": "ethnic_european_na",
               "population_note": "per ethnic European person (see population notes)",
               "decimals": 2,
-              "expected": 3.83
+              "expected": 0.3
             },
             {
               "label": "Ethnic European heritage organizations, adjusted",
@@ -1631,7 +1431,7 @@
             {
               "id": "gross",
               "label": "Gross communal funding",
-              "definition": "All listed ethnic Jewish communal organizations compared with all listed ethnic European heritage organizations, including fraternal insurers.",
+              "definition": "All listed ethnic Jewish communal organizations compared with all listed ethnic European heritage organizations. Fraternal insurers are listed separately and are not included in either the unadjusted or the adjusted ethnic European total.",
               "jewish_from": {
                 "type": "group",
                 "id": "jewish_communal_gross"
@@ -1648,7 +1448,7 @@
             {
               "id": "adjusted",
               "label": "Adjusted communal funding",
-              "definition": "The ethnic Jewish total excludes donor-advised funds, affiliate foundations, and the JFNA pass-through recorded in the tally worksheet. The ethnic European total excludes fraternal insurers.",
+              "definition": "The ethnic Jewish total excludes donor-advised funds, affiliate foundations, and the JFNA pass-through recorded in the tally worksheet. Fraternal insurers are excluded from both the unadjusted and adjusted ethnic European totals because they are insurance businesses, not advocacy or communal giving.",
               "jewish_from": {
                 "type": "group",
                 "id": "jewish_communal_adjusted"
@@ -1668,11 +1468,11 @@
           "id": "jfna",
           "label": "JFNA only",
           "title": "Comparison of Annual Funding: Ethnic European Heritage Groups vs Jewish Federations of North America",
-          "chart_footer": "Sources: Form 990s via ProPublica (heritage groups, latest year 2024-25); JFNA FY25 campaign report. Knights of Columbus excluded (Catholic, not ethnic). JFNA figures fund mostly social services and overseas programs, not advocacy alone; Sons of Norway revenue is partly insurance. Slices drawn to true proportion.",
+          "chart_footer": "Sources: Form 990s via ProPublica (heritage groups, latest year 2024-25); JFNA FY25 campaign report. Knights of Columbus excluded (Catholic, not ethnic). JFNA figures fund mostly social services and overseas programs, not advocacy alone; Fraternal insurers, including Sons of Norway, are listed separately and are not included in the heritage totals. Slices drawn to true proportion.",
           "pies": [
             {
               "id": "narrow",
-              "subtitle": "Narrow scenario / Heritage groups excl. Sons of Norway vs JFNA unrestricted campaign (FY25)",
+              "subtitle": "Narrow scenario / Heritage groups vs JFNA unrestricted campaign (FY25)",
               "slices": [
                 {
                   "from": {
@@ -1693,7 +1493,7 @@
             },
             {
               "id": "broad",
-              "subtitle": "Broad scenario / Heritage groups incl. Sons of Norway vs JFNA total fundraising (FY25)",
+              "subtitle": "Broad scenario / Heritage groups vs JFNA total fundraising (FY25)",
               "slices": [
                 {
                   "from": {
@@ -1767,7 +1567,7 @@
               "population_id": "us_nh_white_alone",
               "population_note": "per US non-Hispanic White alone",
               "decimals": 2,
-              "expected": 0.19
+              "expected": 0.05
             },
             {
               "label": "Identity-advocacy groups",
@@ -1829,14 +1629,232 @@
         "Some UJA Federation of Greater Toronto revenue may be double counted with other organizations in the tally.",
         "Some organizations have no current filing; the latest available year is used and noted in the source table.",
         "The heritage list covers only the ethnic organizations found; smaller local ethnic societies may be missing.",
-        "The adjusted Jewish total excludes donor-advised funds, the ADL Foundation, the HIAS Foundation, and $148 million in JFNA pass-throughs (worksheet figure). The adjusted heritage total excludes fraternal insurers, whose revenue is partly insurance.",
+        "The adjusted Jewish total excludes donor-advised funds, the ADL Foundation, the HIAS Foundation, and $148 million in JFNA pass-throughs (worksheet figure). Twelve fraternal insurers are listed separately and are excluded from both the unadjusted and adjusted ethnic European heritage totals: they are insurance businesses, not advocacy or communal giving.",
         "Canadian dollar filings are converted at CAD 1 = USD 0.73.",
         "The Knights of Columbus is excluded because it is Catholic, not an ethnic heritage organization.",
         "Canadians could report several origins, so the Canadian count includes anyone reporting any European origin, while the US count is non-Hispanic white alone; the definitions are not identical.",
         "Population denominators are approximate: Pew 2020 US Jewish population (7.5 million) plus Statistics Canada 2021 Jewish by religion (335,295) for ethnic Jewish people; US Census 2020 non-Hispanic White alone (191,697,647) plus Statistics Canada 2021, 52.5% of 36,328,475 people in private households (25% sample), about 19.07 million, for the ethnic European rows.",
         "Political 501(c)(4) spending is shown separately and is not included in the pies. No European equivalent was found. Armenian organizations are a separate bucket and are also not in the pies."
       ],
-      "currency": "USD"
+      "currency": "USD",
+      "excluded_organizations": [
+        {
+          "id": "european_heritage-410547795",
+          "name": "Sons of Norway",
+          "amount": 27538133,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "41-0547795",
+          "ein_raw": 410547795,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/410547795",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true,
+          "reason": "fraternal insurer: insurance business, not advocacy or communal giving"
+        },
+        {
+          "id": "european_heritage-250687190",
+          "name": "National Slovak Society",
+          "amount": 325199717,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "25-0687190",
+          "ein_raw": 250687190,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/250687190",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true,
+          "reason": "fraternal insurer: insurance business, not advocacy or communal giving"
+        },
+        {
+          "id": "european_heritage-361150880",
+          "name": "KSKJ Life (American Slovenian Catholic Union)",
+          "amount": 104362157,
+          "currency": "USD",
+          "year": "2023",
+          "ein": "36-1150880",
+          "ein_raw": 361150880,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/361150880",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true,
+          "reason": "fraternal insurer: insurance business, not advocacy or communal giving"
+        },
+        {
+          "id": "european_heritage-340220540",
+          "name": "First Catholic Slovak Ladies Assn",
+          "amount": 70952159,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "34-0220540",
+          "ein_raw": 340220540,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/340220540",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true,
+          "reason": "fraternal insurer: insurance business, not advocacy or communal giving"
+        },
+        {
+          "id": "european_heritage-250856580",
+          "name": "William Penn Association (Hungarian)",
+          "amount": 70565517,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "25-0856580",
+          "ein_raw": 250856580,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/250856580",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true,
+          "reason": "fraternal insurer: insurance business, not advocacy or communal giving"
+        },
+        {
+          "id": "european_heritage-250426430",
+          "name": "Croatian Fraternal Union",
+          "amount": 40141017,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "25-0426430",
+          "ein_raw": 250426430,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/250426430",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true,
+          "reason": "fraternal insurer: insurance business, not advocacy or communal giving"
+        },
+        {
+          "id": "european_heritage-361635425",
+          "name": "Polish Roman Catholic Union of America",
+          "amount": 39474542,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "36-1635425",
+          "ein_raw": 361635425,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/361635425",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true,
+          "reason": "fraternal insurer: insurance business, not advocacy or communal giving"
+        },
+        {
+          "id": "european_heritage-221172212",
+          "name": "Ukrainian National Association",
+          "amount": 17395116,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "22-1172212",
+          "ein_raw": 221172212,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/221172212",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true,
+          "reason": "fraternal insurer: insurance business, not advocacy or communal giving"
+        },
+        {
+          "id": "european_heritage-250786950",
+          "name": "Serb National Federation",
+          "amount": 16601694,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "25-0786950",
+          "ein_raw": 250786950,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/250786950",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true,
+          "reason": "fraternal insurer: insurance business, not advocacy or communal giving"
+        },
+        {
+          "id": "european_heritage-360971620",
+          "name": "CSA Fraternal Life (Czech/Slovak)",
+          "amount": 16575080,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "36-0971620",
+          "ein_raw": 360971620,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/360971620",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true,
+          "reason": "fraternal insurer: insurance business, not advocacy or communal giving"
+        },
+        {
+          "id": "european_heritage-221288010",
+          "name": "Slovak Catholic Sokol",
+          "amount": 11045144,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "22-1288010",
+          "ein_raw": 221288010,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/221288010",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true,
+          "reason": "fraternal insurer: insurance business, not advocacy or communal giving"
+        },
+        {
+          "id": "european_heritage-250734610",
+          "name": "Polish Falcons of America",
+          "amount": 3701833,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "25-0734610",
+          "ein_raw": 250734610,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/250734610",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true,
+          "reason": "fraternal insurer: insurance business, not advocacy or communal giving"
+        }
+      ]
     },
     {
       "id": "united-kingdom",
@@ -1964,13 +1982,13 @@
       "sides": [
         {
           "id": "european",
-          "label": "ethnic European",
+          "label": "Ethnic European",
           "color": "#ffffff",
           "source_side": "European"
         },
         {
           "id": "jewish",
-          "label": "ethnic Jewish",
+          "label": "Ethnic Jewish",
           "color": "#e01010",
           "source_side": "Jewish"
         },
@@ -2332,13 +2350,13 @@
       "sides": [
         {
           "id": "european",
-          "label": "ethnic European",
+          "label": "Ethnic European",
           "color": "#ffffff",
           "source_side": "European"
         },
         {
           "id": "jewish",
-          "label": "ethnic Jewish",
+          "label": "Ethnic Jewish",
           "color": "#e01010",
           "source_side": "Jewish"
         },
@@ -3570,7 +3588,7 @@
       "sides": [
         {
           "id": "jewish",
-          "label": "ethnic Jewish",
+          "label": "Ethnic Jewish",
           "color": "#e01010",
           "source_side": "Jewish"
         }
@@ -3745,13 +3763,13 @@
       "sides": [
         {
           "id": "european",
-          "label": "ethnic European",
+          "label": "Ethnic European",
           "color": "#ffffff",
           "source_side": "European"
         },
         {
           "id": "jewish",
-          "label": "ethnic Jewish",
+          "label": "Ethnic Jewish",
           "color": "#e01010",
           "source_side": "Jewish"
         }

@@ -13,7 +13,60 @@
   const REPO_BLOB = "https://github.com/StopBias/harm-data/blob/main/data/media/";
   const MINUS = "\u2212";
 
-  let data = null, loading = null, detailed = [];
+
+  function termDef(key, html) {
+    return `<span class="term-def" tabindex="0" role="button" data-tip="${esc(key)}">${html}</span>`;
+  }
+  function antinonwhiteLabel(text) {
+    return termDef("media.bias_antinonwhite_tip", esc(text));
+  }
+  function antiwhiteLabel(text) {
+    return termDef("media.bias_antiwhite_tip", esc(text));
+  }
+  function whiteDefLabel(text) {
+    return termDef("media.news_white_definition", esc(text));
+  }
+  function mediaThermometerHtml(opts) {
+    const o = opts || {};
+    const minus = antinonwhiteLabel(t("legend_minus"));
+    const plus = antiwhiteLabel(t("legend_plus"));
+    const title = o.title != null ? o.title : t("legend_title");
+    const titleHtml = antiwhiteLabel(title);
+    const notMeasured = o.notMeasured
+      ? `<div class="legend-note" id="mv-thermo-empty">${esc(o.notMeasuredText || t("pending_hint"))}</div>`
+      : "";
+    const note = o.noteText
+      ? `<p class="legend-note fv-thermo-note">${esc(o.noteText)}</p>`
+      : "";
+    const draft = o.draft
+      ? `<span class="badge mv-badge mv-badge-draft">${esc(t("badge_draft"))}</span>`
+      : "";
+    let marker = "";
+    if (!o.notMeasured) {
+      if (o.markerHtml) marker = o.markerHtml;
+      else if (o.L != null && isFinite(Number(o.L))) {
+        const scale = window.HarmMediaScale;
+        const pct = scale && typeof scale.markerLeftPercent === "function"
+          ? scale.markerLeftPercent(o.L)
+          : Math.max(0, Math.min(100, ((Number(o.L) + 2) / 4) * 100));
+        if (pct != null) marker = `<span class="legend-scale-marker" style="left:${Number(pct).toFixed(2)}%"></span>`;
+      }
+    }
+    const compact = o.compact ? " fv-thermo" : "";
+    return `<div class="legend-scale-block${compact}">
+       <div class="legend-title">${titleHtml} ${draft}</div>
+       <div class="legend-scale"><span class="ex-small">${minus}</span>
+         <span class="legend-scale-bar">${marker}<span class="legend-scale-purple term-def" tabindex="0" role="button" data-tip="media.bias_antinonwhite_tip" aria-label="${esc(t("legend_minus"))}"></span><span class="legend-scale-cyan term-def" tabindex="0" role="button" data-tip="media.bias_antiwhite_tip" aria-label="${esc(t("legend_plus"))}"></span></span>
+         <span class="ex-small">${plus}</span></div>
+       <div class="legend-scale-center"><span class="swatch" style="background:#f7f7f7;box-shadow:inset 0 0 0 1px #d5d8da"></span>${esc(t("legend_center"))}</div>
+       ${notMeasured}${note}
+       </div>`;
+  }
+  window.mediaThermometerHtml = mediaThermometerHtml;
+  window.antiwhiteLabel = antiwhiteLabel;
+  window.antinonwhiteLabel = antinonwhiteLabel;
+
+    let data = null, loading = null, detailed = [], policeData = null;
   const view = document.getElementById("media-view");
   if (!view) return;
 
@@ -89,7 +142,8 @@
     const hash = canonicalHash();
     if (hash === "#media/hollywood") return "hollywood";
     if (hash === "#media/racism-concepts" || hash.startsWith("#media/racism-concepts/")) return "racism-concepts";
-    if (hash === "#media" || hash === "#media/news") return "media";
+    if (hash === "#media/news/police-custody" || hash === "#media/police-custody") return "police-custody";
+    if (hash === "#media" || hash === "#media/news" || hash === "#media/news/homicide") return "media";
     if (hash === "#demographics") return "demographics";
     if (hash === "#finances/municipalities" || hash.startsWith("#finances/municipalities/")) return "municipalities";
     if (hash === "#finances" || hash.startsWith("#finances/")) return "finances";
@@ -109,6 +163,7 @@
 
   function hashFor(tab) {
     if (tab === "media") return "#media";
+    if (tab === "police-custody") return "#media/news/police-custody";
     if (tab === "hollywood") return "#media/hollywood";
     if (tab === "racism-concepts") return "#media/racism-concepts";
     if (tab === "demographics") return "#demographics";
@@ -121,6 +176,7 @@
 
   function show(tab) {
     const media = tab === "media";
+    const police = tab === "police-custody";
     const about = tab === "about";
     const hollywood = tab === "hollywood";
     const racism = tab === "racism-concepts";
@@ -128,13 +184,14 @@
     const finances = tab === "finances";
     const municipalities = tab === "municipalities";
     const financesSection = finances || municipalities;
-    const mediaSection = media || hollywood || racism;
+    const newsSection = media || police;
+    const mediaSection = media || police || hollywood || racism;
     const standalone = about || demographics || financesSection;
     // The shared world map (heading, continent buttons, city markers) is
     // Municipalities-only. Regional hides it and shows the gap view instead.
     if (layout) layout.hidden = about || demographics || hollywood || finances;
     if (explorer) explorer.hidden = mediaSection || standalone;
-    view.hidden = !media;
+    view.hidden = !newsSection;
     if (hollywoodView) hollywoodView.hidden = !hollywood;
     if (racismConceptsView) racismConceptsView.hidden = !racism;
     if (demographicsView) demographicsView.hidden = !demographics;
@@ -149,7 +206,8 @@
       if (about) aboutLink.setAttribute("aria-current", "page");
       else aboutLink.removeAttribute("aria-current");
     }
-    document.body.classList.toggle("media-active", media);
+    document.body.classList.toggle("media-active", newsSection);
+    document.body.classList.toggle("media-police", police);
     document.body.classList.toggle("media-table", media && state.mode === "table");
     document.body.classList.toggle("about-active", about);
     document.body.classList.toggle("hollywood-active", hollywood);
@@ -161,15 +219,15 @@
     if (agePicker) agePicker.hidden = mediaSection || demographics || financesSection;
     if (chrome) chrome.hidden = !mediaSection;
     const modes = document.getElementById("media-modes");
-    if (modes) modes.hidden = !media;
+    if (modes) modes.hidden = !newsSection;
     labelSubviews(tab);
     labelFinSubviews(tab);
     const viewsEl = document.getElementById("views");
     if (viewsEl && !financesSection) viewsEl.hidden = false;
     if (window.HarmMap && !hollywood && !demographics && !financesSection) {
-      window.HarmMap.setMode(racism ? "racism" : (media ? "media" : "crime"));
+      window.HarmMap.setMode(racism ? "racism" : (newsSection ? "media" : "crime"));
     }
-    if (media) load();
+    if (newsSection) load();
     if (hollywood && typeof window.renderHollywoodView === "function") window.renderHollywoodView();
     if (racism && typeof window.renderRacismConceptsView === "function") window.renderRacismConceptsView();
     if (demographics && typeof window.renderDemographicsView === "function") window.renderDemographicsView();
@@ -213,6 +271,10 @@
     <button type="button" data-sub="racism-concepts"></button>
     <button type="button" data-sub="hollywood"></button>
   </div>
+  <div class="media-modes" role="group" aria-label="" id="media-news-subs" hidden>
+    <button type="button" data-news-sub="homicide"></button>
+    <button type="button" data-news-sub="police-custody"></button>
+  </div>
   <div class="media-modes" role="group" aria-label="" id="media-modes">
     <button type="button" data-mode="map"></button>
     <button type="button" data-mode="table"></button>
@@ -237,7 +299,7 @@
     };
     group.setAttribute("aria-label", tt("sub_aria", "Finances section"));
     group.querySelector('[data-fin-sub="regional"]').textContent = tt("sub_regional", "Regional");
-    group.querySelector('[data-fin-sub="municipalities"]').textContent = tt("sub_municipalities", "Municipalities");
+    group.querySelector('[data-fin-sub="municipalities"]').textContent = tt("sub_municipalities", "Ethnic funding by city");
     const current = tab == null ? tabFromHash() : tab;
     const sub = current === "municipalities" ? "municipalities" : "regional";
     group.querySelectorAll("button").forEach(b => {
@@ -247,7 +309,7 @@
     const mapH = document.getElementById("finances-map-h");
     if (mapH) {
       const s = window.t ? window.t("finances.map_h") : null;
-      mapH.textContent = (s && s !== "finances.map_h") ? s : "Municipal funding cities";
+      mapH.textContent = (s && s !== "finances.map_h") ? s : "Ethnic funding by city";
       mapH.hidden = current !== "municipalities";
     }
     const views = document.getElementById("views");
@@ -272,6 +334,28 @@
     group.querySelectorAll("button").forEach(b => {
       b.setAttribute("aria-pressed", String(b.dataset.sub === sub));
     });
+    labelNewsSubs(current);
+  }
+
+  function isNewsTab(tab) {
+    return tab === "media" || tab === "police-custody";
+  }
+
+  function labelNewsSubs(tab) {
+    const group = document.getElementById("media-news-subs");
+    if (!group) return;
+    const current = tab == null ? tabFromHash() : tab;
+    const onNews = isNewsTab(current);
+    group.hidden = !onNews;
+    group.setAttribute("aria-label", t("news_subs_aria"));
+    const hBtn = group.querySelector('[data-news-sub="homicide"]');
+    const pBtn = group.querySelector('[data-news-sub="police-custody"]');
+    if (hBtn) hBtn.textContent = t("sub_homicide");
+    if (pBtn) pBtn.textContent = t("sub_police");
+    const sub = current === "police-custody" ? "police-custody" : "homicide";
+    group.querySelectorAll("button").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.newsSub === sub));
+    });
   }
 
   function labelModes() {
@@ -284,6 +368,11 @@
     labelSubviews();
   }
   chrome.addEventListener("click", e => {
+    const newsSub = e.target.closest("button[data-news-sub]");
+    if (newsSub) {
+      go(newsSub.dataset.newsSub === "police-custody" ? "police-custody" : "media");
+      return;
+    }
     const sub = e.target.closest("button[data-sub]");
     if (sub) {
       go(sub.dataset.sub === "hollywood" ? "hollywood" : sub.dataset.sub === "racism-concepts" ? "racism-concepts" : "media");
@@ -603,13 +692,18 @@
         ? `<div style="margin-top:4px">${esc(t("tt_completeness", { score: fmt(st.completeness) }))}</div>` : "";
       return `<div class="tt-title">${display}</div><div class="tt-status"><span class="swatch" style="background:#e6e8eb"></span>${esc(t("tt_pending"))}</div>${comp}`;
     }
+    if (st.status === "draft" && tabFromHash() === "police-custody") {
+      return `<div class="tt-title">${display}</div><div class="tt-status"><span class="swatch" style="background:${DRAFT_MAP_COLOR}"></span>${esc(t("tt_pilot"))}</div><div style="margin-top:4px">${esc(t("tt_pilot_detail"))}</div>`;
+    }
     if (st.status === "draft" && audit()) {
       const a = audit();
-      const label = state.label === "antiblack" ? t("index_antiblack") : t("index_antiwhite");
+      const label = state.label === "antiblack" ? t("index_antinonwhite") : t("index_antiwhite");
+      const labelHtml = state.label === "antiblack" ? antinonwhiteLabel(label) : antiwhiteLabel(label);
       const lines = [
         `<div class="tt-title">${display}</div>`,
-        `<div class="tt-status"><span class="swatch" style="background:${DRAFT_MAP_COLOR}"></span>${esc(t("tt_draft_index", { label, m: auditMultiplier(), sig: auditSig() }))}</div>`,
+        `<div class="tt-status"><span class="swatch" style="background:${DRAFT_MAP_COLOR}"></span>${labelHtml}: ${esc(t("tt_draft_index", { label, m: auditMultiplier(), sig: auditSig() }))}</div>`,
         `<div style="margin-top:4px">${esc(t("tt_draft_interval", { interval: auditSignedInterval() }))}</div>`,
+        `<div style="margin-top:4px">${esc(t("sign_clarifier"))}</div>`,
         `<div style="margin-top:4px">${esc(t("tt_draft_counts", {
           w: fmt(a.n_covered_W), mw: fmt(a.n_sampled_W),
           b: fmt(a.n_covered_B), mb: fmt(a.n_sampled_B),
@@ -622,7 +716,7 @@
     }
     const flip = state.label === "antiblack";
     const m = fmtMult(st.bound, { flip, asBound: true });
-    const lean = flip ? t("lean_antiblack") : t("lean_antiwhite");
+    const lean = flip ? t("lean_antinonwhite") : t("lean_antiwhite");
     const boundLine = t("tt_insufficient_bound", {
       m,
       lean,
@@ -694,8 +788,8 @@
       return `<p class="hint">${esc(t("map_hint"))}</p>`;
     }
     const st = mediaStateFor(state.selected);
-    const indexLabel = state.label === "antiblack" ? t("index_antiblack") : t("index_antiwhite");
-    const toggleLabel = state.label === "antiblack" ? t("toggle_to_antiwhite") : t("toggle_to_antiblack");
+    const indexLabel = state.label === "antiblack" ? t("index_antinonwhite") : t("index_antiwhite");
+    const toggleLabel = state.label === "antiblack" ? t("toggle_to_antiwhite") : t("toggle_to_antinonwhite");
     const signHint = state.label === "antiblack" ? t("signed_minus_hint") : t("signed_plus_hint");
     const score = st.completeness;
     const scoreText = score != null ? fmt(score) : t("completeness_none");
@@ -714,11 +808,12 @@
         <h3 class="mv-h mv-audit-head" id="mv-audit-h">${esc(t("audit_h"))}</h3>
         <p class="mv-desc" id="mv-audit-desc">${esc(t("audit_desc", { n: fmt(audit().n_sampled_W) }))}</p>
         <div class="mv-stat" id="mv-index-stat">
-          <div class="mv-stat-label" id="mv-index-label">${esc(indexLabel)}</div>
+          <div class="mv-stat-label" id="mv-index-label">${state.label === "antiblack" ? antinonwhiteLabel(indexLabel) : antiwhiteLabel(indexLabel)}</div>
           <p class="mv-stat-value" id="mv-index-value">${esc(h.text)} <span class="badge mv-badge mv-badge-draft" id="mv-draft-badge">${esc(t("badge_draft"))}</span></p>
           <div class="mv-stat-sub" id="mv-audit-counts">${esc(h.counts)}</div>
           <div class="mv-stat-sub" id="mv-ci95">${esc(t("audit_ci_signed", { interval: h.interval }))}</div>
           <div class="mv-stat-sub" id="mv-audit-sig">${esc(h.sub)}</div>
+          <p class="mv-stat-hint" id="mv-sign-clarifier">${esc(t("sign_clarifier"))}</p>
           <p class="mv-stat-hint">${esc(signHint)}</p>
           <button type="button" class="mv-toggle" id="mv-sign-toggle">${esc(toggleLabel)}</button>
           <div class="mv-earlier" id="mv-pilot-earlier">
@@ -738,18 +833,19 @@
       const zeroLine = h.zero ? `<div class="mv-stat-sub">${esc(h.zero)}</div>` : "";
       const ciLine = rec.ci95_low != null ? `<div class="mv-stat-sub" id="mv-ci95">${esc(ciText(rec))}</div>` : "";
       indexBlock = `<div class="mv-stat" id="mv-index-stat">
-        <div class="mv-stat-label" id="mv-index-label">${esc(indexLabel)}</div>
+        <div class="mv-stat-label" id="mv-index-label">${state.label === "antiblack" ? antinonwhiteLabel(indexLabel) : antiwhiteLabel(indexLabel)}</div>
         <p class="mv-stat-value" id="mv-index-value">${esc(h.text)}</p>
         ${zeroLine}
         ${ciLine}
         ${h.sub && h.sub !== h.zero ? `<div class="mv-stat-sub">${esc(h.sub)}</div>` : ""}
+        <p class="mv-stat-hint" id="mv-sign-clarifier">${esc(t("sign_clarifier"))}</p>
         <p class="mv-stat-hint">${esc(signHint)}</p>
         <button type="button" class="mv-toggle" id="mv-sign-toggle">${esc(toggleLabel)}</button>
         ${eeRow}
       </div>`;
     } else {
       indexBlock = `<div class="mv-stat" id="mv-index-stat">
-        <div class="mv-stat-label" id="mv-index-label">${esc(indexLabel)}</div>
+        <div class="mv-stat-label" id="mv-index-label">${state.label === "antiblack" ? antinonwhiteLabel(indexLabel) : antiwhiteLabel(indexLabel)}</div>
         <p class="mv-stat-value" id="mv-index-value">${esc(t("pending"))}</p>
         <p class="mv-stat-hint">${esc(t("pending_hint"))}</p>
         ${eeRow}
@@ -1314,15 +1410,12 @@
     const hatchNote = showHatch
       ? `<div class="legend-note"><span class="swatch hatch large" style="background-color:${esc(hatchColor)}"></span><span>${esc(t("legend_hatch_note"))}</span></div>`
       : "";
+    const police = tabFromHash() === "police-custody";
     el.innerHTML =
-      `<div class="legend-title">${esc(t("legend_title"))}</div>
-       <div class="legend-scale"><span class="ex-small">${esc(t("legend_minus"))}</span>
-         <span class="legend-scale-bar" aria-hidden="true"></span>
-         <span class="ex-small">${esc(t("legend_plus"))}</span></div>
-       <div class="legend-scale-center"><span class="swatch" style="background:#f7f7f7;box-shadow:inset 0 0 0 1px #d5d8da"></span>${esc(t("legend_center"))}</div>
-       <div class="legend-scale-notes">
+      mediaThermometerHtml({ title: t("legend_title") }) +
+      `<div class="legend-scale-notes">
          ${hatchNote}
-         <div class="legend-note" id="mv-legend-draft"><span class="swatch large" style="background:${DRAFT_MAP_COLOR};box-shadow:inset 0 0 0 1px #d5d8da"></span><span>${esc(t("legend_draft"))}</span></div>
+         <div class="legend-note" id="mv-legend-draft"><span class="swatch large" style="background:${DRAFT_MAP_COLOR};box-shadow:inset 0 0 0 1px #d5d8da"></span><span>${esc(police ? t("tt_pilot_detail") : t("legend_draft"))}</span></div>
          <div class="legend-note"><span class="swatch large" style="background:#e6e8eb;box-shadow:inset 0 0 0 1px #d5d8da"></span><span>${esc(t("legend_pending"))}</span></div>
        </div>
        <div class="legend-items">
@@ -1347,15 +1440,87 @@
     </section>`;
   }
 
+
+  function pct1(value) {
+    return (Number(value) * 100).toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+  }
+  function pct0(value) {
+    return (Number(value) * 100).toLocaleString(locale(), { maximumFractionDigits: 0 }) + "%";
+  }
+  function num1(value) {
+    return Number(value).toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  }
+
+  function policeCardsHtml() {
+    const p = policeData;
+    if (!p) return `<p class="pending-note">${esc(t("load_error"))}</p>`;
+    const all = p.all_sampled || {};
+    const excl = p.excluding_george_floyd || {};
+    const rand = p.random_stratum_only || {};
+    const killings = p.killings || {};
+    return `<div class="mv-police-cards">
+      <p class="mv-pilot" role="note">${esc(t("police_badge"))}</p>
+      <p class="mv-desc" id="mv-police-scope">${esc(t("police_scope"))}</p>
+      <p class="mv-desc">${esc(t("police_coverage_search"))}</p>
+      <div class="mv-stat">
+        <div class="mv-stat-label">${esc(t("police_killings_h"))}</div>
+        <p class="mv-stat-value mv-stat-value-sm">${esc(t("police_killings_v", { white: fmt(killings.white), black: fmt(killings.black) }))}</p>
+      </div>
+      <div class="mv-stat">
+        <div class="mv-stat-label">${esc(t("police_share_h"))}</div>
+        <p class="mv-stat-value mv-stat-value-sm">${esc(t("police_share_v", { white_pct: pct1(all.white), black_pct: pct1(all.black) }))}</p>
+        <div class="mv-stat-sub">${esc(t("police_ratio_h"))}: ${esc(t("police_ratio_v", { ratio: all.ratio_display, ci: all.ci95 }))}</div>
+        <p class="mv-stat-hint" id="mv-sign-clarifier">${esc(t("sign_clarifier"))}</p>
+      </div>
+      <div class="mv-stat">
+        <div class="mv-stat-label">${esc(t("police_mean_h"))}</div>
+        <p class="mv-stat-value mv-stat-value-sm">${esc(t("police_mean_v", { white: locFixed(all.white_mean_stories, 2), black: num1(all.black_mean_stories), black_excl: num1(excl.black_mean_stories) }))}</p>
+      </div>
+      <div class="mv-stat">
+        <div class="mv-stat-label">${esc(t("police_random_h"))}</div>
+        <p class="mv-stat-value mv-stat-value-sm">${esc(t("police_random_v", { white_pct: pct0(rand.white), black_pct: pct0(rand.black), ratio: rand.ratio_display }))}</p>
+      </div>
+      <p class="mv-desc">${esc(t("police_methods"))}</p>
+    </div>`;
+  }
+
+  function renderPolicePanel() {
+    const title = document.getElementById("panel-title");
+    const content = document.getElementById("panel-content");
+    if (!title || !content) return;
+    title.textContent = countryName("USA");
+    state.selected = "USA";
+    content.innerHTML = policeCardsHtml();
+    if (window.refreshTermTips) window.refreshTermTips();
+  }
+
   function render() {
     labelTabs();
     labelModes();
+    if (tabFromHash() === "police-custody") {
+      if (!policeData && !data) return;
+      const badge = `<span class="badge mv-badge mv-badge-draft">${esc(t("police_badge"))}</span>`;
+      view.innerHTML = `<div class="mv-inner">
+        <div class="ex-head"><h2 id="mv-title">${esc(t("police_title"))}</h2>${badge}</div>
+        <p class="ex-lede">${esc(t("police_lede"))}</p>
+        ${state.mode === "table" ? policeCardsHtml() : ""}
+      </div>`;
+      if (state.mode === "map") renderPolicePanel();
+      renderLegend();
+      updateMapNote();
+      if (window.refreshTermTips) window.refreshTermTips();
+      if (window.HarmMap) {
+        if (window.HarmMap.refreshFill) window.HarmMap.refreshFill();
+        else if (window.HarmMap.refreshHatch) window.HarmMap.refreshHatch();
+      }
+      return;
+    }
     if (!data) return;
     const s = data.summary;
     const badge = data.audit
       ? `<span class="badge mv-badge mv-badge-draft">${esc(t("badge_draft"))}</span>`
       : (s.pilot_notice ? `<span class="badge mv-badge">${esc(t("badge_pilot"))}</span>` : "");
-    const draftNote = data.audit ? `<p class="mv-pilot" id="mv-draft-note" role="note">${esc(t("draft_note"))}</p>` : "";
+    const draftNote = data.audit ? `<p class="mv-pilot" id="mv-draft-note" role="note">${esc(t("draft_note"))}</p><p class="mv-desc" id="mv-fbi-caveat">${esc(t("fbi_race_caveat"))}</p>` : "";
     const tableBlock = state.mode === "table" ? `
       <h3 class="mv-h" id="mv-table-h">${esc(t("table_h"))}</h3>
       <p class="mv-desc">${esc(t("table_desc"))}</p>
@@ -1397,10 +1562,12 @@
       get("data/media/baseline_ncvs.json"),
       get("data/media/baseline_shr.json"),
       get("data/index.json"),
-      get("data/media/summary_audit_homicide_draft.json")
-    ]).then(([summary, baseline, shr, index, auditFile]) => {
+      get("data/media/summary_audit_homicide_draft.json"),
+      get("data/media/police_pilot_2020.json")
+    ]).then(([summary, baseline, shr, index, auditFile, policeFile]) => {
       detailed = Array.isArray(index && index.detailed) ? index.detailed.slice() : [];
       data = { summary, baseline, shr, audit: auditFile };
+      policeData = policeFile;
       render();
     })
       .catch(err => {
@@ -1413,7 +1580,7 @@
   window.renderMediaView = function () {
     labelTabs();
     labelModes();
-    if (data && !view.hidden) render();
+    if ((data || policeData) && !view.hidden) render();
   };
 
   function start() {

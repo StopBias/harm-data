@@ -516,6 +516,34 @@
     </tr>`;
   }
 
+
+  function renderExcludedOrganizations(region) {
+    const list = region.excluded_organizations || [];
+    if (!list.length) return "";
+    const rows = list.map(item => {
+      const tagged = Object.assign({}, item);
+      if (item.reason && !(item.notes || item.note)) tagged.notes = item.reason;
+      return itemRow(tagged, region);
+    }).join("");
+    return `<section class="fv-section" aria-labelledby="fv-excluded-h">
+      <h3 class="fv-h" id="fv-excluded-h">${esc(t("excluded_orgs_h"))}</h3>
+      <p class="fv-desc">${esc(t("excluded_orgs_desc"))}</p>
+      <div class="fv-table-wrap">
+        <table class="fv-table">
+          <thead>
+            <tr>
+              <th>${esc(t("col_organization"))}</th>
+              <th class="num">${esc(t("col_figure"))}</th>
+              <th>${esc(t("col_year"))}</th>
+              <th>${esc(t("col_source"))}</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </section>`;
+  }
+
   function renderSources(region, comparison) {
     const sections = region.source_table_sections || [];
     const orgs = region.organizations || [];
@@ -664,7 +692,10 @@
       const pc = (val) => (val == null || !isFinite(Number(val))) ? "—" : fmtPerCapita(val, 2, currency);
       const ratio = (val) => (val == null || !isFinite(Number(val))) ? "—" : (formatRatio(val) + ":1");
       let totalDisplay = amountCell(tot.total);
-      if (tot.total == null && tot.total_usd != null) {
+      if (region.id === "germany" && side.id === "european" && tot.total_usd != null) {
+        totalDisplay = esc(fmtMoney(tot.total_usd, { currency: "USD" }))
+          + `<div class="fv-row-note">${esc(t("germany_european_usd_note"))}</div>`;
+      } else if (tot.total == null && tot.total_usd != null) {
         const local = (tot.currencies && tot.currencies.length > 1)
           ? esc((tot.currencies || []).join(" + ")) + " — "
           : "";
@@ -781,6 +812,26 @@
     </section>`;
   }
 
+
+  function gapThermometer(gap) {
+    if (!Cmp || typeof Cmp.europeanLean !== "function") return "";
+    const lean = Cmp.europeanLean(
+      { id: "jewish", amount: gap.jewishTotal, per_person: gap.jewishPerCapita, status: "ok" },
+      { id: "european", amount: gap.europeanTotal, per_person: gap.europeanPerCapita, status: "ok" }
+    );
+    const htmlFn = (typeof window !== "undefined" && typeof window.mediaThermometerHtml === "function")
+      ? window.mediaThermometerHtml : null;
+    if (!htmlFn) return "";
+    const title = window.t ? window.t("media.legend_title") : "Antiwhite media bias index";
+    return htmlFn({
+      title: title,
+      compact: true,
+      L: lean.applies ? lean.L : null,
+      notMeasured: !lean.applies,
+      notMeasuredText: lean.applies ? "" : t("thermo_note")
+    });
+  }
+
   function renderGaps(region, comparison) {
     const specs = (comparison && comparison.gaps) || region.gaps || [];
     if (!specs.length) return "";
@@ -799,9 +850,15 @@
         jewish: fmtPerCapita(gap.jewishPerCapita, jDec, currency),
         european: fmtPerCapita(gap.europeanPerCapita, eDec, currency)
       });
-      const ratioText = ratio == null ? "" : t("gap_ratio", {
-        ratio: Number(ratio).toLocaleString(locale())
-      });
+      const ratioCmp = Cmp ? Cmp.formatCompareRatio({
+        aGroup: { id: "jewish", label: Cmp.knownLabel("jewish") },
+        bGroup: { id: "european", label: Cmp.knownLabel("european") },
+        aPerPerson: gap.jewishPerCapita,
+        bPerPerson: gap.europeanPerCapita
+      }, (k, fb) => {
+        const s = t(k);
+        return (s && s !== k) ? s : fb;
+      }, locale(), (n) => fmtPerCapita(n, n != null && Number(n) < 1 ? eDec : jDec, currency)) : null;
       return `<article class="fv-gap">
         <h4>${esc(spec.label || "")}</h4>
         ${spec.definition ? `<p class="fv-gap-def">${esc(spec.definition)}</p>` : ""}
@@ -813,8 +870,10 @@
           </div>
           <div>
             <div class="fv-gap-k">${esc(t("gap_per_person"))}</div>
-            <div class="fv-gap-v">${esc(fmtPerCapita(gap.perCapitaGap, eDec, currency))}</div>
-            <p>${esc(vsPc)}${ratioText ? "; " + esc(ratioText) : ""}</p>
+            ${gapThermometer(gap)}
+            ${ratioCmp && !ratioCmp.empty ? `<div class="fv-gap-v" title="${esc(ratioCmp.tooltip || vsPc)}">${esc(ratioCmp.line)}</div>
+            ${ratioCmp.sentence ? `<p class="fv-ratio-sentence">${esc(ratioCmp.sentence)}</p>` : ""}` : `<div class="fv-gap-v">${esc(fmtPerCapita(gap.perCapitaGap, eDec, currency))}</div>
+            <p>${esc((ratioCmp && ratioCmp.line) || vsPc)}</p>`}
           </div>
         </div>
       </article>`;
@@ -896,7 +955,8 @@
     if (!Cmp || !region) return "";
     const pair = Cmp.getPair();
     const present = regionPresentIds(region);
-    const result = Cmp.compareGroups(regionGroupsForComparator(region), pair.a, pair.b);
+    const groups = regionGroupsForComparator(region);
+    const result = Cmp.compareGroups(groups, pair.a, pair.b);
     const currency = regionCurrency(region);
     const tr = (k, fb) => {
       const s = t(k);
@@ -905,10 +965,11 @@
     const fmt = {
       t: tr,
       money: (n) => (n == null || !isFinite(Number(n))) ? "—" : fmtMoney(n, { currency: currency }),
+      moneyFor: (g, n) => (n == null || !isFinite(Number(n))) ? "—" : fmtMoney(n, { currency: (g && g.currency) || currency }),
       per: (n) => (n == null || !isFinite(Number(n))) ? "—" : fmtPerCapita(n, 2, currency),
       ratio: (n) => formatRatio(n) != null ? String(formatRatio(n)) : "—"
     };
-    return Cmp.renderControls("fv-compare", pair, present, tr) + Cmp.renderResult(result, fmt);
+    return Cmp.renderControls("fv-compare", pair, present, tr, groups) + Cmp.renderResult(result, fmt);
   }
 
   function renderSwitchers(region, comparison) {
@@ -946,7 +1007,7 @@
       ${renderComparator(region)}
       ${region.layout === "sides" ? renderSideCharts(region, comparison) : renderCharts(region, comparison)}
       ${renderGaps(region, comparison)}
-      ${region.layout === "sides" ? renderSideTotals(region) + renderAlternatives(region) + renderFgOrgs(region) : renderPerCapita(region, comparison) + renderSources(region, comparison)}
+      ${region.layout === "sides" ? renderSideTotals(region) + renderAlternatives(region) + renderFgOrgs(region) : renderPerCapita(region, comparison) + renderSources(region, comparison) + renderExcludedOrganizations(region)}
       ${renderCaveats(region)}
     </div>`;
     if (Cmp) Cmp.bindControls("fv-compare");

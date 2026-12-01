@@ -1,0 +1,59 @@
+{
+  "version": "0.1.0-pilot",
+  "pilot": true,
+  "finding_published": false,
+  "year": 2020,
+  "country": "USA",
+  "source": {
+    "name": "Mapping Police Violence",
+    "abbreviation": "MPV",
+    "covers": "all killings by police, including restraint deaths"
+  },
+  "outlets": [
+    "AP",
+    "CNN",
+    "Fox",
+    "NYT",
+    "WaPo"
+  ],
+  "coverage_window": "from the death date to one year after",
+  "killings": {
+    "white": 520,
+    "black": 288
+  },
+  "named_frame": {
+    "white": 509,
+    "black": 285
+  },
+  "sample": {
+    "white": 108,
+    "black": 119,
+    "white_random": 100,
+    "black_random": 100
+  },
+  "all_sampled": {
+    "white": 0.13581532416502945,
+    "black": 0.41782456140350877,
+    "ratio": 3.0764169210818166,
+    "ratio_display": "+3.08×",
+    "ci95": "1.90–5.79",
+    "white_mean_stories": 0.49212180746561884,
+    "black_mean_stories": 98.68652631578946
+  },
+  "excluding_george_floyd": {
+    "white": 0.13581532416502945,
+    "black": 0.4157746478873239,
+    "ratio": 3.061323532108316,
+    "ratio_display": "+3.06×",
+    "ci95": "1.94–5.77",
+    "white_mean_stories": 0.49212180746561884,
+    "black_mean_stories": 28.523450704225347
+  },
+  "random_stratum_only": {
+    "white": 0.13,
+    "black": 0.38,
+    "ratio": 2.923076923076923,
+    "ratio_display": "+2.92×",
+    "ci95": "1.71–5.83"
+  }
+}

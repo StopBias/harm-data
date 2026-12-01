@@ -228,3 +228,7 @@ body:not(.municipalities-active) #finances-compare-legend { display: none; }
   border-radius: 6px;
   background: linear-gradient(90deg, #0b3a6e, #f4f1ea, #c01010);
 }
+
+.fv-comparator select option:disabled,
+.fv-comparator select option.fv-option-nodata { color: #888; }
+.fv-all-note { margin: 8px 0 0; font-size: 0.86rem; line-height: 1.45; color: var(--ink); }

@@ -301,7 +301,7 @@ Natural Earth codes to know: Kosovo = XKX, Northern Cyprus = CYN, Somaliland = S
 
 ## Finances tab
 
-Regional and Municipalities share a group-A vs group-B comparator. The default pair is ethnic Jewish vs ethnic European, so existing pages keep that comparison until you change it. The selected pair drives the comparison figures and, on Municipalities, the city-marker colours and the per-person ratio column.
+Regional and Ethnic funding by city share a group-A vs group-B comparator. The default pair is ethnic Jewish vs ethnic European, so existing pages keep that comparison until you change it. The selected pair drives the comparison figures and, on Ethnic funding by city, the city-marker colours and the per-person ratio column.
 
 Finance-native groups: ethnic European; ethnic Jewish; Muslim; Chinese; Japanese; South Asian / Hindu / Sikh; African/Black. City- or region-specific extras (Roma, Armenian, Irish Traveller, Mixed) appear in the lists where they are present. African is shown as African/Black. The top presets in each menu are ethnic European, ethnic Jewish, and All (the mechanical sum of every non-selected group in that place).
 

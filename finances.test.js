@@ -146,8 +146,8 @@ na.comparisons.forEach(function (cmp) {
     var total = amounts.reduce(function (a, b) { return a + b; }, 0);
     console.log("OK pie " + cmp.id + "/" + pie.id + " -> " + rounded.join(" / ") + " of " + total);
     if (cmp.id === "communal" && pie.id === "gross") {
-      if (rounded[0] !== 15.3 || rounded[1] !== 84.7) {
-        flag("communal gross pie percents are " + rounded.join(" / ") + " but expected 15.3 / 84.7");
+      if (rounded[0] !== 1.4 || rounded[1] !== 98.6) {
+        flag("communal gross pie percents are " + rounded.join(" / ") + " but expected 1.4 / 98.6");
       }
     }
     if (cmp.id === "communal" && pie.id === "adjusted") {
@@ -161,8 +161,8 @@ na.comparisons.forEach(function (cmp) {
       }
     }
     if (cmp.id === "jfna" && pie.id === "broad") {
-      if (rounded[0] !== 1.2 || rounded[1] !== 98.8) {
-        flag("broad pie percents are " + rounded.join(" / ") + " but expected 1.2 / 98.8");
+      if (rounded[0] !== 0.3 || rounded[1] !== 99.7) {
+        flag("broad pie percents are " + rounded.join(" / ") + " but expected 0.3 / 99.7");
       }
     }
   });
@@ -172,7 +172,7 @@ na.comparisons.forEach(function (cmp) {
 var headlines = {
   jewish_communal_gross: 4453402230,
   jewish_communal_adjusted: 2956636517,
-  european_heritage_gross: 806661632,
+  european_heritage_gross: 63109523,
   european_heritage_adjusted: 63109523,
   jewish_political: 156987730,
   armenian: 45922051
@@ -184,7 +184,9 @@ Object.keys(headlines).forEach(function (id) {
 
 // Counts
 assert.strictEqual(na.organizations.filter(function (o) { return o.bucket === "jewish_communal"; }).length, 38);
-assert.strictEqual(na.organizations.filter(function (o) { return o.bucket === "european_heritage"; }).length, 36);
+assert.strictEqual(na.organizations.filter(function (o) { return o.bucket === "european_heritage"; }).length, 24);
+assert.strictEqual(na.excluded_organizations && na.excluded_organizations.length, 12);
+assert.strictEqual(na.excluded_organizations.every(function (o) { return (o.tags || []).indexOf("ins") !== -1 && o.reason.indexOf("fraternal insurer") === 0; }), true);
 
 // Wiki figure must not appear as the Canadian denominator
 var dump = JSON.stringify(na.populations);
@@ -425,18 +427,18 @@ var grossGap = api.computeGap(na, api.byId(communal.gaps, "gross"));
 var adjGap = api.computeGap(na, api.byId(communal.gaps, "adjusted"));
 assert.ok(grossGap && adjGap, "gaps must resolve");
 assert.strictEqual(Math.round(grossGap.jewishTotal), 4453402230);
-assert.strictEqual(Math.round(grossGap.europeanTotal), 806661632);
+assert.strictEqual(Math.round(grossGap.europeanTotal), 63109523);
 assert.strictEqual(api.roundTo(grossGap.jewishPerCapita, 2), 568.38);
 assert.strictEqual(api.roundTo(adjGap.jewishPerCapita, 2), 377.35);
 // Official Canadian denominator (0.525 × 36,328,475), not calc.py's Wikipedia 19,062,115.
-assert.strictEqual(api.roundTo(grossGap.europeanPerCapita, 4), 3.8272);
+assert.strictEqual(api.roundTo(grossGap.europeanPerCapita, 4), 0.2994);
 assert.strictEqual(api.roundTo(adjGap.europeanPerCapita, 4), 0.2994);
-assert.ok(grossGap.perCapitaRatio > 148 && grossGap.perCapitaRatio < 149, "gross ratio about 148.5, got " + grossGap.perCapitaRatio);
+assert.ok(grossGap.perCapitaRatio > 1898 && grossGap.perCapitaRatio < 1899, "gross ratio about 1898.2, got " + grossGap.perCapitaRatio);
 assert.ok(adjGap.perCapitaRatio > 1259 && adjGap.perCapitaRatio < 1261, "adjusted ratio about 1260, got " + adjGap.perCapitaRatio);
-assert.strictEqual(api.formatRatio(grossGap.perCapitaRatio), 148.5);
+assert.strictEqual(api.formatRatio(grossGap.perCapitaRatio), 1898);
 assert.strictEqual(api.formatRatio(adjGap.perCapitaRatio), 1260);
 var financesSrc = fs.readFileSync(path.join(root, "finances.js"), "utf8") + JSON.stringify(communal.gaps);
-assert.ok(financesSrc.indexOf("148:1") === -1 && financesSrc.indexOf("1260") === -1, "ratios must be computed, not typed in");
+assert.ok(financesSrc.indexOf("148:1") === -1 && financesSrc.indexOf("1898") === -1 && financesSrc.indexOf("1260") === -1, "ratios must be computed, not typed in");
 
 assert.strictEqual(mismatches.length, 0, "data mismatches:\n" + mismatches.join("\n"));
 console.log("All finances checks passed.");
@@ -474,10 +476,27 @@ console.log("All finances checks passed.");
   const spainAE = cmp.compareGroups(spainGroups, "african", "european");
   assert.ok(spainAE.perCapitaRatio != null);
   assert.ok(Math.abs(spainAE.perCapitaRatio - (2.4327 / 0.4069)) < 1e-9);
+  assert.strictEqual(spainAE.aGroup.label, "African/Black");
+  assert.strictEqual(spainAE.bGroup.label, "Ethnic European");
+  assert.strictEqual(spainAE.thermoApplies, true, "Spain uses the Regional purple-cyan scale");
+  assert.ok(spainAE.thermoL > 0, "Spain Ethnic European receives less per person than African/Black");
+  assert.strictEqual(spainAE.color, require("./media-scale.js").colorForL(spainAE.thermoL));
   const spainCN = cmp.compareGroups(spainGroups, "chinese", "european");
   assert.ok(spainCN.aAmount == null || spainCN.aGroup.status === "no-data");
   assert.strictEqual(spainCN.mapStatus, "no-data");
   console.log("OK regional comparator groups");
+})();
+
+(function germanyUsdDisplay() {
+  var fs = require("fs");
+  var path = require("path");
+  var src = fs.readFileSync(path.join(__dirname, "finances.js"), "utf8");
+  assert.ok(src.indexOf("germany_european_usd_note") !== -1, "Germany European USD source note is wired");
+  assert.ok(src.indexOf('region.id === "germany"') !== -1);
+  var en = JSON.parse(fs.readFileSync(path.join(__dirname, "i18n/en.json"), "utf8"));
+  assert.strictEqual(en.finances.germany_european_usd_note, "Sorbian foundation plus Danish-state grants, ECB FX 2026-11-30.");
+  assert.strictEqual(en.finances.compare_all, "All other groups");
+  console.log("OK Germany USD note and All other groups copy");
 })();
 
 (function spainOracleCrossCheck() {
