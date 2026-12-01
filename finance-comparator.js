@@ -265,9 +265,9 @@
     return !!(a && b && a.currency && b.currency && a.currency !== b.currency);
   }
 
-  // Finances purple-blue scale (HarmFinanceScale). Opposite purple meaning from Media.
-  // Ethnic European receives less → antiwhite (purple, L > 0).
-  // Ethnic European receives more → antinonwhite (blue, L < 0).
+  // Finances purple-blue scale (HarmFinanceScale). Matches Media: purple antinonwhite, blue antiwhite.
+  // Ethnic European receives less → antiwhite (blue, L > 0).
+  // Ethnic European receives more → antinonwhite (purple, L < 0).
   // Uses per-person figures when both exist, otherwise totals.
   function europeanLean(a, b) {
     const scale = financeScale();
@@ -588,7 +588,7 @@
       : null;
     const title = (typeof window !== "undefined" && window.t)
       ? window.t("finances.scale_title")
-      : "Antiwhite bias in ethnocultural funding";
+      : "Antiwhite funding bias index";
     const note = (!cmp || !cmp.thermoApplies)
       ? tr("thermo_note", "Thermometer applies to comparisons with Ethnic European.")
       : "";

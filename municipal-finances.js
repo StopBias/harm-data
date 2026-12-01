@@ -12,13 +12,18 @@
   const HASH_BASE = "#finances/municipalities";
 
   // Who-gets-more colours come from the one Finances scale (HarmFinanceScale).
-  // Antiwhite purple = Ethnic European funded less; Antinonwhite blue = funded more.
-  // Not the Media purple-cyan scale (opposite purple meaning; Media cyan is not used).
+  // Blue / Antiwhite = Ethnic European funded less; purple / Antinonwhite = funded more.
+  // Matches the Media scale direction (blue stands in for Media cyan).
   const financeScale = root.HarmFinanceScale || (typeof require !== "undefined" ? require("./finance-scale.js") : null);
   const CITY_HIGHER_COLORS = {
-    ethnicEuropeanHigher: (financeScale && financeScale.FINANCE_ANTINONWHITE) || "#2563EB",
-    nonEuropeanHigher: (financeScale && financeScale.FINANCE_ANTIWHITE) || "#8B2FC9"
+    ethnicEuropeanHigher: (financeScale && financeScale.FINANCE_ANTINONWHITE) || "#8B2FC9",
+    nonEuropeanHigher: (financeScale && financeScale.FINANCE_ANTIWHITE) || "#2563EB"
   };
+
+  function groupColor(id, fallback) {
+    if (financeScale && typeof financeScale.colorForGroup === "function") return financeScale.colorForGroup(id);
+    return fallback || (financeScale && financeScale.FINANCE_ANTINONWHITE) || "#8B2FC9";
+  }
   const CITY_HIGHER_NEUTRAL = (financeScale && financeScale.FINANCE_PENDING_COLOR) || "#e6e8eb";
   const CITY_HIGHER_MID = (financeScale && financeScale.FINANCE_MID) || "#f7f7f7";
 
@@ -248,7 +253,7 @@
       slices.push({
         id: side.id,
         amount: Number(amount),
-        color: side.color,
+        color: groupColor(side.id, side.color),
         label: (Cmp ? Cmp.normalizeAfricanLabel(side.id, side.label) : side.label)
       });
     });
@@ -1119,7 +1124,7 @@
       ? window.mediaThermometerHtml : null;
     const title = (typeof window !== "undefined" && window.t)
       ? window.t("finances.scale_title")
-      : "Antiwhite bias in ethnocultural funding";
+      : "Antiwhite funding bias index";
     el.innerHTML = htmlFn
       ? htmlFn({ scale: "finance", title: title, compact: true })
       : `<div class="fv-map-legend" aria-label="${cityHigherEscape(title)}">

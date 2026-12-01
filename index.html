@@ -137,9 +137,12 @@
     }
     #media-map-h .media-map-h-title,
     #media-map-h .media-map-h-note,
+    #finances-map-h .finances-map-h-title,
+    #finances-map-h .finances-map-h-note,
     #racism-map-h .racism-map-h-title,
     #racism-map-h .racism-map-h-note { display: block; }
     #media-map-h .media-map-h-note,
+    #finances-map-h .finances-map-h-note,
     #racism-map-h .racism-map-h-note {
       margin: 2px 0 0;
       font-weight: normal;
@@ -640,8 +643,8 @@
       <div class="views-wrap">
         <h3 class="dv-h" id="crime-map-h">How complete is ethnic crime data by country?</h3>
         <h3 class="dv-h" id="media-map-h"><span class="media-map-h-title" id="media-map-h-title">In which countries is antiwhite or antinonwhite bias stronger in media?</span><span class="media-map-h-note" id="media-map-h-note" hidden></span></h3>
-        <h3 class="dv-h" id="finances-map-h">Ethnic funding by city</h3>
-        <h3 class="dv-h" id="finances-regional-map-h"><span class="finances-regional-map-h-title">Antiwhite bias in ethnocultural funding</span></h3>
+        <h3 class="dv-h" id="finances-map-h"><span class="finances-map-h-title" id="finances-map-h-title">Is there an antiwhite or an antinonwhite bias in ethnic funding by country?</span><span class="finances-map-h-note" id="finances-map-h-note" hidden></span></h3>
+        <h3 class="dv-h" id="finances-regional-map-h"><span class="finances-regional-map-h-title">Antiwhite funding bias index</span></h3>
         <h3 class="dv-h" id="racism-map-h"><span class="racism-map-h-title" id="racism-map-h-title">Antiwhite share of news and opinion pieces</span><span class="racism-map-h-note" id="racism-map-h-note">PROVISIONAL</span></h3>
         <div class="views" id="views" role="group" aria-label="Map view"></div>
       </div>
@@ -987,6 +990,16 @@
       setTxt("ex-planned", "explorer.planned");
       setTxt("crime-map-h", "crime_map_h");
       setTxt("media-map-h-title", "media.map_h");
+      (function syncFinancesMapHeading() {
+        const city = /^#finances\/municipalities/.test(location.hash || "");
+        const titleEl = document.getElementById("finances-map-h-title") || document.getElementById("finances-map-h");
+        if (titleEl) titleEl.textContent = t(city ? "finances.map_h_city" : "finances.map_h");
+        const noteEl = document.getElementById("finances-map-h-note");
+        if (noteEl) {
+          noteEl.textContent = t("finances.map_h_city_note");
+          noteEl.hidden = !city;
+        }
+      })();
       setTxt("racism-map-h-title", "racism_concepts.map_h");
       setTxt("racism-map-h-note", "racism_concepts.map_h_note");
       const notesK = document.getElementById("ex-notes-kicker");
@@ -1647,7 +1660,9 @@
         map.getSource("municipal-cities").setData(municipalCitiesData);
       }
       if (!map.getLayer("municipal-cities")) {
-        // Add after countries-line (and the later country layers) so markers sit on top.
+        // Markers must sit above country fills. addLayer without beforeId only
+        // appends at call time, so if this ran before countries loaded the
+        // later fill/line/hatch layers would cover the circles.
         map.addLayer({
           id: "municipal-cities",
           type: "circle",
@@ -1668,6 +1683,10 @@
         });
       } else {
         map.setLayoutProperty("municipal-cities", "visibility", municipalLayerWanted ? "visible" : "none");
+      }
+      // Re-assert order after country layers are added, and after sub-view switches.
+      if (map.getLayer("municipal-cities") && typeof map.moveLayer === "function") {
+        map.moveLayer("municipal-cities");
       }
     }
     function cityFeatureAt(point) {
@@ -1690,6 +1709,7 @@
       municipalLayerWanted = !!on;
       if (map.getLayer("municipal-cities")) {
         map.setLayoutProperty("municipal-cities", "visibility", municipalLayerWanted ? "visible" : "none");
+        if (municipalLayerWanted && typeof map.moveLayer === "function") map.moveLayer("municipal-cities");
       } else if (typeof map.isStyleLoaded === "function" ? map.isStyleLoaded() : false) {
         ensureMunicipalCityLayer();
       }

@@ -242,7 +242,7 @@ requiredRegions.forEach(function (spec) {
   if (region.layout === "sides") {
     assert.ok(region.sides && region.sides.length >= 1, spec.id + " needs sides");
     var jewishSide = region.sides.filter(function (s) { return s.id === "jewish"; })[0];
-    assert.ok(jewishSide && jewishSide.color.toLowerCase() === "#e01010", spec.id + " Jewish side must be red");
+    assert.ok(jewishSide && jewishSide.color.toLowerCase() === "#8b2fc9", spec.id + " Jewish side must be scale purple");
     if (spec.id === "france" || spec.id === "germany") {
       assert.strictEqual(region.show_per_person, false, spec.id + " must not show per-person figures");
       var sideIds = region.sides.map(function (s) { return s.id; });
@@ -254,8 +254,8 @@ requiredRegions.forEach(function (spec) {
   }
   var communal = api.byId(region.comparisons, region.default_comparison) || region.comparisons[0];
   assert.ok(communal && communal.pies && communal.pies.length >= 2, spec.id + " needs broad and adjusted pies");
-  assert.strictEqual(communal.pies[0].slices[0].color, "#ffffff", spec.id + " first slice must be white (ethnic European)");
-  assert.strictEqual(communal.pies[1].slices[1].color, "#e01010", spec.id + " Jewish slice must be red");
+  assert.strictEqual(communal.pies[0].slices[0].color, "#2563EB", spec.id + " first slice must be scale blue (ethnic European)");
+  assert.strictEqual(communal.pies[1].slices[1].color, "#8B2FC9", spec.id + " Jewish slice must be scale purple");
 
   (region.groups || []).forEach(function (g) {
     var result = api.sumGroup(region, g.id);
@@ -540,12 +540,33 @@ console.log("All finances checks passed.");
   assert.ok(/layout\.hidden = about \|\| demographics \|\| hollywood;/.test(mediaSrc), "Regional no longer hides the shared map");
   assert.ok(mediaSrc.indexOf("setMode(\"finances\")") !== -1, "Finances tab sets map mode finances");
   var en = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "i18n/en.json"), "utf8"));
-  assert.strictEqual(en.finances.scale_title, "Antiwhite bias in ethnocultural funding");
+  assert.strictEqual(en.finances.scale_title, "Antiwhite funding bias index");
+  assert.strictEqual(en.finances.map_h, "Is there an antiwhite or an antinonwhite bias in ethnic funding by country?");
+  assert.strictEqual(en.finances.map_h_city, "Is there an antiwhite or an antinonwhite bias in ethnic funding by city?");
+  assert.ok(/Blue cities give ethnic European groups less/.test(en.finances.map_h_city_note));
+  assert.ok(/Purple cities give ethnic European groups more/.test(en.finances.map_h_city_note));
   assert.strictEqual(en.media.bias_antiwhite_tip, "Antiwhite bias: bias against people of ethnic European descent.");
   assert.ok(/Semitic/.test(en.finances.bias_antinonwhite_tip));
   assert.strictEqual(en.racism_concepts.theme_anti_black, "antiblack");
   assert.ok(/antinonwhite bias stronger/.test(en.media.map_h));
   assert.ok(!/anti-Black/.test(en.racism_concepts.lede));
+  assert.ok(mediaSrc.indexOf('mapH.hidden = current !== "finances" && current !== "municipalities"') !== -1,
+    "Finances question heading must show on Regional and Ethnic funding by city");
+  assert.ok(mediaSrc.indexOf("finances.map_h_city") !== -1 && mediaSrc.indexOf("finances.map_h_city_note") !== -1,
+    "city sub-view must swap in the city question and explainer");
+  var langs = ["en","de","es","fr","hu","it","pl","pt","ru","sv","uk"];
+  langs.forEach(function (lang) {
+    var loc = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "i18n", lang + ".json"), "utf8"));
+    assert.ok(loc.finances.map_h && loc.finances.map_h !== loc.finances.sub_municipalities, "finances.map_h question missing in " + lang);
+    assert.ok(loc.finances.map_h_city, "finances.map_h_city missing in " + lang);
+    assert.ok(loc.finances.map_h_city_note, "finances.map_h_city_note missing in " + lang);
+    ["map_h","map_h_city","map_h_city_note","scale_title"].forEach(function (key) {
+      assert.ok(!/anti-white|anti-nonwhite|anti-non-white|anti-Black/i.test(loc.finances[key] || ""), "hyphenated coined term in " + lang + "." + key);
+    });
+  });
+  var html = require("fs").readFileSync(require("path").join(__dirname, "index.html"), "utf8");
+  assert.ok(html.indexOf('id="finances-map-h-title"') !== -1 && html.indexOf('id="finances-map-h-note"') !== -1, "finances map heading must have title and note spans");
+  assert.ok(html.indexOf("finances.map_h_city") !== -1, "finances map heading must use the i18n hook");
   console.log("OK finance region isos, map visibility, scale copy");
 })();
 
@@ -559,7 +580,7 @@ console.log("All finances checks passed.");
   var res = cmp.compareGroups(g, "jewish", "european");
   assert.ok(res.thermoApplies && res.thermoL > 0);
   assert.strictEqual(res.color, scale.colorForL(res.thermoL));
-  assert.strictEqual(scale.colorForL(2), "#8b2fc9");
+  assert.strictEqual(scale.colorForL(2), "#2563eb");
   var nz = api.regionGroupsForComparator(api.byId(data.regions, "new-zealand"));
   var nzCmp = cmp.compareGroups(nz, "jewish", "european");
   assert.ok(nzCmp.thermoApplies && nzCmp.thermoL > 0);
