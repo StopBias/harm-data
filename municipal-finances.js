@@ -297,6 +297,7 @@
 
   const t = (key, vars) => (window.t ? window.t("municipal_finances." + key, vars) : key);
   const locale = () => (window.currentLocale ? window.currentLocale() : (document.documentElement.lang || "en"));
+  const grouped = (n, opts) => window.HarmNumberFormat.formatNumber(n, locale(), opts);
   const esc = v => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const hideInsurer = x => Cmp && Cmp.isFraternalInsurerRecord && Cmp.isFraternalInsurerRecord(x);
   const scrub = text => (Cmp && Cmp.scrubFraternalText) ? Cmp.scrubFraternalText(text) : text;
@@ -315,7 +316,7 @@
 
   function fmtMoney(n, currency) {
     if (!hasSourcedAmount(n)) return "—";
-    return Number(n).toLocaleString(locale(), {
+    return grouped(n, {
       style: "currency",
       currency: currency || "CAD",
       maximumFractionDigits: 0
@@ -325,7 +326,7 @@
   function fmtPerCapita(n, decimals, currency) {
     if (!hasSourcedAmount(n)) return "—";
     const d = decimals == null ? 2 : decimals;
-    return Number(n).toLocaleString(locale(), {
+    return grouped(n, {
       style: "currency",
       currency: currency || "CAD",
       minimumFractionDigits: d,
@@ -335,7 +336,7 @@
 
   function fmtPct(n) {
     if (n == null || !isFinite(Number(n))) return "—";
-    return roundTo(n, 1).toLocaleString(locale(), {
+    return grouped(roundTo(n, 1), {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1
     }) + "%";
@@ -343,12 +344,12 @@
 
   function fmtCount(n) {
     if (n == null || !isFinite(Number(n))) return "—";
-    return Number(n).toLocaleString(locale());
+    return grouped(n, { maximumFractionDigits: 0 });
   }
 
   function fmtRatio(n) {
     if (!hasSourcedAmount(n)) return "—";
-    return Number(n).toLocaleString(locale(), {
+    return grouped(n, {
       minimumFractionDigits: Number(n) % 1 === 0 ? 1 : 2,
       maximumFractionDigits: 2
     }) + ":1";
@@ -715,7 +716,12 @@
         const bits = [];
         if (sup.note) bits.push(sup.note);
         if (sup.hindu_sikh_bodies_per_hindu_resident_EUR != null) {
-          bits.push("hindu_sikh_bodies_per_hindu_resident_EUR: " + String(sup.hindu_sikh_bodies_per_hindu_resident_EUR));
+          const raw = String(sup.hindu_sikh_bodies_per_hindu_resident_EUR);
+          const digits = raw.indexOf(".") === -1 ? 0 : raw.length - raw.indexOf(".") - 1;
+          bits.push("hindu_sikh_bodies_per_hindu_resident_EUR: " + grouped(sup.hindu_sikh_bodies_per_hindu_resident_EUR, {
+            minimumFractionDigits: digits,
+            maximumFractionDigits: digits
+          }));
         }
         if (bits.length) items.push(`<li>${esc(bits.join(" "))}</li>`);
       }
@@ -1100,9 +1106,10 @@
       ratio: (n) => {
         if (n == null || !isFinite(Number(n))) return "—";
         const v = Number(n);
-        if (v >= 200) return String(Math.round(v));
-        return String(Math.round(v * 10) / 10);
-      }
+        if (v >= 200) return grouped(Math.round(v), { maximumFractionDigits: 0 });
+        return grouped(Math.round(v * 10) / 10, { minimumFractionDigits: 0, maximumFractionDigits: 1 });
+      },
+      locale: locale()
     };
     fmt.scheme = "thermometer";
     return Cmp.renderControls("mf-compare", pair, present, tr, groups) + Cmp.renderResult(result, fmt);

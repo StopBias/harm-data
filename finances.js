@@ -274,6 +274,56 @@
     return null;
   }
 
+  // One Compare Groups row: an amount already in the region, divided by a
+  // population already in the region. No new figures.
+  function amountGroup(region, id, ref, popId) {
+    const resolved = resolveAmount(region, ref);
+    if (!resolved) return null;
+    const pop = popId ? population(region, popId) : null;
+    const den = pop && pop.count != null && isFinite(Number(pop.count)) && Number(pop.count) !== 0
+      ? Number(pop.count) : null;
+    const amount = resolved.amount;
+    const pp = den != null ? amount / den : null;
+    return {
+      id: id,
+      label: resolved.label,
+      color: null,
+      amount: amount,
+      status: Number(amount) === 0 ? "zero" : "ok",
+      per_person: pp,
+      denominator: den,
+      currency: regionCurrency(region)
+    };
+  }
+
+  // JFNA-only mode. Narrow is the unrestricted campaign against heritage_narrow.
+  // Broad is total fundraising against heritage_broad. Both use the North
+  // America ethnic Jewish and ethnic European population bases.
+  function jfnaGapScenarios(region) {
+    if (!region) return [];
+    const specs = [
+      {
+        id: "narrow",
+        aId: "jfna_unrestricted",
+        aRef: { type: "series", id: "jfna_unrestricted" },
+        bId: "heritage_narrow",
+        bRef: { type: "group", id: "heritage_narrow" }
+      },
+      {
+        id: "broad",
+        aId: "jfna_total",
+        aRef: { type: "series", id: "jfna_total" },
+        bId: "heritage_broad",
+        bRef: { type: "group", id: "heritage_broad" }
+      }
+    ];
+    return specs.map(spec => ({
+      id: spec.id,
+      a: amountGroup(region, spec.aId, spec.aRef, "ethnic_jewish_na"),
+      b: amountGroup(region, spec.bId, spec.bRef, "ethnic_european_na")
+    })).filter(s => s.a && s.b);
+  }
+
   const api = {
     byId, orgMap, groupOrgIds, sumGroup, seriesAmount, resolveAmount, population,
     regionCurrency, amountUsd,
@@ -281,6 +331,7 @@
     routeFromHash, regionFromHash, hashForRoute, hashForRegion,
     sectionFromHash,
     tabChrome, computeGap, formatRatio, regionPresentIds, regionGroupsForComparator,
+    jfnaGapScenarios,
     REGION_ISOS, regionIdForIso
   };
 
@@ -428,6 +479,13 @@
 
   const t = (key, vars) => (window.t ? window.t("finances." + key, vars) : key);
   const locale = () => (window.currentLocale ? window.currentLocale() : (document.documentElement.lang || "en"));
+  const grouped = (n, opts) => window.HarmNumberFormat.formatNumber(n, locale(), opts);
+  function groupedRatio(n) {
+    const rounded = formatRatio(n);
+    if (rounded == null) return "—";
+    const whole = Math.abs(rounded - Math.round(rounded)) < 1e-9;
+    return grouped(rounded, { minimumFractionDigits: whole ? 0 : 1, maximumFractionDigits: whole ? 0 : 1 });
+  }
   const esc = v => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   const view = document.getElementById("finances-view");
@@ -445,7 +503,7 @@
   function fmtMoney(n, opts) {
     if (n == null || !isFinite(Number(n))) return "—";
     const options = (typeof opts === "string") ? { currency: opts } : (opts || {});
-    return Number(n).toLocaleString(locale(), Object.assign({
+    return grouped(n, Object.assign({
       style: "currency",
       currency: "USD",
       maximumFractionDigits: 0
@@ -455,7 +513,7 @@
   function fmtPerCapita(n, decimals, currency) {
     if (n == null || !isFinite(Number(n))) return "—";
     const d = decimals == null ? 2 : decimals;
-    return Number(n).toLocaleString(locale(), {
+    return grouped(n, {
       style: "currency",
       currency: currency || "USD",
       minimumFractionDigits: d,
@@ -465,7 +523,7 @@
 
   function fmtPct(n) {
     if (n == null || !isFinite(Number(n))) return "—";
-    return roundTo(n, 1).toLocaleString(locale(), {
+    return grouped(roundTo(n, 1), {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1
     }) + "%";
@@ -474,7 +532,7 @@
   function fmtCount(n, decimals) {
     if (n == null || !isFinite(Number(n))) return "—";
     const d = decimals == null ? 0 : decimals;
-    return Number(n).toLocaleString(locale(), {
+    return grouped(n, {
       minimumFractionDigits: d,
       maximumFractionDigits: d
     });
@@ -859,11 +917,11 @@
     const rows = sides.map(side => {
       const tot = regionSideTotal(region, side.id) || {};
       const pop = tot.denominator_label
-        ? `${tot.denominator_label}${tot.denominator != null ? " (" + Number(tot.denominator).toLocaleString(locale()) + ")" : ""}`
+        ? `${tot.denominator_label}${tot.denominator != null ? " (" + grouped(tot.denominator, { maximumFractionDigits: 0 }) + ")" : ""}`
         : (tot.per_person_note || "—");
       const amountCell = (val, cur) => (val == null || !isFinite(Number(val))) ? "—" : fmtMoney(val, { currency: cur || currency });
       const pc = (val) => (val == null || !isFinite(Number(val))) ? "—" : fmtPerCapita(val, 2, currency);
-      const ratio = (val) => (val == null || !isFinite(Number(val))) ? "—" : (formatRatio(val) + ":1");
+      const ratio = (val) => (val == null || !isFinite(Number(val))) ? "—" : (groupedRatio(val) + ":1");
       let totalDisplay = amountCell(tot.total);
       if (region.id === "germany" && side.id === "european" && tot.total_usd != null) {
         totalDisplay = esc(fmtMoney(tot.total_usd, { currency: "USD" }))
@@ -877,7 +935,7 @@
         totalDisplay = esc(amountCell(tot.total)) + `<div class="fv-row-note">${esc(fmtMoney(tot.total_usd, { currency: "USD" }))}</div>`;
         // amountCell already escaped? no, we used it as text. Fix below in return.
       }
-      const orgNote = tot.org_count != null ? `<div class="fv-row-note">${esc((t("org_count") || "{n} organizations").replace("{n}", String(tot.org_count)))}</div>` : "";
+      const orgNote = tot.org_count != null ? `<div class="fv-row-note">${esc((t("org_count") || "{n} organizations").replace("{n}", grouped(tot.org_count, { maximumFractionDigits: 0 })))}</div>` : "";
       return `<tr>
         <th scope="row">${esc(side.label)}</th>
         <td class="num">${typeof totalDisplay === "string" && totalDisplay.indexOf("<") !== -1 ? totalDisplay : esc(typeof totalDisplay === "string" ? totalDisplay : amountCell(tot.total))}${orgNote}</td>
@@ -900,7 +958,7 @@
     const currency = regionCurrency(region);
     const money = (n, c) => (n == null || !isFinite(Number(n))) ? "—" : fmtMoney(n, { currency: c || currency });
     const pc = (n) => (n == null || !isFinite(Number(n))) ? "—" : fmtPerCapita(n, 2, currency);
-    const ratio = (n) => (n == null || !isFinite(Number(n))) ? "—" : (formatRatio(n) + ":1");
+    const ratio = (n) => (n == null || !isFinite(Number(n))) ? "—" : (groupedRatio(n) + ":1");
     const blocks = [];
     const dia = sens.european_diaspora_only;
     if (dia) {
@@ -909,7 +967,7 @@
         <div class="fv-gap-k">${esc(t("alt_uk_diaspora") || "UK diaspora-only European base")}</div>
         <p>${esc(d.note || "")}</p>
         <p>${esc(money(dia.total))} · ${esc(pc(d.per_person))} · Jewish ratio vs this base ${esc(ratio(d.jewish_ratio_vs_this))}</p>
-        <p>${esc(d.label || "")}${d.denominator != null ? " (" + Number(d.denominator).toLocaleString(locale()) + ")" : ""}</p>
+        <p>${esc(d.label || "")}${d.denominator != null ? " (" + grouped(d.denominator, { maximumFractionDigits: 0 }) + ")" : ""}</p>
       </div>`);
     }
     const jh = sens.japanese_excluding_japan_house;
@@ -917,19 +975,19 @@
     if (jh) {
       blocks.push(`<div class="mf-total-card">
         <div class="fv-gap-k">${esc(t("alt_uk_japan_house") || "UK Japanese, with and without Japan House")}</div>
-        <p>${esc(t("alt_uk_japan_house_with") || "With Japan House (England and Wales registers)")}: ${esc(money(jall.total))} · ${esc(pc(jall.per_person))} (${esc(String(jall.org_count != null ? jall.org_count : "—"))} organizations)</p>
-        <p>${esc(t("alt_uk_japan_house_without") || "Excluding Japan House London")}: ${esc(money(jh.total))} · ${esc(pc(jh.per_person))} (${esc(String(jh.org_count != null ? jh.org_count : "—"))} organizations)</p>
+        <p>${esc(t("alt_uk_japan_house_with") || "With Japan House (England and Wales registers)")}: ${esc(money(jall.total))} · ${esc(pc(jall.per_person))} (${esc(jall.org_count != null ? grouped(jall.org_count, { maximumFractionDigits: 0 }) : "—")} organizations)</p>
+        <p>${esc(t("alt_uk_japan_house_without") || "Excluding Japan House London")}: ${esc(money(jh.total))} · ${esc(pc(jh.per_person))} (${esc(jh.org_count != null ? grouped(jh.org_count, { maximumFractionDigits: 0 }) : "—")} organizations)</p>
       </div>`);
     }
     const cont = sens.ratios_vs_continental_European_ancestry_per_person;
     if (cont) {
       const ratioLines = Object.keys(cont.ratios || {}).map(k => {
         const v = cont.ratios[k];
-        return `${k}: ${v == null ? "—" : formatRatio(v) + ":1"}`;
+        return `${k}: ${v == null ? "—" : groupedRatio(v) + ":1"}`;
       }).join("; ");
       blocks.push(`<div class="mf-total-card">
         <div class="fv-gap-k">${esc(t("alt_au_continental") || "Australia continental-only European base")}</div>
-        <p>${esc(cont.label || "")}${cont.denominator != null ? " (" + Number(cont.denominator).toLocaleString(locale()) + ")" : ""}</p>
+        <p>${esc(cont.label || "")}${cont.denominator != null ? " (" + grouped(cont.denominator, { maximumFractionDigits: 0 }) + ")" : ""}</p>
         <p>${esc("European per person on this base")}: ${esc(pc(cont.European_per_person))}</p>
         <p>${esc(ratioLines)}</p>
       </div>`);
@@ -938,7 +996,7 @@
     if (gov) {
       const lines = Object.keys(gov).map(k => {
         const b = gov[k] || {};
-        return `${k}: ${money(b.non_government_revenue)} · ${pc(b.per_person)} · ${b.ratio_vs_european == null ? "—" : formatRatio(b.ratio_vs_european) + ":1"}`;
+        return `${k}: ${money(b.non_government_revenue)} · ${pc(b.per_person)} · ${b.ratio_vs_european == null ? "—" : groupedRatio(b.ratio_vs_european) + ":1"}`;
       }).join("<br>");
       blocks.push(`<div class="mf-total-card">
         <div class="fv-gap-k">${esc(t("alt_au_nongov") || "Australia, non-government revenue only")}</div>
@@ -1125,12 +1183,8 @@
     return groups;
   }
 
-  function renderComparator(region) {
+  function renderComparator(region, comparison) {
     if (!Cmp || !region) return "";
-    const pair = Cmp.getPair();
-    const present = regionPresentIds(region);
-    const groups = regionGroupsForComparator(region);
-    const result = Cmp.compareGroups(groups, pair.a, pair.b);
     const currency = regionCurrency(region);
     const tr = (k, fb) => {
       const s = t(k);
@@ -1141,8 +1195,21 @@
       money: (n) => (n == null || !isFinite(Number(n))) ? "—" : fmtMoney(n, { currency: currency }),
       moneyFor: (g, n) => (n == null || !isFinite(Number(n))) ? "—" : fmtMoney(n, { currency: (g && g.currency) || currency }),
       per: (n) => (n == null || !isFinite(Number(n))) ? "—" : fmtPerCapita(n, 2, currency),
-      ratio: (n) => formatRatio(n) != null ? String(formatRatio(n)) : "—"
+      ratio: (n) => formatRatio(n) != null ? groupedRatio(n) : "—",
+      locale: locale()
     };
+    if (comparison && comparison.id === "jfna") {
+      return jfnaGapScenarios(region).map(s => {
+        const result = Cmp.compareGroups([s.a, s.b], s.a.id, s.b.id);
+        const pie = byId(comparison.pies, s.id);
+        const head = pie && pie.subtitle ? `<p class="fv-desc">${esc(pie.subtitle)}</p>` : "";
+        return head + Cmp.renderResult(result, fmt);
+      }).join("");
+    }
+    const pair = Cmp.getPair();
+    const present = regionPresentIds(region);
+    const groups = regionGroupsForComparator(region);
+    const result = Cmp.compareGroups(groups, pair.a, pair.b);
     return Cmp.renderControls("fv-compare", pair, present, tr, groups) + Cmp.renderResult(result, fmt);
   }
 
@@ -1178,7 +1245,7 @@
       <div class="ex-head"><h2 id="fv-title">${esc(t("title"))}</h2>${badge}</div>
       <p class="ex-lede">${esc(t("lede"))}${enOnlyBadge()}</p>
       ${renderSwitchers(region, comparison)}
-      ${renderComparator(region)}
+      ${renderComparator(region, comparison)}
       ${region.layout === "sides" ? renderSideCharts(region, comparison) : renderCharts(region, comparison)}
       ${renderGaps(region, comparison)}
       ${region.layout === "sides" ? renderSideTotals(region) + renderAlternatives(region) + renderFgOrgs(region) : renderPerCapita(region, comparison) + renderSources(region, comparison) + renderExcludedOrganizations(region)}

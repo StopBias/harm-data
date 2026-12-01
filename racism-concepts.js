@@ -213,6 +213,7 @@
 
   const t = (key, vars) => (window.t ? window.t("racism_concepts." + key, vars) : key);
   const locale = () => (window.currentLocale ? window.currentLocale() : (document.documentElement.lang || "en"));
+  const grouped = (n, opts) => window.HarmNumberFormat.formatNumber(n, locale(), opts);
   const esc = v => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   const view = document.getElementById("racism-concepts-view");
@@ -229,12 +230,12 @@
 
   function fmtCount(n) {
     if (n == null || !isFinite(Number(n))) return "—";
-    return Number(n).toLocaleString(locale());
+    return grouped(n, { maximumFractionDigits: 20 });
   }
 
   function fmtPct(n) {
     if (n == null || !isFinite(Number(n))) return "—";
-    return roundTo(n, 1).toLocaleString(locale(), {
+    return grouped(roundTo(n, 1), {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1
     }) + "%";
@@ -582,7 +583,7 @@
     if (share == null || !isFinite(Number(share))) return "—";
     const pct = Number(share) * 100;
     const digits = (pct > 0 && pct < 0.1) ? 3 : 1;
-    return roundTo(pct, digits).toLocaleString(locale(), {
+    return grouped(roundTo(pct, digits), {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits
     }) + "%";

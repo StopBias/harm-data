@@ -4,6 +4,11 @@
 (function (root) {
   "use strict";
 
+  function harmNumbers() {
+    if (typeof window !== "undefined" && window.HarmNumberFormat) return window.HarmNumberFormat;
+    return require("./number-format.js");
+  }
+
   const ALL_ID = "all";
   const DEFAULT_A = "jewish";
   const DEFAULT_B = "european";
@@ -617,10 +622,10 @@
       const factor = Math.pow(10, exp - 2);
       const rounded = Math.round(n / factor) * factor;
       const locName = loc || "en";
-      if (rounded >= 100) return Math.round(rounded).toLocaleString(locName);
-      return Number(rounded.toPrecision(3)).toLocaleString(locName);
+      if (rounded >= 100) return harmNumbers().formatNumber(Math.round(rounded), locName, { maximumFractionDigits: 0 });
+      return harmNumbers().formatNumber(Number(rounded.toPrecision(3)), locName);
     }
-    return n.toLocaleString(loc || "en", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    return harmNumbers().formatNumber(n, loc || "en", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   }
 
   // Build the Compare Groups per-person ratio line and sentence from live
@@ -753,11 +758,12 @@
     const tr = (fmt && fmt.t) || function (k, fb) { return fb || k; };
     const money = (fmt && fmt.money) || String;
     const per = (fmt && fmt.per) || String;
+    const ratioLoc = (fmt && fmt.locale) || (typeof window !== "undefined" && typeof window.currentLocale === "function" ? window.currentLocale() : "en");
     const ratio = (fmt && fmt.ratio) || function (n) {
       if (n == null || !isFinite(Number(n))) return "—";
       const v = Number(n);
-      if (v >= 200) return String(Math.round(v));
-      return String(Math.round(v * 10) / 10);
+      if (v >= 200) return harmNumbers().formatNumber(Math.round(v), ratioLoc, { maximumFractionDigits: 0 });
+      return harmNumbers().formatNumber(Math.round(v * 10) / 10, ratioLoc, { minimumFractionDigits: 0, maximumFractionDigits: 1 });
     };
     if (!cmp) return "";
     if (cmp.mapStatus === "no-data") {

@@ -8,6 +8,7 @@
 
   const t = (key, vars) => (window.t ? window.t("demographics." + key, vars) : key);
   const locale = () => (window.currentLocale ? window.currentLocale() : (document.documentElement.lang || "en"));
+  const grouped = (n, opts) => window.HarmNumberFormat.formatNumber(n, locale(), opts);
   const esc = v => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   const COUNTRIES_URL = "data/countries-ne50m.geojson";
@@ -47,12 +48,12 @@
 
   function fmt(n, opts) {
     if (n == null || n === "") return "—";
-    return Number(n).toLocaleString(locale(), opts);
+    return grouped(n, opts);
   }
 
   function fmtScore(n) {
     if (n == null || n === "") return "—";
-    return Number(n).toLocaleString(locale(), {
+    return grouped(n, {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1,
       signDisplay: "exceptZero"
@@ -257,7 +258,7 @@
   function fmtSigned(n, digits) {
     if (n == null || n === "" || !Number.isFinite(Number(n))) return "—";
     const v = Number(n) === 0 ? 0 : Number(n);
-    return v.toLocaleString(locale(), {
+    return grouped(v, {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
       signDisplay: "exceptZero"
@@ -1146,7 +1147,7 @@
   }
 
   function fmtSigned2(n) {
-    return Number(n).toLocaleString(locale(), {
+    return grouped(n, {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
       signDisplay: "exceptZero"

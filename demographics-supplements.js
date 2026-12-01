@@ -209,7 +209,12 @@
   function originChartSvg(model, formatShare) {
     if (!model) return "";
     const fmt = formatShare || function (n) {
-      return Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const api = (typeof globalThis !== "undefined" && globalThis.HarmNumberFormat)
+        || (typeof require === "function" ? require("./number-format.js") : null);
+      const loc = (typeof globalThis !== "undefined" && globalThis.window && typeof globalThis.window.currentLocale === "function")
+        ? globalThis.window.currentLocale()
+        : "en-US";
+      return api.formatNumber(n, loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     };
     const tracks = model.tracks || [];
     const detached = model.detached || [];
