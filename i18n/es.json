@@ -621,7 +621,16 @@
     "frame_author_voice": "{n} en la voz del autor o la autora",
     "frame_quoted_source": "{n} que citan una fuente",
     "frame_summary": "{total}; {news}; {opinion}.",
-    "frame_voice_summary": "{author}; {quoted}."
+    "frame_voice_summary": "{author}; {quoted}.",
+    "map_h": "Proporción antiwhite de piezas informativas y de opinión",
+    "map_h_note": "PROVISIONAL",
+    "legend_title": "Proporción antiwhite de los artículos",
+    "legend_pending": "Pendiente",
+    "legend_low": "0 %",
+    "legend_high": "Mayor",
+    "tt_share": "Proporción antiwhite: {pct} ({count} de {n} piezas)",
+    "tt_pending": "Aún no medido",
+    "panel_pending_body": "La cobertura del racismo aún no se ha medido en este país."
   },
   "demographics": {
     "tab": "Demografía",

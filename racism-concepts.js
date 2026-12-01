@@ -134,10 +134,74 @@
     return block;
   }
 
+  // Map fill: antiwhite share of news and opinion pieces combined.
+  // Null means the country has not been measured (pending) — never a 0.
+  const RACISM_PENDING_COLOR = "#e6e8eb";
+  const RACISM_SCALE_MAX = 0.5;
+  const RACISM_SCALE = [
+    [0, [0x5b, 0x9b, 0xd5]],
+    [RACISM_SCALE_MAX, [0x0d, 0x3b, 0x66]]
+  ];
+
+  function rgbHex(rgb) {
+    return "#" + rgb.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+  }
+
+  function themeCount(block, themeId) {
+    if (!block || !block.themes) return 0;
+    const raw = block.themes[themeId];
+    const n = Number(raw);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+
+  function antiwhiteShare(country) {
+    if (!country || !hasCounts(country)) return null;
+    const newsN = numericN(country.news) || 0;
+    const opinionN = numericN(country.opinion) || 0;
+    const total = newsN + opinionN;
+    const count = themeCount(country.news, "antiwhite") + themeCount(country.opinion, "antiwhite");
+    return {
+      count,
+      total,
+      share: total === 0 ? 0 : count / total,
+      provisional: country.provisional !== false
+    };
+  }
+
+  function racismColorForShare(share) {
+    if (share == null || !isFinite(share)) return RACISM_PENDING_COLOR;
+    const t = Math.max(0, Math.min(1, share / RACISM_SCALE_MAX));
+    const c0 = RACISM_SCALE[0][1];
+    const c1 = RACISM_SCALE[1][1];
+    return rgbHex(c0.map((v, j) => v + (c1[j] - v) * t));
+  }
+
+  function racismCountryState(data, iso) {
+    const country = byId(countries(data), iso);
+    if (!country || !hasCounts(country)) {
+      return { iso: iso, status: "pending", color: RACISM_PENDING_COLOR };
+    }
+    const metric = antiwhiteShare(country);
+    return {
+      iso: iso,
+      status: "coded",
+      color: racismColorForShare(metric.share),
+      metric: metric,
+      provisional: metric.provisional,
+      country: country
+    };
+  }
+
+  function racismCodedIsos(data) {
+    return countries(data).filter(hasCounts).map(c => c.id);
+  }
+
   const api = {
     byId, countries, defaultCountry, countryFromHash, hashForCountry,
     countryI18nKey, numericN, hasCounts, isDraft, roundTo, slicePercents, themeSlices, exampleRows,
-    formatList, coverageOf, frameBlock
+    formatList, coverageOf, frameBlock,
+    antiwhiteShare, racismColorForShare, racismCountryState, racismCodedIsos,
+    RACISM_PENDING_COLOR, RACISM_SCALE_MAX
   };
 
   if (typeof module !== "undefined" && module.exports) {
@@ -506,7 +570,7 @@
     view.innerHTML = `<div class="rc-inner"><p class="ex-lede">${esc(t("loading"))}</p></div>`;
     loading = fetch(DATA_URL)
       .then(r => { if (!r.ok) throw new Error(DATA_URL + ": HTTP " + r.status); return r.json(); })
-      .then(json => { data = json; render(); })
+      .then(json => { data = json; render(); syncRacismMap(); })
       .catch(err => {
         console.error(err);
         loading = null;
@@ -514,9 +578,115 @@
       });
   }
 
+  function fmtSharePct(share) {
+    if (share == null || !isFinite(Number(share))) return "—";
+    const pct = Number(share) * 100;
+    const digits = (pct > 0 && pct < 0.1) ? 3 : 1;
+    return roundTo(pct, digits).toLocaleString(locale(), {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits
+    }) + "%";
+  }
+
+  function racismColorFor(iso) {
+    return racismCountryState(data, iso).color;
+  }
+
+  window.racismColorFor = racismColorFor;
+  window.racismPendingColor = function () { return RACISM_PENDING_COLOR; };
+  window.racismCodedIsos = function () { return data ? racismCodedIsos(data) : []; };
+  window.racismCountryState = function (iso) { return racismCountryState(data, iso); };
+
+  window.racismTooltipHtml = function (iso, display) {
+    const st = racismCountryState(data, iso);
+    const name = esc(display || iso);
+    if (st.status !== "coded" || !st.metric) {
+      return `<div class="tt-title">${name}</div><div class="tt-sub">${esc(t("tt_pending"))}</div>`;
+    }
+    const m = st.metric;
+    const line = t("tt_share", {
+      pct: fmtSharePct(m.share),
+      count: fmtCount(m.count),
+      n: fmtCount(m.total)
+    });
+    const note = m.provisional ? ` <span class="tt-sub">${esc(t("map_h_note"))}</span>` : "";
+    return `<div class="tt-title">${name}</div><div class="tt-sub"><span class="swatch" style="background:${st.color}"></span>${esc(line)}</div>${note}`;
+  };
+
+  window.renderRacismLegend = function () {
+    const el = document.getElementById("legend");
+    if (!el || !document.body.classList.contains("racism-concepts-active")) return;
+    const low = racismColorForShare(0);
+    const high = racismColorForShare(RACISM_SCALE_MAX);
+    const hTitle = document.getElementById("racism-map-h-title");
+    const hNote = document.getElementById("racism-map-h-note");
+    if (hTitle) hTitle.textContent = t("map_h");
+    if (hNote) hNote.textContent = t("map_h_note");
+    el.innerHTML =
+      `<div class="legend-title">${esc(t("legend_title"))}` +
+      ` <span class="rc-map-prov">${esc(t("map_h_note"))}</span></div>` +
+      `<div class="legend-items">` +
+      `<span class="legend-item"><span class="swatch" style="background:${RACISM_PENDING_COLOR}; box-shadow: inset 0 0 0 1px #d5d8da"></span>${esc(t("legend_pending"))}</span>` +
+      `<span class="legend-item rc-map-scale">` +
+      `<span class="rc-map-bar" style="background:linear-gradient(90deg, ${low}, ${high})"></span>` +
+      `<span class="rc-map-scale-ends"><span>${esc(t("legend_low"))}</span><span>${esc(t("legend_high"))}</span></span>` +
+      `</span></div>`;
+  };
+
+  window.renderRacismCountry = function (iso, display) {
+    const title = document.getElementById("panel-title");
+    const content = document.getElementById("panel-content");
+    const panel = document.getElementById("panel");
+    if (!title || !content) return;
+    const st = racismCountryState(data, iso);
+    title.textContent = display || iso;
+    if (st.status === "coded" && st.metric) {
+      const line = t("tt_share", {
+        pct: fmtSharePct(st.metric.share),
+        count: fmtCount(st.metric.count),
+        n: fmtCount(st.metric.total)
+      });
+      const note = st.provisional
+        ? `<p class="hint"><em>${esc(t("map_h_note"))}</em></p>`
+        : "";
+      content.innerHTML =
+        `<div class="badge"><span class="swatch" style="background:${st.color}"></span>${esc(line)}</div>${note}`;
+      if (data) go(iso);
+    } else {
+      content.innerHTML =
+        `<p>${esc(t("tt_pending"))}</p><p class="hint">${esc(t("panel_pending_body"))}</p>`;
+    }
+    if (panel && window.matchMedia && window.matchMedia("(max-width: 700px)").matches) {
+      panel.classList.add("open");
+    }
+  };
+
+  window.clearRacismCountry = function () {
+    const title = document.getElementById("panel-title");
+    const content = document.getElementById("panel-content");
+    if (title) title.textContent = window.t ? window.t("panel.select_country") : "Select a country";
+    if (content) content.innerHTML = "";
+  };
+
+  function syncRacismMap() {
+    if (!document.body.classList.contains("racism-concepts-active")) return;
+    if (window.HarmMap && typeof window.HarmMap.setMode === "function") {
+      window.HarmMap.setMode("racism");
+    } else if (typeof window.renderRacismLegend === "function") {
+      window.renderRacismLegend();
+    }
+    if (window.HarmMap && typeof window.HarmMap.resize === "function") {
+      requestAnimationFrame(function () {
+        window.HarmMap.resize();
+        window.dispatchEvent(new Event("resize"));
+      });
+    }
+  }
+
   window.renderRacismConceptsView = function () {
     if (data && !view.hidden) render();
     else if (!view.hidden) load();
+    if (data) syncRacismMap();
   };
 
   const ready = window.I18N_READY || Promise.resolve();

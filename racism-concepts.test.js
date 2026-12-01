@@ -327,4 +327,40 @@ assert.ok(readme.indexOf("defended") !== -1);
 assert.ok(/antiwhite/.test(enRc.theme_antiwhite));
 assert.strictEqual(enRc.frame_caveat, "Opinion rows not yet hand-checked for this flag.");
 
+// Shared-map metric: antiwhite share of news and opinion combined.
+var can = api.byId(api.countries(data), "CAN");
+var usa = api.byId(api.countries(data), "USA");
+var metric = api.antiwhiteShare(can);
+assert.ok(metric, "Canada has a measured antiwhite share");
+assert.strictEqual(metric.count, 1);
+assert.strictEqual(metric.total, 2115);
+assert.ok(Math.abs(metric.share - 1 / 2115) < 1e-15, "share is 1/2115, not a rounded zero");
+assert.strictEqual(api.antiwhiteShare(usa), null, "pending countries are not a 0 share");
+assert.strictEqual(api.antiwhiteShare({ id: "XXX" }), null);
+
+var canState = api.racismCountryState(data, "CAN");
+var usaState = api.racismCountryState(data, "USA");
+var missingState = api.racismCountryState(data, "ZZZ");
+assert.strictEqual(canState.status, "coded");
+assert.strictEqual(usaState.status, "pending");
+assert.strictEqual(missingState.status, "pending");
+assert.strictEqual(usaState.color, api.RACISM_PENDING_COLOR);
+assert.strictEqual(missingState.color, api.RACISM_PENDING_COLOR);
+assert.notStrictEqual(canState.color, api.RACISM_PENDING_COLOR, "a tiny measured share must not use the pending grey");
+assert.strictEqual(api.racismColorForShare(null), api.RACISM_PENDING_COLOR);
+assert.deepStrictEqual(api.racismCodedIsos(data), ["CAN"]);
+
+var enMap = JSON.parse(fs.readFileSync(path.join(root, "i18n/en.json"), "utf8")).racism_concepts;
+assert.strictEqual(enMap.map_h_note, "PROVISIONAL");
+assert.strictEqual(enMap.tt_pending, "Not yet measured");
+
+var mediaJs = fs.readFileSync(path.join(root, "media.js"), "utf8");
+assert.ok(/setMode\(racism \? "racism"/.test(mediaJs), "Racism coverage must set the shared map mode");
+assert.ok(!/layout\.hidden = .*racism/.test(mediaJs), "Racism coverage must not hide the shared map layout");
+
+var indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
+assert.ok(indexHtml.indexOf("racism-map-h") !== -1);
+assert.ok(indexHtml.indexOf('mode === "racism"') !== -1 || indexHtml.indexOf("mode === 'racism'") !== -1);
+
 console.log("All racism-coverage checks passed.");
+

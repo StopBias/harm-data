@@ -659,7 +659,16 @@
     "frame_author_voice": "{n} голосом автора или авторки",
     "frame_quoted_source": "{n} с цитированием источника",
     "frame_summary": "{total}; {news}; {opinion}.",
-    "frame_voice_summary": "{author}; {quoted}."
+    "frame_voice_summary": "{author}; {quoted}.",
+    "map_h": "Доля antiwhite среди новостных и авторских материалов",
+    "map_h_note": "ПРЕДВАРИТЕЛЬНО",
+    "legend_title": "Доля antiwhite среди материалов",
+    "legend_pending": "Ожидается",
+    "legend_low": "0%",
+    "legend_high": "Выше",
+    "tt_share": "Доля antiwhite: {pct} ({count} из {n} материалов)",
+    "tt_pending": "Ещё не измерено",
+    "panel_pending_body": "Освещение расизма в этой стране ещё не измерено."
   },
   "demographics": {
     "tab": "Демография",

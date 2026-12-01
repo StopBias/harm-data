@@ -1,7 +1,15 @@
 /* Racism coverage view (under the Media tab). Pies follow the Finances
    black-panel style; the country switcher matches that tab too. */
-body.racism-concepts-active #explorer,
-body.racism-concepts-active .layout { display: none !important; }
+body.racism-concepts-active #explorer { display: none !important; }
+
+.rc-map-prov {
+  font-weight: normal;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.rc-map-scale { display: flex; flex-direction: column; gap: 4px; width: 140px; max-width: 100%; }
+.rc-map-bar { display: block; height: 10px; border-radius: 2px; width: 100%; }
+.rc-map-scale-ends { display: flex; justify-content: space-between; width: 100%; box-sizing: border-box; font-size: 0.78rem; color: var(--muted); }
 
 #racism-concepts-view { padding: 22px 18px 40px; }
 .rc-inner { max-width: 1100px; margin: 0 auto; }

@@ -659,7 +659,16 @@
     "frame_author_voice": "{n} голосом автора чи авторки",
     "frame_quoted_source": "{n} з цитуванням джерела",
     "frame_summary": "{total}; {news}; {opinion}.",
-    "frame_voice_summary": "{author}; {quoted}."
+    "frame_voice_summary": "{author}; {quoted}.",
+    "map_h": "Частка antiwhite серед новинних і авторських матеріалів",
+    "map_h_note": "ПОПЕРЕДНЬО",
+    "legend_title": "Частка antiwhite серед матеріалів",
+    "legend_pending": "Очікується",
+    "legend_low": "0%",
+    "legend_high": "Вище",
+    "tt_share": "Частка antiwhite: {pct} ({count} з {n} матеріалів)",
+    "tt_pending": "Ще не виміряно",
+    "panel_pending_body": "Висвітлення расизму в цій країні ще не виміряно."
   },
   "demographics": {
     "tab": "Демографія",

@@ -617,7 +617,16 @@
     "frame_author_voice": "{n} in the author's voice",
     "frame_quoted_source": "{n} quoting a source",
     "frame_summary": "{total}; {news}; {opinion}.",
-    "frame_voice_summary": "{author}; {quoted}."
+    "frame_voice_summary": "{author}; {quoted}.",
+    "map_h": "Antiwhite share of news and opinion pieces",
+    "map_h_note": "PROVISIONAL",
+    "legend_title": "Antiwhite share of articles",
+    "legend_pending": "Pending",
+    "legend_low": "0%",
+    "legend_high": "Higher",
+    "tt_share": "Antiwhite share: {pct} ({count} of {n} pieces)",
+    "tt_pending": "Not yet measured",
+    "panel_pending_body": "Racism coverage has not yet been measured for this country."
   },
   "demographics": {
     "tab": "Demographics",

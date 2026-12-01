@@ -622,7 +622,16 @@
     "frame_author_voice": "{n} a szerző hangján",
     "frame_quoted_source": "{n} forrás idézésével",
     "frame_summary": "{total}; {news}; {opinion}.",
-    "frame_voice_summary": "{author}; {quoted}."
+    "frame_voice_summary": "{author}; {quoted}.",
+    "map_h": "Az antiwhite aránya a hírekben és a véleménycikkekben",
+    "map_h_note": "IDEIGLENES",
+    "legend_title": "Az antiwhite aránya a cikkekben",
+    "legend_pending": "Függőben",
+    "legend_low": "0%",
+    "legend_high": "Magasabb",
+    "tt_share": "Antiwhite arány: {pct} ({count} / {n} cikk)",
+    "tt_pending": "Még nem mérték",
+    "panel_pending_body": "Ebben az országban a rasszizmus médiavisszhangját még nem mérték."
   },
   "demographics": {
     "tab": "Demográfia",

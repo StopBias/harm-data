@@ -124,16 +124,22 @@
       display: table;
     }
     body.media-active #crime-map-h,
+    body.racism-concepts-active #crime-map-h,
     body:not(.media-active) #media-map-h,
-    body:not(.finances-active) #finances-map-h { display: none; }
-    body.media-active #media-map-h {
+    body:not(.finances-active) #finances-map-h,
+    body:not(.racism-concepts-active) #racism-map-h { display: none; }
+    body.media-active #media-map-h,
+    body.racism-concepts-active #racism-map-h {
       display: block;
       width: max-content;
       max-width: 100%;
     }
     #media-map-h .media-map-h-title,
-    #media-map-h .media-map-h-note { display: block; }
-    #media-map-h .media-map-h-note {
+    #media-map-h .media-map-h-note,
+    #racism-map-h .racism-map-h-title,
+    #racism-map-h .racism-map-h-note { display: block; }
+    #media-map-h .media-map-h-note,
+    #racism-map-h .racism-map-h-note {
       margin: 2px 0 0;
       font-weight: normal;
       font-size: 0.85rem; /* same as .site-tabs button */
@@ -343,7 +349,8 @@
     .maplibregl-ctrl-group > .harm-map-reset-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
     @media (max-width: 768px) {
       .map-wrap .maplibregl-ctrl-top-right { top: 54px; }
-      body.media-active .map-wrap .maplibregl-ctrl-top-right { top: auto; bottom: 8px; }
+      body.media-active .map-wrap .maplibregl-ctrl-top-right,
+      body.racism-concepts-active .map-wrap .maplibregl-ctrl-top-right { top: auto; bottom: 8px; }
     }
 
 
@@ -633,6 +640,7 @@
         <h3 class="dv-h" id="crime-map-h">How complete is ethnic crime data by country?</h3>
         <h3 class="dv-h" id="media-map-h"><span class="media-map-h-title" id="media-map-h-title">In which countries is antiwhite or anti-Black bias stronger in media?</span><span class="media-map-h-note" id="media-map-h-note" hidden></span></h3>
         <h3 class="dv-h" id="finances-map-h">Municipal funding cities</h3>
+        <h3 class="dv-h" id="racism-map-h"><span class="racism-map-h-title" id="racism-map-h-title">Antiwhite share of news and opinion pieces</span><span class="racism-map-h-note" id="racism-map-h-note">PROVISIONAL</span></h3>
         <div class="views" id="views" role="group" aria-label="Map view"></div>
       </div>
       <div class="legend" id="legend"></div>
@@ -973,10 +981,16 @@
       setTxt("ex-planned", "explorer.planned");
       setTxt("crime-map-h", "crime_map_h");
       setTxt("media-map-h-title", "media.map_h");
+      setTxt("racism-map-h-title", "racism_concepts.map_h");
+      setTxt("racism-map-h-note", "racism_concepts.map_h_note");
       const notesK = document.getElementById("ex-notes-kicker");
       if (notesK) notesK.innerHTML = esc(t("explorer.notes")) + enOnlyBadge();
     }
     function renderLegend() {
+      if (mapMode === "racism" && typeof window.renderRacismLegend === "function") {
+        window.renderRacismLegend();
+        return;
+      }
       if (mapMode === "media" && typeof window.renderMediaLegend === "function") {
         window.renderMediaLegend();
         return;
@@ -1413,6 +1427,10 @@
       return MEDIA_PENDING_COLOR;
     };
     const colorFor = iso => {
+      if (mapMode === "racism") {
+        if (typeof window.racismColorFor === "function") return window.racismColorFor(iso);
+        return (typeof window.racismPendingColor === "function" && window.racismPendingColor()) || "#e6e8eb";
+      }
       if (mapMode === "media") {
         if (!inScope.has(iso)) return OUT_OF_SCOPE_COLOR;
         const st = window.mediaCountryState ? window.mediaCountryState(iso) : null;
@@ -1719,8 +1737,12 @@
       const iso = f.properties.iso_a3;
       if (hoveredId !== iso) { clearHover(); hoveredId = iso; setState(iso, { hover: true }); }
       const info = tracked[iso];
-      map.getCanvas().style.cursor = inScope.has(iso) ? "pointer" : "";
+      map.getCanvas().style.cursor = (mapMode === "racism" || inScope.has(iso)) ? "pointer" : "";
       const display = countryDisplayName(iso, f.properties.name);
+      if (mapMode === "racism" && typeof window.racismTooltipHtml === "function") {
+        tooltip.setLngLat(e.lngLat).setHTML(window.racismTooltipHtml(iso, display)).addTo(map);
+        return;
+      }
       if (mapMode === "media" && typeof window.mediaTooltipHtml === "function") {
         tooltip.setLngLat(e.lngLat).setHTML(window.mediaTooltipHtml(iso, display)).addTo(map);
         return;
@@ -1770,6 +1792,10 @@
       selectedId = iso;
       selectedName = display;
       setState(iso, { selected: true });
+      if (mapMode === "racism" && typeof window.renderRacismCountry === "function") {
+        window.renderRacismCountry(iso, display);
+        return;
+      }
       if (mapMode === "media" && typeof window.renderMediaCountry === "function") {
         window.renderMediaCountry(iso, display);
         return;
@@ -1799,6 +1825,10 @@
       setState(selectedId, { selected: false });
       selectedId = null;
       selectedName = null;
+      if (mapMode === "racism") {
+        if (typeof window.clearRacismCountry === "function") window.clearRacismCountry();
+        return;
+      }
       if (mapMode === "media") {
         if (typeof window.clearMediaCountry === "function") window.clearMediaCountry();
         return;
@@ -1818,7 +1848,7 @@
       const hit = map.getLayer("countries-fill")
         ? map.queryRenderedFeatures(e.point, { layers: ["countries-fill"] })[0]
         : null;
-      if (hit && inScope.has(hit.properties.iso_a3)) {
+      if (hit && (mapMode === "racism" || inScope.has(hit.properties.iso_a3))) {
         showCountry(hit.properties.iso_a3, countryDisplayName(hit.properties.iso_a3, hit.properties.name));
       } else if (selectedId) {
         clearSelection();   // tap on the sea or on a country outside the project
@@ -1876,8 +1906,15 @@
     }
     function refreshFill() {
       const fc = ["match", ["get", "iso_a3"]];
-      [...inScope].forEach(iso => fc.push(iso, colorFor(iso)));
-      fc.push(OUT_OF_SCOPE_COLOR);
+      if (mapMode === "racism") {
+        const pending = (typeof window.racismPendingColor === "function" && window.racismPendingColor()) || "#e6e8eb";
+        const isos = (typeof window.racismCodedIsos === "function" && window.racismCodedIsos()) || [];
+        isos.forEach(iso => fc.push(iso, colorFor(iso)));
+        fc.push(pending);
+      } else {
+        [...inScope].forEach(iso => fc.push(iso, colorFor(iso)));
+        fc.push(OUT_OF_SCOPE_COLOR);
+      }
       if (map.getLayer("countries-fill")) map.setPaintProperty("countries-fill", "fill-color", fc);
       refreshHatch();
     }
@@ -2626,14 +2663,17 @@
     window.tracked = tracked;
     window.HarmMap = {
       setMode(mode) {
-        mapMode = mode === "media" ? "media" : "crime";
+        mapMode = (mode === "media" || mode === "racism") ? mode : "crime";
         refreshFill();
         if (mapMode === "crime") renderLegend();
+        else if (mapMode === "racism" && typeof window.renderRacismLegend === "function") window.renderRacismLegend();
         else if (typeof window.renderMediaLegend === "function") window.renderMediaLegend();
         if (selectedId) showCountry(selectedId, selectedName);
         else if (mapMode === "crime") {
           document.getElementById("panel-title").textContent = t("panel.select_country");
           document.getElementById("panel-content").innerHTML = defaultPanelHtml();
+        } else if (mapMode === "racism" && typeof window.clearRacismCountry === "function") {
+          window.clearRacismCountry();
         } else if (typeof window.clearMediaCountry === "function") {
           window.clearMediaCountry();
         }
@@ -2642,7 +2682,7 @@
       getMode: () => mapMode,
       getSelected: () => selectedId ? { iso: selectedId, name: selectedName } : null,
       selectCountry(iso, name) { showCountry(iso, name || countryDisplayName(iso)); },
-      clearSelection() { clearSelection(); if (mapMode === "media" && typeof window.clearMediaCountry === "function") window.clearMediaCountry(); },
+      clearSelection() { clearSelection(); if (mapMode === "racism" && typeof window.clearRacismCountry === "function") window.clearRacismCountry(); else if (mapMode === "media" && typeof window.clearMediaCountry === "function") window.clearMediaCountry(); },
       getTracked: () => tracked,
       getInScope: () => [...inScope],
       getDetailed: () => detailedIsos.slice(),

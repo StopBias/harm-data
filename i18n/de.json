@@ -623,7 +623,16 @@
     "frame_author_voice": "{n} in der Stimme der Autorin oder des Autors",
     "frame_quoted_source": "{n} mit Zitat einer Quelle",
     "frame_summary": "{total}; {news}; {opinion}.",
-    "frame_voice_summary": "{author}; {quoted}."
+    "frame_voice_summary": "{author}; {quoted}.",
+    "map_h": "Antiwhite-Anteil an Nachrichten- und Meinungsbeiträgen",
+    "map_h_note": "VORLÄUFIG",
+    "legend_title": "Antiwhite-Anteil der Beiträge",
+    "legend_pending": "Ausstehend",
+    "legend_low": "0 %",
+    "legend_high": "Höher",
+    "tt_share": "Antiwhite-Anteil: {pct} ({count} von {n} Beiträgen)",
+    "tt_pending": "Noch nicht erfasst",
+    "panel_pending_body": "Die Rassismusberichterstattung für dieses Land wurde noch nicht erfasst."
   },
   "demographics": {
     "tab": "Demografie",

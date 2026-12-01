@@ -659,7 +659,16 @@
     "frame_author_voice": "{n} nella voce dell’autore o dell’autrice",
     "frame_quoted_source": "{n} che citano una fonte",
     "frame_summary": "{total}; {news}; {opinion}.",
-    "frame_voice_summary": "{author}; {quoted}."
+    "frame_voice_summary": "{author}; {quoted}.",
+    "map_h": "Quota antiwhite degli articoli di cronaca e di opinione",
+    "map_h_note": "PROVVISORIO",
+    "legend_title": "Quota antiwhite degli articoli",
+    "legend_pending": "In attesa",
+    "legend_low": "0%",
+    "legend_high": "Più alta",
+    "tt_share": "Quota antiwhite: {pct} ({count} di {n} articoli)",
+    "tt_pending": "Non ancora misurato",
+    "panel_pending_body": "La copertura del razzismo non è ancora stata misurata per questo paese."
   },
   "demographics": {
     "tab": "Demografia",
