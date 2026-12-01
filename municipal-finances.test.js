@@ -219,17 +219,17 @@ assert.ok(mfJs.indexOf("mf-country") !== -1 && mfJs.indexOf("mf-city") !== -1, "
 assert.ok(mfJs.indexOf("No sourced advocacy organizations yet") === -1, "empty-class copy belongs in i18n");
 
 var labels = {
-  en: "Ethnic funding by city",
-  de: "Ethnische Finanzierung nach Stadt",
-  es: "Financiación étnica por ciudad",
-  fr: "Financement ethnique par ville",
-  it: "Finanziamento etnico per città",
-  pt: "Financiamento étnico por cidade",
-  ru: "Этническое финансирование по городам",
-  uk: "Етнічне фінансування за містами",
-  pl: "Finansowanie etniczne według miast",
-  hu: "Etnikai finanszírozás városonként",
-  sv: "Etnisk finansiering per stad"
+  en: "Ethnic organization funding by city",
+  de: "Finanzierung ethnischer Organisationen nach Stadt",
+  es: "Financiación de organizaciones étnicas por ciudad",
+  fr: "Financement des organisations ethniques par ville",
+  it: "Finanziamento delle organizzazioni etniche per città",
+  pt: "Financiamento de organizações étnicas por cidade",
+  ru: "Финансирование этнических организаций по городам",
+  uk: "Фінансування етнічних організацій за містами",
+  pl: "Finansowanie organizacji etnicznych według miast",
+  hu: "Etnikai szervezetek finanszírozása városonként",
+  sv: "Finansiering av etniska organisationer per stad"
 };
 var regional = {
   en: "Regional", de: "Regional", es: "Regional", fr: "Régional",
