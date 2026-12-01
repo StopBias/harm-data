@@ -83,9 +83,11 @@
     if (!out.length && country) {
       const y1990 = finite(country.cross_pool_fb_pct_1990);
       const y2020 = finite(country.cross_pool_fb_pct_2020);
+      const y2024 = finite(country.cross_pool_fb_pct_2024);
       const unSource = country.un_source || "UN DESA migrant-origin proxy";
       if (y1990 != null) out.push({ year: 1990, share: 100 - y1990, source: unSource, definition: "un-proxy", type: "un-proxy" });
       if (y2020 != null) out.push({ year: 2020, share: 100 - y2020, source: unSource, definition: "un-proxy", type: "un-proxy" });
+      if (y2024 != null) out.push({ year: 2024, share: 100 - y2024, source: "UN DESA estimate, mid-2024, foreign-born (first generation)", definition: "un-proxy", type: "un-proxy" });
     }
     const seen = {};
     const unique = [];

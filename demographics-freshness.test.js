@@ -31,9 +31,22 @@ demo.countries.forEach(c => {
 
 assert.ok(notUpdated.length > 0);
 assert.ok(current.some(r => r.iso === "DEU" && r.latest.year === 2024));
-assert.ok(notUpdated.some(r => r.iso === "ITA"));
+const usa = demo.countries.filter(c => c.iso3 === "USA")[0];
+const nor = demo.countries.filter(c => c.iso3 === "NOR")[0];
+const ita = demo.countries.filter(c => c.iso3 === "ITA")[0];
+assert.strictEqual(usa.cross_pool_fb_pct_2024, 11.274);
+assert.strictEqual(nor.cross_pool_fb_pct_2024, 7.513);
+assert.strictEqual(ita.cross_pool_fb_pct_2024, 5.003);
+assert.strictEqual(ita.istat_citizenship_2025.total, 58943464);
+assert.strictEqual(ita.istat_citizenship_2025.non_european_citizenship, 2955276);
+assert.strictEqual(ita.istat_citizenship_2025.share_pct, 94.986);
+assert.strictEqual(ita.istat_citizenship_2025.provisional_variant, null);
+demo.countries.forEach(c => {
+  if (c.cross_pool_fb_pct_2020 == null) return;
+  assert.ok(c.cross_pool_fb_pct_2024 != null, (c.iso3 || c.id) + " missing 2024");
+});
 assert.ok(notUpdated.some(r => r.iso === "FRA" && r.latest.generations === "two generations"));
-assert.ok(notUpdated.some(r => r.iso === "ITA" && r.latest.generations === "foreign-born" && r.latest.type === "un_estimate"));
+assert.ok(current.some(r => r.iso === "ITA" && r.latest.year === 2025 && r.latest.type === "population register"));
 assert.ok(current.some(r => r.iso === "DEU" && r.latest.generations === "two generations"));
 assert.ok(current.some(r => r.iso === "ESP" && r.latest.generations === "first generation"));
 assert.ok(notUpdated.some(r => r.iso === "GBR"));

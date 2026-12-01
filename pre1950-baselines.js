@@ -156,10 +156,20 @@ function unProxyLatest(country) {
   return null;
 }
 
+function italyIstatLatest(country) {
+  const row = country && country.istat_citizenship_2025;
+  if (!row || !finite(row.share_pct) || !finite(row.year)) return null;
+  return {
+    year: Number(row.year),
+    share: Number(row.share_pct),
+    source: "istat_citizenship"
+  };
+}
+
 function latestPoint(row, country, originData) {
   const official = officialLatest(country, originData);
   if (official) return official;
-  if (row && row.iso3 === "ITA") return unProxyLatest(country);
+  if (row && row.iso3 === "ITA") return italyIstatLatest(country) || unProxyLatest(country);
   return null;
 }
 

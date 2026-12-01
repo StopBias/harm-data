@@ -9,10 +9,9 @@
   "use strict";
 
   const NOT_UPDATED = {
-    FRA: "INSEE publishes 2024 and 2025 immigrant counts and 2024 descendants by origin, but not a two-generation ethnic European share comparable to the stored 2011–2021 series. Combining those tables would be a new calculation, so the 2021 point is kept.",
-    GBR: "Census 2021 stays the census point. The ONS Annual Population Survey for January–December 2024 has an ethnicity variable, and a 2024 country-of-birth ad hoc exists, but no published UK ethnic-European or White share for 2024 or 2025 was found.",
+    GBR: "Census 2021 stays the census point. The ONS Annual Population Survey for October 2023–September 2024 has an ethnicity variable and is official statistics in development, but no published UK ethnic-European or White share for 2024 or 2025 was retrieved.",
     CAN: "Census 2021 stays. Statistics Canada table 14-10-0440-02 has 2024 and 2025 labour-force counts by visible minority. That is not a population founding share, and no official 2024 or 2025 population-group percentage for the whole population was retrieved.",
-    ITA: "The UN 2020 cross-pool point is kept. An ISTAT 2025 citizenship residual needs the resident total and continent-of-citizenship counts from demo.istat.it. No ISTAT table stating that residual was retrieved, so it was not calculated from secondary compilations. The naturalisation variant was not computed."
+    FRA: "INSEE 2025 publishes 7,970 thousand immigrants, 11.6% of the population (provisional, first generation only). That figure is stored as a labelled supplement and is not a two-generation ethnic European share, so it is not spliced into the 2011–2021 series. The plotted founding-share latest stays 2021 / 86.47%."
   };
 
   const CENSUS_REASON = "No newer official census, population register, or household-survey founding share was found. The stored census point is kept.";
@@ -27,13 +26,26 @@
   function latestOf(country, resolved) {
     if (resolved && resolved.use && finite(resolved.latest_year) != null) {
       const iso = (country && (country.iso3 || country.id)) || "";
-      if (resolved.latest_source === "un_proxy") {
+      if (resolved.latest_source === "istat_citizenship") {
+        const row = country && country.istat_citizenship_2025;
         return {
           year: Number(resolved.latest_year),
           value: Number(resolved.latest_share),
-          source: (country && country.un_source) || "UN DESA International Migrant Stock",
+          source: (row && row.source) || "ISTAT",
+          type: "population register",
+          generations: "citizenship residual"
+        };
+      }
+      if (resolved.latest_source === "un_proxy") {
+        const year = Number(resolved.latest_year);
+        return {
+          year: year,
+          value: Number(resolved.latest_share),
+          source: year === 2024
+            ? "UN DESA estimate, mid-2024, foreign-born (first generation)"
+            : ((country && country.un_source) || "UN DESA International Migrant Stock"),
           type: "un_estimate",
-          generations: "foreign-born"
+          generations: "foreign-born (first generation)"
         };
       }
       if (resolved.latest_source === "origin_series") {
@@ -69,9 +81,9 @@
       return {
         year: 2024,
         value: 100 - Number(country.cross_pool_fb_pct_2024),
-        source: "UN DESA International Migrant Stock 2024, mid-2024",
+        source: "UN DESA estimate, mid-2024, foreign-born (first generation)",
         type: "un_estimate",
-        generations: "foreign-born"
+        generations: "foreign-born (first generation)"
       };
     }
     if (country && finite(country.cross_pool_fb_pct_2020) != null) {

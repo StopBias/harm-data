@@ -193,13 +193,41 @@
   }
 
   // UN proxy: founding share in a year is 100 minus the cross-pool foreign-born share.
+  const UN_2024_LABEL = "UN DESA estimate, mid-2024, foreign-born (first generation)";
+
+  function unLatest(c) {
+    if (!c) return null;
+    if (c.cross_pool_fb_pct_2024 != null && c.cross_pool_fb_pct_2024 !== "") {
+      return { year: 2024, pct: Number(c.cross_pool_fb_pct_2024) };
+    }
+    if (c.cross_pool_fb_pct_2020 != null && c.cross_pool_fb_pct_2020 !== "") {
+      return { year: 2020, pct: Number(c.cross_pool_fb_pct_2020) };
+    }
+    return null;
+  }
+
+  function unPointSource(c, year) {
+    if (Number(year) === 2024) return UN_2024_LABEL;
+    return (c && c.un_source) || "";
+  }
+
+  function preLatestSource(c, pre) {
+    if (!pre) return "";
+    if (pre.latest_source === "istat_citizenship") {
+      const row = c && c.istat_citizenship_2025;
+      return (row && row.source) || "";
+    }
+    if (pre.latest_source === "un_proxy") return unPointSource(c, pre.latest_year);
+    return latestOriginSource(c, pre.latest_year);
+  }
+
   function proxyChange(c) {
     if (!c || !window.ShareScale) return null;
     if (c.cross_pool_fb_pct_1990 == null || c.cross_pool_fb_pct_1990 === "") return null;
-    if (c.cross_pool_fb_pct_2020 == null || c.cross_pool_fb_pct_2020 === "") return null;
+    const latest = unLatest(c);
+    if (!latest) return null;
     const first = 100 - Number(c.cross_pool_fb_pct_1990);
-    const latest = 100 - Number(c.cross_pool_fb_pct_2020);
-    return window.ShareScale.relativeChange(latest, first, 2);
+    return window.ShareScale.relativeChange(100 - latest.pct, first, 2);
   }
 
   // Default map baseline. Not a toggle, and not the 1960–79 file.
@@ -887,7 +915,7 @@
       });
       return `<strong>${esc(name)}</strong><br>
         <span class="swatch" style="background:${esc(colorForCountry(c, true))}"></span>
-        ${esc(label)}<br>${esc(foundingTip(c, pre.latest_share, pre.latest_year, pre.latest_source === "un_proxy" ? c.un_source : latestOriginSource(c, pre.latest_year), pre.latest_source === "un_proxy" ? "un_estimate" : ""))}`;
+        ${esc(label)}<br>${esc(foundingTip(c, pre.latest_share, pre.latest_year, preLatestSource(c, pre), pre.latest_source === "un_proxy" ? "un_estimate" : (pre.latest_source === "istat_citizenship" ? "population_register" : "")))}`;
     }
     const proxy = isProxyRow(c);
     const badge = proxy
@@ -1559,15 +1587,16 @@
       });
     }
     const change = proxyChange(c);
-    if (change != null) {
+    const latestUn = unLatest(c);
+    if (change != null && latestUn) {
       return Object.assign(base, {
         proxy: {
           firstShare: 100 - Number(c.cross_pool_fb_pct_1990),
-          latestShare: 100 - Number(c.cross_pool_fb_pct_2020),
+          latestShare: 100 - latestUn.pct,
           change: change
         },
         firstShareTip: foundingTip(c, 100 - Number(c.cross_pool_fb_pct_1990), 1990, c.un_source || "", "un_estimate"),
-        latestShareTip: foundingTip(c, 100 - Number(c.cross_pool_fb_pct_2020), 2020, c.un_source || "", "un_estimate")
+        latestShareTip: foundingTip(c, 100 - latestUn.pct, latestUn.year, unPointSource(c, latestUn.year), "un_estimate")
       });
     }
     return base;

@@ -164,6 +164,17 @@
      2011,
      2021
     ]
+   },
+   "insee_immigrants_2025": {
+    "year": 2025,
+    "provisional": true,
+    "immigrants_thousands": 7970,
+    "immigrants_pct_of_population": 11.6,
+    "generation_coverage": "first generation (immigrants only)",
+    "not_a_founding_share": true,
+    "source": "INSEE, L'essentiel sur les immigrés et les étrangers, estimations de population, 2025 provisional: 7,970 thousand immigrants, 11.6% of the population.",
+    "url": "https://www.insee.fr/fr/statistiques/3633212",
+    "note": "Immigrants only. Not spliced into the 2011-2021 two-generation ethnic European series (86.47% in 2021). Descendants of immigrants by origin are published separately and are not combined with this figure."
    }
   },
   "DEU": {

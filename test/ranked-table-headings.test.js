@@ -194,8 +194,8 @@ nonDecreasing(proxyIds.map(id => countries.find(c => c.id === id)));
 });
 const italy = displayValue(countries.find(row => row.id === "ITA"));
 assert.strictEqual(italy.pre.first_year, 1936);
-assert.strictEqual(italy.pre.latest_year, 2020);
-assert.strictEqual(italy.value, -4.5);
+assert.strictEqual(italy.pre.latest_year, 2025);
+assert.strictEqual(italy.value, -5);
 const australia = pre1950.resolve(preBy.AUS, countries.find(row => row.id === "AUS"), origin, scale);
 assert.strictEqual(australia.use, false);
 

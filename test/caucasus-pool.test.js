@@ -92,7 +92,7 @@ const shown = {
   ARM: { v: 2.71, band: "growing" },
   AZE: { v: 3.16, band: "growing" },
   FRA: { v: -13.1, band: "medium" },
-  ITA: { v: -4.5, band: "light" },
+  ITA: { v: -5, band: "light" },
   GRC: { v: -1.58, band: "little" },
   USA: { v: -30.5, band: "dark" },
   LBN: { v: -0.16, band: "little" },
