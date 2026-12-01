@@ -1,0 +1,119 @@
+/* Municipalities view under the Finances tab; reuses .fv-* pie and table styles. */
+#municipal-finances-view { padding: 22px 18px 40px; }
+
+.mf-pickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin: 0 0 18px;
+  max-width: 720px;
+}
+.mf-picker { flex: 1 1 220px; min-width: 160px; }
+.mf-picker label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+.mf-picker select {
+  font: inherit;
+  font-size: 0.92rem;
+  width: 100%;
+  max-width: 100%;
+  border: 2px solid var(--io);
+  border-radius: 4px;
+  padding: 6px 8px;
+  background: #fff;
+  color: var(--ink);
+}
+.mf-city-title { margin: 0 0 4px; font-size: 1.2rem; }
+.mf-geo { margin: 0 0 8px; font-size: 0.9rem; color: var(--muted); }
+.mf-empty { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+.mf-subh { font-size: 0.95rem; margin: 18px 0 6px; }
+.mf-details { margin: 0 0 8px; }
+.mf-details summary { cursor: pointer; font-size: 0.9rem; }
+.mf-name-list { margin: 6px 0 0; padding-left: 18px; max-height: 240px; overflow: auto; }
+.mf-name-list li { font-size: 0.82rem; line-height: 1.4; margin: 0 0 2px; }
+
+#finances-chrome {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  padding: 8px 18px 0;
+  background: var(--bg);
+}
+#finances-chrome[hidden] { display: none !important; }
+
+.fv-gaps { margin: 0 0 28px; }
+.fv-gap-blocks { display: flex; flex-direction: column; gap: 16px; }
+.fv-gap {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  padding: 16px 18px;
+}
+.fv-gap h4 { margin: 0 0 4px; font-size: 1rem; }
+.fv-gap-def { margin: 0 0 12px; font-size: 0.86rem; line-height: 1.5; color: var(--muted); }
+.fv-gap-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+}
+.fv-gap-k { font-size: 0.78rem; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; text-transform: uppercase; }
+.fv-gap-v { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 2px 0 4px; }
+.fv-gap-pair p { margin: 0; font-size: 0.86rem; line-height: 1.45; color: var(--ink); }
+
+@media (max-width: 768px) {
+  #municipal-finances-view { padding: 16px 12px 40px; }
+  #finances-chrome { padding: 8px 8px 0; }
+  #finances-chrome .media-modes { flex: 1 1 auto; }
+  #finances-chrome .media-modes button { flex: 1 1 0; }
+  .fv-gap-pair { grid-template-columns: 1fr; }
+}
+
+.mf-coverage { margin: 0 0 22px; }
+.mf-headline { font-size: 1.05rem; font-weight: 700; margin: 0 0 12px; }
+.mf-context { font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.02em; margin: 0 0 2px; }
+.mf-bar-wrap { background: #000; padding: 16px 12px; margin: 0 0 18px; overflow-x: auto; }
+.mf-bar-svg { display: block; max-width: 100%; height: auto; background: #000; }
+.mf-total-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0 0 18px;
+}
+.mf-total-card {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  padding: 14px 16px;
+}
+.mf-total-card .fv-gap-v { margin: 2px 0 4px; }
+.mf-total-card p { margin: 0; font-size: 0.86rem; }
+.mf-quote {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--io);
+  background: #111;
+  color: #f2f2f2;
+}
+.mf-quote p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; }
+.mf-quote footer { font-size: 0.8rem; color: #c8c8c8; }
+.mf-quote a { color: #fff; }
+@media (max-width: 768px) {
+  .mf-total-cards { grid-template-columns: 1fr; }
+}
+
+.mf-measure {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--line, #ccc);
+  border-left: 4px solid var(--io, #c00);
+  background: #fafafa;
+}
+.mf-measure-line { margin: 0 0 6px; font-size: 1rem; line-height: 1.4; }
+.mf-measure-k { font-weight: 700; margin-right: 0.35em; }
+.mf-measure .fv-desc { margin: 8px 0 0; }

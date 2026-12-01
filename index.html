@@ -124,7 +124,8 @@
       display: table;
     }
     body.media-active #crime-map-h,
-    body:not(.media-active) #media-map-h { display: none; }
+    body:not(.media-active) #media-map-h,
+    body:not(.finances-active) #finances-map-h { display: none; }
     body.media-active #media-map-h {
       display: block;
       width: max-content;
@@ -358,7 +359,10 @@
     html[data-i18n-pending] #about-link,
     html[data-i18n-pending] #about-view,
     html[data-i18n-pending] #hollywood-view,
-    html[data-i18n-pending] #demographics-view { visibility: hidden; }
+    html[data-i18n-pending] #racism-concepts-view,
+    html[data-i18n-pending] #demographics-view,
+    html[data-i18n-pending] #finances-view,
+    html[data-i18n-pending] #municipal-finances-view { visibility: hidden; }
 
     header { flex-wrap: wrap; }
     header .header-text { flex: 1 1 auto; min-width: 0; }
@@ -628,6 +632,7 @@
       <div class="views-wrap">
         <h3 class="dv-h" id="crime-map-h">How complete is ethnic crime data by country?</h3>
         <h3 class="dv-h" id="media-map-h"><span class="media-map-h-title" id="media-map-h-title">In which countries is antiwhite or anti-Black bias stronger in media?</span><span class="media-map-h-note" id="media-map-h-note" hidden></span></h3>
+        <h3 class="dv-h" id="finances-map-h">Municipal funding cities</h3>
         <div class="views" id="views" role="group" aria-label="Map view"></div>
       </div>
       <div class="legend" id="legend"></div>
@@ -684,8 +689,14 @@
   <section id="media-view" aria-labelledby="mv-title" hidden></section>
   <!-- Hollywood view (under Media): markup and styles live in hollywood.js / hollywood.css; strings live in i18n/*.json (hollywood.*) -->
   <section id="hollywood-view" aria-labelledby="hv-title" hidden></section>
+  <!-- Racism concepts view (under Media, draft): racism-concepts.js / racism-concepts.css; data/racism_concepts.json; i18n racism_concepts.* -->
+  <section id="racism-concepts-view" aria-labelledby="rc-title" hidden></section>
   <!-- Demographics tab: markup and styles live in demographics.js / demographics.css; strings live in i18n/*.json (demographics.*) -->
   <section id="demographics-view" aria-labelledby="dv-title" hidden></section>
+  <!-- Finances tab: markup and styles live in finances.js / finances.css; data in data/finances.json; strings in i18n/*.json (finances.*) -->
+  <section id="finances-view" aria-labelledby="fv-title" hidden></section>
+  <!-- Municipalities view (under Finances): municipal-finances.js / municipal-finances.css; data/municipal_finances.json; i18n municipal_finances.* -->
+  <section id="municipal-finances-view" aria-labelledby="mf-title" hidden></section>
   <section id="about-view" aria-labelledby="about-title" hidden>
     <div class="about-inner">
       <div class="ex-head">
@@ -712,15 +723,21 @@
   </section>
   <link rel="stylesheet" href="media.css">
   <link rel="stylesheet" href="hollywood.css">
+  <link rel="stylesheet" href="racism-concepts.css">
   <link rel="stylesheet" href="demographics.css">
+  <link rel="stylesheet" href="finances.css">
+  <link rel="stylesheet" href="municipal-finances.css">
   <script src="media.js" defer></script>
   <script src="hollywood.js" defer></script>
+  <script src="racism-concepts.js" defer></script>
   <script src="demographics-scale.js" defer></script>
   <script src="demographics-supplements.js" defer></script>
   <script src="demographics-not-scored.js" defer></script>
   <script src="pre1950-baselines.js" defer></script>
   <script src="demographics-rank.js" defer></script>
   <script src="demographics.js" defer></script>
+  <script src="finances.js" defer></script>
+  <script src="municipal-finances.js" defer></script>
   <script src="map-controls.js"></script>
   <script src="crime-menu.js"></script>
 
@@ -993,7 +1010,10 @@
       else if (window.clearSelection) window.clearSelection();
       if (typeof window.renderMediaView === "function") window.renderMediaView();
       if (typeof window.renderHollywoodView === "function") window.renderHollywoodView();
+      if (typeof window.renderRacismConceptsView === "function") window.renderRacismConceptsView();
       if (typeof window.renderDemographicsView === "function") window.renderDemographicsView();
+      if (typeof window.renderFinancesView === "function") window.renderFinancesView();
+      if (typeof window.renderMunicipalFinancesView === "function") window.renderMunicipalFinancesView();
       if (typeof window.syncMapControls === "function") window.syncMapControls();
     }
     function langMeta(code) {
@@ -1598,6 +1618,7 @@
             }, "countries-line");
           }
           refreshHatch();
+          ensureMunicipalCityLayer();
           mapCountriesReady = true;
           applyCrimeDeepLink();
           /* FUTURE: sub-national layer (Natural Earth admin-1), see README.
@@ -1611,6 +1632,63 @@
           document.getElementById("panel-content").innerHTML = "<p>" + esc(t("map.load_error")) + "</p>";
         });
     });
+
+    // Municipal city markers (Finances / Municipalities). Hidden on other tabs.
+    let municipalCitiesData = { type: "FeatureCollection", features: [] };
+    let municipalLayerWanted = false;
+    function ensureMunicipalCityLayer() {
+      if (!map.getSource("municipal-cities")) {
+        map.addSource("municipal-cities", { type: "geojson", data: municipalCitiesData });
+      } else {
+        map.getSource("municipal-cities").setData(municipalCitiesData);
+      }
+      if (!map.getLayer("municipal-cities")) {
+        // Add after countries-line (and the later country layers) so markers sit on top.
+        map.addLayer({
+          id: "municipal-cities",
+          type: "circle",
+          source: "municipal-cities",
+          layout: { visibility: municipalLayerWanted ? "visible" : "none" },
+          paint: {
+            "circle-radius": 7,
+            "circle-color": "#0b3a6e",
+            "circle-stroke-width": 2,
+            "circle-stroke-color": "#ffffff"
+          }
+        });
+      } else {
+        map.setLayoutProperty("municipal-cities", "visibility", municipalLayerWanted ? "visible" : "none");
+      }
+    }
+    function cityFeatureAt(point) {
+      if (!map.getLayer("municipal-cities")) return null;
+      if (map.getLayoutProperty("municipal-cities", "visibility") !== "visible") return null;
+      const hits = map.queryRenderedFeatures(point, { layers: ["municipal-cities"] });
+      return hits && hits[0] ? hits[0] : null;
+    }
+    function setMunicipalCities(fc) {
+      municipalCitiesData = fc && fc.type === "FeatureCollection"
+        ? fc
+        : { type: "FeatureCollection", features: [] };
+      if (map.getSource("municipal-cities")) {
+        map.getSource("municipal-cities").setData(municipalCitiesData);
+      } else if (typeof map.isStyleLoaded === "function" ? map.isStyleLoaded() : false) {
+        ensureMunicipalCityLayer();
+      }
+    }
+    function setMunicipalLayerVisible(on) {
+      municipalLayerWanted = !!on;
+      if (map.getLayer("municipal-cities")) {
+        map.setLayoutProperty("municipal-cities", "visibility", municipalLayerWanted ? "visible" : "none");
+      } else if (typeof map.isStyleLoaded === "function" ? map.isStyleLoaded() : false) {
+        ensureMunicipalCityLayer();
+      }
+      try { map.resize(); } catch (err) {}
+    }
+    function municipalLayerVisible() {
+      if (!map.getLayer("municipal-cities")) return false;
+      return map.getLayoutProperty("municipal-cities", "visibility") === "visible";
+    }
 
     // ---------- Hover + tooltip ----------
     const tooltip = new maplibregl.Popup({
@@ -1629,6 +1707,7 @@
 
     map.on("mousemove", "countries-fill", (e) => {
       if (isMobile()) return;
+      if (cityFeatureAt(e.point)) return;
       const f = e.features[0];
       const iso = f.properties.iso_a3;
       if (hoveredId !== iso) { clearHover(); hoveredId = iso; setState(iso, { hover: true }); }
@@ -1649,7 +1728,24 @@
                  (info ? `<div style="margin-top:4px">${esc(info.note)}${enOnlyBadge()}</div>` : ""))
         .addTo(map);
     });
-    map.on("mouseleave", "countries-fill", clearHover);
+    map.on("mouseleave", "countries-fill", (e) => {
+      if (e && e.point && cityFeatureAt(e.point)) return;
+      clearHover();
+    });
+
+    map.on("mousemove", "municipal-cities", (e) => {
+      if (isMobile()) return;
+      const f = e.features && e.features[0];
+      if (!f) return;
+      if (hoveredId) clearHover();
+      map.getCanvas().style.cursor = "pointer";
+      const name = (f.properties && f.properties.name) || "";
+      tooltip.setLngLat(e.lngLat).setHTML(`<div class="tt-title">${esc(name)}</div>`).addTo(map);
+    });
+    map.on("mouseleave", "municipal-cities", () => {
+      tooltip.remove();
+      map.getCanvas().style.cursor = "";
+    });
 
     // ---------- Click: data panel ----------
     const panel = document.getElementById("panel");
@@ -1706,6 +1802,11 @@
     }
 
     map.on("click", (e) => {
+      const cityHit = cityFeatureAt(e.point);
+      if (cityHit && cityHit.properties && cityHit.properties.id) {
+        location.hash = "#finances/municipalities/" + encodeURIComponent(cityHit.properties.id);
+        return;
+      }
       const hit = map.getLayer("countries-fill")
         ? map.queryRenderedFeatures(e.point, { layers: ["countries-fill"] })[0]
         : null;
@@ -1865,7 +1966,7 @@
     }
     function crimeDeepLinkActive() {
       const hash = (location.hash || "").toLowerCase();
-      if (hash.startsWith("#media") || hash.startsWith("#about") || hash.startsWith("#demographics") || hash.startsWith("#hollywood")) return false;
+      if (hash.startsWith("#media") || hash.startsWith("#about") || hash.startsWith("#demographics") || hash.startsWith("#hollywood") || hash.startsWith("#finances")) return false;
       if (hash === "#crime" || hash === "#map" || hash.startsWith("#crime/") || hash.startsWith("#map/") || hash.startsWith("#crime?") || hash.startsWith("#map?")) return true;
       return harmTokensFromLocation().length > 0;
     }
@@ -2544,7 +2645,11 @@
       colorForL,
       refreshFill,
       refreshHatch,
-      resize() { try { map.resize(); } catch (e) {} }
+      resize() { try { map.resize(); } catch (e) {} },
+      setMunicipalCities,
+      setMunicipalLayerVisible,
+      municipalLayerVisible,
+      MUNICIPAL_CITIES_LAYER: "municipal-cities"
     };
     window.panBox = panBox;
     window.mercX = mercX;
@@ -2624,7 +2729,10 @@
         { name: "explorer", sel: ["#explorer"] },
         { name: "media", sel: ["#media-view"] },
         { name: "hollywood", sel: ["#hollywood-view"] },
-        { name: "demographics", sel: ["#demographics-view"] }
+        { name: "racism-concepts", sel: ["#racism-concepts-view"] },
+        { name: "demographics", sel: ["#demographics-view"] },
+        { name: "finances", sel: ["#finances-view"] },
+        { name: "municipal-finances", sel: ["#municipal-finances-view"] }
       ];
       const tip = document.getElementById("term-tip");
       const tipText = document.getElementById("term-tip-text");

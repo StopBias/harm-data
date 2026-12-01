@@ -1,0 +1,3825 @@
+{
+  "comment": "To add a region, append an object to regions[] with a unique id. The Finances tab builds the region list, comparison views, hash routes (#finances/<id> or #finances/<id>/<comparison>), pies, tables and caveats from this file; currency display and per-capita formatting read each region’s currency field (USD if omitted). Organization rows for North America were copied from the Oracle tally worksheet; rows for the United Kingdom, Australia, New Zealand, France and Germany were copied from the Oracle international worksheet. Those worksheets were not edited. Italy and Sweden appear in that international worksheet but are not regions in this file.",
+  "default_region": "north-america",
+  "provisional": true,
+  "regions": [
+    {
+      "id": "north-america",
+      "label": "North America",
+      "default_comparison": "communal",
+      "adjustments": {
+        "cad_usd": 0.73,
+        "cad_usd_note": "Canadian dollar amounts are converted at CAD 1 = USD 0.73.",
+        "jfna_passthrough": 148000000,
+        "jfna_passthrough_note": "The adjusted Jewish total subtracts $148,000,000 for JFNA pass-throughs, as recorded in the tally worksheet. That exact line item was not independently confirmed on the FY25 Form 990 (total grants paid were $445,142,210)."
+      },
+      "populations": [
+        {
+          "id": "ethnic_jewish_na",
+          "label": "ethnic Jewish people (US + Canada, by religion)",
+          "count": 7835295,
+          "parts": [
+            {
+              "label": "Pew Research Center, 2020, US Jewish population 7.5 million",
+              "count": 7500000,
+              "url": "https://www.pewresearch.org/religion/2021/05/11/the-size-of-the-u-s-jewish-population/"
+            },
+            {
+              "label": "Statistics Canada, 2021, Jewish by religion 335,295",
+              "count": 335295,
+              "url": "https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/sip/details/page.cfm?Dguid=2021A000011124&Lang=E&PoiId=2&TId=12"
+            }
+          ]
+        },
+        {
+          "id": "us_nh_white_alone",
+          "label": "US non-Hispanic White alone, 2020 Census",
+          "count": 191697647,
+          "url": "https://data.census.gov/table/DECENNIALPL2020.P2?g=010XX00US"
+        },
+        {
+          "id": "ca_european_origin",
+          "label": "Canadians reporting any European origin, StatCan 2021 Census",
+          "count": 19072449.375,
+          "formula": {
+            "rate": 0.525,
+            "base": 36328475
+          },
+          "display": "StatCan 2021 Census: 52.5% of 36,328,475 (private households, 25% sample), about 19.07 million",
+          "urls": [
+            "https://www150.statcan.gc.ca/n1/daily-quotidien/221026/dq221026b-eng.htm",
+            "https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/sip/details/page.cfm?Dguid=2021A000011124&Lang=E&PoiId=2&TId=12"
+          ],
+          "url_labels": [
+            "StatCan Daily, 26 October 2022",
+            "Ethnic or cultural origin table (25% sample)"
+          ]
+        },
+        {
+          "id": "ethnic_european_na",
+          "label": "US non-Hispanic White alone plus Canadians reporting any European origin",
+          "count": 210770096.375,
+          "parts_ids": [
+            "us_nh_white_alone",
+            "ca_european_origin"
+          ]
+        }
+      ],
+      "organizations": [
+        {
+          "id": "jewish_communal-131624240",
+          "name": "JFNA (already counted, FY25 990)",
+          "amount": 435156966,
+          "currency": "USD",
+          "year": "FY Jun 2025",
+          "ein": "13-1624240",
+          "ein_raw": 131624240,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/131624240",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [
+            "base"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-237174183",
+          "name": "Jewish Communal Fund (NY)",
+          "amount": 1135661152,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "23-7174183",
+          "ein_raw": 237174183,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/237174183",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [
+            "daf"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-131656634",
+          "name": "American Jewish Joint Distribution Committee",
+          "amount": 412907647,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-1656634",
+          "ein_raw": 131656634,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/131656634",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-131659627",
+          "name": "Jewish National Fund-USA (KKL Inc)",
+          "amount": 224296704,
+          "currency": "USD",
+          "year": "FY Sep 2024",
+          "ein": "13-1659627",
+          "ein_raw": 131659627,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/131659627",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-135564937",
+          "name": "Jewish Board of Family & Children's Services (NY)",
+          "amount": 219550587,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "13-5564937",
+          "ein_raw": 135564937,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/135564937",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-133156445",
+          "name": "Friends of the Israel Defense Forces",
+          "amount": 187538523,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-3156445",
+          "ein_raw": 133156445,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/133156445",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [
+            "israel"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-956111928",
+          "name": "Jewish Community Foundation of Los Angeles",
+          "amount": 168538558,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "95-6111928",
+          "ein_raw": 956111928,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/956111928",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [
+            "daf"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-131818723",
+          "name": "Anti-Defamation League",
+          "amount": 162931957,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "13-1818723",
+          "ein_raw": 131818723,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/131818723",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-131656651",
+          "name": "Hadassah",
+          "amount": 152343895,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-1656651",
+          "ein_raw": 131656651,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/131656651",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-135633307",
+          "name": "HIAS",
+          "amount": 140553388,
+          "currency": "USD",
+          "year": "FY Sep 2024",
+          "ein": "13-5633307",
+          "ein_raw": 135633307,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/135633307",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-131624229",
+          "name": "92NY (YM-YWHA)",
+          "amount": 127593813,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "13-1624229",
+          "ein_raw": 131624229,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/131624229",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-135563393",
+          "name": "American Jewish Committee",
+          "amount": 126680875,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-5563393",
+          "ein_raw": 135563393,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/135563393",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-134092050",
+          "name": "Birthright Israel Foundation",
+          "amount": 74279931,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-4092050",
+          "ein_raw": 134092050,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/134092050",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-521844823",
+          "name": "Hillel International",
+          "amount": 73217039,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "52-1844823",
+          "ein_raw": 521844823,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/521844823",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-951691013",
+          "name": "Jewish Family Service of Los Angeles",
+          "amount": 62741649,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "95-1691013",
+          "ein_raw": 951691013,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/951691013",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-362167758",
+          "name": "JCCs of Chicago",
+          "amount": 49536009,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "36-2167758",
+          "ein_raw": 362167758,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/362167758",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-580566126",
+          "name": "Marcus JCC of Atlanta",
+          "amount": 45654723,
+          "currency": "USD",
+          "year": "FY Aug 2024",
+          "ein": "58-0566126",
+          "ein_raw": 580566126,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/580566126",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-222584370",
+          "name": "American Jewish World Service",
+          "amount": 44917779,
+          "currency": "USD",
+          "year": "FY Apr 2025",
+          "ein": "22-2584370",
+          "ein_raw": 222584370,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/222584370",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-135562256",
+          "name": "JCC of Staten Island",
+          "amount": 38289276,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "13-5562256",
+          "ein_raw": 135562256,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/135562256",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-230053483",
+          "name": "Jewish Agency for Israel - North American Council",
+          "amount": 37251573,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "23-0053483",
+          "ein_raw": 230053483,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/230053483",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-133490745",
+          "name": "JCC in Manhattan",
+          "amount": 35437626,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "13-3490745",
+          "ein_raw": 133490745,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/133490745",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-953964928",
+          "name": "Simon Wiesenthal Center",
+          "amount": 33334427,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "95-3964928",
+          "ein_raw": 953964928,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/953964928",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-42104356",
+          "name": "Jewish Family & Children's Service (Boston)",
+          "amount": 31346583,
+          "currency": "USD",
+          "year": "FY Sep 2024",
+          "ein": "42104356",
+          "ein_raw": 42104356,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/42104356",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-132887439",
+          "name": "ADL Foundation",
+          "amount": 30831937,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "13-2887439",
+          "ein_raw": 132887439,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/132887439",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [
+            "affil"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-380691329",
+          "name": "Jewish Family Service (Detroit)",
+          "amount": 28353190,
+          "currency": "USD",
+          "year": "FY May 2024",
+          "ein": "38-0691329",
+          "ein_raw": 380691329,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/380691329",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-430681477",
+          "name": "JCC St. Louis",
+          "amount": 26082476,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "43-0681477",
+          "ein_raw": 430681477,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/430681477",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-135599486",
+          "name": "JCC Association of North America",
+          "amount": 22074780,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-5599486",
+          "ein_raw": 135599486,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/135599486",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-111976051",
+          "name": "Sid Jacobson JCC",
+          "amount": 19163017,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "11-1976051",
+          "ein_raw": 111976051,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/111976051",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-943227262",
+          "name": "Peninsula JCC",
+          "amount": 18074280,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "94-3227262",
+          "ein_raw": 943227262,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/943227262",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-340714439",
+          "name": "Mandel JCC Cleveland",
+          "amount": 15268339,
+          "currency": "USD",
+          "year": "FY Aug 2024",
+          "ein": "34-0714439",
+          "ein_raw": 340714439,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/340714439",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-231352026",
+          "name": "JFCS Greater Philadelphia",
+          "amount": 14600366,
+          "currency": "USD",
+          "year": "FY Aug 2024",
+          "ein": "23-1352026",
+          "ein_raw": 231352026,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/231352026",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-530179971",
+          "name": "B'nai B'rith International",
+          "amount": 13939863,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "53-0179971",
+          "ein_raw": 530179971,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/530179971",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-874477821",
+          "name": "HIAS Foundation",
+          "amount": 13734066,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "87-4477821",
+          "ein_raw": 874477821,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/874477821",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [
+            "affil"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-135628475",
+          "name": "Zionist Organization of America",
+          "amount": 8584534,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-5628475",
+          "ein_raw": 135628475,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/135628475",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-134022483",
+          "name": "Hadassah Foundation",
+          "amount": 3032477,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-4022483",
+          "ein_raw": 134022483,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/134022483",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-133116652",
+          "name": "Conference of Presidents Fund (501c3)",
+          "amount": 1647267,
+          "currency": "USD",
+          "year": "FY Mar 2025",
+          "ein": "13-3116652",
+          "ein_raw": 133116652,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/133116652",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "uja-toronto",
+          "name": "UJA Federation of Greater Toronto (CAD 224,162,094)",
+          "amount_cad": 224162094,
+          "amount": 163638328.62,
+          "currency": "CAD",
+          "fx_cad_usd": 0.73,
+          "year": "FY Jun 2024",
+          "source_url": "https://canadacorporationregistry.ca/charity/119276723rr0001-united-jewish-appeal-of-greater-toronto",
+          "source_label": "Canadian charity filing",
+          "country": "CA",
+          "bucket": "jewish_communal",
+          "tags": [
+            "canada"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "federation-cja-montreal",
+          "name": "Federation CJA Montreal (CAD 74,817,300)",
+          "amount_cad": 74817300,
+          "amount": 54616629.0,
+          "currency": "CAD",
+          "fx_cad_usd": 0.73,
+          "year": "FY Mar 2025",
+          "source_url": "https://charitylookup.ca/charity/federation-cja/",
+          "source_label": "Canadian charity filing",
+          "country": "CA",
+          "bucket": "jewish_communal",
+          "tags": [
+            "canada"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_political-530217164",
+          "name": "AIPAC (501c4, political advocacy)",
+          "amount": 156448717,
+          "currency": "USD",
+          "year": "FY Sep 2024",
+          "ein": "53-0217164",
+          "ein_raw": 530217164,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/530217164",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_political",
+          "tags": [
+            "political"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_political-132500881",
+          "name": "Conference of Presidents (501c4)",
+          "amount": 539013,
+          "currency": "USD",
+          "year": "FY Mar 2025",
+          "ein": "13-2500881",
+          "ein_raw": 132500881,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/132500881",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_political",
+          "tags": [
+            "political"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-410547795",
+          "name": "Sons of Norway",
+          "amount": 27538133,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "41-0547795",
+          "ein_raw": 410547795,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/410547795",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-521071723",
+          "name": "National Italian American Foundation",
+          "amount": 6065803,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "52-1071723",
+          "ein_raw": 521071723,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/521071723",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-136219868",
+          "name": "Ukrainian Congress Committee of America",
+          "amount": 1366271,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-6219868",
+          "ein_raw": 136219868,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/136219868",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-231523015",
+          "name": "Order Sons and Daughters of Italy in America",
+          "amount": 1194386,
+          "currency": "USD",
+          "year": "FY Sep 2025",
+          "ein": "23-1523015",
+          "ein_raw": 231523015,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/231523015",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-237063968",
+          "name": "German American National Congress",
+          "amount": 229760,
+          "currency": "USD",
+          "year": "2025",
+          "ein": "23-7063968",
+          "ein_raw": 237063968,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/237063968",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-362083825",
+          "name": "Polish American Congress",
+          "amount": 103224,
+          "currency": "USD",
+          "year": "2025",
+          "ein": "36-2083825",
+          "ein_raw": 362083825,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/362083825",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-250687190",
+          "name": "National Slovak Society",
+          "amount": 325199717,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "25-0687190",
+          "ein_raw": 250687190,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/250687190",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-361150880",
+          "name": "KSKJ Life (American Slovenian Catholic Union)",
+          "amount": 104362157,
+          "currency": "USD",
+          "year": "2023",
+          "ein": "36-1150880",
+          "ein_raw": 361150880,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/361150880",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-340220540",
+          "name": "First Catholic Slovak Ladies Assn",
+          "amount": 70952159,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "34-0220540",
+          "ein_raw": 340220540,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/340220540",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-250856580",
+          "name": "William Penn Association (Hungarian)",
+          "amount": 70565517,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "25-0856580",
+          "ein_raw": 250856580,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/250856580",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-250426430",
+          "name": "Croatian Fraternal Union",
+          "amount": 40141017,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "25-0426430",
+          "ein_raw": 250426430,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/250426430",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-361635425",
+          "name": "Polish Roman Catholic Union of America",
+          "amount": 39474542,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "36-1635425",
+          "ein_raw": 361635425,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/361635425",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-274734593",
+          "name": "Order of AHEPA (Greek)",
+          "amount": 19242112,
+          "currency": "USD",
+          "year": "FY Mar 2024",
+          "ein": "27-4734593",
+          "ein_raw": 274734593,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/274734593",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-221172212",
+          "name": "Ukrainian National Association",
+          "amount": 17395116,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "22-1172212",
+          "ein_raw": 221172212,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/221172212",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-250786950",
+          "name": "Serb National Federation",
+          "amount": 16601694,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "25-0786950",
+          "ein_raw": 250786950,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/250786950",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-360971620",
+          "name": "CSA Fraternal Life (Czech/Slovak)",
+          "amount": 16575080,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "36-0971620",
+          "ein_raw": 360971620,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/360971620",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-221288010",
+          "name": "Slovak Catholic Sokol",
+          "amount": 11045144,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "22-1288010",
+          "ein_raw": 221288010,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/221288010",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-956098250",
+          "name": "Finlandia Foundation National",
+          "amount": 7183210,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "95-6098250",
+          "ein_raw": 956098250,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/956098250",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-136118967",
+          "name": "Columbus Citizens Foundation",
+          "amount": 5463386,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-6118967",
+          "ein_raw": 136118967,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/136118967",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-131628179",
+          "name": "Kosciuszko Foundation (Polish)",
+          "amount": 4983281,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "13-1628179",
+          "ein_raw": 131628179,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/131628179",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-426081638",
+          "name": "Vesterheim Norwegian-American Museum",
+          "amount": 4678035,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "42-6081638",
+          "ein_raw": 426081638,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/426081638",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-250734610",
+          "name": "Polish Falcons of America",
+          "amount": 3701833,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "25-0734610",
+          "ein_raw": 250734610,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/250734610",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-910453305",
+          "name": "Vasa Order of America (Swedish)",
+          "amount": 2002590,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "91-0453305",
+          "ein_raw": 910453305,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/910453305",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-236276526",
+          "name": "Sons of Italy Foundation",
+          "amount": 1720976,
+          "currency": "USD",
+          "year": "FY Sep 2024",
+          "ein": "23-6276526",
+          "ein_raw": 236276526,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/236276526",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-362883292",
+          "name": "Irish American Heritage Center",
+          "amount": 1715885,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "36-2883292",
+          "ein_raw": 362883292,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/362883292",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-236404061",
+          "name": "Ukrainian National Women's League of America",
+          "amount": 1447467,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "23-6404061",
+          "ein_raw": 236404061,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/236404061",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-416038548",
+          "name": "Norwegian-American Historical Association",
+          "amount": 1258204,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "41-6038548",
+          "ein_raw": 416038548,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/416038548",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-363625439",
+          "name": "Lithuanian American Community",
+          "amount": 1005656,
+          "currency": "USD",
+          "year": "2023",
+          "ein": "36-3625439",
+          "ein_raw": 363625439,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/363625439",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-362732238",
+          "name": "Polish American Congress Charitable Foundation",
+          "amount": 871897,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "36-2732238",
+          "ein_raw": 362732238,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/362732238",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-134178050",
+          "name": "Italian American Museum",
+          "amount": 714109,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-4178050",
+          "ein_raw": 134178050,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/134178050",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-237007452",
+          "name": "American Scottish Foundation",
+          "amount": 693506,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "23-7007452",
+          "ein_raw": 237007452,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/237007452",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-232033554",
+          "name": "United German-American Committee of the USA",
+          "amount": 183716,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "23-2033554",
+          "ein_raw": 232033554,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/232033554",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-366085165",
+          "name": "American Hungarian Foundation",
+          "amount": 183773,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "36-6085165",
+          "ein_raw": 366085165,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/366085165",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-135580391",
+          "name": "Lithuanian Alliance of America",
+          "amount": 130911,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-5580391",
+          "ein_raw": 135580391,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/135580391",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-363622302",
+          "name": "Polish National Alliance Educational Fund",
+          "amount": 96855,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "36-3622302",
+          "ein_raw": 363622302,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/363622302",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "ucc-charitable-trust",
+          "name": "Ukrainian Canadian Congress Charitable & Educational Trust (CAD ~787K)",
+          "amount_cad": 787000,
+          "amount": 574510.0,
+          "currency": "CAD",
+          "fx_cad_usd": 0.73,
+          "year": "FY Jun 2025",
+          "source_url": "https://charitycompass.ca/charity/119273464RR0001",
+          "source_label": "Canadian charity filing",
+          "country": "CA",
+          "bucket": "european_heritage",
+          "tags": [
+            "canada"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "armenian-135600421",
+          "name": "Armenian General Benevolent Union",
+          "amount": 34559386,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-5600421",
+          "ein_raw": 135600421,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/135600421",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "armenian",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "armenian-521614093",
+          "name": "Armenian Assembly of America",
+          "amount": 5746424,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "52-1614093",
+          "ein_raw": 521614093,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/521614093",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "armenian",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "armenian-42219512",
+          "name": "Armenian Relief Society",
+          "amount": 2836339,
+          "currency": "USD",
+          "year": "FY May 2024",
+          "ein": "42219512",
+          "ein_raw": 42219512,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/42219512",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "armenian",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "armenian-42684459",
+          "name": "Armenian Relief Society of Eastern USA",
+          "amount": 1544920,
+          "currency": "USD",
+          "year": "FY May 2025",
+          "ein": "42684459",
+          "ein_raw": 42684459,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/42684459",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "armenian",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "armenian-521492274",
+          "name": "ANCA (501c4, political)",
+          "amount": 1234982,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "52-1492274",
+          "ein_raw": 521492274,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/521492274",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "armenian",
+          "tags": [
+            "political"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "ncf",
+          "name": "American Renaissance / New Century Foundation",
+          "legal_name": "New Century Foundation",
+          "amount": 642910,
+          "year": "2024",
+          "ein": "61-6212159",
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/616212159",
+          "source_label": "Form 990 via ProPublica",
+          "bucket": "identity_advocacy",
+          "tags": [],
+          "in_source_table": true,
+          "currency": "USD",
+          "country": "US"
+        },
+        {
+          "id": "vdare",
+          "name": "VDARE Foundation",
+          "amount": 435608,
+          "year": "2024",
+          "notes": "Wind-down year",
+          "ein": "22-3691487",
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/223691487",
+          "source_label": "Form 990 via ProPublica",
+          "bucket": "identity_advocacy",
+          "tags": [],
+          "in_source_table": true,
+          "currency": "USD",
+          "country": "US"
+        },
+        {
+          "id": "charles_martel",
+          "name": "Charles Martel Society",
+          "amount": 455547,
+          "year": "2025",
+          "ein": "36-4397594",
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/364397594",
+          "source_label": "Form 990 via ProPublica",
+          "bucket": "identity_advocacy",
+          "tags": [],
+          "in_source_table": true,
+          "currency": "USD",
+          "country": "US"
+        }
+      ],
+      "series": [
+        {
+          "id": "jfna_unrestricted",
+          "name": "Jewish Federations of North America — unrestricted annual campaign",
+          "amount": 1010000000,
+          "year": "FY25",
+          "source_url": "https://www.jewishfederations.org/blog/all/federations-fy25-annual-campaign-soars-154-largest-jump-in-a-decade-521857",
+          "source_label": "JFNA FY25 campaign report",
+          "in_source_table": true,
+          "bucket": "jfna_campaign"
+        },
+        {
+          "id": "jfna_total",
+          "name": "Jewish Federations of North America — total system fundraising",
+          "amount": 2900000000,
+          "year": "FY25",
+          "source_url": "https://www.jewishfederations.org/blog/all/federations-fy25-annual-campaign-soars-154-largest-jump-in-a-decade-521857",
+          "source_label": "JFNA FY25 campaign report",
+          "in_source_table": true,
+          "bucket": "jfna_campaign"
+        },
+        {
+          "id": "jfna_990_revenue",
+          "name": "The Jewish Federations of North America Inc — Form 990 revenue",
+          "amount": 435156966,
+          "year": "FY June 2025",
+          "ein": "13-1624240",
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/131624240",
+          "source_label": "Form 990 via ProPublica",
+          "in_source_table": false,
+          "related_figures": [
+            {
+              "label": "Expenses",
+              "amount": 511075455
+            },
+            {
+              "label": "Assets",
+              "amount": 429773143
+            }
+          ],
+          "note": "FY24 revenue on ProPublica is $702,409,132; this tally uses the FY25 figure of $435,156,966."
+        },
+        {
+          "id": "jfna_passthrough",
+          "name": "JFNA pass-throughs (excluded from adjusted total)",
+          "amount": 148000000,
+          "year": "FY25",
+          "in_source_table": false,
+          "note": "Tally worksheet figure. Not independently confirmed as a single line item on the FY25 Form 990."
+        }
+      ],
+      "groups": [
+        {
+          "id": "jewish_communal_gross",
+          "label": "Jewish communal organizations (38, US and Canada)",
+          "bucket": "jewish_communal",
+          "exclude_tags": [],
+          "expected_sum": 4453402230,
+          "expected_sum_exact": 4453402229.62
+        },
+        {
+          "id": "jewish_communal_adjusted",
+          "label": "Jewish communal organizations, adjusted",
+          "bucket": "jewish_communal",
+          "exclude_tags": [
+            "daf",
+            "affil"
+          ],
+          "subtract_series": [
+            "jfna_passthrough"
+          ],
+          "expected_sum": 2956636517,
+          "expected_sum_exact": 2956636516.62
+        },
+        {
+          "id": "jewish_political",
+          "label": "Jewish political 501(c)(4) groups",
+          "bucket": "jewish_political",
+          "expected_sum": 156987730,
+          "in_pies": false
+        },
+        {
+          "id": "european_heritage_gross",
+          "label": "Ethnic European heritage organizations (36)",
+          "bucket": "european_heritage",
+          "exclude_tags": [],
+          "expected_sum": 806661632,
+          "expected_sum_exact": 806661632.0
+        },
+        {
+          "id": "european_heritage_adjusted",
+          "label": "Ethnic European heritage organizations, excluding fraternal insurers",
+          "bucket": "european_heritage",
+          "exclude_tags": [
+            "ins"
+          ],
+          "expected_sum": 63109523,
+          "expected_sum_exact": 63109523.0
+        },
+        {
+          "id": "armenian",
+          "label": "Armenian organizations",
+          "bucket": "armenian",
+          "expected_sum": 45922051,
+          "in_pies": false
+        },
+        {
+          "id": "heritage_narrow",
+          "label": "Ethnic European heritage groups (5 US groups)",
+          "org_ids": [
+            "european_heritage-521071723",
+            "european_heritage-136219868",
+            "european_heritage-231523015",
+            "european_heritage-237063968",
+            "european_heritage-362083825"
+          ],
+          "expected_sum": 8959444,
+          "in_pies": true
+        },
+        {
+          "id": "heritage_broad",
+          "label": "Ethnic European heritage groups (6 US groups)",
+          "org_ids": [
+            "european_heritage-410547795",
+            "european_heritage-521071723",
+            "european_heritage-136219868",
+            "european_heritage-231523015",
+            "european_heritage-237063968",
+            "european_heritage-362083825"
+          ],
+          "expected_sum": 36497577,
+          "in_pies": true
+        },
+        {
+          "id": "identity_advocacy",
+          "label": "Identity-advocacy groups",
+          "org_ids": [
+            "ncf",
+            "vdare",
+            "charles_martel"
+          ],
+          "expected_sum": 1534065,
+          "in_pies": false,
+          "source_table_note": "Table only in the JFNA-only view; not included in the pies"
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "communal",
+          "label": "Communal organizations",
+          "title": "Comparison of Annual Funding: Ethnic European Heritage Organizations vs Jewish Communal Organizations",
+          "chart_footer": "Sources: Form 990s via ProPublica (US organizations, latest year cited); Canadian charity filings converted at CAD 1 = USD 0.73. Population: Pew Research Center 2020 and Statistics Canada 2021 (ethnic Jewish); 2020 Census non-Hispanic White alone plus Statistics Canada 2021, 52.5% of 36,328,475 people in private households (25% sample) for Canadians reporting any European origin. Slices drawn to true proportion.",
+          "pies": [
+            {
+              "id": "gross",
+              "subtitle": "Gross revenue / All identified organizations",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "european_heritage_gross"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "jewish_communal_gross"
+                  },
+                  "color": "#e01010",
+                  "legend": "Jewish communal organizations (38, US and Canada)"
+                }
+              ]
+            },
+            {
+              "id": "adjusted",
+              "subtitle": "Adjusted / Excludes donor-advised funds, the ADL and HIAS foundations, and JFNA pass-throughs (Jewish); excludes fraternal insurers (heritage)",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "european_heritage_adjusted"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "jewish_communal_adjusted"
+                  },
+                  "color": "#e01010",
+                  "legend": "Jewish communal organizations, adjusted"
+                }
+              ]
+            }
+          ],
+          "per_capita_rows": [
+            {
+              "label": "Jewish communal organizations, gross",
+              "amount_from": {
+                "type": "group",
+                "id": "jewish_communal_gross"
+              },
+              "population_id": "ethnic_jewish_na",
+              "population_note": "per ethnic Jewish person",
+              "decimals": 2,
+              "expected": 568.38
+            },
+            {
+              "label": "Jewish communal organizations, adjusted",
+              "amount_from": {
+                "type": "group",
+                "id": "jewish_communal_adjusted"
+              },
+              "population_id": "ethnic_jewish_na",
+              "population_note": "per ethnic Jewish person",
+              "decimals": 2,
+              "expected": 377.35
+            },
+            {
+              "label": "Ethnic European heritage organizations, gross",
+              "amount_from": {
+                "type": "group",
+                "id": "european_heritage_gross"
+              },
+              "population_id": "ethnic_european_na",
+              "population_note": "per ethnic European person (see population notes)",
+              "decimals": 2,
+              "expected": 3.83
+            },
+            {
+              "label": "Ethnic European heritage organizations, adjusted",
+              "amount_from": {
+                "type": "group",
+                "id": "european_heritage_adjusted"
+              },
+              "population_id": "ethnic_european_na",
+              "population_note": "per ethnic European person (see population notes)",
+              "decimals": 2,
+              "expected": 0.3
+            },
+            {
+              "label": "Jewish political 501(c)(4) groups (AIPAC and Conference of Presidents)",
+              "amount_from": {
+                "type": "group",
+                "id": "jewish_political"
+              },
+              "population_id": "ethnic_jewish_na",
+              "population_note": "per ethnic Jewish person; shown separately, not in the pies. No European equivalent was found.",
+              "decimals": 2,
+              "expected": 20.04
+            }
+          ],
+          "gaps": [
+            {
+              "id": "gross",
+              "label": "Gross communal funding",
+              "definition": "All listed ethnic Jewish communal organizations compared with all listed ethnic European heritage organizations, including fraternal insurers.",
+              "jewish_from": {
+                "type": "group",
+                "id": "jewish_communal_gross"
+              },
+              "european_from": {
+                "type": "group",
+                "id": "european_heritage_gross"
+              },
+              "jewish_population_id": "ethnic_jewish_na",
+              "european_population_id": "ethnic_european_na",
+              "jewish_pc_decimals": 2,
+              "european_pc_decimals": 4
+            },
+            {
+              "id": "adjusted",
+              "label": "Adjusted communal funding",
+              "definition": "The ethnic Jewish total excludes donor-advised funds, affiliate foundations, and the JFNA pass-through recorded in the tally worksheet. The ethnic European total excludes fraternal insurers.",
+              "jewish_from": {
+                "type": "group",
+                "id": "jewish_communal_adjusted"
+              },
+              "european_from": {
+                "type": "group",
+                "id": "european_heritage_adjusted"
+              },
+              "jewish_population_id": "ethnic_jewish_na",
+              "european_population_id": "ethnic_european_na",
+              "jewish_pc_decimals": 2,
+              "european_pc_decimals": 4
+            }
+          ]
+        },
+        {
+          "id": "jfna",
+          "label": "JFNA only",
+          "title": "Comparison of Annual Funding: Ethnic European Heritage Groups vs Jewish Federations of North America",
+          "chart_footer": "Sources: Form 990s via ProPublica (heritage groups, latest year 2024-25); JFNA FY25 campaign report. Knights of Columbus excluded (Catholic, not ethnic). JFNA figures fund mostly social services and overseas programs, not advocacy alone; Sons of Norway revenue is partly insurance. Slices drawn to true proportion.",
+          "pies": [
+            {
+              "id": "narrow",
+              "subtitle": "Narrow scenario / Heritage groups excl. Sons of Norway vs JFNA unrestricted campaign (FY25)",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "heritage_narrow"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "series",
+                    "id": "jfna_unrestricted"
+                  },
+                  "color": "#e01010",
+                  "legend": "Jewish Federations: unrestricted annual campaign"
+                }
+              ]
+            },
+            {
+              "id": "broad",
+              "subtitle": "Broad scenario / Heritage groups incl. Sons of Norway vs JFNA total fundraising (FY25)",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "heritage_broad"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "series",
+                    "id": "jfna_total"
+                  },
+                  "color": "#e01010",
+                  "legend": "Jewish Federations: total system fundraising"
+                }
+              ]
+            }
+          ],
+          "per_capita_rows": [
+            {
+              "label": "JFNA unrestricted campaign",
+              "amount_from": {
+                "type": "series",
+                "id": "jfna_unrestricted"
+              },
+              "population_id": "ethnic_jewish_na",
+              "population_note": "per ethnic Jewish person",
+              "decimals": 2,
+              "expected": 128.9
+            },
+            {
+              "label": "JFNA total fundraising",
+              "amount_from": {
+                "type": "series",
+                "id": "jfna_total"
+              },
+              "population_id": "ethnic_jewish_na",
+              "population_note": "per ethnic Jewish person",
+              "decimals": 2,
+              "expected": 370.12
+            },
+            {
+              "label": "JFNA Form 990 revenue",
+              "amount_from": {
+                "type": "series",
+                "id": "jfna_990_revenue"
+              },
+              "population_id": "ethnic_jewish_na",
+              "population_note": "per ethnic Jewish person",
+              "decimals": 2,
+              "expected": 55.54
+            },
+            {
+              "label": "Heritage groups, narrow scenario",
+              "amount_from": {
+                "type": "group",
+                "id": "heritage_narrow"
+              },
+              "population_id": "us_nh_white_alone",
+              "population_note": "per US non-Hispanic White alone",
+              "decimals": 3,
+              "expected": 0.047
+            },
+            {
+              "label": "Heritage groups, broad scenario",
+              "amount_from": {
+                "type": "group",
+                "id": "heritage_broad"
+              },
+              "population_id": "us_nh_white_alone",
+              "population_note": "per US non-Hispanic White alone",
+              "decimals": 2,
+              "expected": 0.19
+            },
+            {
+              "label": "Identity-advocacy groups",
+              "amount_from": {
+                "type": "group",
+                "id": "identity_advocacy"
+              },
+              "population_id": "us_nh_white_alone",
+              "population_note": "per US non-Hispanic White alone",
+              "decimals": 3,
+              "expected": 0.008
+            }
+          ]
+        }
+      ],
+      "pie_style": {
+        "background": "#000000",
+        "title_color": "#ffffff",
+        "subtitle_color": "#ffffff",
+        "footer_color": "#9a9a9a",
+        "heritage_start_deg": 0,
+        "heritage_start_note": "0 degrees is 3 o'clock. The first (heritage) slice starts there so the white wedge sits on the right."
+      },
+      "source_table_sections": [
+        {
+          "id": "jewish_communal",
+          "label": "Jewish communal organizations (US and Canada)"
+        },
+        {
+          "id": "european_heritage",
+          "label": "Ethnic European heritage organizations"
+        },
+        {
+          "id": "jewish_political",
+          "label": "Jewish political 501(c)(4) groups (shown separately, not in the pies)"
+        },
+        {
+          "id": "armenian",
+          "label": "Armenian organizations (separate bucket, not in the pies)"
+        },
+        {
+          "id": "jfna_campaign",
+          "label": "JFNA campaign totals (used in the JFNA-only view)"
+        },
+        {
+          "id": "identity_advocacy",
+          "label": "Identity-advocacy groups (JFNA-only view table; not in the pies)"
+        },
+        {
+          "id": "populations",
+          "label": "Population sources"
+        }
+      ],
+      "caveats": [
+        "This view is provisional. Figures are from published Form 990 filings and Canadian charity returns, not a complete census of every heritage or communal organization.",
+        "ProPublica lists JFNA's FY24 revenue at $702.4 million; this tally uses the FY25 figure of $435.2 million.",
+        "Revenue is not the same as spending.",
+        "Jewish social service agencies and Jewish community centers serve the general public, not only ethnic Jewish clients.",
+        "Some UJA Federation of Greater Toronto revenue may be double counted with other organizations in the tally.",
+        "Some organizations have no current filing; the latest available year is used and noted in the source table.",
+        "The heritage list covers only the ethnic organizations found; smaller local ethnic societies may be missing.",
+        "The adjusted Jewish total excludes donor-advised funds, the ADL Foundation, the HIAS Foundation, and $148 million in JFNA pass-throughs (worksheet figure). The adjusted heritage total excludes fraternal insurers, whose revenue is partly insurance.",
+        "Canadian dollar filings are converted at CAD 1 = USD 0.73.",
+        "The Knights of Columbus is excluded because it is Catholic, not an ethnic heritage organization.",
+        "Canadians could report several origins, so the Canadian count includes anyone reporting any European origin, while the US count is non-Hispanic white alone; the definitions are not identical.",
+        "Population denominators are approximate: Pew 2020 US Jewish population (7.5 million) plus Statistics Canada 2021 Jewish by religion (335,295) for ethnic Jewish people; US Census 2020 non-Hispanic White alone (191,697,647) plus Statistics Canada 2021, 52.5% of 36,328,475 people in private households (25% sample), about 19.07 million, for the ethnic European rows.",
+        "Political 501(c)(4) spending is shown separately and is not included in the pies. No European equivalent was found. Armenian organizations are a separate bucket and are also not in the pies."
+      ],
+      "currency": "USD"
+    },
+    {
+      "id": "united-kingdom",
+      "label": "United Kingdom",
+      "currency": "GBP",
+      "default_comparison": "communal",
+      "fx": {
+        "note": "ECB euro foreign-exchange reference rates for 2026-11-30, via api.frankfurter.app",
+        "url": "https://api.frankfurter.app/2026-11-30?from=USD",
+        "usd_per_unit": {
+          "GBP": 1.304819,
+          "AUD": 0.66107,
+          "NZD": 0.5428,
+          "EUR": 1.0894,
+          "DKK": 0.145766
+        }
+      },
+      "populations": [
+        {
+          "id": "european-denominator",
+          "side": "european",
+          "count": 53750876,
+          "label": "White (all White categories incl. White British) — proxy for 'ethnic European'; ONS TS021 + NRS UV201"
+        },
+        {
+          "id": "jewish-denominator",
+          "side": "jewish",
+          "count": 277156,
+          "label": "Religion: Jewish (ONS TS030 / NRS UV205); religion-or-ethnicity count not available at city level"
+        },
+        {
+          "id": "african-denominator",
+          "side": "african",
+          "count": 2474649,
+          "label": "Black, Black British, Caribbean or African (ONS TS021) + NRS African and Caribbean/Black — used because African-Caribbean bodies are included"
+        },
+        {
+          "id": "chinese-denominator",
+          "side": "chinese",
+          "count": 492895,
+          "label": "Ethnic group Chinese (ONS TS021 / NRS UV201)"
+        },
+        {
+          "id": "japanese-denominator",
+          "side": "japanese",
+          "count": 32083,
+          "label": "Ethnic group Japanese, ONS TS022 detailed (E&W only; no Scottish category) — numerator restricted to E&W-registered orgs"
+        },
+        {
+          "id": "south-asian-hindu-sikh-denominator",
+          "side": "south-asian-hindu-sikh",
+          "count": 1597860,
+          "label": "Religion Hindu + Sikh (ONS TS030 / NRS UV205)"
+        },
+        {
+          "id": "muslim-denominator",
+          "side": "muslim",
+          "count": 3988237,
+          "label": "Religion Muslim (ONS TS030 / NRS UV205)"
+        }
+      ],
+      "organizations": [],
+      "series": [],
+      "groups": [],
+      "comparisons": [
+        {
+          "id": "communal",
+          "label": "Communal organizations",
+          "title": "United Kingdom published charity income by group",
+          "pies_from_sides": [
+            "total",
+            "total_excl_religious"
+          ],
+          "per_capita_rows": [],
+          "chart_footer": "Figures are latest filed total income from the Charity Commission and OSCR, not lobbying spend."
+        }
+      ],
+      "pie_style": {
+        "background": "#000000",
+        "title_color": "#ffffff",
+        "subtitle_color": "#ffffff",
+        "footer_color": "#9a9a9a",
+        "heritage_start_deg": 0,
+        "heritage_start_note": "0 degrees is 3 o'clock. The first (heritage) slice starts there so the white wedge sits on the right."
+      },
+      "sources_desc": "Organization rows are total income from the Charity Commission for England and Wales register, for the year cited. US dollar figures use ECB euro foreign-exchange reference rates for 30 November 2026 (via api.frankfurter.app): GBP 1.304819, AUD 0.66107, NZD 0.5428, EUR 1.0894, DKK 0.145766.",
+      "source_table_sections": [
+        {
+          "id": "jewish_communal",
+          "label": "Jewish communal organizations (United Kingdom)"
+        },
+        {
+          "id": "european_heritage",
+          "label": "Ethnic European heritage organizations (United Kingdom)"
+        },
+        {
+          "id": "populations",
+          "label": "Population sources"
+        }
+      ],
+      "caveats": [
+        "Coverage: name-based regex matching of the full Charity Commission (E&W) and OSCR registers; undercounts every side (e.g. Haredi trusts with Hebrew names, ethnic bodies without an ethnonym in their name). Northern Ireland not covered.",
+        "Measure: latest filed total income (CCEW latest_income / OSCR 'Most recent year income'); fiscal years mostly ending 2024-2026. Blank income = not counted in totals or org counts.",
+        "Government funding: CCEW/OSCR extracts do not split government income, so totals include statutory fees/grants (e.g. Jewish Care, Norwood, Nightingale Hammerson care fees; Japan House London is Japanese-government funded; CST also administers the separate Home Office protective security grant, GBP 28M in 2025/26, which is not in these totals).",
+        "Aged/social care: large care providers dominate Jewish heritage totals; European/Chinese/African sides have few equivalent registered care providers in the UK.",
+        "Double counting: grant-making trusts (flagged 'grantmaker') pass money to other included charities; sensitivity 'Jewish_excluding_grantmaking_trusts' removes them. CCEW/OSCR cross-registrations deduplicated by name+income.",
+        "Religious class asymmetry: churches excluded entirely (Mike, Dec 1), so European/African/Chinese 'religious' is ~0 while Jewish/Muslim/Hindu/Sikh worship bodies sit in 'religious'. Compare total_excl_religious for like-for-like.",
+        "Denominators: European = all White (incl. White British) as 'ethnic European' proxy, which makes European per-person very small; a diaspora-only sensitivity against White minority groups is given. African includes African-Caribbean bodies and uses the Black total. Japanese uses E&W only. Scotland figures are OA-sums of perturbed NRS cells.",
+        "Overseas: overseas relief/development and Israel-directed bodies excluded (listed in 'excluded'); UJIA and Zionist Federation retained as communal.",
+        "Manual audit removed false Muslim matches (Isle of Wight 'Medina', 'Sunninghill', etc.); classifier remains imperfect.",
+        "The method differs from Canada and the US: care operators and religious schools are included and flagged.",
+        "The European base is all White residents (including White British), so the ratios versus ethnic European are upper bounds.",
+        "Name matching undercounts every side.",
+        "A registered address is not where the money is spent.",
+        "Organizations that could not be assigned to a municipal city are counted only in these national totals."
+      ],
+      "provisional": true,
+      "source_file": "europe_v2.json",
+      "geography": "England & Wales (Charity Commission) + Scotland (OSCR)",
+      "source_dataset": {
+        "CCEW": "https://register-of-charities.charitycommission.gov.uk/en/register/full-register-download (publicextract.charity.json, downloaded 2026-11-30)",
+        "OSCR": "https://www.oscr.org.uk/download/charity-register (CharityExport-30-Nov-2026.csv)"
+      },
+      "method": "Calgary method v2: sides Jewish, European, African, Chinese, Japanese, South Asian (Hindu/Sikh proxy), Muslim (by community served). Churches and general charities excluded; communal/federation bodies count as ethnic; places of worship and religious schools in 'religious' class outside total_excl_religious.",
+      "sides": [
+        {
+          "id": "european",
+          "label": "ethnic European",
+          "color": "#ffffff",
+          "source_side": "European"
+        },
+        {
+          "id": "jewish",
+          "label": "ethnic Jewish",
+          "color": "#e01010",
+          "source_side": "Jewish"
+        },
+        {
+          "id": "african",
+          "label": "African/Black",
+          "color": "#f4b942",
+          "source_side": "African"
+        },
+        {
+          "id": "chinese",
+          "label": "Chinese",
+          "color": "#4aa3df",
+          "source_side": "Chinese"
+        },
+        {
+          "id": "japanese",
+          "label": "Japanese",
+          "color": "#d17ad4",
+          "source_side": "Japanese"
+        },
+        {
+          "id": "south-asian-hindu-sikh",
+          "label": "South Asian / Hindu / Sikh",
+          "color": "#3cbf7a",
+          "source_side": "South Asian (Hindu/Sikh)"
+        },
+        {
+          "id": "muslim",
+          "label": "Muslim",
+          "color": "#e8963a",
+          "source_side": "Muslim"
+        }
+      ],
+      "totals": {
+        "by_side": {
+          "european": {
+            "total": 73152922,
+            "org_count": 270,
+            "avg_per_org": 270937,
+            "total_excl_religious": 73152922,
+            "per_person": 1.36,
+            "per_person_excl_religious": 1.36,
+            "denominator": 53750876,
+            "denominator_label": "White (all White categories incl. White British) — proxy for 'ethnic European'; ONS TS021 + NRS UV201",
+            "ratio_vs_european_per_person": 1.0,
+            "ratio_vs_european_per_person_excl_religious": 1.0,
+            "heritage_cultural": 72554696,
+            "religious": 0,
+            "advocacy": 598226,
+            "of_which_mixed": 651995
+          },
+          "jewish": {
+            "total": 718610656,
+            "org_count": 875,
+            "avg_per_org": 821269,
+            "total_excl_religious": 397690496,
+            "per_person": 2592.8,
+            "per_person_excl_religious": 1434.9,
+            "denominator": 277156,
+            "denominator_label": "Religion: Jewish (ONS TS030 / NRS UV205); religion-or-ethnicity count not available at city level",
+            "ratio_vs_european_per_person": 1906.47,
+            "ratio_vs_european_per_person_excl_religious": 1055.07,
+            "heritage_cultural": 392974827,
+            "religious": 320920160,
+            "advocacy": 4715669,
+            "of_which_mixed": 1884795
+          },
+          "african": {
+            "total": 20850792,
+            "org_count": 471,
+            "avg_per_org": 44269,
+            "total_excl_religious": 20850792,
+            "per_person": 8.43,
+            "per_person_excl_religious": 8.43,
+            "denominator": 2474649,
+            "denominator_label": "Black, Black British, Caribbean or African (ONS TS021) + NRS African and Caribbean/Black — used because African-Caribbean bodies are included",
+            "ratio_vs_european_per_person": 6.2,
+            "ratio_vs_european_per_person_excl_religious": 6.2,
+            "heritage_cultural": 20850720,
+            "religious": 0,
+            "advocacy": 72,
+            "of_which_mixed": 295111
+          },
+          "chinese": {
+            "total": 6354629,
+            "org_count": 98,
+            "avg_per_org": 64843,
+            "total_excl_religious": 6210830,
+            "per_person": 12.89,
+            "per_person_excl_religious": 12.6,
+            "denominator": 492895,
+            "denominator_label": "Ethnic group Chinese (ONS TS021 / NRS UV201)",
+            "ratio_vs_european_per_person": 9.48,
+            "ratio_vs_european_per_person_excl_religious": 9.26,
+            "heritage_cultural": 6210830,
+            "religious": 143799,
+            "advocacy": 0,
+            "of_which_mixed": 7496
+          },
+          "japanese": {
+            "total": 11722862,
+            "org_count": 10,
+            "avg_per_org": 1172286,
+            "total_excl_religious": 11647401,
+            "per_person": 365.39,
+            "per_person_excl_religious": 363.04,
+            "denominator": 32083,
+            "denominator_label": "Ethnic group Japanese, ONS TS022 detailed (E&W only; no Scottish category) — numerator restricted to E&W-registered orgs",
+            "ratio_vs_european_per_person": 268.67,
+            "ratio_vs_european_per_person_excl_religious": 266.94,
+            "heritage_cultural": 11647401,
+            "religious": 75461,
+            "advocacy": 0,
+            "of_which_mixed": 422870
+          },
+          "south-asian-hindu-sikh": {
+            "total": 149386799,
+            "org_count": 564,
+            "avg_per_org": 264870,
+            "total_excl_religious": 20717570,
+            "per_person": 93.49,
+            "per_person_excl_religious": 12.97,
+            "denominator": 1597860,
+            "denominator_label": "Religion Hindu + Sikh (ONS TS030 / NRS UV205)",
+            "ratio_vs_european_per_person": 68.74,
+            "ratio_vs_european_per_person_excl_religious": 9.54,
+            "heritage_cultural": 20456676,
+            "religious": 128669229,
+            "advocacy": 260894,
+            "of_which_mixed": 20456676
+          },
+          "muslim": {
+            "total": 508057706,
+            "org_count": 1950,
+            "avg_per_org": 260542,
+            "total_excl_religious": 233508814,
+            "per_person": 127.39,
+            "per_person_excl_religious": 58.55,
+            "denominator": 3988237,
+            "denominator_label": "Religion Muslim (ONS TS030 / NRS UV205)",
+            "ratio_vs_european_per_person": 93.67,
+            "ratio_vs_european_per_person_excl_religious": 43.05,
+            "heritage_cultural": 231452354,
+            "religious": 274548892,
+            "advocacy": 2056460,
+            "of_which_mixed": 231452354
+          }
+        }
+      },
+      "sensitivities": {
+        "european_diaspora_only": {
+          "total": 30353678,
+          "org_count": 215,
+          "on_white_minority_denominator": {
+            "denominator": 314448,
+            "label": "White Irish + Gypsy/Irish Traveller + Roma + Other White (ONS TS021) + NRS White Irish, Gypsy/Traveller, Polish, Other White",
+            "per_person": 96.53,
+            "jewish_ratio_vs_this": 26.9,
+            "note": "sensitivity only: excludes Welsh/Gaelic indigenous-language bodies from numerator and White British/Scottish from denominator"
+          }
+        },
+        "japanese_excluding_japan_house": {
+          "total": 1638529,
+          "org_count": 9,
+          "avg_per_org": 182059,
+          "heritage_cultural": 1563068,
+          "heritage_cultural_count": 8,
+          "of_which_mixed": 422870,
+          "of_which_mixed_count": 2,
+          "advocacy": 0,
+          "advocacy_count": 0,
+          "religious": 75461,
+          "religious_count": 1,
+          "total_excl_religious": 1563068,
+          "org_count_excl_religious": 8,
+          "per_person": 51.07,
+          "per_person_excl_religious": 48.72,
+          "per_person_heritage_cultural": 48.72,
+          "per_person_advocacy": 0.0,
+          "denominator": 32083,
+          "denominator_label": "Ethnic group Japanese, ONS TS022 detailed (E&W only; no Scottish category) — numerator restricted to E&W-registered orgs"
+        },
+        "japanese_all_registers_incl_scotland": {
+          "total": 11728983,
+          "org_count": 11,
+          "avg_per_org": 1066271,
+          "heritage_cultural": 11653522,
+          "heritage_cultural_count": 10,
+          "of_which_mixed": 422870,
+          "of_which_mixed_count": 2,
+          "advocacy": 0,
+          "advocacy_count": 0,
+          "religious": 75461,
+          "religious_count": 1,
+          "total_excl_religious": 11653522,
+          "org_count_excl_religious": 10,
+          "per_person": null,
+          "per_person_excl_religious": null,
+          "per_person_heritage_cultural": null,
+          "per_person_advocacy": null,
+          "denominator": null,
+          "denominator_label": null
+        },
+        "jewish_excluding_grantmaking_trusts": {
+          "total": 679295555,
+          "org_count": 796,
+          "avg_per_org": 853386,
+          "heritage_cultural": 372834539,
+          "heritage_cultural_count": 255,
+          "of_which_mixed": 1884795,
+          "of_which_mixed_count": 5,
+          "advocacy": 2809770,
+          "advocacy_count": 3,
+          "religious": 303651246,
+          "religious_count": 538,
+          "total_excl_religious": 375644309,
+          "org_count_excl_religious": 258,
+          "per_person": 2450.95,
+          "per_person_excl_religious": 1355.35,
+          "per_person_heritage_cultural": 1345.22,
+          "per_person_advocacy": 10.14,
+          "denominator": 277156,
+          "denominator_label": "Religion: Jewish (ONS TS030 / NRS UV205); religion-or-ethnicity count not available at city level",
+          "ratio_vs_european_per_person": 1802.17
+        },
+        "jewish_per_person_religion_or_ethnicity": {
+          "denominator": 294673,
+          "per_person": 2438.67,
+          "source": "ONS 2021 'Jewish by religion or ethnicity' 287,360 (E&W) + NRS 2022 'Jewish by religion or ethnicity' 7,313 (figures carried from international.json)"
+        }
+      },
+      "layout": "sides",
+      "show_per_person": true,
+      "unmatched_national_only": {
+        "unresolved_postcode_count": 109,
+        "unresolved_revenue": 36774725,
+        "currency": "GBP"
+      }
+    },
+    {
+      "id": "australia",
+      "label": "Australia",
+      "currency": "AUD",
+      "default_comparison": "communal",
+      "fx": {
+        "note": "ECB euro foreign-exchange reference rates for 2026-11-30, via api.frankfurter.app",
+        "url": "https://api.frankfurter.app/2026-11-30?from=USD",
+        "usd_per_unit": {
+          "GBP": 1.304819,
+          "AUD": 0.66107,
+          "NZD": 0.5428,
+          "EUR": 1.0894,
+          "DKK": 0.145766
+        }
+      },
+      "populations": [
+        {
+          "id": "european-denominator",
+          "side": "european",
+          "count": 17306577,
+          "label": "Sum of 17 European ancestry responses in G08 (English, Irish, Scottish, Welsh, Italian, Greek, German, Dutch, Croatian, Polish, Maltese, Macedonian, Serbian, Hungarian, Russian, Spanish, French) — RESPONSES not persons (multi-response; overstates persons, so European per-person is a lower bound); 'Australian' ancestry not counted"
+        },
+        {
+          "id": "jewish-denominator",
+          "side": "jewish",
+          "count": 99956,
+          "label": "Religion: Judaism (G14). Jewish ancestry (29,113 nationally) is far smaller and not used"
+        },
+        {
+          "id": "african-denominator",
+          "side": "african",
+          "count": null,
+          "label": "none: G08/G09 publish no pan-African ancestry and birthplace only for South Africa/Zimbabwe/Mauritius/Egypt, which do not match the orgs"
+        },
+        {
+          "id": "chinese-denominator",
+          "side": "chinese",
+          "count": 1390639,
+          "label": "Chinese ancestry responses (G08)"
+        },
+        {
+          "id": "japanese-denominator",
+          "side": "japanese",
+          "count": 45267,
+          "label": "Born in Japan (G09) — birthplace proxy; Japanese ancestry is not in G08"
+        },
+        {
+          "id": "south-asian-hindu-sikh-denominator",
+          "side": "south-asian-hindu-sikh",
+          "count": 894402,
+          "label": "Religion Hinduism + Sikhism (G14)"
+        },
+        {
+          "id": "muslim-denominator",
+          "side": "muslim",
+          "count": 813392,
+          "label": "Religion Islam (G14)"
+        }
+      ],
+      "organizations": [],
+      "series": [],
+      "groups": [],
+      "comparisons": [
+        {
+          "id": "communal",
+          "label": "Communal organizations",
+          "title": "Australia published charity revenue by group",
+          "pies_from_sides": [
+            "total",
+            "total_excl_religious"
+          ],
+          "per_capita_rows": [],
+          "chart_footer": "Figures are ACNC 2024 AIS total revenue, not lobbying spend."
+        }
+      ],
+      "pie_style": {
+        "background": "#000000",
+        "title_color": "#ffffff",
+        "subtitle_color": "#ffffff",
+        "footer_color": "#9a9a9a",
+        "heritage_start_deg": 0,
+        "heritage_start_note": "0 degrees is 3 o'clock. The first (heritage) slice starts there so the white wedge sits on the right."
+      },
+      "sources_desc": "Organization rows are ‘total revenue’ from the ACNC 2024 Annual Information Statement dataset on data.gov.au, for the year cited (this is not always the same as ‘total gross income’, which can include other income). US dollar figures use ECB euro foreign-exchange reference rates for 30 November 2026 (via api.frankfurter.app): GBP 1.304819, AUD 0.66107, NZD 0.5428, EUR 1.0894, DKK 0.145766.",
+      "source_table_sections": [
+        {
+          "id": "jewish_communal",
+          "label": "Jewish communal organizations (Australia)"
+        },
+        {
+          "id": "european_heritage",
+          "label": "Ethnic European heritage organizations (Australia)"
+        },
+        {
+          "id": "populations",
+          "label": "Population sources"
+        }
+      ],
+      "caveats": [
+        "Coverage: ACNC 2024 AIS (all charities that lodged a 2024 AIS) matched by name regex plus a curated list of Jewish/European ABNs from the 2026-11-30 work; undercounts every side; basic religious charities that are exempt from financial reporting are missing.",
+        "Government funding: AIS reports 'revenue from government' — European side 68%, Chinese 65%, Muslim 65% (mostly Islamic schools), Jewish 27%. Sensitivity 'excluding_government_revenue' gives per-person and ratios on non-government revenue.",
+        "Aged care: name-matched aged-care bodies are ~59% of European revenue and ~36% of Jewish revenue (Montefiore, Jewish Care Vic).",
+        "Double counting: foundations/funds flagged 'grantmaker' (e.g. JewishCare foundation, Montefiore Home Care subsidiary); identical-revenue duplicate AIS lines removed.",
+        "Religious class: Jewish and Islamic day schools are 'religious' (largely government-funded); Greek Orthodox communities and other church bodies excluded per Mike's Dec 1 decision.",
+        "Denominators: no deduplicated European ancestry count exists (G08 is multi-response) — European uses summed European ancestry RESPONSES (17.3M), so European per-person is a lower bound and other sides' ratios are upper bounds; a continental-European sensitivity is given. No official pan-African denominator (per-person null). Japanese uses Japan-born. Muslim community-served lines use birthplace proxies where given.",
+        "Geography: GCCSA from register postcode (or ABN Lookup main business location where ACNC withheld the address); PO-box postcodes mapped to the capital; 11 orgs (AUD ~67M, mostly ACNC group ABNs) have no GCCSA and appear only in national totals.",
+        "The method differs from Canada and the US: care operators and religious schools are included and flagged.",
+        "The European base is summed ancestry responses, so European per-person is a lower bound and the ratios versus ethnic European are upper bounds.",
+        "Name matching undercounts every side.",
+        "A registered address is not where the money is spent.",
+        "Organizations that could not be assigned to a Greater Capital City Statistical Area are counted only in these national totals."
+      ],
+      "provisional": true,
+      "source_file": "australia_v2.json",
+      "geography": "Australia (national) + 5 GCCSAs",
+      "source_dataset": "ACNC 2024 Annual Information Statement data (total revenue; revenue from government) — https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data ; ACNC register (addresses) — https://data.gov.au/data/dataset/acnc-register",
+      "method": "Calgary method v2: sides Jewish, European, African, Chinese, Japanese, South Asian (Hindu/Sikh proxy), Muslim (by community served). Churches and general charities excluded; communal/federation bodies count as ethnic; places of worship and religious schools in 'religious' class outside total_excl_religious.",
+      "sides": [
+        {
+          "id": "european",
+          "label": "ethnic European",
+          "color": "#ffffff",
+          "source_side": "European"
+        },
+        {
+          "id": "jewish",
+          "label": "ethnic Jewish",
+          "color": "#e01010",
+          "source_side": "Jewish"
+        },
+        {
+          "id": "african",
+          "label": "African/Black",
+          "color": "#f4b942",
+          "source_side": "African"
+        },
+        {
+          "id": "chinese",
+          "label": "Chinese",
+          "color": "#4aa3df",
+          "source_side": "Chinese"
+        },
+        {
+          "id": "japanese",
+          "label": "Japanese",
+          "color": "#d17ad4",
+          "source_side": "Japanese"
+        },
+        {
+          "id": "south-asian-hindu-sikh",
+          "label": "South Asian / Hindu / Sikh",
+          "color": "#3cbf7a",
+          "source_side": "South Asian (Hindu/Sikh)"
+        },
+        {
+          "id": "muslim",
+          "label": "Muslim",
+          "color": "#e8963a",
+          "source_side": "Muslim"
+        }
+      ],
+      "totals": {
+        "by_side": {
+          "european": {
+            "total": 533772371,
+            "org_count": 169,
+            "avg_per_org": 3158416,
+            "total_excl_religious": 533772371,
+            "per_person": 30.84,
+            "per_person_excl_religious": 30.84,
+            "denominator": 17306577,
+            "denominator_label": "Sum of 17 European ancestry responses in G08 (English, Irish, Scottish, Welsh, Italian, Greek, German, Dutch, Croatian, Polish, Maltese, Macedonian, Serbian, Hungarian, Russian, Spanish, French) — RESPONSES not persons (multi-response; overstates persons, so European per-person is a lower bound); 'Australian' ancestry not counted",
+            "ratio_vs_european_per_person": 1.0,
+            "ratio_vs_european_per_person_excl_religious": 1.0,
+            "heritage_cultural": 533682208,
+            "religious": 0,
+            "advocacy": 90163,
+            "of_which_mixed": 242832
+          },
+          "jewish": {
+            "total": 887371939,
+            "org_count": 297,
+            "avg_per_org": 2987784,
+            "total_excl_religious": 436320387,
+            "per_person": 8877.63,
+            "per_person_excl_religious": 4365.12,
+            "denominator": 99956,
+            "denominator_label": "Religion: Judaism (G14). Jewish ancestry (29,113 nationally) is far smaller and not used",
+            "ratio_vs_european_per_person": 287.86,
+            "ratio_vs_european_per_person_excl_religious": 141.54,
+            "heritage_cultural": 430575562,
+            "religious": 451051552,
+            "advocacy": 5744825,
+            "of_which_mixed": 0
+          },
+          "african": {
+            "total": 6637692,
+            "org_count": 44,
+            "avg_per_org": 150857,
+            "total_excl_religious": 6637692,
+            "per_person": null,
+            "per_person_excl_religious": null,
+            "denominator": null,
+            "denominator_label": "none: G08/G09 publish no pan-African ancestry and birthplace only for South Africa/Zimbabwe/Mauritius/Egypt, which do not match the orgs",
+            "ratio_vs_european_per_person": null,
+            "ratio_vs_european_per_person_excl_religious": null,
+            "heritage_cultural": 6637692,
+            "religious": 0,
+            "advocacy": 0,
+            "of_which_mixed": 0
+          },
+          "chinese": {
+            "total": 123201657,
+            "org_count": 67,
+            "avg_per_org": 1838831,
+            "total_excl_religious": 116975744,
+            "per_person": 88.59,
+            "per_person_excl_religious": 84.12,
+            "denominator": 1390639,
+            "denominator_label": "Chinese ancestry responses (G08)",
+            "ratio_vs_european_per_person": 2.87,
+            "ratio_vs_european_per_person_excl_religious": 2.73,
+            "heritage_cultural": 116975744,
+            "religious": 6225913,
+            "advocacy": 0,
+            "of_which_mixed": 119984
+          },
+          "japanese": {
+            "total": 279387,
+            "org_count": 4,
+            "avg_per_org": 69847,
+            "total_excl_religious": 279387,
+            "per_person": 6.17,
+            "per_person_excl_religious": 6.17,
+            "denominator": 45267,
+            "denominator_label": "Born in Japan (G09) — birthplace proxy; Japanese ancestry is not in G08",
+            "ratio_vs_european_per_person": 0.2,
+            "ratio_vs_european_per_person_excl_religious": 0.2,
+            "heritage_cultural": 279387,
+            "religious": 0,
+            "advocacy": 0,
+            "of_which_mixed": 0
+          },
+          "south-asian-hindu-sikh": {
+            "total": 117639112,
+            "org_count": 187,
+            "avg_per_org": 629086,
+            "total_excl_religious": 37565886,
+            "per_person": 131.53,
+            "per_person_excl_religious": 42.0,
+            "denominator": 894402,
+            "denominator_label": "Religion Hinduism + Sikhism (G14)",
+            "ratio_vs_european_per_person": 4.26,
+            "ratio_vs_european_per_person_excl_religious": 1.36,
+            "heritage_cultural": 36552951,
+            "religious": 80073226,
+            "advocacy": 1012935,
+            "of_which_mixed": 36552951
+          },
+          "muslim": {
+            "total": 584868662,
+            "org_count": 324,
+            "avg_per_org": 1805150,
+            "total_excl_religious": 115651867,
+            "per_person": 719.05,
+            "per_person_excl_religious": 142.18,
+            "denominator": 813392,
+            "denominator_label": "Religion Islam (G14)",
+            "ratio_vs_european_per_person": 23.32,
+            "ratio_vs_european_per_person_excl_religious": 4.61,
+            "heritage_cultural": 112350991,
+            "religious": 469216795,
+            "advocacy": 3300876,
+            "of_which_mixed": 112350991
+          }
+        }
+      },
+      "sensitivities": {
+        "ratios_vs_continental_European_ancestry_per_person": {
+          "denominator": 4176931,
+          "label": "13 continental European ancestries in G08 (responses)",
+          "European_per_person": 127.79,
+          "ratios": {
+            "European": 0.24,
+            "Jewish": 69.47,
+            "African": null,
+            "Chinese": 0.69,
+            "Japanese": 0.05,
+            "South Asian (Hindu/Sikh)": 1.03,
+            "Muslim": 5.63
+          }
+        },
+        "excluding_government_revenue": {
+          "European": {
+            "non_government_revenue": 169604227,
+            "per_person": 9.8,
+            "ratio_vs_european": 1.0
+          },
+          "Jewish": {
+            "non_government_revenue": 650471888,
+            "per_person": 6507.58,
+            "ratio_vs_european": 664.04
+          },
+          "African": {
+            "non_government_revenue": 3318793,
+            "per_person": null,
+            "ratio_vs_european": null
+          },
+          "Chinese": {
+            "non_government_revenue": 42974670,
+            "per_person": 30.9,
+            "ratio_vs_european": 3.15
+          },
+          "Japanese": {
+            "non_government_revenue": 189084,
+            "per_person": 4.18,
+            "ratio_vs_european": 0.43
+          },
+          "South Asian (Hindu/Sikh)": {
+            "non_government_revenue": 103913086,
+            "per_person": 116.18,
+            "ratio_vs_european": 11.86
+          },
+          "Muslim": {
+            "non_government_revenue": 205930369,
+            "per_person": 253.17,
+            "ratio_vs_european": 25.83
+          }
+        },
+        "jewish_excluding_grantmakers_foundations": {
+          "total": 840109683,
+          "org_count": 246,
+          "avg_per_org": 3415080,
+          "heritage_cultural": 399366462,
+          "heritage_cultural_count": 89,
+          "of_which_mixed": 0,
+          "of_which_mixed_count": 0,
+          "advocacy": 5744825,
+          "advocacy_count": 4,
+          "religious": 434998396,
+          "religious_count": 153,
+          "total_excl_religious": 405111287,
+          "org_count_excl_religious": 93,
+          "per_person": 8404.79,
+          "per_person_excl_religious": 4052.9,
+          "per_person_heritage_cultural": 3995.42,
+          "per_person_advocacy": 57.47,
+          "denominator": 99956,
+          "denominator_label": "Religion: Judaism (G14). Jewish ancestry (29,113 nationally) is far smaller and not used"
+        }
+      },
+      "government_revenue_by_side": {
+        "European": {
+          "total_revenue": 533772371,
+          "revenue_from_government": 364168144,
+          "gov_share": 0.682
+        },
+        "Jewish": {
+          "total_revenue": 887371939,
+          "revenue_from_government": 236900051,
+          "gov_share": 0.267
+        },
+        "African": {
+          "total_revenue": 6637692,
+          "revenue_from_government": 3318899,
+          "gov_share": 0.5
+        },
+        "Chinese": {
+          "total_revenue": 123201657,
+          "revenue_from_government": 80226987,
+          "gov_share": 0.651
+        },
+        "Japanese": {
+          "total_revenue": 279387,
+          "revenue_from_government": 90303,
+          "gov_share": 0.323
+        },
+        "South Asian (Hindu/Sikh)": {
+          "total_revenue": 117639112,
+          "revenue_from_government": 13726026,
+          "gov_share": 0.117
+        },
+        "Muslim": {
+          "total_revenue": 584868662,
+          "revenue_from_government": 378938293,
+          "gov_share": 0.648
+        }
+      },
+      "aged_care_name_matched_revenue_by_side": {
+        "European": 315789768,
+        "Jewish": 317371643,
+        "African": 100,
+        "Chinese": 19748266,
+        "Japanese": 0,
+        "South Asian (Hindu/Sikh)": 0,
+        "Muslim": 3864069
+      },
+      "layout": "sides",
+      "show_per_person": true,
+      "unmatched_national_only": {
+        "no_gccsa_count": 11,
+        "no_gccsa_revenue": 66971615,
+        "no_gccsa_orgs": [
+          {
+            "name": "ISKCON_ACNC GROUP",
+            "abn": "91111111210",
+            "rev": 27992610.0,
+            "geo_method": "no address (ACNC withheld / ACNC group ABN)"
+          },
+          {
+            "name": "Wolper Jewish Hospital_ACNC Group",
+            "abn": "91111111465",
+            "rev": 21521455.0,
+            "geo_method": "no address (ACNC withheld / ACNC group ABN)"
+          },
+          {
+            "name": "Latvian Friendly Society_ACNC GROUP",
+            "abn": "91111111215",
+            "rev": 9100161.0,
+            "geo_method": "no address (ACNC withheld / ACNC group ABN)"
+          },
+          {
+            "name": "Moriah College Foundation_ACNC GROUP",
+            "abn": "91111111240",
+            "rev": 6850037.0,
+            "geo_method": "no address (ACNC withheld / ACNC group ABN)"
+          },
+          {
+            "name": "The Trustee For The Fund For Jewish Higher Education",
+            "abn": "54113950392",
+            "rev": 658226.0,
+            "geo_method": "ACNC register address postcode (postcode not in POA file)"
+          },
+          {
+            "name": "The Hindu Society of N.T. Incorporated",
+            "abn": "25871214926",
+            "rev": 338531.0,
+            "geo_method": "ACNC register address postcode (postcode not in POA file)"
+          },
+          {
+            "name": "Spielwelt German Parents Association Incorporated",
+            "abn": "22794868994",
+            "rev": 199959.0,
+            "geo_method": "ACNC register address postcode (postcode not in POA file)"
+          },
+          {
+            "name": "Sydney Lithuanian Women's Social Services Association_ACNC GROUP",
+            "abn": "91111111287",
+            "rev": 195306.0,
+            "geo_method": "no address (ACNC withheld / ACNC group ABN)"
+          },
+          {
+            "name": "Alice Springs Islamic Society Incorporated",
+            "abn": "51820177100",
+            "rev": 69676.0,
+            "geo_method": "ACNC register address postcode (postcode not in POA file)"
+          },
+          {
+            "name": "CITY OF SALE EISTEDDFOD SOCIETY",
+            "abn": "60175004542",
+            "rev": 39917.0,
+            "geo_method": "ACNC register address postcode (postcode not in POA file)"
+          },
+          {
+            "name": "Sunraysia Irish & Friends Association Inc",
+            "abn": "19350746698",
+            "rev": 5737.0,
+            "geo_method": "ACNC register address postcode (postcode not in POA file)"
+          }
+        ],
+        "currency": "AUD"
+      }
+    },
+    {
+      "id": "new-zealand",
+      "label": "New Zealand",
+      "currency": "NZD",
+      "default_comparison": "communal",
+      "fx": {
+        "note": "ECB euro foreign-exchange reference rates for 2026-11-30, via api.frankfurter.app",
+        "url": "https://api.frankfurter.app/2026-11-30?from=USD",
+        "usd_per_unit": {
+          "GBP": 1.304819,
+          "AUD": 0.66107,
+          "NZD": 0.5428,
+          "EUR": 1.0894,
+          "DKK": 0.145766
+        }
+      },
+      "populations": [
+        {
+          "id": "ethnic_jewish_nz",
+          "label": "New Zealand, Census 2023, Judaism religious affiliation",
+          "count": 5538,
+          "display": "Stats NZ Census 2023, Judaism 5,538. The link is Figure.NZ’s republication of the Stats NZ table ‘Census: Totals by topic for individuals 2023’.",
+          "url": "https://figure.nz/table/hJhkyfoaO5nuZ1VX",
+          "url_labels": [
+            "Figure.NZ copy of the Stats NZ Census 2023 table"
+          ]
+        },
+        {
+          "id": "ethnic_european_nz",
+          "label": "New Zealand, Census 2023, European ethnic group",
+          "count": 3383742,
+          "url": "https://www.stats.govt.nz/infographics/detailed-ethnicity-infographics-from-2023-census/people-of-european-ethnicities-living-in-aotearoa-new-zealand/",
+          "url_labels": [
+            "Stats NZ, people of European ethnicities, Census 2023"
+          ]
+        }
+      ],
+      "organizations": [
+        {
+          "id": "new-zealand-dutch-village-trust",
+          "name": "Dutch Village Trust",
+          "amount": 5953724,
+          "currency": "NZD",
+          "amount_usd": 3231680,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=FBE06D8D-198A-DC11-98A0-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Dutch Village Trust: housing/retirement; ethnic-community status not verified"
+        },
+        {
+          "id": "new-zealand-auckland-hebrew-congregation-board-of-management",
+          "name": "Auckland Hebrew Congregation Board of Management",
+          "amount": 2813513,
+          "currency": "NZD",
+          "amount_usd": 1527174,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=2003FF62-BB49-DD11-84F2-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "religious (excluded from totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Synagogue/congregation"
+        },
+        {
+          "id": "new-zealand-auckland-jewish-aged-home-trust-board",
+          "name": "Auckland Jewish Aged Home Trust Board",
+          "amount": 989788,
+          "currency": "NZD",
+          "amount_usd": 537257,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=9EE1507B-EB89-DC11-98A0-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "aged care",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "new-zealand-the-wellington-jewish-community-centre",
+          "name": "The Wellington Jewish Community Centre",
+          "amount": 918772,
+          "currency": "NZD",
+          "amount_usd": 498709,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=225DEF83-3410-DD11-99CD-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "religious-ethnic",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Wellington Jewish Community Centre; registered under 'religious activities' (Wellington Hebrew Congregation's centre)"
+        },
+        {
+          "id": "new-zealand-the-bernard-goldwater-jewish-educational-trust-board",
+          "name": "The Bernard Goldwater Jewish Educational Trust Board",
+          "amount": 635953,
+          "currency": "NZD",
+          "amount_usd": 345195,
+          "year": "YE 2025-12-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=B4FC0A05-2F54-E011-9D36-00155D741101",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "education trust",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "new-zealand-the-auckland-irish-society-incorporated",
+          "name": "The Auckland Irish Society Incorporated",
+          "amount": 583567,
+          "currency": "NZD",
+          "amount_usd": 316760,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=2DE93EA6-0A41-DD11-84F2-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Irish"
+        },
+        {
+          "id": "new-zealand-the-nz-jewish-community-security-group-charitable-trust",
+          "name": "The NZ Jewish Community Security Group Charitable Trust",
+          "amount": 562920,
+          "currency": "NZD",
+          "amount_usd": 305553,
+          "year": "YE 2025-06-30",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=86181198-9BE5-EA11-9981-00155D6B7730",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "security",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "new-zealand-holocaust-centre-of-new-zealand-incorporated",
+          "name": "Holocaust Centre Of New Zealand Incorporated",
+          "amount": 532902,
+          "currency": "NZD",
+          "amount_usd": 289259,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=EE49A5E1-18E8-E111-815F-00155D0D1916",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "culture/education",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "new-zealand-chabad-new-zealand-hebrew-charitable-trust",
+          "name": "Chabad New Zealand Hebrew Charitable Trust",
+          "amount": 502389,
+          "currency": "NZD",
+          "amount_usd": 272697,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=5D4CEB8A-BF73-E411-AEF0-00155D0D1916",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "religious (excluded from totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Synagogue/congregation"
+        },
+        {
+          "id": "new-zealand-canterbury-caledonian-society-incorporated",
+          "name": "Canterbury Caledonian Society Incorporated",
+          "amount": 419144,
+          "currency": "NZD",
+          "amount_usd": 227511,
+          "year": "YE 2025-12-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=4FB97A31-194E-DD11-84F2-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Scottish"
+        },
+        {
+          "id": "new-zealand-wellington-progressive-jewish-congregation-incorporated",
+          "name": "Wellington Progressive Jewish Congregation Incorporated",
+          "amount": 405760,
+          "currency": "NZD",
+          "amount_usd": 220246,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=C5C5105E-D486-DE11-9604-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "religious (excluded from totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Synagogue/congregation"
+        },
+        {
+          "id": "new-zealand-the-progressive-jewish-congregation-of-auckland-trust-board",
+          "name": "The Progressive Jewish Congregation Of Auckland Trust Board",
+          "amount": 336974,
+          "currency": "NZD",
+          "amount_usd": 182909,
+          "year": "YE 2025-12-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=B2E8F00A-208A-DC11-98A0-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "religious (excluded from totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Synagogue/congregation"
+        },
+        {
+          "id": "new-zealand-greek-orthodox-community-of-wellington-inc",
+          "name": "Greek Orthodox Community of Wellington Inc",
+          "amount": 298466,
+          "currency": "NZD",
+          "amount_usd": 162007,
+          "year": "YE 2025-06-30",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=A5EA0194-0B8A-DC11-98A0-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "religious-ethnic (flagged, not in totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Greek Orthodox community"
+        },
+        {
+          "id": "new-zealand-the-new-zealand-academy-of-highland-and-national-dancing-incorporated",
+          "name": "The New Zealand Academy of Highland and National Dancing (Incorporated)",
+          "amount": 281239,
+          "currency": "NZD",
+          "amount_usd": 152656,
+          "year": "YE 2026-06-30",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=BCB96D1A-1F8A-DC11-98A0-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Highland dancing teaching body; cultural-practice not ethnic-community"
+        },
+        {
+          "id": "new-zealand-wellington-jewish-care-of-the-aged-society",
+          "name": "Wellington Jewish Care of the Aged Society",
+          "amount": 244931,
+          "currency": "NZD",
+          "amount_usd": 132948,
+          "year": "YE 2025-06-30",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=6709238C-3C1E-DD11-99CD-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "aged care",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "new-zealand-the-polish-association-in-new-zealand-incorporated",
+          "name": "The Polish Association in New Zealand (Incorporated)",
+          "amount": 224171,
+          "currency": "NZD",
+          "amount_usd": 121680,
+          "year": "YE 2025-06-30",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=34C3B509-1E8A-DC11-98A0-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Polish"
+        },
+        {
+          "id": "new-zealand-christchurch-irish-society-incorporated",
+          "name": "Christchurch Irish Society Incorporated",
+          "amount": 159645,
+          "currency": "NZD",
+          "amount_usd": 86655,
+          "year": "YE 2026-02-28",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=AFD77718-3E78-EC11-BB0E-0022480FFCD1",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Irish"
+        },
+        {
+          "id": "new-zealand-the-waipu-caledonian-society-incorporated",
+          "name": "The Waipu Caledonian Society Incorporated",
+          "amount": 142383,
+          "currency": "NZD",
+          "amount_usd": 77285,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=65A544FB-44F0-EC11-BB14-0022480FFCD1",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Scottish"
+        },
+        {
+          "id": "new-zealand-the-dutch-school-auckland",
+          "name": "The Dutch School Auckland",
+          "amount": 132843,
+          "currency": "NZD",
+          "amount_usd": 72107,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=840A0B72-657D-E311-8F2F-00155D0D1916",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Dutch language school"
+        },
+        {
+          "id": "new-zealand-netherlands-society-christchurch-incorporated",
+          "name": "Netherlands Society Christchurch Incorporated",
+          "amount": 98330,
+          "currency": "NZD",
+          "amount_usd": 53374,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=74BE4526-A445-DD11-84F2-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Dutch"
+        },
+        {
+          "id": "new-zealand-waipu-caledonian-charitable-trust",
+          "name": "Waipu Caledonian Charitable Trust",
+          "amount": 86702,
+          "currency": "NZD",
+          "amount_usd": 47062,
+          "year": "YE 2025-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=F684B2C4-B089-E111-ADC3-00155D741101",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Scottish"
+        },
+        {
+          "id": "new-zealand-auckland-zionist-society-erman-trust",
+          "name": "Auckland Zionist Society Erman Trust",
+          "amount": 77068,
+          "currency": "NZD",
+          "amount_usd": 41832,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=ECC49B48-5747-DD11-84F2-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "Israel/overseas",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Zionist"
+        },
+        {
+          "id": "new-zealand-holocaust-and-antisemitism-foundation-aotearoa-new-zealand",
+          "name": "Holocaust and Antisemitism Foundation, Aotearoa New Zealand",
+          "amount": 74643,
+          "currency": "NZD",
+          "amount_usd": 40516,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=A35E3236-DFB4-E111-9CDB-00155D741101",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "education",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "new-zealand-north-otago-scottish-society-incorporated",
+          "name": "North Otago Scottish Society Incorporated",
+          "amount": 62418,
+          "currency": "NZD",
+          "amount_usd": 33880,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=92AB4CE9-C932-DD11-8F7F-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Scottish"
+        },
+        {
+          "id": "new-zealand-polish-heritage-trust-board-of-new-zealand",
+          "name": "Polish Heritage Trust Board of New Zealand",
+          "amount": 62236,
+          "currency": "NZD",
+          "amount_usd": 33782,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=84FD72D0-021C-DD11-99CD-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Polish"
+        },
+        {
+          "id": "new-zealand-auckland-polish-association-incorporated",
+          "name": "Auckland Polish Association Incorporated",
+          "amount": 58460,
+          "currency": "NZD",
+          "amount_usd": 31732,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=2C626994-30C1-DF11-BB8D-00155D741101",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Polish"
+        },
+        {
+          "id": "new-zealand-manawatu-scottish-society-of-new-zealand-incorporated",
+          "name": "Manawatu Scottish Society Of New Zealand Incorporated",
+          "amount": 58007,
+          "currency": "NZD",
+          "amount_usd": 31486,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=98B9E13F-0F8A-DC11-98A0-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Scottish"
+        },
+        {
+          "id": "new-zealand-ukrainian-association-of-new-zealand-southern-regions-incorporated",
+          "name": "Ukrainian Association of New Zealand (Southern Regions) Incorporated",
+          "amount": 52031,
+          "currency": "NZD",
+          "amount_usd": 28242,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=E06DF264-0485-EF11-BB39-000D3ACC4199",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Ukrainian"
+        },
+        {
+          "id": "new-zealand-netherlands-society-rotorua-incorporated",
+          "name": "Netherlands Society (Rotorua) Incorporated",
+          "amount": 51163,
+          "currency": "NZD",
+          "amount_usd": 27771,
+          "year": "YE 2026-06-30",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=BA3B2C79-4C31-DD11-8F7F-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Dutch"
+        },
+        {
+          "id": "new-zealand-new-zealand-netherlands-society-oranje-auckland-incorporated",
+          "name": "New Zealand Netherlands Society \"Oranje\" Auckland Incorporated",
+          "amount": 50665,
+          "currency": "NZD",
+          "amount_usd": 27501,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=8B9883AE-5A42-DD11-84F2-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Dutch"
+        },
+        {
+          "id": "new-zealand-the-auckland-hungarian-club-incorporated",
+          "name": "The Auckland Hungarian Club Incorporated",
+          "amount": 47021,
+          "currency": "NZD",
+          "amount_usd": 25523,
+          "year": "YE 2025-12-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=4F958679-CA25-DD11-BBF9-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Hungarian"
+        },
+        {
+          "id": "new-zealand-znanie-russian-language-and-culture-group-charitable-trust",
+          "name": "Znanie Russian Language and Culture Group Charitable Trust",
+          "amount": 40847,
+          "currency": "NZD",
+          "amount_usd": 22172,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=F5C89F89-6FC5-DC11-8026-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Russian language"
+        },
+        {
+          "id": "new-zealand-magyar-millennium-park-hungarian-garden-trust",
+          "name": "Magyar Millennium Park (Hungarian Garden) Trust",
+          "amount": 35187,
+          "currency": "NZD",
+          "amount_usd": 19099,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=4ED9517D-F689-DC11-98A0-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Hungarian"
+        },
+        {
+          "id": "new-zealand-new-zealand-jewish-council-incorporated",
+          "name": "New Zealand Jewish Council Incorporated",
+          "amount": 24882,
+          "currency": "NZD",
+          "amount_usd": 13506,
+          "year": "YE 2026-06-30",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=B08C4369-DEC7-EB11-B43A-00155D6B7730",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "representative",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "new-zealand-zionist-federation-of-new-zealand-incorporated",
+          "name": "ZIONIST FEDERATION OF NEW ZEALAND INCORPORATED",
+          "amount": 19491,
+          "currency": "NZD",
+          "amount_usd": 10580,
+          "year": "YE 2024-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=3FBBAE21-C56A-ED11-BB1A-0022480FFCD1",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "Israel/overseas",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Zionist; latest return 2024"
+        }
+      ],
+      "series": [],
+      "groups": [
+        {
+          "id": "jewish_communal_gross",
+          "label": "Jewish communal organizations (10)",
+          "bucket": "jewish_communal",
+          "exclude_tags": [
+            "excluded"
+          ],
+          "expected_sum": 4081350,
+          "expected_sum_exact": 4081350,
+          "expected_sum_usd": 2215355
+        },
+        {
+          "id": "jewish_communal_adjusted",
+          "label": "Jewish communal organizations, adjusted (7)",
+          "bucket": "jewish_communal",
+          "exclude_tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "expected_sum": 3066019,
+          "expected_sum_exact": 3066019,
+          "expected_sum_usd": 1664234
+        },
+        {
+          "id": "european_heritage_gross",
+          "label": "Ethnic European heritage organizations (20)",
+          "bucket": "european_heritage",
+          "exclude_tags": [
+            "excluded"
+          ],
+          "expected_sum": 8599783,
+          "expected_sum_exact": 8599783,
+          "expected_sum_usd": 4667958
+        },
+        {
+          "id": "european_heritage_adjusted",
+          "label": "Ethnic European heritage organizations, adjusted (18)",
+          "bucket": "european_heritage",
+          "exclude_tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "expected_sum": 2364820,
+          "expected_sum_exact": 2364820,
+          "expected_sum_usd": 1283622
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "communal",
+          "label": "Communal organizations",
+          "title": "Comparison of Annual Funding: Ethnic European Heritage Organizations vs Jewish Communal Organizations (New Zealand)",
+          "chart_footer": "Sources: Charities Services register, years cited. Population: Stats NZ Census 2023, European ethnic group; Judaism via Figure.NZ’s republication of the Stats NZ totals-by-topic table. US dollar figures use ECB euro foreign-exchange reference rates for 30 November 2026 (via api.frankfurter.app): GBP 1.304819, AUD 0.66107, NZD 0.5428, EUR 1.0894, DKK 0.145766. Slices drawn to true proportion.",
+          "pies": [
+            {
+              "id": "gross",
+              "subtitle": "Broad / All identified communal and ethnic organizations",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "european_heritage_gross"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "jewish_communal_gross"
+                  },
+                  "color": "#e01010"
+                }
+              ]
+            },
+            {
+              "id": "adjusted",
+              "subtitle": "Adjusted / Excludes Israel/overseas bodies, grant-making foundations that may double count, subsidiaries, and uncertain classifications",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "european_heritage_adjusted"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "jewish_communal_adjusted"
+                  },
+                  "color": "#e01010"
+                }
+              ]
+            }
+          ],
+          "per_capita_rows": [
+            {
+              "label": "Jewish communal organizations, broad",
+              "amount_from": {
+                "type": "group",
+                "id": "jewish_communal_gross"
+              },
+              "population_id": "ethnic_jewish_nz",
+              "population_note": "per ethnic Jewish person (Judaism, Census 2023)",
+              "decimals": 2,
+              "expected": 736.97
+            },
+            {
+              "label": "Jewish communal organizations, adjusted",
+              "amount_from": {
+                "type": "group",
+                "id": "jewish_communal_adjusted"
+              },
+              "population_id": "ethnic_jewish_nz",
+              "population_note": "per ethnic Jewish person (Judaism, Census 2023)",
+              "decimals": 2,
+              "expected": 553.63
+            },
+            {
+              "label": "Ethnic European heritage organizations, broad",
+              "amount_from": {
+                "type": "group",
+                "id": "european_heritage_gross"
+              },
+              "population_id": "ethnic_european_nz",
+              "population_note": "per person in the European ethnic group (Census 2023)",
+              "decimals": 2,
+              "expected": 2.54
+            },
+            {
+              "label": "Ethnic European heritage organizations, adjusted",
+              "amount_from": {
+                "type": "group",
+                "id": "european_heritage_adjusted"
+              },
+              "population_id": "ethnic_european_nz",
+              "population_note": "per person in the European ethnic group (Census 2023)",
+              "decimals": 2,
+              "expected": 0.7
+            }
+          ],
+          "per_capita_desc": "Each row divides a published total in New Zealand dollars by the official count named in the last column. Ethnic Jewish figures use the Census 2023 Judaism count (5,538), linked through Figure.NZ’s copy of the Stats NZ table. Ethnic European figures use the Stats NZ Census 2023 European ethnic group (3,383,742). US dollar amounts use the ECB rate of 30 November 2026."
+        }
+      ],
+      "pie_style": {
+        "background": "#000000",
+        "title_color": "#ffffff",
+        "subtitle_color": "#ffffff",
+        "footer_color": "#9a9a9a",
+        "heritage_start_deg": 0,
+        "heritage_start_note": "0 degrees is 3 o'clock. The first (heritage) slice starts there so the white wedge sits on the right."
+      },
+      "sources_desc": "Organization rows are total income from the Charities Services register, for the year cited. US dollar figures use ECB euro foreign-exchange reference rates for 30 November 2026 (via api.frankfurter.app): GBP 1.304819, AUD 0.66107, NZD 0.5428, EUR 1.0894, DKK 0.145766.",
+      "source_table_sections": [
+        {
+          "id": "jewish_communal",
+          "label": "Jewish communal organizations (New Zealand)"
+        },
+        {
+          "id": "european_heritage",
+          "label": "Ethnic European heritage organizations (New Zealand)"
+        },
+        {
+          "id": "populations",
+          "label": "Population sources"
+        }
+      ],
+      "caveats": [
+        "These are the largest bodies found, not a full census of either side.",
+        "Most money on both sides is aged care, welfare and schools, much of it government-funded.",
+        "The ethnic Jewish population link is Figure.NZ’s copy of the Stats NZ Census 2023 table (Judaism, 5,538).",
+        "Schools, synagogues and other religious-ethnic bodies are listed in the source table but are not included in the pie totals."
+      ]
+    },
+    {
+      "id": "france",
+      "label": "France",
+      "currency": "EUR",
+      "default_comparison": "communal",
+      "fx": {
+        "note": "ECB euro foreign-exchange reference rates for 2026-11-30, via api.frankfurter.app",
+        "url": "https://api.frankfurter.app/2026-11-30?from=USD",
+        "usd_per_unit": {
+          "GBP": 1.304819,
+          "AUD": 0.66107,
+          "NZD": 0.5428,
+          "EUR": 1.0894,
+          "DKK": 0.145766
+        }
+      },
+      "populations": [],
+      "organizations": [
+        {
+          "name": "Fonds Social Juif Unifié (FSJU / Appel unifié juif de France)",
+          "side": "jewish",
+          "source_side": "Jewish",
+          "amount": 25146000,
+          "currency": "EUR",
+          "amount_usd": 27394052,
+          "fiscal_year": "2025",
+          "source_url": "https://www.fsju.org/wp-content/uploads/2026/07/RAPPORT-D-ACTIVITE-VC-2025-WEB.pdf",
+          "category": "communal/welfare",
+          "measure": "total income/revenue",
+          "flags": "Total resources (CROD 2025); public funding EUR 882K",
+          "country": "France"
+        },
+        {
+          "name": "Œuvre de Secours aux Enfants (OSE)",
+          "side": "jewish",
+          "source_side": "Jewish",
+          "amount": 54507805,
+          "currency": "EUR",
+          "amount_usd": 59380803,
+          "fiscal_year": "2025",
+          "source_url": "https://www.ose-france.org/wp-content/uploads/2026/07/2.2.OSE-LEssentiel-2025.pdf",
+          "category": "welfare",
+          "measure": "total income/revenue",
+          "flags": "Mostly state-funded: in 2024, EUR 39.9M of EUR 49.5M was public subsidies (https://www.ose-france.org/wp-content/uploads/2025/09/3.-LESSENTIEL-2024-VF_compr.pdf); services open to all",
+          "country": "France"
+        }
+      ],
+      "series": [],
+      "groups": [],
+      "comparisons": [
+        {
+          "id": "communal",
+          "label": "Communal organizations",
+          "title": "France published amounts by group",
+          "pies_from_sides": [
+            "total"
+          ],
+          "per_capita_rows": [],
+          "chart_footer": "Amounts only. No per-person figures: there is no official census denominator."
+        }
+      ],
+      "pie_style": {
+        "background": "#000000",
+        "title_color": "#ffffff",
+        "subtitle_color": "#ffffff",
+        "footer_color": "#9a9a9a",
+        "heritage_start_deg": 0,
+        "heritage_start_note": "0 degrees is 3 o'clock. The first (heritage) slice starts there so the white wedge sits on the right."
+      },
+      "sources_desc": "Organization rows are from the published 2025 activity reports cited in the table (OSE, L’Essentiel 2025, and the FSJU 2025 activity report). No official religious or ethnic population counts are published for France, so there is no per-person table. US dollar figures use ECB euro foreign-exchange reference rates for 30 November 2026 (via api.frankfurter.app): GBP 1.304819, AUD 0.66107, NZD 0.5428, EUR 1.0894, DKK 0.145766.",
+      "source_table_sections": [
+        {
+          "id": "jewish_communal",
+          "label": "Jewish communal organizations (France)"
+        },
+        {
+          "id": "european_heritage",
+          "label": "Ethnic European heritage organizations (France)"
+        }
+      ],
+      "caveats": [
+        "France and Germany: amounts only. No per-person figures — neither country publishes official census counts by religion or ethnicity (France prohibits such census questions; Germany's census records only church-tax membership). Coverage is limited to the filings found; no Muslim, African, Chinese, Japanese, Hindu/Sikh filings were compiled for France or Germany in this pass (OMITTED)."
+      ],
+      "provisional": true,
+      "source_file": "europe_v2.json",
+      "layout": "sides",
+      "show_per_person": false,
+      "france_germany_note": "France and Germany: amounts only. No per-person figures — neither country publishes official census counts by religion or ethnicity (France prohibits such census questions; Germany's census records only church-tax membership). Coverage is limited to the filings found; no Muslim, African, Chinese, Japanese, Hindu/Sikh filings were compiled for France or Germany in this pass (OMITTED).",
+      "germany_overlap_note": null,
+      "sides": [
+        {
+          "id": "jewish",
+          "label": "ethnic Jewish",
+          "color": "#e01010",
+          "source_side": "Jewish"
+        }
+      ],
+      "totals": {
+        "by_side": {
+          "jewish": {
+            "total_local": 79653805,
+            "currencies": [
+              "EUR"
+            ],
+            "total_usd": 86774855,
+            "org_count": 2,
+            "per_person": null,
+            "per_person_note": "no official denominator",
+            "total": 79653805
+          }
+        },
+        "source": {
+          "France Jewish": {
+            "org_count": 2,
+            "total_local": 79653805,
+            "currencies": [
+              "EUR"
+            ],
+            "total_usd": 86774855,
+            "per_person": null,
+            "per_person_note": "no official denominator"
+          },
+          "Germany Jewish": {
+            "org_count": 2,
+            "total_local": 36687229,
+            "currencies": [
+              "EUR"
+            ],
+            "total_usd": 39967067,
+            "per_person": null,
+            "per_person_note": "no official denominator"
+          },
+          "Germany European": {
+            "org_count": 2,
+            "total_local": 566165228,
+            "currencies": [
+              "DKK",
+              "EUR"
+            ],
+            "total_usd": 105095710,
+            "per_person": null,
+            "per_person_note": "no official denominator"
+          }
+        }
+      }
+    },
+    {
+      "id": "germany",
+      "label": "Germany",
+      "currency": "EUR",
+      "default_comparison": "communal",
+      "fx": {
+        "note": "ECB euro foreign-exchange reference rates for 2026-11-30, via api.frankfurter.app",
+        "url": "https://api.frankfurter.app/2026-11-30?from=USD",
+        "usd_per_unit": {
+          "GBP": 1.304819,
+          "AUD": 0.66107,
+          "NZD": 0.5428,
+          "EUR": 1.0894,
+          "DKK": 0.145766
+        }
+      },
+      "populations": [],
+      "organizations": [
+        {
+          "name": "Zentralrat der Juden in Deutschland (federal treaty payment)",
+          "side": "jewish",
+          "source_side": "Jewish",
+          "amount": 22000000,
+          "currency": "EUR",
+          "amount_usd": 23966800,
+          "fiscal_year": "2023 onward (annual)",
+          "source_url": "https://www.gesetze-im-internet.de/zjdvtr/art_2.html",
+          "category": "representative",
+          "measure": "annual federal state payment",
+          "flags": "State funding under the 2003 state treaty as amended 2023; this is the federal payment only, not total revenue",
+          "country": "Germany"
+        },
+        {
+          "name": "Zentralwohlfahrtsstelle der Juden in Deutschland (ZWST)",
+          "side": "jewish",
+          "source_side": "Jewish",
+          "amount": 14687229,
+          "currency": "EUR",
+          "amount_usd": 16000267,
+          "fiscal_year": "2024",
+          "source_url": "https://zwst.org/sites/default/files/2026-01/zahlen-jahresbericht-2024.pdf",
+          "category": "welfare",
+          "measure": "total income/revenue",
+          "flags": "Includes EUR 1.3M from the Zentralrat (double count if summed with the treaty payment) and EUR 5.64M federal + EUR 1.14M Länder grants. Adjusted total nets out the EUR 1.3M",
+          "country": "Germany"
+        },
+        {
+          "name": "Stiftung für das sorbische Volk (Sorbian/Wendish minority)",
+          "side": "european",
+          "source_side": "European",
+          "amount": 23916000,
+          "currency": "EUR",
+          "amount_usd": 26054090,
+          "fiscal_year": "2025",
+          "source_url": "https://zalozba.de/fileadmin/user_upload/Dokumente/Haushaltsplaene/03_HHSatzung_2025.pdf",
+          "category": "indigenous national minority",
+          "measure": "annual state funding",
+          "flags": "Entirely state-funded (Bund EUR 11.958M, Saxony 7.972M, Brandenburg 3.986M). Total 2025 budget incl. structural-change funds and reserves: EUR 35,336,100. Funds the Domowina and Sorbian institutions",
+          "country": "Germany"
+        },
+        {
+          "name": "Danish minority in South Schleswig (Danish-state operating grants)",
+          "side": "european",
+          "source_side": "European",
+          "amount": 542249228,
+          "currency": "DKK",
+          "amount_usd": 79041620,
+          "fiscal_year": "2025",
+          "source_url": "https://kum.dk/kulturomraader/kultursamarbejde-og-aftaler/sydslesvigudvalget/tilskudsordning",
+          "category": "national minority (kin-state funded)",
+          "measure": "Danish-state operating grants",
+          "flags": "Danish-state operating grants to Dansk Skoleforening (DKK 396.9M), SSF, Flensborg Avis, youth, library etc.; includes DKK 4.6M Grænseforeningen (Denmark) and DKK 0.2M FUEN. Mostly a school system. Kin-state (Danish government) money, not charity giving",
+          "country": "Germany"
+        }
+      ],
+      "series": [],
+      "groups": [],
+      "comparisons": [
+        {
+          "id": "communal",
+          "label": "Communal organizations",
+          "title": "Germany published amounts by group",
+          "pies_from_sides": [
+            "total"
+          ],
+          "per_capita_rows": [],
+          "chart_footer": "Amounts only. No per-person figures: there is no official census denominator."
+        }
+      ],
+      "pie_style": {
+        "background": "#000000",
+        "title_color": "#ffffff",
+        "subtitle_color": "#ffffff",
+        "footer_color": "#9a9a9a",
+        "heritage_start_deg": 0,
+        "heritage_start_note": "0 degrees is 3 o'clock. The first (heritage) slice starts there so the white wedge sits on the right."
+      },
+      "sources_desc": "Organization rows are from the cited official sources: the 2025 Danish Ministry of Culture Sydslesvigudvalget operating grants (in Danish kroner, converted to euros for the pies), the Stiftung für das sorbische Volk 2025 budget statute (core public grants), the federal treaty payment to the Zentralrat der Juden in Deutschland, and the ZWST 2024 annual report. Germany does not publish official ethnic or Jewish population counts, so there is no per-person table. US dollar figures use ECB euro foreign-exchange reference rates for 30 November 2026 (via api.frankfurter.app): GBP 1.304819, AUD 0.66107, NZD 0.5428, EUR 1.0894, DKK 0.145766.",
+      "source_table_sections": [
+        {
+          "id": "jewish_communal",
+          "label": "Jewish communal organizations (Germany)"
+        },
+        {
+          "id": "european_heritage",
+          "label": "Ethnic European heritage organizations (Germany)"
+        }
+      ],
+      "caveats": [
+        "France and Germany: amounts only. No per-person figures — neither country publishes official census counts by religion or ethnicity (France prohibits such census questions; Germany's census records only church-tax membership). Coverage is limited to the filings found; no Muslim, African, Chinese, Japanese, Hindu/Sikh filings were compiled for France or Germany in this pass (OMITTED).",
+        "ZWST total includes EUR 1.3M from the Zentralrat (net it out if summing with the EUR 22M treaty payment). Sorbian and Danish-minority figures are state/kin-state funding, not charity giving."
+      ],
+      "provisional": true,
+      "source_file": "europe_v2.json",
+      "layout": "sides",
+      "show_per_person": false,
+      "france_germany_note": "France and Germany: amounts only. No per-person figures — neither country publishes official census counts by religion or ethnicity (France prohibits such census questions; Germany's census records only church-tax membership). Coverage is limited to the filings found; no Muslim, African, Chinese, Japanese, Hindu/Sikh filings were compiled for France or Germany in this pass (OMITTED).",
+      "germany_overlap_note": "ZWST total includes EUR 1.3M from the Zentralrat (net it out if summing with the EUR 22M treaty payment). Sorbian and Danish-minority figures are state/kin-state funding, not charity giving.",
+      "sides": [
+        {
+          "id": "european",
+          "label": "ethnic European",
+          "color": "#ffffff",
+          "source_side": "European"
+        },
+        {
+          "id": "jewish",
+          "label": "ethnic Jewish",
+          "color": "#e01010",
+          "source_side": "Jewish"
+        }
+      ],
+      "totals": {
+        "by_side": {
+          "european": {
+            "total_local": 566165228,
+            "currencies": [
+              "DKK",
+              "EUR"
+            ],
+            "total_usd": 105095710,
+            "org_count": 2,
+            "per_person": null,
+            "per_person_note": "no official denominator",
+            "total": null
+          },
+          "jewish": {
+            "total_local": 36687229,
+            "currencies": [
+              "EUR"
+            ],
+            "total_usd": 39967067,
+            "org_count": 2,
+            "per_person": null,
+            "per_person_note": "no official denominator",
+            "total": 36687229
+          }
+        },
+        "source": {
+          "France Jewish": {
+            "org_count": 2,
+            "total_local": 79653805,
+            "currencies": [
+              "EUR"
+            ],
+            "total_usd": 86774855,
+            "per_person": null,
+            "per_person_note": "no official denominator"
+          },
+          "Germany Jewish": {
+            "org_count": 2,
+            "total_local": 36687229,
+            "currencies": [
+              "EUR"
+            ],
+            "total_usd": 39967067,
+            "per_person": null,
+            "per_person_note": "no official denominator"
+          },
+          "Germany European": {
+            "org_count": 2,
+            "total_local": 566165228,
+            "currencies": [
+              "DKK",
+              "EUR"
+            ],
+            "total_usd": 105095710,
+            "per_person": null,
+            "per_person_note": "no official denominator"
+          }
+        }
+      }
+    }
+  ],
+  "source_files": [
+    "europe_v2.json",
+    "australia_v2.json"
+  ]
+}

@@ -62,7 +62,7 @@
   const nav = document.createElement("nav");
   nav.className = "site-tabs";
   nav.setAttribute("aria-label", t("tabs_label"));
-  nav.innerHTML = `<button type="button" data-tab="demographics"></button><button type="button" data-tab="map"></button><button type="button" data-tab="media"></button>`;
+  nav.innerHTML = `<button type="button" data-tab="demographics"></button><button type="button" data-tab="map"></button><button type="button" data-tab="media"></button><button type="button" data-tab="finances"></button>`;
   const header = document.querySelector("header");
   header.insertAdjacentElement("afterend", nav);
   const aboutView = document.getElementById("about-view");
@@ -75,6 +75,7 @@
     nav.querySelector('[data-tab="demographics"]').textContent = t("tab_demographics");
     nav.querySelector('[data-tab="map"]').textContent = t("tab_map");
     nav.querySelector('[data-tab="media"]').textContent = t("tab_media");
+    nav.querySelector('[data-tab="finances"]').textContent = t("tab_finances");
   }
 
   function canonicalHash() {
@@ -87,8 +88,11 @@
   function tabFromHash() {
     const hash = canonicalHash();
     if (hash === "#media/hollywood") return "hollywood";
+    if (hash === "#media/racism-concepts" || hash.startsWith("#media/racism-concepts/")) return "racism-concepts";
     if (hash === "#media" || hash === "#media/news") return "media";
     if (hash === "#demographics") return "demographics";
+    if (hash === "#finances/municipalities" || hash.startsWith("#finances/municipalities/")) return "municipalities";
+    if (hash === "#finances" || hash.startsWith("#finances/")) return "finances";
     // #crime/USA/maltreatment and similar deep links stay on Crime. A removed
     // category is then ignored by the explorer, which falls back to its default.
     if (hash === "#crime" || hash === "#map" || hash.startsWith("#crime/") || hash.startsWith("#map/") || hash.startsWith("#crime?") || hash.startsWith("#map?")) return "map";
@@ -98,12 +102,18 @@
   }
 
   const hollywoodView = document.getElementById("hollywood-view");
+  const racismConceptsView = document.getElementById("racism-concepts-view");
   const demographicsView = document.getElementById("demographics-view");
+  const financesView = document.getElementById("finances-view");
+  const municipalFinancesView = document.getElementById("municipal-finances-view");
 
   function hashFor(tab) {
     if (tab === "media") return "#media";
     if (tab === "hollywood") return "#media/hollywood";
+    if (tab === "racism-concepts") return "#media/racism-concepts";
     if (tab === "demographics") return "#demographics";
+    if (tab === "finances") return "#finances";
+    if (tab === "municipalities") return "#finances/municipalities";
     if (tab === "about") return "#about";
     if (tab === "map") return "#crime";
     return "";
@@ -113,17 +123,24 @@
     const media = tab === "media";
     const about = tab === "about";
     const hollywood = tab === "hollywood";
+    const racism = tab === "racism-concepts";
     const demographics = tab === "demographics";
-    const mediaSection = media || hollywood;
-    const standalone = about || demographics;
-    if (layout) layout.hidden = standalone || hollywood;
+    const finances = tab === "finances";
+    const municipalities = tab === "municipalities";
+    const financesSection = finances || municipalities;
+    const mediaSection = media || hollywood || racism;
+    const standalone = about || demographics || financesSection;
+    if (layout) layout.hidden = about || demographics || hollywood || racism;
     if (explorer) explorer.hidden = mediaSection || standalone;
     view.hidden = !media;
     if (hollywoodView) hollywoodView.hidden = !hollywood;
+    if (racismConceptsView) racismConceptsView.hidden = !racism;
     if (demographicsView) demographicsView.hidden = !demographics;
+    if (financesView) financesView.hidden = !finances;
+    if (municipalFinancesView) municipalFinancesView.hidden = !municipalities;
     if (aboutView) aboutView.hidden = !about;
     nav.querySelectorAll("button").forEach(b => {
-      const on = b.dataset.tab === tab || (b.dataset.tab === "media" && mediaSection);
+      const on = b.dataset.tab === tab || (b.dataset.tab === "media" && mediaSection) || (b.dataset.tab === "finances" && financesSection);
       b.setAttribute("aria-pressed", String(on));
     });
     if (aboutLink) {
@@ -134,17 +151,29 @@
     document.body.classList.toggle("media-table", media && state.mode === "table");
     document.body.classList.toggle("about-active", about);
     document.body.classList.toggle("hollywood-active", hollywood);
+    document.body.classList.toggle("racism-concepts-active", racism);
     document.body.classList.toggle("demographics-active", demographics);
+    document.body.classList.toggle("finances-active", financesSection);
     const agePicker = document.getElementById("age-picker");
-    if (agePicker) agePicker.hidden = mediaSection || demographics;
+    if (agePicker) agePicker.hidden = mediaSection || demographics || financesSection;
     if (chrome) chrome.hidden = !mediaSection;
     const modes = document.getElementById("media-modes");
     if (modes) modes.hidden = !media;
     labelSubviews(tab);
-    if (window.HarmMap && !hollywood && !demographics) window.HarmMap.setMode(media ? "media" : "crime");
+    labelFinSubviews(tab);
+    if (window.HarmMap && !hollywood && !racism && !demographics && !financesSection) window.HarmMap.setMode(media ? "media" : "crime");
     if (media) load();
     if (hollywood && typeof window.renderHollywoodView === "function") window.renderHollywoodView();
+    if (racism && typeof window.renderRacismConceptsView === "function") window.renderRacismConceptsView();
     if (demographics && typeof window.renderDemographicsView === "function") window.renderDemographicsView();
+    if (finances && typeof window.renderFinancesView === "function") window.renderFinancesView();
+    if (municipalities && typeof window.renderMunicipalFinancesView === "function") window.renderMunicipalFinancesView();
+    if (window.HarmMap && typeof window.HarmMap.setMunicipalLayerVisible === "function") {
+      window.HarmMap.setMunicipalLayerVisible(financesSection);
+    }
+    if (financesSection && window.HarmMap && typeof window.HarmMap.resize === "function") {
+      window.HarmMap.resize();
+    }
     if (!media) window.dispatchEvent(new Event("resize"));
   }
 
@@ -175,6 +204,7 @@
   chrome.innerHTML = `<div class="media-modes" role="group" aria-label="" id="media-subviews">
     <button type="button" data-sub="news"></button>
     <button type="button" data-sub="hollywood"></button>
+    <button type="button" data-sub="racism-concepts"></button>
   </div>
   <div class="media-modes" role="group" aria-label="" id="media-modes">
     <button type="button" data-mode="map"></button>
@@ -182,15 +212,55 @@
   </div>`;
   nav.insertAdjacentElement("afterend", chrome);
 
+  const finChrome = document.createElement("div");
+  finChrome.id = "finances-chrome";
+  finChrome.hidden = true;
+  finChrome.innerHTML = `<div class="media-modes" role="group" aria-label="" id="finances-subviews">
+    <button type="button" data-fin-sub="regional"></button>
+    <button type="button" data-fin-sub="municipalities"></button>
+  </div>`;
+  chrome.insertAdjacentElement("afterend", finChrome);
+
+  function labelFinSubviews(tab) {
+    const group = document.getElementById("finances-subviews");
+    if (!group) return;
+    const tt = (key, fb) => {
+      const s = window.t ? window.t("finances." + key) : null;
+      return s && s !== "finances." + key ? s : fb;
+    };
+    group.setAttribute("aria-label", tt("sub_aria", "Finances section"));
+    group.querySelector('[data-fin-sub="regional"]').textContent = tt("sub_regional", "Regional");
+    group.querySelector('[data-fin-sub="municipalities"]').textContent = tt("sub_municipalities", "Municipalities");
+    const current = tab == null ? tabFromHash() : tab;
+    const sub = current === "municipalities" ? "municipalities" : "regional";
+    group.querySelectorAll("button").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.finSub === sub));
+    });
+    if (finChrome) finChrome.hidden = current !== "finances" && current !== "municipalities";
+    const mapH = document.getElementById("finances-map-h");
+    if (mapH) {
+      const s = window.t ? window.t("finances.map_h") : null;
+      mapH.textContent = (s && s !== "finances.map_h") ? s : "Municipal funding cities";
+    }
+  }
+
+  finChrome.addEventListener("click", e => {
+    const sub = e.target.closest("button[data-fin-sub]");
+    if (!sub) return;
+    go(sub.dataset.finSub === "municipalities" ? "municipalities" : "finances");
+  });
+
   function labelSubviews(tab) {
     const group = document.getElementById("media-subviews");
     if (!group) return;
     group.setAttribute("aria-label", t("sub_aria"));
     group.querySelector('[data-sub="news"]').textContent = t("sub_news");
     group.querySelector('[data-sub="hollywood"]').textContent = t("tab_hollywood");
+    group.querySelector('[data-sub="racism-concepts"]').textContent = t("tab_racism_concepts");
     const current = tab == null ? tabFromHash() : tab;
+    const sub = current === "hollywood" ? "hollywood" : current === "racism-concepts" ? "racism-concepts" : "news";
     group.querySelectorAll("button").forEach(b => {
-      b.setAttribute("aria-pressed", String((b.dataset.sub === "hollywood") === (current === "hollywood")));
+      b.setAttribute("aria-pressed", String(b.dataset.sub === sub));
     });
   }
 
@@ -206,7 +276,7 @@
   chrome.addEventListener("click", e => {
     const sub = e.target.closest("button[data-sub]");
     if (sub) {
-      go(sub.dataset.sub === "hollywood" ? "hollywood" : "media");
+      go(sub.dataset.sub === "hollywood" ? "hollywood" : sub.dataset.sub === "racism-concepts" ? "racism-concepts" : "media");
       return;
     }
     const b = e.target.closest("button[data-mode]");
