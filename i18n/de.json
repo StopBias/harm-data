@@ -1000,6 +1000,16 @@
     "city_helsinki": "Helsinki",
     "city_budapest": "Budapest",
     "totals_desc_capital": "Veröffentlichte Beträge je Gruppe in dem Geldmaß und der Währung dieser Stadt. Das sind keine T3010- oder Form-990-Summen und nicht mit anderen Städten vergleichbar.",
-    "orgs_desc_capital": "Organisationen in der Quelldatei, mit dem Betrag in dem Geldmaß dieser Stadt, soweit veröffentlicht."
+    "orgs_desc_capital": "Organisationen in der Quelldatei, mit dem Betrag in dem Geldmaß dieser Stadt, soweit veröffentlicht.",
+    "col_ratio_excl": "Verhältnis zum ethnisch europäischen Pro-Kopf-Wert, ohne religiöse Träger",
+    "capital_ratio_zero": "Ein Verhältnis von 0 bedeutet, dass bei der Namenssuche kein Empfänger gefunden wurde. Das beweist nicht, dass es keine Förderung gibt.",
+    "populations_context_h": "Bevölkerung (nur Kontext)",
+    "populations_context_desc": "Zensus- oder Registerzahlen für diese Stadt. Sie werden nur als Kontext gezeigt. Die Quelldatei enthält dazu keine Pro-Kopf-Werte oder Verhältnisse, und es werden keine berechnet.",
+    "city_amsterdam": "Amsterdam",
+    "city_prague": "Prag",
+    "population_range": "Spanne",
+    "all_grantors_note": "Alle Geber 2025: {amount} (nicht das städtische oder regionale Maß).",
+    "city_paris": "Paris",
+    "city_brussels": "Brüssel"
   }
 }

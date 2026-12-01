@@ -999,6 +999,16 @@
     "city_helsinki": "Helsingfors",
     "city_budapest": "Budapest",
     "totals_desc_capital": "Publicerade belopp per grupp, i den här stadens eget penningmått och valuta. Det är inte T3010- eller Form 990-summor och kan inte jämföras med andra städer.",
-    "orgs_desc_capital": "Organisationer i källfilen, med beloppet i stadens penningmått när ett sådant har publicerats."
+    "orgs_desc_capital": "Organisationer i källfilen, med beloppet i stadens penningmått när ett sådant har publicerats.",
+    "col_ratio_excl": "Kvoten mot det etniska europeiska beloppet per person, exklusive religiösa organisationer",
+    "capital_ratio_zero": "En kvot på 0 betyder att namnsökningen inte fann någon mottagare. Det bevisar inte att det saknas finansiering.",
+    "populations_context_h": "Befolkning (endast sammanhang)",
+    "populations_context_desc": "Census- eller registerantal för den här staden. De visas endast som sammanhang. Källfilen ger inga belopp per person eller kvoter för dessa antal, och inga beräknas här.",
+    "city_amsterdam": "Amsterdam",
+    "city_prague": "Prag",
+    "population_range": "intervall",
+    "all_grantors_note": "Alla bidragsgivare 2025: {amount} (inte det kommunala eller regionala måttet).",
+    "city_paris": "Paris",
+    "city_brussels": "Bryssel"
   }
 }

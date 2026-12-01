@@ -999,6 +999,16 @@
     "city_helsinki": "Helsinki",
     "city_budapest": "Budapest",
     "totals_desc_capital": "Csoportonként közzétett összegek a város saját pénzügyi mutatójában és pénznemében. Ezek nem T3010- vagy Form 990-összegek, és nem hasonlíthatók más városokhoz.",
-    "orgs_desc_capital": "A forrásfájl szervezetei, a város pénzügyi mutatója szerinti összeggel, ha közzétették."
+    "orgs_desc_capital": "A forrásfájl szervezetei, a város pénzügyi mutatója szerinti összeggel, ha közzétették.",
+    "col_ratio_excl": "Arány az etnikai európai egy főre jutó értékhez képest, a vallási szervezetek nélkül",
+    "capital_ratio_zero": "A 0-s arány azt jelenti, hogy a név szerinti keresés nem talált kedvezményezettet. Ez nem bizonyítja, hogy nincs támogatás.",
+    "populations_context_h": "Népesség (csak kontextus)",
+    "populations_context_desc": "Népszámlálási vagy nyilvántartási létszámok ehhez a városhoz. Csak kontextusként jelennek meg. A forrásfájl nem ad egy főre jutó összegeket vagy arányokat ezekhez a létszámokhoz, és itt sem számítunk egyet sem.",
+    "city_amsterdam": "Amszterdam",
+    "city_prague": "Prága",
+    "population_range": "tartomány",
+    "all_grantors_note": "Minden támogatónál 2025-ben: {amount} (ez nem a városi vagy regionális mérték).",
+    "city_paris": "Párizs",
+    "city_brussels": "Brüsszel"
   }
 }

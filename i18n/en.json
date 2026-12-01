@@ -1039,6 +1039,16 @@
     "city_helsinki": "Helsinki",
     "city_budapest": "Budapest",
     "totals_desc_capital": "Published amounts for each group, in this city's own money measure and currency. These are not T3010 or Form 990 totals and cannot be compared with other cities.",
-    "orgs_desc_capital": "Organizations in the source file, with the amount in this city's money measure where one was published."
+    "orgs_desc_capital": "Organizations in the source file, with the amount in this city's money measure where one was published.",
+    "col_ratio_excl": "Ratio to ethnic European per person, excluding religious bodies",
+    "capital_ratio_zero": "A ratio of 0 means no recipient was found by name search. It does not prove there is no funding.",
+    "populations_context_h": "Population (context only)",
+    "populations_context_desc": "Census or register counts for this city. They are shown as context only. The source file does not give per-person figures or ratios for these counts, and none are computed here.",
+    "city_amsterdam": "Amsterdam",
+    "city_prague": "Prague",
+    "population_range": "range",
+    "all_grantors_note": "All grantors in 2025: {amount} (not the city or regional measure).",
+    "city_paris": "Paris",
+    "city_brussels": "Brussels"
   }
 }

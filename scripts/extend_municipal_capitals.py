@@ -8,8 +8,10 @@ Sources (do not edit):
 Only cities with register-based or partial (sourced-amounts) coverage are
 added. Cities marked NOT COVERED this run are omitted. Figures are copied
 from the file; this script does not invent amounts, per-person figures or
-ratios. Per-person and ratio fields stay null when the file has no
-denominator or no ratio.
+ratios. Per-person and ratio fields are copied when the file gives them
+(including per_person_local and ratio_vs_european). They stay null, and
+are never computed here, when the file has no figure or NOTES forbids it
+(Stockholm, Helsinki).
 
 Coordinates: OpenStreetMap administrative-boundary centroids returned by
 Nominatim and checked 2026-12-01 (America/Edmonton). Canberra uses the
@@ -152,6 +154,34 @@ COORDS = {
         "query": "Budapest, Hungary",
         "feature": "boundary administrative Budapest (admin_level 8, city). The broader Budapest region relation 37244 has centroid 47.4818490, 19.1449053.",
     },
+    "amsterdam": {
+        "lat": 52.3745403,
+        "lon": 4.8979755,
+        "osm": "relation 47811",
+        "query": "Amsterdam, Netherlands",
+        "feature": "boundary administrative Amsterdam (admin_level 8, municipality). The admin_level 10 city relation 271110 has centroid 52.3730796, 4.8924534.",
+    },
+    "prague": {
+        "lat": 50.0874654,
+        "lon": 14.4212535,
+        "osm": "relation 435514",
+        "query": "Prague, Czechia",
+        "feature": "boundary administrative Praha / Hlavní město Praha (admin_level 4, city).",
+    },
+    "paris": {
+        "lat": 48.8588897,
+        "lon": 2.3200410,
+        "osm": "relation 7444",
+        "query": "Paris, France",
+        "feature": "boundary administrative Paris (admin_level 8, commune, Wikidata Q90). The département of Paris relation 71525 (admin_level 6, same Wikidata Q90) has centroid 48.8534951, 2.3483915.",
+    },
+    "brussels": {
+        "lat": 50.8467372,
+        "lon": 4.3524930,
+        "osm": "relation 58274",
+        "query": "Brussels, Belgium",
+        "feature": "boundary administrative Bruxelles - Brussel (admin_level 8, municipality, Wikidata Q239, the City of Brussels commune). Not the Brussels-Capital Region relation 54094 (admin_level 4, Wikidata Q240, centroid 50.8387951, 4.3753041).",
+    },
 }
 
 COORD_SOURCE = {
@@ -229,7 +259,7 @@ CITIES = [
         "id": "madrid",
         "label": "Madrid",
         "country": "Spain",
-        "geography": "Madrid (national religious federations seated in Madrid)",
+        "geography": "Madrid (Comunidad de Madrid and Ayuntamiento de Madrid grants; not exhaustive)",
         "list_order": 1,
         "amounts_only": True,
     },
@@ -266,6 +296,42 @@ CITIES = [
         "label": "Budapest",
         "country": "Hungary",
         "geography": "Budapest (civil organisations seated in Budapest)",
+        "list_order": 1,
+        "amounts_only": True,
+    },
+    {
+        "src": "Amsterdam",
+        "id": "amsterdam",
+        "label": "Amsterdam",
+        "country": "Netherlands",
+        "geography": "Amsterdam (municipal subsidies, 2025)",
+        "list_order": 1,
+        "amounts_only": True,
+    },
+    {
+        "src": "Prague",
+        "id": "prague",
+        "label": "Prague",
+        "country": "Czech Republic",
+        "geography": "Prague (city national-minority grants, 2025)",
+        "list_order": 1,
+        "amounts_only": True,
+    },
+    {
+        "src": "Paris",
+        "id": "paris",
+        "label": "Paris",
+        "country": "France",
+        "geography": "Paris (Ville de Paris subsidies to associations, 2025)",
+        "list_order": 1,
+        "amounts_only": True,
+    },
+    {
+        "src": "Brussels",
+        "id": "brussels",
+        "label": "Brussels",
+        "country": "Belgium",
+        "geography": "City of Brussels commune (one of 19 communes in the Brussels-Capital Region)",
         "list_order": 1,
         "amounts_only": True,
     },
@@ -361,13 +427,23 @@ def totals_from_side(src):
         "org_count": clean(src.get("org_count")),
         "avg_per_org": clean(src["avg_per_org"] if "avg_per_org" in src else src.get("avg_per_org_local")),
         "avg_per_org_local": clean(src.get("avg_per_org_local")),
-        "per_person": clean(src.get("per_person")),
-        "per_person_excl_religious": clean(src.get("per_person_excl_religious")),
+        "per_person": clean(
+            src["per_person"] if "per_person" in src else src.get("per_person_local")
+        ),
+        "per_person_excl_religious": clean(
+            src["per_person_excl_religious"] if "per_person_excl_religious" in src
+            else src.get("per_person_excl_rel_local")
+        ),
         "denominator": clean(src.get("denominator")),
         "denominator_label": src.get("denominator_label"),
-        "ratio_vs_european_per_person": clean(src.get("ratio_vs_european_per_person")),
+        "ratio_vs_european_per_person": clean(
+            src["ratio_vs_european_per_person"] if "ratio_vs_european_per_person" in src
+            else src.get("ratio_vs_european")
+        ),
         "ratio_vs_european_per_person_excl_religious": clean(
-            src.get("ratio_vs_european_per_person_excl_religious")
+            src["ratio_vs_european_per_person_excl_religious"]
+            if "ratio_vs_european_per_person_excl_religious" in src
+            else src.get("ratio_vs_european_excl_rel")
         ),
         "ratio_vs_european": clean(src.get("ratio_vs_european")),
         "listed_without_financials": clean(src.get("listed_without_financials")),
@@ -385,13 +461,14 @@ def totals_from_side(src):
         "org_count": {"org_count"},
         "avg_per_org": {"avg_per_org", "avg_per_org_local"},
         "avg_per_org_local": {"avg_per_org_local"},
-        "per_person": {"per_person"},
-        "per_person_excl_religious": {"per_person_excl_religious"},
+        "per_person": {"per_person", "per_person_local"},
+        "per_person_excl_religious": {"per_person_excl_religious", "per_person_excl_rel_local"},
         "denominator": {"denominator"},
         "denominator_label": {"denominator_label"},
-        "ratio_vs_european_per_person": {"ratio_vs_european_per_person"},
+        "ratio_vs_european_per_person": {"ratio_vs_european_per_person", "ratio_vs_european"},
         "ratio_vs_european_per_person_excl_religious": {
-            "ratio_vs_european_per_person_excl_religious"
+            "ratio_vs_european_per_person_excl_religious",
+            "ratio_vs_european_excl_rel",
         },
         "ratio_vs_european": {"ratio_vs_european"},
         "listed_without_financials": {"listed_without_financials"},
@@ -496,6 +573,12 @@ def build_org(o, currency, default_source_url=None):
         org["city"] = org.get("city") or o.get("ort")
     if o.get("address"):
         org["address"] = o["address"]
+    if o.get("year"):
+        org["fiscal_year"] = org.get("fiscal_year") or o.get("year")
+    if o.get("minority"):
+        org["minority"] = o["minority"]
+    if o.get("all_grantors_2025") is not None:
+        org["all_grantors_2025"] = clean(o.get("all_grantors_2025"))
     # Drop Nones that were never in the source, keep useful empties.
     return {k: v for k, v in org.items() if v is not None}
 
@@ -525,14 +608,66 @@ def excluded_list(raw):
     return []
 
 
-def populations_from(denominators, totals, geography, amounts_only):
+
+# Cities whose NOTES (and the source file) attach populations but forbid
+# per-person figures or ratios. Do not compute or copy any.
+NO_PER_PERSON_CITIES = {"stockholm", "helsinki"}
+
+# Capitals.json denominator blocks use these keys, not side display names.
+DENOM_KEYS = (
+    ("european", (
+        "european_excl_PL_TR",
+        "european_excl_DE_TR",
+        "european_born_excl_AT_TR",
+        "european_excl_DK_TR",
+        "european_foreign_born_excl_SE_TR",
+        "european_background_excl_FI_TR",
+        "european_est",
+        "european_nationals_excl_Turkey",
+        "european",
+    )),
+    ("jewish", ("jewish_ethnic", "jewish_est", "jewish")),
+    ("african", ("africa_excl_Morocco_Algeria_Tunisia_Egypt", "african")),
+    ("chinese", ("chinese_incl_HK_MO_TW", "chinese")),
+    ("japanese", ("japanese",)),
+    ("south-asian-hindu-sikh", ("south_asian_IN_PK_BD_NP", "south_asian")),
+    ("muslim", ("muslim_religion", "muslim")),
+    ("roma", ("roma_est", "roma")),
+    ("armenian", ("armenian",)),
+)
+DENOM_RANGE = {"european": "european_range", "jewish": "jewish_range"}
+
+
+def file_has_per_person(raw_totals):
+    """True when the file itself already published a per-person figure or ratio."""
+    keys = (
+        "per_person",
+        "per_person_local",
+        "per_person_excl_religious",
+        "per_person_excl_rel_local",
+        "ratio_vs_european_per_person",
+        "ratio_vs_european",
+        "ratio_vs_european_excl_rel",
+        "ratio_vs_european_per_person_excl_religious",
+    )
+    for src in (raw_totals or {}).values():
+        if not isinstance(src, dict):
+            continue
+        for k in keys:
+            if k in src and clean(src.get(k)) is not None:
+                return True
+    return False
+
+
+def populations_from(denominators, totals, geography, context_only):
     """Copy denominators from the file. Do not invent per-person figures.
 
-    For amounts-only cities the denominators (when present) are stored as
-    context only and are not used to compute ratios.
+    When context_only is True (Stockholm, Helsinki, or a missing count) the
+    figures are stored for display as context and are not used to compute
+    ratios.
     """
     pops = []
-    if isinstance(denominators, dict) and all(
+    if isinstance(denominators, dict) and denominators and all(
         isinstance(v, dict) and ("value" in v or "label" in v) for v in denominators.values()
     ):
         for name, block in denominators.items():
@@ -546,14 +681,54 @@ def populations_from(denominators, totals, geography, amounts_only):
                 "count": clean(block.get("value")),
                 "label": block.get("label"),
                 "geo": geography,
-                "context_only": bool(amounts_only or clean(block.get("value")) is None),
+                "context_only": bool(context_only or clean(block.get("value")) is None),
             })
         return pops
+
+    if isinstance(denominators, dict):
+        label = denominators.get("label") or denominators.get("scope_note") or denominators.get("source")
+        url = denominators.get("url")
+        for sid, keys in DENOM_KEYS:
+            used = None
+            count = None
+            for k in keys:
+                if k in denominators and not isinstance(denominators.get(k), dict):
+                    count = clean(denominators.get(k))
+                    used = k
+                    break
+            if used is None:
+                continue
+            item = {
+                "id": sid + "-denominator",
+                "side": sid,
+                "count": count,
+                "label": label,
+                "source_key": used,
+                "geo": geography,
+                "context_only": bool(context_only or count is None),
+            }
+            if url:
+                item["urls"] = {"source": url}
+            range_key = DENOM_RANGE.get(sid)
+            if range_key and denominators.get(range_key):
+                item["range"] = denominators[range_key]
+            if sid == "jewish" and "jewish_religion" in denominators and used != "jewish_religion":
+                item["also"] = [{
+                    "key": "jewish_religion",
+                    "count": clean(denominators.get("jewish_religion")),
+                    "label": "Declared religion (file field jewish_religion)",
+                }]
+            pops.append(item)
+        if pops:
+            return pops
+
     # Per-side denominators already on totals.
     if totals:
         for name, src in totals.items():
             meta = side_meta(name)
             if not meta or not isinstance(src, dict):
+                continue
+            if clean(src.get("denominator")) is None and not src.get("denominator_label"):
                 continue
             sid = meta[0]
             pops.append({
@@ -562,10 +737,11 @@ def populations_from(denominators, totals, geography, amounts_only):
                 "count": clean(src.get("denominator")),
                 "label": src.get("denominator_label"),
                 "geo": geography,
-                "context_only": bool(amounts_only or clean(src.get("denominator")) is None),
+                "context_only": bool(context_only or clean(src.get("denominator")) is None),
             })
         return pops
     return pops
+
 
 
 def build_city(spec, raw, root):
@@ -603,30 +779,15 @@ def build_city(spec, raw, root):
             continue
         counted.append(built)
 
-    # Berlin has no organisations list; funding lines are the sourced amounts.
+    # Berlin 2025 treaty/state funding is context only (not the 2024
+    # Zuwendungen measure) and must not be mixed into organisations or totals.
     funding = raw.get("jewish_state_funding_2025")
-    if funding:
-        for item in funding.get("items") or []:
-            counted.append({
-                "name": item.get("item"),
-                "side": "jewish",
-                "source_side": "Jewish",
-                "amount": clean(item.get("eur")),
-                "amount_field": "eur",
-                "currency": currency,
-                "fiscal_year": "2025",
-                "source_url": funding.get("source_url"),
-                "measure": "Land Berlin 2025 state funding (not organisation revenue)",
-                "note": funding.get("source"),
-            })
 
     side_names = list(raw_totals.keys())
     for o in (raw.get("organisations") or []):
         if o.get("side") and o.get("side") not in side_names and o.get("side") != "context":
             if "separately listed" not in str(o.get("side")):
                 side_names.append(o["side"])
-    if funding and "Jewish" not in side_names:
-        side_names.append("Jewish")
 
     by_side, by_side_class = {}, {}
     if raw_totals:
@@ -636,9 +797,9 @@ def build_city(spec, raw, root):
                 continue
             sid = meta[0]
             tot = totals_from_side(src)
-            # Amounts-only cities must not gain per-person figures or ratios,
-            # even when a denominator exists (Copenhagen).
-            if amounts_only:
+            # Copy file per-person and ratio figures only when the file
+            # published them and NOTES does not forbid it. Never compute.
+            if cid in NO_PER_PERSON_CITIES or not file_has_per_person(raw_totals):
                 tot.pop("per_person", None)
                 tot.pop("per_person_excl_religious", None)
                 tot.pop("ratio_vs_european_per_person", None)
@@ -660,66 +821,15 @@ def build_city(spec, raw, root):
                 block = class_sums
             if block:
                 by_side_class[sid] = block
-    elif funding:
-        by_side["jewish"] = {
-            "total": clean(funding.get("total_listed")),
-            "org_count": len(funding.get("items") or []),
-            "measure": "Land Berlin 2025 state funding (not organisation revenue)",
-        }
-
     denominators = raw.get("denominators")
     denom_note = denominators if isinstance(denominators, str) else None
+    context_only_pops = cid in NO_PER_PERSON_CITIES
     pops = populations_from(
         denominators if isinstance(denominators, dict) else None,
         raw_totals,
         spec["geography"],
-        amounts_only,
+        context_only_pops,
     )
-    # Copenhagen FOLK1C block uses different keys; store as context only.
-    if isinstance(denominators, dict) and "label" in denominators and "european_excl_DK_TR" in denominators:
-        pops = [
-            {
-                "id": "european-denominator",
-                "side": "european",
-                "count": clean(denominators.get("european_excl_DK_TR")),
-                "label": denominators.get("label"),
-                "geo": spec["geography"],
-                "urls": {"FOLK1C": denominators["url"]} if denominators.get("url") else {},
-                "context_only": True,
-            },
-            {
-                "id": "african-denominator",
-                "side": "african",
-                "count": clean(denominators.get("african")),
-                "label": denominators.get("label"),
-                "geo": spec["geography"],
-                "context_only": True,
-            },
-            {
-                "id": "chinese-denominator",
-                "side": "chinese",
-                "count": clean(denominators.get("chinese")),
-                "label": denominators.get("label"),
-                "geo": spec["geography"],
-                "context_only": True,
-            },
-            {
-                "id": "japanese-denominator",
-                "side": "japanese",
-                "count": clean(denominators.get("japanese")),
-                "label": denominators.get("label"),
-                "geo": spec["geography"],
-                "context_only": True,
-            },
-            {
-                "id": "south-asian-hindu-sikh-denominator",
-                "side": "south-asian-hindu-sikh",
-                "count": clean(denominators.get("south_asian")),
-                "label": denominators.get("label"),
-                "geo": spec["geography"],
-                "context_only": True,
-            },
-        ]
 
     notes = {
         "coverage": raw.get("coverage"),
@@ -743,8 +853,24 @@ def build_city(spec, raw, root):
         notes["berlin_funding_source"] = funding.get("source")
         notes["berlin_funding_additional"] = funding.get("additional")
         notes["berlin_funding_source_url"] = funding.get("source_url")
+    if raw.get("jewish_treaty_context"):
+        notes["jewish_treaty_context"] = raw["jewish_treaty_context"]
+    if raw.get("ratio_range_note"):
+        notes["ratio_range_note"] = raw["ratio_range_note"]
+    if raw.get("classification_notes"):
+        notes["classification_notes"] = raw["classification_notes"]
     if raw.get("missing"):
-        notes["missing"] = raw["missing"]
+        missing = raw["missing"]
+        notes["missing"] = missing if isinstance(missing, list) else [missing]
+    if isinstance(denominators, dict):
+        if denominators.get("source"):
+            notes["denominator_source"] = denominators["source"]
+        if denominators.get("scope_note"):
+            notes["denominator_scope"] = denominators["scope_note"]
+        if denominators.get("city_level_2026_continental_only"):
+            notes["city_level_2026_continental_only"] = denominators["city_level_2026_continental_only"]
+    if isinstance(denominators, dict) and denominators.get("national_registered_members_2025"):
+        notes["national_registered_members_2025"] = denominators["national_registered_members_2025"]
     notes = {k: v for k, v in notes.items() if v}
 
     for item in raw.get("listed_no_financials") or []:
@@ -762,16 +888,75 @@ def build_city(spec, raw, root):
         else:
             separate.append({"name": str(item), "reason": "Listed, not counted"})
 
+    # Context-only funding that must not enter the city's measure totals.
+    treaty_reason = raw.get("jewish_treaty_context") or (
+        "2025 treaty or state funding; not in the 2024 Zuwendungen totals"
+    )
+    if funding:
+        for item in funding.get("items") or []:
+            separate.append({
+                "name": item.get("item"),
+                "amount": clean(item.get("eur")),
+                "revenue_local": clean(item.get("eur")),
+                "currency": currency,
+                "fiscal_year": "2025",
+                "source_url": funding.get("source_url"),
+                "reason": treaty_reason,
+            })
+    for item in raw.get("turn1_context_federal") or []:
+        separate.append({
+            "name": item.get("name"),
+            "side": (side_meta(item.get("side")) or (None, None, None))[0],
+            "source_side": item.get("side"),
+            "amount": clean(item.get("budgeted_eur") if item.get("budgeted_eur") is not None else item.get("amount")),
+            "revenue_local": clean(item.get("budgeted_eur") if item.get("budgeted_eur") is not None else item.get("amount")),
+            "currency": currency,
+            "source_url": item.get("source_url"),
+            "reason": item.get("note") or "Federal funding; not included in the city grant totals",
+        })
+    # Madrid: 2025 national state grants (updated figures) plus FEREDE
+    # from turn-1 context. Do not also copy the superseded turn-1 CIE/FCJE
+    # amounts, which the 2025 national list replaces.
+    for item in raw.get("national_state_grants_to_madrid_seated_federations_2025") or []:
+        separate.append({
+            "name": item.get("name"),
+            "amount": clean(item.get("amount_eur") if item.get("amount_eur") is not None else item.get("amount")),
+            "revenue_local": clean(item.get("amount_eur") if item.get("amount_eur") is not None else item.get("amount")),
+            "currency": currency,
+            "reason": (item.get("grantor") or "National state grant") + "; not in the city/regional totals",
+        })
+    for item in raw.get("turn1_context") or []:
+        if item.get("side") == "context" or (item.get("name") or "").startswith("FEREDE"):
+            separate.append({
+                "name": item.get("name"),
+                "amount": clean(item.get("grant_eur") if item.get("grant_eur") is not None else item.get("amount")),
+                "revenue_local": clean(item.get("grant_eur") if item.get("grant_eur") is not None else item.get("amount")),
+                "currency": currency,
+                "reason": "Turn-1 context; not an ethnic side and not in the city/regional totals",
+            })
+    for item in raw.get("not_machine_readable") or []:
+        listed.append({
+            "name": item if isinstance(item, str) else item.get("name"),
+            "reason": "Not machine-readable; listed, not counted",
+        })
+
     money_measure = raw.get("measure")
     if not money_measure:
         org_measures = [o.get("measure") for o in (raw.get("organisations") or []) if o.get("measure")]
         if org_measures and len(set(org_measures)) == 1:
             money_measure = org_measures[0]
-        elif funding:
-            money_measure = "Land Berlin 2025 state funding (not organisation revenue)"
         else:
             money_measure = raw.get("coverage")
-
+            if money_measure:
+                for prefix in (
+                    "PARTIAL->BROAD (PROVISIONAL): ",
+                    "PARTIAL (PROVISIONAL): ",
+                    "PARTIAL: ",
+                    "PROVISIONAL: ",
+                ):
+                    if money_measure.startswith(prefix):
+                        money_measure = money_measure[len(prefix):]
+                        break
     source_dataset = {
         "name": raw.get("source_register") or raw.get("coverage") or "capitals.json",
         "url": raw.get("dataset_url") or raw.get("source_url"),
@@ -797,7 +982,9 @@ def build_city(spec, raw, root):
         "amounts_only": amounts_only,
         "not_comparable": True,
         "money_measure": money_measure,
-        "show_per_person": not amounts_only,
+        "show_per_person": (
+            cid not in NO_PER_PERSON_CITIES and file_has_per_person(raw_totals)
+        ),
         "show_totals": bool(by_side),
         "sides": sides_from_names(side_names),
         "classes": capital_classes(),
@@ -808,11 +995,14 @@ def build_city(spec, raw, root):
         "totals": {"by_side": by_side, "by_side_class": by_side_class} if by_side else {"by_side": {}, "by_side_class": {}},
         "populations": pops,
         "notes": notes,
+        "ratio_range_note": raw.get("ratio_range_note"),
         "list_order": spec["list_order"],
         "coord_source": {**COORD_SOURCE, **coord},
         "lat": coord["lat"],
         "lon": coord["lon"],
     }
+    if not city.get("ratio_range_note"):
+        city.pop("ratio_range_note", None)
     if raw.get("total_ron") is not None:
         city["total_ron"] = clean(raw.get("total_ron"))
     return city
@@ -844,6 +1034,10 @@ def main():
     gf["capitals"] = root.get("generated")
     if root.get("generated_turn2"):
         gf["capitals_turn2"] = root.get("generated_turn2")
+    if root.get("generated_turn3"):
+        gf["capitals_turn3"] = root.get("generated_turn3")
+    if root.get("generated_turn4"):
+        gf["capitals_turn4"] = root.get("generated_turn4")
     data["generated_from"] = gf
 
     cs = dict(data.get("coordinate_sources") or {})
@@ -859,6 +1053,10 @@ def main():
         "Sweden",
         "Finland",
         "Hungary",
+        "Netherlands",
+        "Czech Republic",
+        "France",
+        "Belgium",
     ):
         cs[country] = dict(COORD_SOURCE)
     # Do not replace the existing Australia GCCSA note; Canberra's own

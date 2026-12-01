@@ -1036,6 +1036,16 @@
     "city_helsinki": "Helsinki",
     "city_budapest": "Budapest",
     "totals_desc_capital": "Importi pubblicati per ciascun gruppo, nella misura monetaria e nella valuta di questa città. Non sono totali T3010 o Form 990 e non sono confrontabili con altre città.",
-    "orgs_desc_capital": "Organizzazioni nel file fonte, con l'importo nella misura monetaria di questa città dove è stato pubblicato."
+    "orgs_desc_capital": "Organizzazioni nel file fonte, con l'importo nella misura monetaria di questa città dove è stato pubblicato.",
+    "col_ratio_excl": "Rapporto rispetto al valore pro capite della popolazione etnica europea, escluse le organizzazioni religiose",
+    "capital_ratio_zero": "Un rapporto pari a 0 significa che la ricerca per nome non ha trovato alcun beneficiario. Non dimostra che non vi sia finanziamento.",
+    "populations_context_h": "Popolazione (solo contesto)",
+    "populations_context_desc": "Conteggi da censimento o registro per questa città. Sono mostrati solo come contesto. Il file di origine non fornisce figure pro capite né rapporti per questi conteggi, e qui non ne viene calcolato nessuno.",
+    "city_amsterdam": "Amsterdam",
+    "city_prague": "Praga",
+    "population_range": "intervallo",
+    "all_grantors_note": "Tutti i concedenti nel 2025: {amount} (non è la misura comunale o regionale).",
+    "city_paris": "Parigi",
+    "city_brussels": "Bruxelles"
   }
 }
