@@ -15,14 +15,15 @@
     proxy: "group_proxy"
   };
 
-  // Exact column order of the ranked table.
+  // Visible columns only. Absolute count columns are hidden; those
+  // figures, when already in the data, appear on share and change
+  // hover text. Identity columns (country, years) stay in place.
   const COLUMN_KEYS = [
     "col_country",
     "col_first_year",
-    "col_first_count",
     "col_first_share",
     "col_latest_year",
-    "col_latest_count",
+    "col_latest_share",
     "col_rel_change"
   ];
 
@@ -141,18 +142,52 @@
     return esc(typeof format === "function" ? format(v) : String(v));
   }
 
+  // Shares and the relative percent change are stored as percents
+  // (85.3, not 0.853). Do not multiply by 100.
+  function formatSharePct(n, loc) {
+    const v = Number(n);
+    if (!Number.isFinite(v)) return String(n);
+    return v.toLocaleString(loc || "en-US", {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2
+    }) + "%";
+  }
+
+  function formatChangePct(n, loc, digits) {
+    const raw = Number(n);
+    if (!Number.isFinite(raw)) return String(n);
+    const v = raw === 0 ? 0 : raw;
+    const d = digits == null ? 1 : digits;
+    return v.toLocaleString(loc || "en-US", {
+      minimumFractionDigits: d,
+      maximumFractionDigits: d,
+      signDisplay: "exceptZero"
+    }) + "%";
+  }
+
+  function titleAttr(text) {
+    if (!text) return "";
+    return ` title="${esc(text)}"`;
+  }
+
+  function countTitle(split, fmt) {
+    if (!split || typeof fmt.counts !== "function") return "";
+    return fmt.counts(split) || "";
+  }
+
   function columnHeadMarkup(labels) {
     const cells = (labels || []).map(label => `<th scope="col">${esc(label)}</th>`);
     return `<tr class="dv-rank-cols">${cells.join("")}</tr>`;
   }
 
-  // Section title spans every column. It is not a country row.
+  // Section title spans every visible column. It is not a country row.
   function sectionRowMarkup(kind, text) {
     const proxy = kind === "proxy" ? " is-proxy" : "";
-    return `<tr class="dv-rank-section${proxy}"><th colspan="7" scope="colgroup">${esc(text)}</th></tr>`;
+    return `<tr class="dv-rank-section${proxy}"><th colspan="${COLUMN_KEYS.length}" scope="colgroup">${esc(text)}</th></tr>`;
   }
 
   // Country name is its own cell, in full. No concept-break pill is drawn.
+  // Absolute counts are not visible cells; they go in hover text.
   function countryRowMarkup(row, format) {
     const fmt = format || {};
     const name = esc(row && row.name || "");
@@ -162,14 +197,17 @@
       : "";
     const end = rankedEndpoint(row);
     const shareDigits = end.proxy ? (fmt.shareProxy || fmt.share) : fmt.share;
+    const firstTitle = titleAttr(countTitle(row && row.firstSplit, fmt));
+    const latestTitle = titleAttr(
+      countTitle(row && row.latestSplit, fmt) || fmt.missingLatest || ""
+    );
     return `<tr class="dv-rank-row${row && row.selected ? " is-selected" : ""}" data-id="${esc(row && row.id || "")}" tabindex="0">
       <th scope="row" class="dv-rank-name"><span class="dv-rank-swatch" style="background:${color}" aria-hidden="true"></span><span class="dv-rank-label">${name}</span>${small}</th>
       <td>${dash(end.firstYear, fmt.year)}</td>
-      <td>${dash(end.firstCount, fmt.count)}</td>
-      <td>${dash(end.firstShare, shareDigits)}</td>
+      <td${firstTitle}>${dash(end.firstShare, shareDigits)}</td>
       <td>${dash(end.latestYear, fmt.year)}</td>
-      <td>${dash(end.latestCount, fmt.count)}</td>
-      <td>${dash(end.change, end.proxy ? fmt.changeProxy : fmt.change)}</td>
+      <td${latestTitle}>${dash(end.latestShare, shareDigits)}</td>
+      <td${latestTitle}>${dash(end.change, end.proxy ? fmt.changeProxy : fmt.change)}</td>
     </tr>`;
   }
 
@@ -180,6 +218,8 @@
     withGroupHeaders: withGroupHeaders,
     storedCount: storedCount,
     rankedEndpoint: rankedEndpoint,
+    formatSharePct: formatSharePct,
+    formatChangePct: formatChangePct,
     columnHeadMarkup: columnHeadMarkup,
     sectionRowMarkup: sectionRowMarkup,
     countryRowMarkup: countryRowMarkup

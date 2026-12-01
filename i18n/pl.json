@@ -829,7 +829,19 @@
     "band_growing": "Growing",
     "band_growing_range": "(above +2%)",
     "key_growing": "Growing",
-    "key_colour_dark_green": "dark green"
+    "key_colour_dark_green": "dark green",
+    "col_first_year": "Pierwszy rok",
+    "col_first_share": "Udział założycielski w pierwszym roku %",
+    "col_latest_year": "Najnowszy rok",
+    "col_latest_share": "Udział założycielski w najnowszym roku %",
+    "col_rel_change": "Procentowa zmiana udziału założycielskiego",
+    "regional_explainer": "Jak działa wskaźnik: Wskaźnik odmienności ONZ dotyczący pochodzenia migrantów (D) mierzy, jak bardzo zmienił się skład ludności kraju według pochodzenia w latach 1990–2020. Korzysta z liczb ONZ dotyczących osób urodzonych za granicą i ich kraju urodzenia. Każda osoba jest przypisana do jednej grupy: grupy założycielskiej (osoby urodzone w kraju oraz migranci z tej samej grupy pochodzenia) albo do jednej z pozostałych grup pochodzenia. D to połowa sumy zmian udziału każdej grupy w ludności, w punktach procentowych. Przyjmuje wartości od 0 (skład się nie zmienił) do 100 (całkowicie inny). D równe 5 oznacza, że około 5% ludności musiałoby być w innej grupie, aby skład z 2020 roku odpowiadał składowi z 1990. Wyższa wartość oznacza większą zmianę. Ponieważ liczy tylko osoby urodzone za granicą, pomija ich dzieci urodzone w kraju i zaniża zmianę: w Kanadzie D wynosi 9,6, podczas gdy spisowy udział założycielski spadł o 28,9% w latach 1971–2021. Wielkości regionalne to średnie wartości krajowych ważone ludnością. D liczy zmianę w obie strony, więc odpływ wcześniejszych migrantów podnosi go tak samo jak nowi przybysze.",
+    "regional_scale_note": "Skala barw poniżej 2 jest logarytmiczna, aby małe różnice pozostały widoczne. Zieleń to niewielka zmiana, żółty i pomarańczowy większa, czerwień to 2 lub więcej.",
+    "regional_scale_over": "2 i więcej",
+    "regional_flag_cac": "Oznaczone do przeglądu: wskaźnik tego regionu wynika ze spadku, a nie wzrostu, liczby osób urodzonych poza grupą założycielską (z 8,7% w 1990 r. do 2,9% w 2020 r.). ONZ liczy jako migrantów osoby urodzone gdzie indziej w Związku Radzieckim przed 1991 r., więc wyjazd osadników z epoki sowieckiej, w większości Europejczyków etnicznych, ukazuje się jako zmiana.",
+    "tooltip_count_split_eur": "Europejczycy etniczni: {founding}. Pozostali: {other}. Razem: {total}.",
+    "tooltip_count_split": "Populacja założycielska: {founding}. Pozostali: {other}. Razem: {total}.",
+    "tooltip_latest_counts_missing": "Liczebności dla najnowszego roku nie zostały jeszcze pozyskane"
   },
   "finances": {
     "sub_aria": "Sekcja finansów",

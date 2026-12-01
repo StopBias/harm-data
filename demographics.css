@@ -451,3 +451,49 @@ body.demographics-active .layout { display: none !important; }
   .dv-selected, .dv-records, .dv-extra { max-width: none; }
   .dv-dropdown-menu { left: 0; top: 100%; margin-left: 0; margin-top: 4px; }
 }
+
+.dv-regional-legend { margin: 0 0 12px; }
+.dv-regional-scale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0;
+  max-width: 860px;
+  margin: 6px 0 0;
+}
+.dv-regional-scale-stop {
+  flex: 1 1 3.4rem;
+  min-width: 3.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.dv-regional-scale-swatch {
+  display: block;
+  width: 100%;
+  height: 12px;
+}
+.dv-regional-scale-label {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.dv-regional-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+  vertical-align: baseline;
+}
+.dv-regional-flag-mark { font-weight: 700; }
+.dv-regional-flag {
+  max-width: 860px;
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.45;
+}

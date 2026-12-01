@@ -391,6 +391,8 @@
       <section class="dv-section" aria-labelledby="dv-regional-h">
         <h3 class="dv-h" id="dv-regional-h"></h3>
         <p class="dv-desc" id="dv-regional-note"></p>
+        <p class="dv-desc" id="dv-regional-explainer"></p>
+        <div class="dv-regional-legend" id="dv-regional-legend"></div>
         <div class="dv-table-wrap" id="dv-regional"></div>
       </section>
       <section class="dv-section">
@@ -442,6 +444,7 @@
     set("#dv-source", t("source_caption"));
     set("#dv-regional-h", t("regional_h"));
     set("#dv-regional-note", t("regional_note"));
+    set("#dv-regional-explainer", t("regional_explainer"));
     const banner = view.querySelector("#dv-banner");
     if (banner) {
       const show = !data || data.provisional || data.published === false;
@@ -1300,22 +1303,35 @@
     };
     if (pre) {
       const row = pre1950ByIso[c.iso3] || pre1950ByIso[c.id] || {};
+      const firstSplit = Pre1950 && Pre1950.firstCountSplit ? Pre1950.firstCountSplit(row) : null;
+      const latestSplit = (pre.latest_source === "origin_series" && Pre1950 && Pre1950.originCountSplit)
+        ? Pre1950.originCountSplit(c.iso3 || c.id, originData, pre.latest_year)
+        : null;
       return Object.assign(base, {
         pre: pre,
         preCount: row.ethnic_european_count,
-        latestCount: null
+        latestCount: latestSplit ? latestSplit.founding : null,
+        firstSplit: firstSplit,
+        latestSplit: latestSplit
       });
     }
     if (isCensusScore(c) && c.census) {
       const ce = c.census;
+      const Splits = window.HarmCountSplits;
+      const firstSplit = Splits ? Splits.censusFirst(c) : null;
+      const latestSplit = Splits ? Splits.censusLatest(c) : null;
       return Object.assign(base, {
         census: {
           first_year: ce.first_year,
           latest_year: ce.latest_year,
           first_share: ce.first_share_in_founding_pool,
           latest_share: ce.latest_share_in_founding_pool,
+          first_count: firstSplit ? firstSplit.founding : null,
+          latest_count: latestSplit ? latestSplit.founding : null,
           change: censusFoundingChange(c)
-        }
+        },
+        firstSplit: firstSplit,
+        latestSplit: latestSplit
       });
     }
     const change = proxyChange(c);
@@ -1331,16 +1347,27 @@
     return base;
   }
 
+  function formatCountSplit(split) {
+    if (!split || !Number.isFinite(Number(split.founding)) || !Number.isFinite(Number(split.other)) || !Number.isFinite(Number(split.total))) return "";
+    const vars = {
+      founding: fmt(split.founding, { maximumFractionDigits: 0 }),
+      other: fmt(split.other, { maximumFractionDigits: 0 }),
+      total: fmt(split.total, { maximumFractionDigits: 0 })
+    };
+    const key = split.pool === "EUR" ? "tooltip_count_split_eur" : "tooltip_count_split";
+    return t(key, vars);
+  }
+
   function rankFormats() {
-    const count = n => fmt(n, { maximumFractionDigits: 0 });
-    const share = n => fmt(n, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const share = n => Rank.formatSharePct(n, locale());
     return {
       year: fmtYear,
-      count: count,
       share: share,
       shareProxy: share,
-      change: n => fmtChange(n, false),
-      changeProxy: n => fmtChange(n, true)
+      change: n => Rank.formatChangePct(n, locale(), 1),
+      changeProxy: n => Rank.formatChangePct(n, locale(), 2),
+      counts: formatCountSplit,
+      missingLatest: t("tooltip_latest_counts_missing")
     };
   }
 
@@ -1380,16 +1407,48 @@
     });
   }
 
+  function renderRegionalLegend() {
+    const el = view.querySelector("#dv-regional-legend");
+    if (!el) return;
+    const Scale = window.HarmRegionalScale;
+    if (!Scale) { el.innerHTML = ""; return; }
+    const stops = Scale.BANDS.map((band, i) => {
+      const label = band.openEnded ? t("regional_scale_over") : band.label;
+      return `<div class="dv-regional-scale-stop">
+        <span class="dv-regional-scale-swatch" style="background:${esc(band.color)}"></span>
+        <span class="dv-regional-scale-label">${esc(label)}</span>
+      </div>`;
+    }).join("");
+    el.innerHTML = `<p class="dv-desc" id="dv-regional-scale-note">${esc(t("regional_scale_note"))}</p>
+      <div class="dv-regional-scale" role="img" aria-label="${esc(t("regional_scale_note"))}">${stops}</div>`;
+  }
+
   function renderRegional() {
     const el = view.querySelector("#dv-regional");
     if (!el) return;
+    renderRegionalLegend();
     const rows = (data && data.regional_averages) || [];
     if (!rows.length) { el.innerHTML = ""; return; }
-    const body = rows.map(r => `<tr>
-      <th scope="row">${esc(r.region)}</th>
+    const Scale = window.HarmRegionalScale;
+    let flagged = false;
+    const body = rows.map(r => {
+      const d = r.D_1990_2020_popweighted;
+      const color = Scale ? Scale.colorForD(d) : null;
+      const flag = Scale && Scale.isFlaggedRegion(r.region);
+      if (flag) flagged = true;
+      const mark = flag ? ` <sup class="dv-regional-flag-mark">†</sup>` : "";
+      const swatch = color
+        ? `<span class="dv-regional-swatch" style="background:${esc(color)}" aria-hidden="true"></span>`
+        : "";
+      return `<tr${flag ? ' class="is-flagged"' : ""}${color ? ` data-d-color="${esc(color)}"` : ""}>
+      <th scope="row">${esc(r.region)}${mark}</th>
       <td>${esc(fmt(r.n_countries, { maximumFractionDigits: 0 }))}</td>
-      <td>${esc(fmt(r.D_1990_2020_popweighted, { minimumFractionDigits: 1, maximumFractionDigits: 1 }))}</td>
-    </tr>`).join("");
+      <td>${swatch}${esc(fmt(d, { minimumFractionDigits: 1, maximumFractionDigits: 1 }))}</td>
+    </tr>`;
+    }).join("");
+    const footnote = flagged
+      ? `<p class="dv-regional-flag" id="dv-regional-flag-cac"><sup>†</sup> ${esc(t("regional_flag_cac"))}</p>`
+      : "";
     el.innerHTML = `<table class="dv-mini dv-regional-table">
       <thead><tr>
         <th>${esc(t("regional_col_region"))}</th>
@@ -1397,7 +1456,7 @@
         <th>${esc(t("regional_d"))}</th>
       </tr></thead>
       <tbody>${body}</tbody>
-    </table>`;
+    </table>${footnote}`;
   }
 
   function renderDetails() {
