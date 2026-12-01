@@ -1,4 +1,4 @@
-/* Racism concepts view (under the Media tab). Pies follow the Finances
+/* Racism coverage view (under the Media tab). Pies follow the Finances
    black-panel style; the country switcher matches that tab too. */
 body.racism-concepts-active #explorer,
 body.racism-concepts-active .layout { display: none !important; }

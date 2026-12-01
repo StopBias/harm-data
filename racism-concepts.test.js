@@ -1,4 +1,4 @@
-// Racism concepts data loader and Media-tab wiring.
+// Racism coverage data loader and Media-tab wiring.
 // Run: node racism-concepts.test.js
 "use strict";
 
@@ -246,8 +246,14 @@ assert.strictEqual(colorOf(data.example_groups, "ethnic_jewish"), "#e01010");
 
 // Wiring
 var mediaJs = fs.readFileSync(path.join(root, "media.js"), "utf8");
-assert.ok(mediaJs.indexOf('data-sub="racism-concepts"') !== -1, "Racism concepts sub-button missing in media.js");
+assert.ok(mediaJs.indexOf('data-sub="racism-concepts"') !== -1, "Racism coverage sub-button missing in media.js");
 assert.ok(mediaJs.indexOf("#media/racism-concepts") !== -1, "racism-concepts hash route missing");
+var subBlock = mediaJs.match(/id="media-subviews">[\s\S]*?<\/div>/);
+assert.ok(subBlock, "media-subviews group missing");
+var subOrder = [];
+subBlock[0].replace(/data-sub="([^"]+)"/g, function (_, id) { subOrder.push(id); });
+assert.deepStrictEqual(subOrder, ["news", "racism-concepts", "hollywood"],
+  "Media sub-menu should be News, Racism coverage, Hollywood");
 assert.ok(mediaJs.indexOf("renderRacismConceptsView") !== -1, "renderRacismConceptsView hook missing");
 assert.ok(mediaJs.indexOf("tab_racism_concepts") !== -1, "sub-button must use media.tab_racism_concepts");
 
@@ -262,17 +268,17 @@ assert.ok(js.indexOf("data/racism_concepts.json") !== -1, "view must load data/r
 assert.ok(js.indexOf("Data collection in progress") === -1, "in-progress copy belongs in i18n, not hard-coded");
 
 var labels = {
-  en: "Racism concepts",
-  de: "Rassismuskonzepte",
-  es: "Conceptos de racismo",
-  fr: "Concepts de racisme",
-  it: "Concetti di razzismo",
-  pt: "Conceitos de racismo",
-  ru: "Концепции расизма",
-  uk: "Концепції расизму",
-  pl: "Pojęcia rasizmu",
-  hu: "Rasszizmusfogalmak",
-  sv: "Rasismbegrepp"
+  en: "Racism coverage",
+  de: "Rassismusberichterstattung",
+  es: "Cobertura del racismo",
+  fr: "Couverture du racisme",
+  it: "Copertura del razzismo",
+  pt: "Cobertura do racismo",
+  ru: "Освещение расизма",
+  uk: "Висвітлення расизму",
+  pl: "Relacje o rasizmie",
+  hu: "Rasszizmus a médiában",
+  sv: "Rasismbevakning"
 };
 var enKeys = Object.keys(JSON.parse(fs.readFileSync(path.join(root, "i18n/en.json"), "utf8")).racism_concepts);
 Object.keys(labels).forEach(function (lang) {
@@ -321,4 +327,4 @@ assert.ok(readme.indexOf("defended") !== -1);
 assert.ok(/antiwhite/.test(enRc.theme_antiwhite));
 assert.strictEqual(enRc.frame_caveat, "Opinion rows not yet hand-checked for this flag.");
 
-console.log("All racism-concepts checks passed.");
+console.log("All racism-coverage checks passed.");

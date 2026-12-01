@@ -1,7 +1,7 @@
-# Racism concepts data
+# Racism coverage data
 
 This file describes `data/racism_concepts.json`, the summary loaded by the
-Media tab’s Racism concepts view. The view is provisional and is not a
+Media tab’s Racism coverage view. The view is provisional and is not a
 published finding. Do not invent counts or fill the JSON with example
 numbers; only coded rows belong here.
 

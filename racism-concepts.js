@@ -1,4 +1,4 @@
-// Racism concepts view (under the Media tab). Reads data/racism_concepts.json.
+// Racism coverage view (under the Media tab). Reads data/racism_concepts.json.
 // User-facing chrome lives in i18n/*.json under racism_concepts.*
 // (the Media sub-button is media.tab_racism_concepts).
 // Counts are shown only when a country has a numeric n; missing n is

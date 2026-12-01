@@ -206,8 +206,8 @@
   chrome.hidden = true;
   chrome.innerHTML = `<div class="media-modes" role="group" aria-label="" id="media-subviews">
     <button type="button" data-sub="news"></button>
-    <button type="button" data-sub="hollywood"></button>
     <button type="button" data-sub="racism-concepts"></button>
+    <button type="button" data-sub="hollywood"></button>
   </div>
   <div class="media-modes" role="group" aria-label="" id="media-modes">
     <button type="button" data-mode="map"></button>
