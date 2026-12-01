@@ -1224,7 +1224,7 @@
       "groups": [
         {
           "id": "jewish_communal_gross",
-          "label": "Jewish communal organizations (38, US and Canada)",
+          "label": "Ethnic Jewish heritage organizations (38, US and Canada)",
           "bucket": "jewish_communal",
           "exclude_tags": [],
           "expected_sum": 4453402230,
@@ -1232,7 +1232,7 @@
         },
         {
           "id": "jewish_communal_adjusted",
-          "label": "Jewish communal organizations, adjusted",
+          "label": "Ethnic Jewish heritage organizations, adjusted",
           "bucket": "jewish_communal",
           "exclude_tags": [
             "daf",
@@ -1324,7 +1324,7 @@
         {
           "id": "communal",
           "label": "Communal organizations",
-          "title": "Comparison of Annual Funding: Ethnic European Heritage Organizations vs Jewish Communal Organizations",
+          "title": "Comparison of Annual Funding: Ethnic European heritage organizations versus Ethnic Jewish heritage organizations",
           "chart_footer": "Sources: Form 990s via ProPublica (US organizations, latest year cited); Canadian charity filings converted at CAD 1 = USD 0.73. Population: Pew Research Center 2020 and Statistics Canada 2021 (ethnic Jewish); 2020 Census non-Hispanic White alone plus Statistics Canada 2021, 52.5% of 36,328,475 people in private households (25% sample) for Canadians reporting any European origin. Slices drawn to true proportion.",
           "pies": [
             {
@@ -1336,15 +1336,15 @@
                     "type": "group",
                     "id": "european_heritage_gross"
                   },
-                  "color": "#ffffff"
+                  "color": "#2563EB"
                 },
                 {
                   "from": {
                     "type": "group",
                     "id": "jewish_communal_gross"
                   },
-                  "color": "#e01010",
-                  "legend": "Jewish communal organizations (38, US and Canada)"
+                  "color": "#8B2FC9",
+                  "legend": "Ethnic Jewish heritage organizations (38, US and Canada)"
                 }
               ]
             },
@@ -1357,22 +1357,22 @@
                     "type": "group",
                     "id": "european_heritage_adjusted"
                   },
-                  "color": "#ffffff"
+                  "color": "#2563EB"
                 },
                 {
                   "from": {
                     "type": "group",
                     "id": "jewish_communal_adjusted"
                   },
-                  "color": "#e01010",
-                  "legend": "Jewish communal organizations, adjusted"
+                  "color": "#8B2FC9",
+                  "legend": "Ethnic Jewish heritage organizations, adjusted"
                 }
               ]
             }
           ],
           "per_capita_rows": [
             {
-              "label": "Jewish communal organizations, gross",
+              "label": "Ethnic Jewish heritage organizations, gross",
               "amount_from": {
                 "type": "group",
                 "id": "jewish_communal_gross"
@@ -1383,7 +1383,7 @@
               "expected": 568.38
             },
             {
-              "label": "Jewish communal organizations, adjusted",
+              "label": "Ethnic Jewish heritage organizations, adjusted",
               "amount_from": {
                 "type": "group",
                 "id": "jewish_communal_adjusted"
@@ -1431,7 +1431,7 @@
             {
               "id": "gross",
               "label": "Gross communal funding",
-              "definition": "All listed ethnic Jewish communal organizations compared with all listed ethnic European heritage organizations. Fraternal insurers are listed separately and are not included in either the unadjusted or the adjusted ethnic European total.",
+              "definition": "All listed ethnic Jewish heritage organizations compared with all listed ethnic European heritage organizations. Fraternal insurers are listed separately and are not included in either the unadjusted or the adjusted ethnic European total.",
               "jewish_from": {
                 "type": "group",
                 "id": "jewish_communal_gross"
@@ -1467,47 +1467,47 @@
         {
           "id": "jfna",
           "label": "JFNA only",
-          "title": "Comparison of Annual Funding: Ethnic European Heritage Groups vs Jewish Federations of North America",
+          "title": "Comparison of Annual Funding: Ethnic European heritage groups versus Jewish Federations of North America",
           "chart_footer": "Sources: Form 990s via ProPublica (heritage groups, latest year 2024-25); JFNA FY25 campaign report. Knights of Columbus excluded (Catholic, not ethnic). JFNA figures fund mostly social services and overseas programs, not advocacy alone; Fraternal insurers, including Sons of Norway, are listed separately and are not included in the heritage totals. Slices drawn to true proportion.",
           "pies": [
             {
               "id": "narrow",
-              "subtitle": "Narrow scenario / Heritage groups vs JFNA unrestricted campaign (FY25)",
+              "subtitle": "Narrow scenario / Ethnic European heritage groups versus JFNA unrestricted campaign (FY25)",
               "slices": [
                 {
                   "from": {
                     "type": "group",
                     "id": "heritage_narrow"
                   },
-                  "color": "#ffffff"
+                  "color": "#2563EB"
                 },
                 {
                   "from": {
                     "type": "series",
                     "id": "jfna_unrestricted"
                   },
-                  "color": "#e01010",
+                  "color": "#8B2FC9",
                   "legend": "Jewish Federations: unrestricted annual campaign"
                 }
               ]
             },
             {
               "id": "broad",
-              "subtitle": "Broad scenario / Heritage groups vs JFNA total fundraising (FY25)",
+              "subtitle": "Broad scenario / Ethnic European heritage groups versus JFNA total fundraising (FY25)",
               "slices": [
                 {
                   "from": {
                     "type": "group",
                     "id": "heritage_broad"
                   },
-                  "color": "#ffffff"
+                  "color": "#2563EB"
                 },
                 {
                   "from": {
                     "type": "series",
                     "id": "jfna_total"
                   },
-                  "color": "#e01010",
+                  "color": "#8B2FC9",
                   "legend": "Jewish Federations: total system fundraising"
                 }
               ]
@@ -1594,7 +1594,7 @@
       "source_table_sections": [
         {
           "id": "jewish_communal",
-          "label": "Jewish communal organizations (US and Canada)"
+          "label": "Ethnic Jewish heritage organizations (US and Canada)"
         },
         {
           "id": "european_heritage",
@@ -1944,7 +1944,7 @@
       "source_table_sections": [
         {
           "id": "jewish_communal",
-          "label": "Jewish communal organizations (United Kingdom)"
+          "label": "Ethnic Jewish heritage organizations (United Kingdom)"
         },
         {
           "id": "european_heritage",
@@ -1983,43 +1983,43 @@
         {
           "id": "european",
           "label": "Ethnic European",
-          "color": "#ffffff",
+          "color": "#2563EB",
           "source_side": "European"
         },
         {
           "id": "jewish",
           "label": "Ethnic Jewish",
-          "color": "#e01010",
+          "color": "#8B2FC9",
           "source_side": "Jewish"
         },
         {
           "id": "african",
           "label": "African/Black",
-          "color": "#f4b942",
+          "color": "#A85ED9",
           "source_side": "African"
         },
         {
           "id": "chinese",
           "label": "Chinese",
-          "color": "#4aa3df",
+          "color": "#6D28D9",
           "source_side": "Chinese"
         },
         {
           "id": "japanese",
           "label": "Japanese",
-          "color": "#d17ad4",
+          "color": "#D0A8EB",
           "source_side": "Japanese"
         },
         {
           "id": "south-asian-hindu-sikh",
           "label": "South Asian / Hindu / Sikh",
-          "color": "#3cbf7a",
+          "color": "#9D4EDD",
           "source_side": "South Asian (Hindu/Sikh)"
         },
         {
           "id": "muslim",
           "label": "Muslim",
-          "color": "#e8963a",
+          "color": "#C084E0",
           "source_side": "Muslim"
         }
       ],
@@ -2317,7 +2317,7 @@
       "source_table_sections": [
         {
           "id": "jewish_communal",
-          "label": "Jewish communal organizations (Australia)"
+          "label": "Ethnic Jewish heritage organizations (Australia)"
         },
         {
           "id": "european_heritage",
@@ -2351,43 +2351,43 @@
         {
           "id": "european",
           "label": "Ethnic European",
-          "color": "#ffffff",
+          "color": "#2563EB",
           "source_side": "European"
         },
         {
           "id": "jewish",
           "label": "Ethnic Jewish",
-          "color": "#e01010",
+          "color": "#8B2FC9",
           "source_side": "Jewish"
         },
         {
           "id": "african",
           "label": "African/Black",
-          "color": "#f4b942",
+          "color": "#A85ED9",
           "source_side": "African"
         },
         {
           "id": "chinese",
           "label": "Chinese",
-          "color": "#4aa3df",
+          "color": "#6D28D9",
           "source_side": "Chinese"
         },
         {
           "id": "japanese",
           "label": "Japanese",
-          "color": "#d17ad4",
+          "color": "#D0A8EB",
           "source_side": "Japanese"
         },
         {
           "id": "south-asian-hindu-sikh",
           "label": "South Asian / Hindu / Sikh",
-          "color": "#3cbf7a",
+          "color": "#9D4EDD",
           "source_side": "South Asian (Hindu/Sikh)"
         },
         {
           "id": "muslim",
           "label": "Muslim",
-          "color": "#e8963a",
+          "color": "#C084E0",
           "source_side": "Muslim"
         }
       ],
@@ -3324,7 +3324,7 @@
       "groups": [
         {
           "id": "jewish_communal_gross",
-          "label": "Jewish communal organizations (10)",
+          "label": "Ethnic Jewish heritage organizations (10)",
           "bucket": "jewish_communal",
           "exclude_tags": [
             "excluded"
@@ -3335,7 +3335,7 @@
         },
         {
           "id": "jewish_communal_adjusted",
-          "label": "Jewish communal organizations, adjusted (7)",
+          "label": "Ethnic Jewish heritage organizations, adjusted (7)",
           "bucket": "jewish_communal",
           "exclude_tags": [
             "excluded",
@@ -3373,7 +3373,7 @@
         {
           "id": "communal",
           "label": "Communal organizations",
-          "title": "Comparison of Annual Funding: Ethnic European Heritage Organizations vs Jewish Communal Organizations (New Zealand)",
+          "title": "Comparison of Annual Funding: Ethnic European heritage organizations versus Ethnic Jewish heritage organizations (New Zealand)",
           "chart_footer": "Sources: Charities Services register, years cited. Population: Stats NZ Census 2023, European ethnic group; Judaism via Figure.NZ’s republication of the Stats NZ totals-by-topic table. US dollar figures use ECB euro foreign-exchange reference rates for 30 November 2026 (via api.frankfurter.app): GBP 1.304819, AUD 0.66107, NZD 0.5428, EUR 1.0894, DKK 0.145766. Slices drawn to true proportion.",
           "pies": [
             {
@@ -3385,14 +3385,14 @@
                     "type": "group",
                     "id": "european_heritage_gross"
                   },
-                  "color": "#ffffff"
+                  "color": "#2563EB"
                 },
                 {
                   "from": {
                     "type": "group",
                     "id": "jewish_communal_gross"
                   },
-                  "color": "#e01010"
+                  "color": "#8B2FC9"
                 }
               ]
             },
@@ -3405,21 +3405,21 @@
                     "type": "group",
                     "id": "european_heritage_adjusted"
                   },
-                  "color": "#ffffff"
+                  "color": "#2563EB"
                 },
                 {
                   "from": {
                     "type": "group",
                     "id": "jewish_communal_adjusted"
                   },
-                  "color": "#e01010"
+                  "color": "#8B2FC9"
                 }
               ]
             }
           ],
           "per_capita_rows": [
             {
-              "label": "Jewish communal organizations, broad",
+              "label": "Ethnic Jewish heritage organizations, broad",
               "amount_from": {
                 "type": "group",
                 "id": "jewish_communal_gross"
@@ -3430,7 +3430,7 @@
               "expected": 736.97
             },
             {
-              "label": "Jewish communal organizations, adjusted",
+              "label": "Ethnic Jewish heritage organizations, adjusted",
               "amount_from": {
                 "type": "group",
                 "id": "jewish_communal_adjusted"
@@ -3478,7 +3478,7 @@
       "source_table_sections": [
         {
           "id": "jewish_communal",
-          "label": "Jewish communal organizations (New Zealand)"
+          "label": "Ethnic Jewish heritage organizations (New Zealand)"
         },
         {
           "id": "european_heritage",
@@ -3569,7 +3569,7 @@
       "source_table_sections": [
         {
           "id": "jewish_communal",
-          "label": "Jewish communal organizations (France)"
+          "label": "Ethnic Jewish heritage organizations (France)"
         },
         {
           "id": "european_heritage",
@@ -3589,7 +3589,7 @@
         {
           "id": "jewish",
           "label": "Ethnic Jewish",
-          "color": "#e01010",
+          "color": "#8B2FC9",
           "source_side": "Jewish"
         }
       ],
@@ -3743,7 +3743,7 @@
       "source_table_sections": [
         {
           "id": "jewish_communal",
-          "label": "Jewish communal organizations (Germany)"
+          "label": "Ethnic Jewish heritage organizations (Germany)"
         },
         {
           "id": "european_heritage",
@@ -3764,13 +3764,13 @@
         {
           "id": "european",
           "label": "Ethnic European",
-          "color": "#ffffff",
+          "color": "#2563EB",
           "source_side": "European"
         },
         {
           "id": "jewish",
           "label": "Ethnic Jewish",
-          "color": "#e01010",
+          "color": "#8B2FC9",
           "source_side": "Jewish"
         }
       ],
@@ -5839,43 +5839,43 @@
         {
           "id": "european",
           "label": "Ethnic European",
-          "color": "#ffffff",
+          "color": "#2563EB",
           "source_side": "European"
         },
         {
           "id": "jewish",
           "label": "Ethnic Jewish",
-          "color": "#e01010",
+          "color": "#8B2FC9",
           "source_side": "Jewish"
         },
         {
           "id": "african",
           "label": "African/Black",
-          "color": "#f4b942",
+          "color": "#A85ED9",
           "source_side": "African"
         },
         {
           "id": "chinese",
           "label": "Chinese",
-          "color": "#4aa3df",
+          "color": "#6D28D9",
           "source_side": "Chinese"
         },
         {
           "id": "japanese",
           "label": "Japanese",
-          "color": "#d17ad4",
+          "color": "#D0A8EB",
           "source_side": "Japanese"
         },
         {
           "id": "south-asian-hindu-sikh",
           "label": "South Asian / Hindu / Sikh",
-          "color": "#3cbf7a",
+          "color": "#9D4EDD",
           "source_side": "South Asian"
         },
         {
           "id": "muslim",
           "label": "Muslim",
-          "color": "#e8963a",
+          "color": "#C084E0",
           "source_side": "Muslim"
         }
       ],

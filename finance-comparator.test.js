@@ -263,7 +263,7 @@ console.log("All finance-comparator checks passed.");
 (function europeanLeanDirection() {
   const cmp = require("./finance-comparator.js");
   const scale = require("./finance-scale.js");
-  // Jewish higher than European → European receives less → antiwhite purple (L > 0)
+  // Jewish higher than European → European receives less → antiwhite blue (L > 0)
   const jewishHigher = cmp.compareGroups([
     { id: "jewish", label: "Ethnic Jewish", amount: 377, per_person: 377, denominator: 1, status: "ok" },
     { id: "european", label: "Ethnic European", amount: 1, per_person: 0.3, denominator: 1, status: "ok" }
@@ -271,10 +271,10 @@ console.log("All finance-comparator checks passed.");
   assert.ok(jewishHigher.thermoApplies, "thermo applies when European is a side");
   assert.ok(jewishHigher.thermoL > 0, "European less → L > 0, " + jewishHigher.thermoL);
   assert.strictEqual(jewishHigher.color, scale.colorForL(jewishHigher.thermoL));
-  assert.ok(jewishHigher.thermoL >= 2 - 1e-9, "ratio >> 4x saturates at or beyond the purple antiwhite end");
-  assert.strictEqual(scale.colorForL(2), "#8b2fc9");
+  assert.ok(jewishHigher.thermoL >= 2 - 1e-9, "ratio >> 4x saturates at or beyond the blue antiwhite end");
+  assert.strictEqual(scale.colorForL(2), "#2563eb");
 
-  // European higher → antinonwhite blue (L < 0)
+  // European higher → antinonwhite purple (L < 0)
   const eurHigher = cmp.compareGroups([
     { id: "jewish", label: "Ethnic Jewish", amount: 1, per_person: 1, denominator: 1, status: "ok" },
     { id: "european", label: "Ethnic European", amount: 100, per_person: 16, denominator: 1, status: "ok" }

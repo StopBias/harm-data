@@ -48,11 +48,11 @@ assert.ok(calgary.sides.length === 7, "seven sides");
 assert.deepStrictEqual(calgary.sides.map(function (s) { return s.id; }), [
   "european", "jewish", "african", "chinese", "japanese", "south-asian-hindu-sikh", "muslim"
 ]);
-assert.strictEqual(api.byId(calgary.sides, "european").color.toLowerCase(), "#ffffff");
-assert.strictEqual(api.byId(calgary.sides, "jewish").color.toLowerCase(), "#e01010");
+assert.strictEqual(api.byId(calgary.sides, "european").color.toLowerCase(), "#2563eb");
+assert.strictEqual(api.byId(calgary.sides, "jewish").color.toLowerCase(), "#8b2fc9");
 ["african", "chinese", "japanese", "south-asian-hindu-sikh", "muslim"].forEach(function (id) {
   var c = api.byId(calgary.sides, id).color.toLowerCase();
-  assert.ok(c && c !== "#ffffff" && c !== "#e01010", id + " needs a distinct colour");
+  assert.ok(c && c.toLowerCase() !== "#2563eb" && c.toLowerCase() !== "#8b2fc9", id + " needs a distinct purple shade");
 });
 assert.ok(calgary.classes.length >= 3);
 assert.ok(api.byId(calgary.classes, "heritage-cultural"));
@@ -201,6 +201,8 @@ assert.ok(html.indexOf('id="municipal-finances-view"') !== -1);
 assert.ok(html.indexOf("municipal-finances.js") !== -1);
 assert.ok(html.indexOf("municipal-finances.css") !== -1);
 assert.ok(html.indexOf('id: "municipal-cities"') !== -1, "municipal-cities layer missing");
+assert.ok(html.indexOf('moveLayer("municipal-cities")') !== -1, "city circles must be moved above country fills");
+
 assert.ok(html.indexOf("countries-line") !== -1);
 assert.ok(/visibility:\s*municipalLayerWanted \? "visible" : "none"|visibility:\s*"none"/.test(html), "layer defaults to hidden");
 assert.ok(html.indexOf('location.hash = "#finances/municipalities/"') !== -1, "map click must open the city hash");

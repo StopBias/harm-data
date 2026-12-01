@@ -7,8 +7,13 @@
   "use strict";
 
   const Cmp = root.HarmFinanceComparator || (typeof require !== "undefined" ? require("./finance-comparator.js") : null);
+  const Scale = root.HarmFinanceScale || (typeof require !== "undefined" ? require("./finance-scale.js") : null);
   const DATA_URL = "data/finances.json";
-  const HERITAGE_COLOR = "#ffffff";
+
+  function groupColor(id, fallback) {
+    if (Scale && typeof Scale.colorForGroup === "function") return Scale.colorForGroup(id);
+    return fallback || (Scale && Scale.FINANCE_ANTIWHITE) || "#2563EB";
+  }
 
   function byId(list, id) {
     if (!Array.isArray(list)) return null;
@@ -356,7 +361,7 @@
     }
     host.innerHTML = htmlFn({
       scale: "finance",
-      title: t("scale_title") || "Antiwhite bias in ethnocultural funding",
+      title: t("scale_title") || "Antiwhite funding bias index",
       compact: false
     });
   }
@@ -480,10 +485,11 @@
     const resolved = resolveAmount(region, slice.from);
     if (!resolved) return null;
     const label = slice.legend || (resolved.label + (slice.legend_suffix || ""));
+    const fromId = slice.from && slice.from.id;
     return {
       amount: resolved.amount,
       label,
-      color: slice.color || HERITAGE_COLOR
+      color: groupColor(fromId, slice.color)
     };
   }
 
@@ -766,7 +772,7 @@
       if (!tot) return;
       const amount = kind === "total_excl_religious" ? tot.total_excl_religious : tot.total;
       if (amount == null || !isFinite(Number(amount)) || Number(amount) <= 0) return;
-      slices.push({ id: side.id, amount: Number(amount), color: side.color, label: side.label });
+      slices.push({ id: side.id, amount: Number(amount), color: groupColor(side.id, side.color), label: side.label });
     });
     return slices;
   }
@@ -968,7 +974,7 @@
     const htmlFn = (typeof window !== "undefined" && typeof window.mediaThermometerHtml === "function")
       ? window.mediaThermometerHtml : null;
     if (!htmlFn) return "";
-    const title = window.t ? window.t("finances.scale_title") : "Antiwhite bias in ethnocultural funding";
+    const title = window.t ? window.t("finances.scale_title") : "Antiwhite funding bias index";
     return htmlFn({
       scale: "finance",
       title: title,

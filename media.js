@@ -34,12 +34,12 @@
       return (s && s !== "finances." + key) ? s : (fb || key);
     };
     const minus = finance
-      ? antiwhiteLabel(o.minusLabel != null ? o.minusLabel : ft("scale_antiwhite", "Antiwhite"))
+      ? termDef("finances.bias_antinonwhite_tip", esc(o.minusLabel != null ? o.minusLabel : ft("scale_antinonwhite", "Antinonwhite")))
       : antinonwhiteLabel(t("legend_minus"));
     const plus = finance
-      ? termDef("finances.bias_antinonwhite_tip", esc(o.plusLabel != null ? o.plusLabel : ft("scale_antinonwhite", "Antinonwhite")))
+      ? antiwhiteLabel(o.plusLabel != null ? o.plusLabel : ft("scale_antiwhite", "Antiwhite"))
       : antiwhiteLabel(t("legend_plus"));
-    const title = o.title != null ? o.title : (finance ? ft("scale_title", "Antiwhite bias in ethnocultural funding") : t("legend_title"));
+    const title = o.title != null ? o.title : (finance ? ft("scale_title", "Antiwhite funding bias index") : t("legend_title"));
     const titleHtml = antiwhiteLabel(title);
     const notMeasured = o.notMeasured
       ? `<div class="legend-note" id="mv-thermo-empty">${esc(o.notMeasuredText || t("pending_hint"))}</div>`
@@ -62,10 +62,10 @@
       }
     }
     const compact = o.compact ? " fv-thermo" : "";
-    const leftTip = finance ? "media.bias_antiwhite_tip" : "media.bias_antinonwhite_tip";
-    const rightTip = finance ? "finances.bias_antinonwhite_tip" : "media.bias_antiwhite_tip";
-    const leftAria = finance ? (o.minusLabel != null ? o.minusLabel : ft("scale_antiwhite", "Antiwhite")) : t("legend_minus");
-    const rightAria = finance ? (o.plusLabel != null ? o.plusLabel : ft("scale_antinonwhite", "Antinonwhite")) : t("legend_plus");
+    const leftTip = finance ? "finances.bias_antinonwhite_tip" : "media.bias_antinonwhite_tip";
+    const rightTip = finance ? "media.bias_antiwhite_tip" : "media.bias_antiwhite_tip";
+    const leftAria = finance ? (o.minusLabel != null ? o.minusLabel : ft("scale_antinonwhite", "Antinonwhite")) : t("legend_minus");
+    const rightAria = finance ? (o.plusLabel != null ? o.plusLabel : ft("scale_antiwhite", "Antiwhite")) : t("legend_plus");
     const rightClass = finance ? "legend-scale-finance-blue" : "legend-scale-cyan";
     const barClass = finance ? "legend-scale-bar finance-scale-bar" : "legend-scale-bar";
     const barStyle = finance && window.HarmFinanceScale && typeof window.HarmFinanceScale.barCssGradient === "function"
@@ -333,16 +333,28 @@
     if (finChrome) finChrome.hidden = current !== "finances" && current !== "municipalities";
     const mapH = document.getElementById("finances-map-h");
     if (mapH) {
-      const s = window.t ? window.t("finances.map_h") : null;
-      mapH.textContent = (s && s !== "finances.map_h") ? s : "Ethnic funding by city";
-      mapH.hidden = current !== "municipalities";
+      const city = current === "municipalities";
+      const qKey = city ? "finances.map_h_city" : "finances.map_h";
+      const qFb = city
+        ? "Is there an antiwhite or an antinonwhite bias in ethnic funding by city?"
+        : "Is there an antiwhite or an antinonwhite bias in ethnic funding by country?";
+      const s = window.t ? window.t(qKey) : null;
+      const titleEl = mapH.querySelector(".finances-map-h-title") || mapH;
+      titleEl.textContent = (s && s !== qKey) ? s : qFb;
+      const noteEl = document.getElementById("finances-map-h-note");
+      if (noteEl) {
+        const ns = window.t ? window.t("finances.map_h_city_note") : null;
+        noteEl.textContent = (ns && ns !== "finances.map_h_city_note")
+          ? ns
+          : "Blue cities give ethnic European groups less funding than non-European groups, for their share of the population. Purple cities give ethnic European groups more. Grey means about equal.";
+        noteEl.hidden = !city;
+      }
+      mapH.hidden = current !== "finances" && current !== "municipalities";
     }
     const regionalH = document.getElementById("finances-regional-map-h");
     if (regionalH) {
-      const s = window.t ? window.t("finances.scale_title") : null;
-      const title = regionalH.querySelector(".finances-regional-map-h-title") || regionalH;
-      title.textContent = (s && s !== "finances.scale_title") ? s : "Antiwhite bias in ethnocultural funding";
-      regionalH.hidden = current !== "finances";
+      // Scale title lives on the legend; the map heading is the tab question.
+      regionalH.hidden = true;
     }
     const views = document.getElementById("views");
     if (views) views.hidden = current !== "municipalities";
