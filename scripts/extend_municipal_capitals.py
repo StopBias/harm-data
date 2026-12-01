@@ -30,8 +30,8 @@ SRC = Path("/home/box/shared/stopbias-team/finance-data")
 
 # Standard seven sides, plus Bucharest's two classification-problem sides.
 SIDE_META = {
-    "European": ("european", "ethnic European", "#ffffff"),
-    "Jewish": ("jewish", "ethnic Jewish", "#e01010"),
+    "European": ("european", "Ethnic European", "#ffffff"),
+    "Jewish": ("jewish", "Ethnic Jewish", "#e01010"),
     "African": ("african", "African/Black", "#f4b942"),
     "Chinese": ("chinese", "Chinese", "#4aa3df"),
     "Japanese": ("japanese", "Japanese", "#d17ad4"),

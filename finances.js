@@ -516,6 +516,34 @@
     </tr>`;
   }
 
+
+  function renderExcludedOrganizations(region) {
+    const list = region.excluded_organizations || [];
+    if (!list.length) return "";
+    const rows = list.map(item => {
+      const tagged = Object.assign({}, item);
+      if (item.reason && !(item.notes || item.note)) tagged.notes = item.reason;
+      return itemRow(tagged, region);
+    }).join("");
+    return `<section class="fv-section" aria-labelledby="fv-excluded-h">
+      <h3 class="fv-h" id="fv-excluded-h">${esc(t("excluded_orgs_h"))}</h3>
+      <p class="fv-desc">${esc(t("excluded_orgs_desc"))}</p>
+      <div class="fv-table-wrap">
+        <table class="fv-table">
+          <thead>
+            <tr>
+              <th>${esc(t("col_organization"))}</th>
+              <th class="num">${esc(t("col_figure"))}</th>
+              <th>${esc(t("col_year"))}</th>
+              <th>${esc(t("col_source"))}</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </section>`;
+  }
+
   function renderSources(region, comparison) {
     const sections = region.source_table_sections || [];
     const orgs = region.organizations || [];
@@ -799,9 +827,15 @@
         jewish: fmtPerCapita(gap.jewishPerCapita, jDec, currency),
         european: fmtPerCapita(gap.europeanPerCapita, eDec, currency)
       });
-      const ratioText = ratio == null ? "" : t("gap_ratio", {
-        ratio: Number(ratio).toLocaleString(locale())
-      });
+      const ratioCmp = Cmp ? Cmp.formatCompareRatio({
+        aGroup: { id: "jewish", label: Cmp.knownLabel("jewish") },
+        bGroup: { id: "european", label: Cmp.knownLabel("european") },
+        aPerPerson: gap.jewishPerCapita,
+        bPerPerson: gap.europeanPerCapita
+      }, (k, fb) => {
+        const s = t(k);
+        return (s && s !== k) ? s : fb;
+      }, locale(), (n) => fmtPerCapita(n, n != null && Number(n) < 1 ? eDec : jDec, currency)) : null;
       return `<article class="fv-gap">
         <h4>${esc(spec.label || "")}</h4>
         ${spec.definition ? `<p class="fv-gap-def">${esc(spec.definition)}</p>` : ""}
@@ -813,8 +847,9 @@
           </div>
           <div>
             <div class="fv-gap-k">${esc(t("gap_per_person"))}</div>
-            <div class="fv-gap-v">${esc(fmtPerCapita(gap.perCapitaGap, eDec, currency))}</div>
-            <p>${esc(vsPc)}${ratioText ? "; " + esc(ratioText) : ""}</p>
+            ${ratioCmp && !ratioCmp.empty ? `<div class="fv-gap-v" title="${esc(ratioCmp.tooltip || vsPc)}">${esc(ratioCmp.line)}</div>
+            ${ratioCmp.sentence ? `<p class="fv-ratio-sentence">${esc(ratioCmp.sentence)}</p>` : ""}` : `<div class="fv-gap-v">${esc(fmtPerCapita(gap.perCapitaGap, eDec, currency))}</div>
+            <p>${esc((ratioCmp && ratioCmp.line) || vsPc)}</p>`}
           </div>
         </div>
       </article>`;
@@ -946,7 +981,7 @@
       ${renderComparator(region)}
       ${region.layout === "sides" ? renderSideCharts(region, comparison) : renderCharts(region, comparison)}
       ${renderGaps(region, comparison)}
-      ${region.layout === "sides" ? renderSideTotals(region) + renderAlternatives(region) + renderFgOrgs(region) : renderPerCapita(region, comparison) + renderSources(region, comparison)}
+      ${region.layout === "sides" ? renderSideTotals(region) + renderAlternatives(region) + renderFgOrgs(region) : renderPerCapita(region, comparison) + renderSources(region, comparison) + renderExcludedOrganizations(region)}
       ${renderCaveats(region)}
     </div>`;
     if (Cmp) Cmp.bindControls("fv-compare");

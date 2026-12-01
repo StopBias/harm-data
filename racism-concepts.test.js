@@ -290,10 +290,10 @@ Object.keys(labels).forEach(function (lang) {
   });
 });
 assert.ok(/antiwhite/.test(JSON.parse(fs.readFileSync(path.join(root, "i18n/en.json"), "utf8")).racism_concepts.theme_antiwhite));
-assert.ok(/ethnic Jewish|ethnic Jews/.test(
+assert.ok(/Ethnic Jewish|Ethnic Jews|ethnic Jewish|ethnic Jews/.test(
   JSON.parse(fs.readFileSync(path.join(root, "i18n/en.json"), "utf8")).racism_concepts.example_ethnic_jewish
 ));
-assert.ok(/ethnic European/.test(
+assert.ok(/Ethnic European|ethnic European/.test(
   JSON.parse(fs.readFileSync(path.join(root, "i18n/en.json"), "utf8")).racism_concepts.example_ethnic_european
 ));
 

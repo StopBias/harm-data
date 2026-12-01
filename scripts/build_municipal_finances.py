@@ -32,8 +32,8 @@ OUT = ROOT / "data" / "municipal_finances.json"
 SRC = Path("/home/box/shared/stopbias-team/finance-data")
 
 SIDE_META = [
-    ("european", "ethnic European", "#ffffff", "European"),
-    ("jewish", "ethnic Jewish", "#e01010", "Jewish"),
+    ("european", "Ethnic European", "#ffffff", "European"),
+    ("jewish", "Ethnic Jewish", "#e01010", "Jewish"),
     ("african", "African/Black", "#f4b942", "African"),
     ("chinese", "Chinese", "#4aa3df", "Chinese"),
     ("japanese", "Japanese", "#d17ad4", "Japanese"),

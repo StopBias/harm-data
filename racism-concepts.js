@@ -622,8 +622,21 @@
     const hNote = document.getElementById("racism-map-h-note");
     if (hTitle) hTitle.textContent = t("map_h");
     if (hNote) hNote.textContent = t("map_h_note");
+    const thermo = (typeof window.mediaThermometerHtml === "function")
+      ? window.mediaThermometerHtml({
+          title: t("thermometer_title"),
+          draft: true,
+          notMeasured: true,
+          notMeasuredText: t("thermometer_not_measured")
+        })
+      : `<div class="legend-title">${esc(t("thermometer_title"))} <span class="badge mv-badge mv-badge-draft">${esc(t("badge_draft"))}</span></div>
+         <div class="legend-scale"><span class="ex-small">${esc(window.t ? window.t("media.legend_minus") : "Antinonwhite lean")}</span>
+         <span class="legend-scale-bar" aria-hidden="true"><span class="legend-scale-purple term-def" tabindex="0" role="button" data-tip="media.bias_antinonwhite_tip"></span></span>
+         <span class="ex-small">${esc(window.t ? window.t("media.legend_plus") : "Antiwhite lean")}</span></div>
+         <div class="legend-note">${esc(t("thermometer_not_measured"))}</div>`;
     el.innerHTML =
-      `<div class="legend-title">${esc(t("legend_title"))}` +
+      thermo +
+      `<div class="legend-title" style="margin-top:10px">${esc(t("legend_title"))}` +
       ` <span class="rc-map-prov">${esc(t("map_h_note"))}</span></div>` +
       `<div class="legend-items">` +
       `<span class="legend-item"><span class="swatch" style="background:${RACISM_PENDING_COLOR}; box-shadow: inset 0 0 0 1px #d5d8da"></span>${esc(t("legend_pending"))}</span>` +

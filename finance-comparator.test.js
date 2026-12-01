@@ -27,7 +27,7 @@ assert.ok(!opts.some(o => o.id === "mixed")); // not present
 assert.ok(opts.findIndex(o => o.id === "roma") > opts.findIndex(o => o.id === "african"));
 
 assert.strictEqual(cmp.normalizeAfricanLabel("african", "African"), "African/Black");
-assert.strictEqual(cmp.normalizeAfricanLabel("jewish", "ethnic Jewish"), "ethnic Jewish");
+assert.strictEqual(cmp.normalizeAfricanLabel("jewish", "ethnic Jewish"), "Ethnic Jewish");
 
 // --- crosswalk ---
 assert.strictEqual(cmp.crosswalkFor("european").demographics, "European descent");
@@ -172,8 +172,8 @@ assert.ok(parOpts.some(o => o.id === "armenian"));
 
 // --- synthetic All / denom cases ---
 const synthetic = [
-  { id: "european", label: "ethnic European", amount: 100, per_person: 10, denominator: 10, status: "ok" },
-  { id: "jewish", label: "ethnic Jewish", amount: 50, per_person: 25, denominator: 2, status: "ok" },
+  { id: "european", label: "Ethnic European", amount: 100, per_person: 10, denominator: 10, status: "ok" },
+  { id: "jewish", label: "Ethnic Jewish", amount: 50, per_person: 25, denominator: 2, status: "ok" },
   { id: "muslim", label: "Muslim", amount: 20, per_person: null, denominator: null, status: "ok" }
 ];
 const synAll = cmp.allGroup(synthetic, "jewish");
@@ -192,3 +192,70 @@ assert.ok(cmpSyn.perCapitaRatio == null);
 assert.ok(cmpSyn.perCapitaReason);
 
 console.log("All finance-comparator checks passed.");
+
+(function compareRatioDisplay() {
+  const cmp = require("./finance-comparator.js");
+  const tr = (k, fb, vars) => {
+    const map = {
+      cmp_ratio_line: "{high} vs {low}: {ratio} to 1 per person",
+      cmp_ratio_sentence: "For every dollar spent by the {low} community, the {high} community spends {ratio} dollars.",
+      cmp_ratio_same: "Pick two different groups to compare.",
+      cmp_ratio_no_data: "No funding data recorded yet for {group}.",
+      cmp_ratio_equal: "1 to 1"
+    };
+    let s = map[k] || fb || k;
+    return s;
+  };
+  const jewishEur = {
+    aGroup: { id: "jewish", label: "Ethnic Jewish" },
+    bGroup: { id: "european", label: "Ethnic European" },
+    aPerPerson: 377.35,
+    bPerPerson: 0.2994
+  };
+  const a = cmp.formatCompareRatio(jewishEur, tr, "en-US", String);
+  const swapped = cmp.formatCompareRatio({
+    aGroup: jewishEur.bGroup,
+    bGroup: jewishEur.aGroup,
+    aPerPerson: 0.2994,
+    bPerPerson: 377.35
+  }, tr, "en-US", String);
+  assert.strictEqual(a.line, swapped.line);
+  assert.strictEqual(a.sentence, swapped.sentence);
+  assert.ok(/Ethnic Jewish vs Ethnic European: 1,260 to 1 per person/.test(a.line), a.line);
+  assert.ok(/For every dollar spent by the Ethnic European community, the Ethnic Jewish community spends 1,260 dollars./.test(a.sentence), a.sentence);
+  assert.strictEqual(a.empty, false);
+
+  const same = cmp.formatCompareRatio({
+    aGroup: jewishEur.aGroup,
+    bGroup: jewishEur.aGroup,
+    aPerPerson: 377.35,
+    bPerPerson: 377.35
+  }, tr, "en-US", String);
+  assert.strictEqual(same.empty, true);
+  assert.strictEqual(same.line, "Pick two different groups to compare.");
+  assert.strictEqual(same.sentence, "");
+
+  const missing = cmp.formatCompareRatio({
+    aGroup: { id: "jewish", label: "Ethnic Jewish", status: "ok" },
+    bGroup: { id: "european", label: "Ethnic European", status: "no-data" },
+    aPerPerson: 377.35,
+    bPerPerson: null
+  }, tr, "en-US", String);
+  assert.strictEqual(missing.empty, true);
+  assert.ok(/No funding data recorded yet for Ethnic European/.test(missing.line), missing.line);
+  assert.strictEqual(missing.sentence, "");
+
+  const zero = cmp.formatCompareRatio({
+    aGroup: { id: "jewish", label: "Ethnic Jewish", status: "ok" },
+    bGroup: { id: "european", label: "Ethnic European", status: "zero" },
+    aPerPerson: 377.35,
+    bPerPerson: 0
+  }, tr, "en-US", String);
+  assert.strictEqual(zero.empty, true);
+  assert.ok(/No funding data recorded yet for Ethnic European/.test(zero.line), zero.line);
+
+  const presets = cmp.optionsFor([]);
+  assert.strictEqual(presets.filter(g => g.id === "european")[0].label, "Ethnic European");
+  assert.strictEqual(presets.filter(g => g.id === "jewish")[0].label, "Ethnic Jewish");
+  console.log("OK compare ratio display");
+})();

@@ -444,7 +444,7 @@
     const pair = Cmp ? Cmp.getPair() : { a: "jewish", b: "european" };
     const bIsEuropean = pair.b === "european";
     const bGroup = Cmp ? Cmp.resolveGroup(Cmp.groupsFromEntity(city), pair.b, pair.a) : null;
-    const bLabel = (bGroup && bGroup.label) || "ethnic European";
+    const bLabel = (bGroup && bGroup.label) || "Ethnic European";
     const showVsB = !bIsEuropean;
     const rows = sides.map(side => {
       const tot = sideTotal(city, side.id);

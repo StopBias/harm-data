@@ -9,8 +9,8 @@
   const DEFAULT_B = "european";
 
   const NATIVE_GROUPS = [
-    { id: "european", label: "ethnic European" },
-    { id: "jewish", label: "ethnic Jewish" },
+    { id: "european", label: "Ethnic European" },
+    { id: "jewish", label: "Ethnic Jewish" },
     { id: "muslim", label: "Muslim" },
     { id: "chinese", label: "Chinese" },
     { id: "japanese", label: "Japanese" },
@@ -55,15 +55,23 @@
     return value != null && value !== "" && isFinite(Number(value)) && Number(value) !== 0;
   }
 
+  function titleCaseEthnicLabel(label) {
+    if (label == null || label === "") return label;
+    return String(label)
+      .replace(/\bethnic Europeans\b/gi, "Ethnic Europeans")
+      .replace(/\bethnic European\b/gi, "Ethnic European")
+      .replace(/\bethnic Jewish\b/gi, "Ethnic Jewish");
+  }
+
   function normalizeAfricanLabel(id, label) {
     if (id === "african") return "African/Black";
-    return label || (KNOWN[id] && KNOWN[id].label) || id;
+    return titleCaseEthnicLabel(label || (KNOWN[id] && KNOWN[id].label) || id);
   }
 
   function knownLabel(id) {
     if (id === ALL_ID) return "All";
-    if (KNOWN[id]) return KNOWN[id].label;
-    return id;
+    if (KNOWN[id]) return titleCaseEthnicLabel(KNOWN[id].label);
+    return titleCaseEthnicLabel(id);
   }
 
   function normalizePair(a, b) {
@@ -98,8 +106,8 @@
 
   function crosswalkNote() {
     return [
-      "ethnic European → European descent",
-      "ethnic Jewish and Muslim → Semitic / Middle East and North Africa",
+      "Ethnic European → European descent",
+      "Ethnic Jewish and Muslim → Semitic / Middle East and North Africa",
       "Chinese and Japanese → East Asian",
       "South Asian / Hindu / Sikh → South Asian",
       "African/Black → Sub-Saharan African",
@@ -114,8 +122,8 @@
     const extras = EXTRA_GROUPS.filter(g => present[g.id]);
     const rest = NATIVE_GROUPS.filter(g => PRESET_IDS.indexOf(g.id) === -1);
     const presets = [
-      { id: "european", label: "ethnic European", preset: true },
-      { id: "jewish", label: "ethnic Jewish", preset: true },
+      { id: "european", label: "Ethnic European", preset: true },
+      { id: "jewish", label: "Ethnic Jewish", preset: true },
       { id: ALL_ID, label: "All", preset: true }
     ];
     return presets.concat(rest).concat(extras);
@@ -419,6 +427,70 @@
     b.addEventListener("change", apply);
   }
 
+
+  function formatSigRatio(value, loc) {
+    const n = Number(value);
+    if (!isFinite(n) || n <= 0) return null;
+    if (n >= 10) {
+      const exp = Math.floor(Math.log10(n));
+      const factor = Math.pow(10, exp - 2);
+      const rounded = Math.round(n / factor) * factor;
+      const locName = loc || "en";
+      if (rounded >= 100) return Math.round(rounded).toLocaleString(locName);
+      return Number(rounded.toPrecision(3)).toLocaleString(locName);
+    }
+    return n.toLocaleString(loc || "en", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  }
+
+  // Build the Compare Groups per-person ratio line and sentence from live
+  // figures. The higher-spending group always leads, regardless of A/B slot.
+  // Same-group, missing, or zero values produce an empty state and no ratio.
+  function formatCompareRatio(cmp, tr, loc, perFmt) {
+    const tfn = typeof tr === "function" ? tr : function (k, fb) { return fb || k; };
+    const per = typeof perFmt === "function" ? perFmt : String;
+    const empty = (key, fb, vars) => {
+      let s = tfn(key, fb);
+      if (vars) Object.keys(vars).forEach(k => { s = s.split("{" + k + "}").join(vars[k]); });
+      return { empty: true, line: s, sentence: "", tooltip: "", text: s };
+    };
+    if (!cmp || !cmp.aGroup || !cmp.bGroup) {
+      return empty("cmp_ratio_same", "Pick two different groups to compare.");
+    }
+    if (cmp.aGroup.id === cmp.bGroup.id) {
+      return empty("cmp_ratio_same", "Pick two different groups to compare.");
+    }
+    const aPc = cmp.aPerPerson;
+    const bPc = cmp.bPerPerson;
+    const aBad = !cmp.aGroup || cmp.aGroup.status === "no-data" || cmp.aGroup.status === "zero" ||
+      aPc == null || !isFinite(Number(aPc)) || Number(aPc) === 0;
+    const bBad = !cmp.bGroup || cmp.bGroup.status === "no-data" || cmp.bGroup.status === "zero" ||
+      bPc == null || !isFinite(Number(bPc)) || Number(bPc) === 0;
+    if (aBad || bBad) {
+      const names = [];
+      if (aBad) names.push(cmp.aGroup.label);
+      if (bBad) names.push(cmp.bGroup.label);
+      return empty("cmp_ratio_no_data", "No funding data recorded yet for {group}.", { group: names.join(" and ") });
+    }
+    const aName = cmp.aGroup.label;
+    const bName = cmp.bGroup.label;
+    const dollars = aName + " " + per(aPc) + " vs " + bName + " " + per(bPc);
+    if (Number(aPc) === Number(bPc)) {
+      const line = tfn("cmp_ratio_equal", "1 to 1");
+      return { empty: false, line: line, sentence: "", tooltip: dollars, text: line };
+    }
+    const aHigh = Number(aPc) > Number(bPc);
+    const high = aHigh ? cmp.aGroup : cmp.bGroup;
+    const low = aHigh ? cmp.bGroup : cmp.aGroup;
+    const highPc = aHigh ? Number(aPc) : Number(bPc);
+    const lowPc = aHigh ? Number(bPc) : Number(aPc);
+    const ratioTxt = formatSigRatio(highPc / lowPc, loc);
+    let line = tfn("cmp_ratio_line", "{high} vs {low}: {ratio} to 1 per person");
+    line = line.replace("{high}", high.label).replace("{low}", low.label).replace("{ratio}", ratioTxt);
+    let sentence = tfn("cmp_ratio_sentence", "For every dollar spent by the {low} community, the {high} community spends {ratio} dollars.");
+    sentence = sentence.replace("{low}", low.label).replace("{high}", high.label).replace("{ratio}", ratioTxt);
+    return { empty: false, line: line, sentence: sentence, tooltip: dollars, text: line, ratioDisplay: ratioTxt, high: high, low: low };
+  }
+
   function tooltipText(cmp, name, moneyFmt, perFmt) {
     const title = name || "";
     if (!cmp || cmp.mapStatus === "no-data") {
@@ -431,11 +503,11 @@
     const money = typeof moneyFmt === "function" ? moneyFmt : String;
     const pc = typeof perFmt === "function" ? perFmt : String;
     const bits = [title, (cmp.aGroup.label) + " " + money(cmp.aAmount) + " vs " + cmp.bGroup.label + " " + money(cmp.bAmount)];
-    if (cmp.perCapitaRatio != null) {
-      bits.push("Per person " + pc(cmp.aPerPerson) + " vs " + pc(cmp.bPerPerson) + ", about " + (Math.round(cmp.perCapitaRatio * 10) / 10) + ":1");
-    } else if (cmp.perCapitaReason) {
-      bits.push(cmp.perCapitaReason);
-    }
+    const ratio = formatCompareRatio(cmp, null, undefined, pc);
+    if (ratio && ratio.tooltip) bits.push("Per person " + ratio.tooltip);
+    if (ratio && !ratio.empty && ratio.line) bits.push(ratio.line);
+    else if (ratio && ratio.empty) bits.push(ratio.line);
+    else if (cmp.perCapitaReason) bits.push(cmp.perCapitaReason);
     if (cmp.mapStatus === "zero") bits.push("Oracle reports 0 for both groups.");
     return bits.filter(Boolean).join(" — ");
   }
@@ -461,13 +533,23 @@
     const aName = cmp.aGroup.label;
     const bName = cmp.bGroup.label;
     const vsLine = aName + " " + money(cmp.aAmount) + " vs " + bName + " " + money(cmp.bAmount);
+    const loc = (fmt && fmt.locale) || undefined;
+    const ratioInfo = formatCompareRatio(cmp, tr, loc, per);
     let pcBlock;
-    if (cmp.perCapitaGap != null || cmp.perCapitaRatio != null) {
-      const ratioTxt = cmp.perCapitaRatio != null ? ("about " + ratio(cmp.perCapitaRatio) + ":1") : "";
+    if (ratioInfo && !ratioInfo.empty) {
+      const tip = ratioInfo.tooltip ? ` title="${escapeHtml(ratioInfo.tooltip)}"` : "";
+      const sentence = ratioInfo.sentence
+        ? `<p class="fv-ratio-sentence">${escapeHtml(ratioInfo.sentence)}</p>`
+        : "";
       pcBlock = `<div>
         <div class="fv-gap-k">${escapeHtml(tr("compare_per_person", "Per-person gap"))}</div>
-        <div class="fv-gap-v">${escapeHtml(per(cmp.perCapitaGap))}</div>
-        <p>${escapeHtml(aName + " " + per(cmp.aPerPerson) + " vs " + bName + " " + per(cmp.bPerPerson) + (ratioTxt ? "; " + ratioTxt : ""))}</p>
+        <div class="fv-gap-v" id="fv-compare-ratio"${tip}>${escapeHtml(ratioInfo.line)}</div>
+        ${sentence}
+      </div>`;
+    } else if (ratioInfo && ratioInfo.empty) {
+      pcBlock = `<div>
+        <div class="fv-gap-k">${escapeHtml(tr("compare_per_person", "Per-person gap"))}</div>
+        <p class="fv-ratio-empty" id="fv-compare-ratio">${escapeHtml(ratioInfo.line)}</p>
       </div>`;
     } else {
       pcBlock = `<div>
@@ -495,7 +577,8 @@
   const api = {
     ALL_ID, DEFAULT_A, DEFAULT_B, NATIVE_GROUPS, EXTRA_GROUPS, PRESET_IDS,
     CROSSWALK, COLOR_NODATA, COLOR_ZERO, COLOR_ALL,
-    hasAmount, hasDenom, normalizeAfricanLabel, knownLabel, normalizePair,
+    hasAmount, hasDenom, titleCaseEthnicLabel, normalizeAfricanLabel, knownLabel, normalizePair,
+    formatSigRatio, formatCompareRatio,
     isDefaultPair, crosswalkFor, crosswalkNote, optionsFor, presentIdsFromSides,
     groupsFromEntity, allGroup, resolveGroup, compareGroups, compareEntity,
     colorForRatio, getPair, setPair, onChange, escapeHtml, renderControls, bindControls, tooltipText, renderResult

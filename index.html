@@ -638,7 +638,7 @@
       <div id="map"></div>
       <div class="views-wrap">
         <h3 class="dv-h" id="crime-map-h">How complete is ethnic crime data by country?</h3>
-        <h3 class="dv-h" id="media-map-h"><span class="media-map-h-title" id="media-map-h-title">In which countries is antiwhite or anti-Black bias stronger in media?</span><span class="media-map-h-note" id="media-map-h-note" hidden></span></h3>
+        <h3 class="dv-h" id="media-map-h"><span class="media-map-h-title" id="media-map-h-title">In which countries is antiwhite or antinonwhite bias stronger in media?</span><span class="media-map-h-note" id="media-map-h-note" hidden></span></h3>
         <h3 class="dv-h" id="finances-map-h">Municipal funding cities</h3>
         <h3 class="dv-h" id="racism-map-h"><span class="racism-map-h-title" id="racism-map-h-title">Antiwhite share of news and opinion pieces</span><span class="racism-map-h-note" id="racism-map-h-note">PROVISIONAL</span></h3>
         <div class="views" id="views" role="group" aria-label="Map view"></div>
@@ -721,7 +721,7 @@
         <!-- Social media links will be added here once handles are provided. -->
       </div>
       <section class="about-explainer" id="ethnic-european" aria-labelledby="ee-title">
-        <h3 id="ee-title">What do we mean by ‘ethnic European’?</h3>
+        <h3 id="ee-title">What do we mean by ‘Ethnic European’?</h3>
         <p>Ethnic Europeans are people whose heritage traces to the native peoples of Europe, including those whose families settled in the Americas, Australia, New Zealand and elsewhere. They are commonly called ‘White’.</p>
         <p>‘White’ describes skin colour, and many communities with light skin are not ethnic European. When we say antiwhite bias, we mean prejudice and discrimination aimed specifically at people of ethnic European heritage. This can more precisely be called ethnic Europhobia.</p>
         <p>Most official statistics don’t record ethnic European heritage at all, and use broad categories like ‘White’ that mix different groups together. This gap makes it hard to see when ethnic European children are being harmed, and it’s one of the gaps this project highlights.</p>
@@ -1402,7 +1402,7 @@
     const MEDIA_PENDING_COLOR = "#e6e8eb";
     // Neutral fill for a draft index that is not statistically significant. Not on the purple-to-cyan scale.
     const MEDIA_DRAFT_COLOR = "#c5c9cc";
-    // Log-symmetric purple-to-cyan scale. Anti-Black end is #a455fe. L = log2(index). Ends at ±4× (L = ±2), matching the legend bar.
+    // Log-symmetric purple-to-cyan scale. Antinonwhite end is #a455fe. L = log2(index). Ends at ±4× (L = ±2), matching the legend bar.
     const MEDIA_SCALE = [
       [-2, [0xa4, 0x55, 0xfe]],
       [-4 / 3, [0xc6, 0x8d, 0xfd]],
@@ -2792,7 +2792,7 @@
 
       function wrapFirst(container) {
         const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
-          acceptNode: n => (n.parentElement && n.parentElement.closest("a, button, select, option, script, style, .term-ee, .about-explainer"))
+          acceptNode: n => (n.parentElement && n.parentElement.closest("a, button, select, option, script, style, .term-ee, .term-def, .about-explainer"))
             ? NodeFilter.FILTER_REJECT : (TERM_RE.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP)
         });
         const node = walker.nextNode();
@@ -2830,8 +2830,15 @@
         clearTimeout(hideTimer);
         if (current && current !== el) current.setAttribute("aria-expanded", "false");
         current = el;
-        tipText.textContent = tr("term.ee_tip", tipText.textContent);
-        more.textContent = tr("term.learn_more", more.textContent);
+        const custom = el.getAttribute && el.getAttribute("data-tip");
+        if (custom) {
+          tipText.textContent = tr(custom, custom);
+          more.hidden = true;
+        } else {
+          tipText.textContent = tr("term.ee_tip", tipText.textContent);
+          more.hidden = false;
+          more.textContent = tr("term.learn_more", more.textContent);
+        }
         tip.hidden = false;
         el.setAttribute("aria-expanded", "true");
         place(el);
@@ -2843,7 +2850,7 @@
         current = null;
       }
       const hideSoon = () => { clearTimeout(hideTimer); hideTimer = setTimeout(hide, 250); };
-      const termOf = e => e.target && e.target.closest && e.target.closest(".term-ee");
+      const termOf = e => e.target && e.target.closest && e.target.closest(".term-ee, .term-def");
 
       document.addEventListener("mouseover", e => { const el = termOf(e); if (el) show(el); else if (current && tip.contains(e.target)) clearTimeout(hideTimer); });
       document.addEventListener("mouseout", e => { if (termOf(e) || tip.contains(e.target)) hideSoon(); });
