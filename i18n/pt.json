@@ -603,7 +603,18 @@
     "date_range_file": "Datas neste ficheiro: {start} a {end}.",
     "n_summary": "{news}; {opinion}.",
     "method_machine": "Os textos estão codificados automaticamente por regras ({method}) e não foram verificados à mão.",
-    "opinion_examples_desc_defended_or_cited": "Percentagem de textos de opinião que defendem o grupo ou citam um exemplo de discriminação contra ele. Um texto pode nomear mais do que um grupo, por isso as percentagens podem somar mais de 100%."
+    "opinion_examples_desc_defended_or_cited": "Percentagem de textos de opinião que defendem o grupo ou citam um exemplo de discriminação contra ele. Um texto pode nomear mais do que um grupo, por isso as percentagens podem somar mais de 100%.",
+    "method_mixed": "{rule_n} textos estão codificados automaticamente por regras ({method}) e {hand_n} estão codificados à mão.",
+    "frame_h": "Enquadramento de brancos como perpetradores",
+    "frame_desc": "Contagem de textos que atribuem uma irregularidade, um dano ou uma vantagem não merecida às pessoas brancas como grupo. Um grupo extremista nomeado, um réu nomeado ou uma afirmação citada que o texto contesta não são contados.",
+    "frame_caveat": "Os textos de opinião ainda não foram verificados à mão para esta marca.",
+    "frame_n": "{n} textos",
+    "frame_news": "{n} notícias",
+    "frame_opinion": "{n} textos de opinião",
+    "frame_author_voice": "{n} na voz do autor ou da autora",
+    "frame_quoted_source": "{n} a citar uma fonte",
+    "frame_summary": "{total}; {news}; {opinion}.",
+    "frame_voice_summary": "{author}; {quoted}."
   },
   "demographics": {
     "tab": "Demografia",

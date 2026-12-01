@@ -648,7 +648,18 @@
     "date_range_file": "Date in questo file: {start}–{end}.",
     "n_summary": "{news}; {opinion}.",
     "method_machine": "I testi sono codificati automaticamente con regole ({method}) e non sono stati controllati a mano.",
-    "opinion_examples_desc_defended_or_cited": "Quota dei testi di opinione che difendono il gruppo o citano un esempio di discriminazione nei suoi confronti. Un testo può nominare più di un gruppo, quindi le quote possono superare il 100%."
+    "opinion_examples_desc_defended_or_cited": "Quota dei testi di opinione che difendono il gruppo o citano un esempio di discriminazione nei suoi confronti. Un testo può nominare più di un gruppo, quindi le quote possono superare il 100%.",
+    "method_mixed": "{rule_n} testi sono codificati automaticamente con regole ({method}) e {hand_n} sono codificati a mano.",
+    "frame_h": "Inquadramento dei bianchi come responsabili",
+    "frame_desc": "Conteggio dei testi che attribuiscono un illecito, un danno o un vantaggio immeritato alle persone bianche come gruppo. Un gruppo estremista nominato, un imputato nominato o un’affermazione citata che il testo contesta non sono conteggiati.",
+    "frame_caveat": "I testi di opinione non sono ancora stati controllati a mano per questo indicatore.",
+    "frame_n": "{n} testi",
+    "frame_news": "{n} notizie",
+    "frame_opinion": "{n} testi di opinione",
+    "frame_author_voice": "{n} nella voce dell’autore o dell’autrice",
+    "frame_quoted_source": "{n} che citano una fonte",
+    "frame_summary": "{total}; {news}; {opinion}.",
+    "frame_voice_summary": "{author}; {quoted}."
   },
   "demographics": {
     "tab": "Demografia",

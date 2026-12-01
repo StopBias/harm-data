@@ -611,7 +611,18 @@
     "date_range_file": "Dátumok ebben a fájlban: {start}–{end}.",
     "n_summary": "{news}; {opinion}.",
     "method_machine": "A szövegeket gépi szabályok kódolták ({method}), kézi ellenőrzés még nincs.",
-    "opinion_examples_desc_defended_or_cited": "Azoknak a véleménycikkeknek az aránya, amelyek védik a csoportot, vagy példát hoznak a vele szembeni diszkriminációra. Egy cikk több csoportot is említhet, ezért az arányok összege meghaladhatja a 100%-ot."
+    "opinion_examples_desc_defended_or_cited": "Azoknak a véleménycikkeknek az aránya, amelyek védik a csoportot, vagy példát hoznak a vele szembeni diszkriminációra. Egy cikk több csoportot is említhet, ezért az arányok összege meghaladhatja a 100%-ot.",
+    "method_mixed": "{rule_n} szöveget gépi szabályok kódoltak ({method}), {hand_n} szöveget kézzel.",
+    "frame_h": "Fehérek elkövetőként való ábrázolása",
+    "frame_desc": "Azoknak a szövegeknek a száma, amelyek a fehér embereket mint csoportot hibáztatják helytelen cselekedetért, kárért vagy meg nem érdemelt előnyért. Megnevezett szélsőséges csoport, megnevezett vádlott, vagy a szöveg által vitatott idézett állítás nem számít.",
+    "frame_caveat": "A véleménycikkeket ennél a jelölőnél még nem ellenőrizték kézzel.",
+    "frame_n": "{n} szöveg",
+    "frame_news": "{n} hírszöveg",
+    "frame_opinion": "{n} véleménycikk",
+    "frame_author_voice": "{n} a szerző hangján",
+    "frame_quoted_source": "{n} forrás idézésével",
+    "frame_summary": "{total}; {news}; {opinion}.",
+    "frame_voice_summary": "{author}; {quoted}."
   },
   "demographics": {
     "tab": "Demográfia",

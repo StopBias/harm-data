@@ -606,7 +606,18 @@
     "date_range_file": "Dates in this file: {start} to {end}.",
     "n_summary": "{news}; {opinion}.",
     "method_machine": "Pieces are machine rule-coded ({method}) and have not been hand-checked.",
-    "opinion_examples_desc_defended_or_cited": "Share of opinion pieces that defend the group or cite an example of discrimination against it. A piece can name more than one group, so the shares can add up to more than 100%."
+    "opinion_examples_desc_defended_or_cited": "Share of opinion pieces that defend the group or cite an example of discrimination against it. A piece can name more than one group, so the shares can add up to more than 100%.",
+    "method_mixed": "{rule_n} pieces are machine rule-coded ({method}) and {hand_n} are hand-coded.",
+    "frame_h": "White-as-perpetrator framing",
+    "frame_desc": "Count of pieces that attribute wrongdoing, harm or unearned advantage to white people as a group. A named extremist group, a named defendant, or a quoted claim the piece disputes is not counted.",
+    "frame_caveat": "Opinion rows not yet hand-checked for this flag.",
+    "frame_n": "{n} pieces",
+    "frame_news": "{n} news stories",
+    "frame_opinion": "{n} opinion pieces",
+    "frame_author_voice": "{n} in the author's voice",
+    "frame_quoted_source": "{n} quoting a source",
+    "frame_summary": "{total}; {news}; {opinion}.",
+    "frame_voice_summary": "{author}; {quoted}."
   },
   "demographics": {
     "tab": "Demographics",

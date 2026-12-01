@@ -611,7 +611,18 @@
     "date_range_file": "Datum i den här filen: {start} till {end}.",
     "n_summary": "{news}; {opinion}.",
     "method_machine": "Texter är maskinkodade med regler ({method}) och har inte kontrollerats för hand.",
-    "opinion_examples_desc_defended_or_cited": "Andel opinionstexter som försvarar gruppen eller nämner ett exempel på diskriminering mot den. En text kan nämna mer än en grupp, så andelarna kan tillsammans överstiga 100 %."
+    "opinion_examples_desc_defended_or_cited": "Andel opinionstexter som försvarar gruppen eller nämner ett exempel på diskriminering mot den. En text kan nämna mer än en grupp, så andelarna kan tillsammans överstiga 100 %.",
+    "method_mixed": "{rule_n} texter är maskinkodade med regler ({method}) och {hand_n} är kodade för hand.",
+    "frame_h": "Gestaltning av vita som förövare",
+    "frame_desc": "Antal texter som tillskriver vita som grupp ett fel, en skada eller en oförtjänt fördel. En namngiven extremistgrupp, en namngiven åtalad eller ett citerat påstående som texten bestrider räknas inte.",
+    "frame_caveat": "Opinionstexter är ännu inte handkontrollerade för denna flagga.",
+    "frame_n": "{n} texter",
+    "frame_news": "{n} nyhetstexter",
+    "frame_opinion": "{n} opinionstexter",
+    "frame_author_voice": "{n} i författarens röst",
+    "frame_quoted_source": "{n} som citerar en källa",
+    "frame_summary": "{total}; {news}; {opinion}.",
+    "frame_voice_summary": "{author}; {quoted}."
   },
   "demographics": {
     "tab": "Demografi",

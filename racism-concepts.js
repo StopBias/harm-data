@@ -124,10 +124,20 @@
     return { n: denom, rows };
   }
 
+  // White-as-perpetrator framing. Null when the country has no flag
+  // data, or when n is missing or zero (nothing to show).
+  function frameBlock(country) {
+    if (!country || !country.frame_white_as_perpetrator) return null;
+    const block = country.frame_white_as_perpetrator;
+    const n = numericN(block);
+    if (n == null || n <= 0) return null;
+    return block;
+  }
+
   const api = {
     byId, countries, defaultCountry, countryFromHash, hashForCountry,
     countryI18nKey, numericN, hasCounts, isDraft, roundTo, slicePercents, themeSlices, exampleRows,
-    formatList, coverageOf
+    formatList, coverageOf, frameBlock
   };
 
   if (typeof module !== "undefined" && module.exports) {
@@ -383,6 +393,58 @@
     return pieBlock + exampleBlock;
   }
 
+  function methodNote(country) {
+    const cov = coverageOf(country);
+    if (!cov) return "";
+    const methods = cov.coding_methods || {};
+    const hand = Number(methods.hand || 0);
+    const rule = Number(methods.rule_v1 || 0);
+    if (hand > 0) {
+      return " " + t("method_mixed", {
+        method: cov.method || "rule_v1",
+        rule_n: fmtCount(rule),
+        hand_n: fmtCount(hand)
+      });
+    }
+    if (cov.method && !cov.hand_checked) {
+      return " " + t("method_machine", { method: cov.method });
+    }
+    return "";
+  }
+
+  function renderFrame(country) {
+    const block = frameBlock(country);
+    if (!block) return "";
+    const n = numericN(block);
+    const newsN = (block.news == null || block.news === "") ? null : Number(block.news);
+    const opinionN = (block.opinion == null || block.opinion === "") ? null : Number(block.opinion);
+    const counts = [t("frame_n", { n: fmtCount(n) })];
+    if (newsN != null && isFinite(newsN)) counts.push(t("frame_news", { n: fmtCount(newsN) }));
+    if (opinionN != null && isFinite(opinionN)) counts.push(t("frame_opinion", { n: fmtCount(opinionN) }));
+    const countLine = counts.length === 3
+      ? t("frame_summary", { total: counts[0], news: counts[1], opinion: counts[2] })
+      : counts.join("; ") + ".";
+    let voiceLine = "";
+    const authorN = (block.author_voice == null || block.author_voice === "") ? null : Number(block.author_voice);
+    const quotedN = (block.quoted_source == null || block.quoted_source === "") ? null : Number(block.quoted_source);
+    if (authorN != null && isFinite(authorN) && quotedN != null && isFinite(quotedN)) {
+      voiceLine = `<p class="rc-desc">${esc(t("frame_voice_summary", {
+        author: t("frame_author_voice", { n: fmtCount(authorN) }),
+        quoted: t("frame_quoted_source", { n: fmtCount(quotedN) })
+      }))}</p>`;
+    }
+    const caveat = block.opinion_not_hand_checked
+      ? `<p class="rc-desc rc-frame-caveat" role="note">${esc(t("frame_caveat"))}${enOnlyBadge()}</p>`
+      : "";
+    return `<section class="rc-section rc-frame" aria-labelledby="rc-frame-h">
+      <h3 class="rc-h" id="rc-frame-h">${esc(t("frame_h"))}</h3>
+      <p class="rc-desc">${esc(t("frame_desc"))}</p>
+      <p class="rc-desc">${esc(countLine)}</p>
+      ${voiceLine}
+      ${caveat}
+    </section>`;
+  }
+
   function currentCountry() {
     return countryFromHash(data, location.hash);
   }
@@ -406,9 +468,10 @@
       ${renderSwitcher(country)}
       ${hasCounts(country) ? renderCoverage(country) : ""}
       ${charts}
+      ${hasCounts(country) ? renderFrame(country) : ""}
       <section class="rc-section" aria-labelledby="rc-method-h">
         <h3 class="rc-h" id="rc-method-h">${esc(t("method_h"))}</h3>
-        <p class="rc-desc">${esc(t("method_desc"))}${((coverageOf(country) && coverageOf(country).method && !coverageOf(country).hand_checked) ? " " + t("method_machine", { method: coverageOf(country).method }) : "")}${enOnlyBadge()}</p>
+        <p class="rc-desc">${esc(t("method_desc"))}${methodNote(country)}${enOnlyBadge()}</p>
       </section>
     </div>`;
     if (window.refreshTermTips) window.refreshTermTips();

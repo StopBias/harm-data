@@ -43,65 +43,88 @@ assert.strictEqual(canData.provisional, true);
 assert.deepStrictEqual(canData.period, { start: "2021-01", end: "2026-11" });
 assert.ok(api.hasCounts(canData));
 assert.strictEqual(canData.coverage.label,
-  "PROVISIONAL, partial: 3 of 7 outlets, machine rule-coded, not hand-checked");
+  "PROVISIONAL. Toronto Star blocked (2 rows only). 2,080 pieces machine rule-coded (rule_v1), 35 hand-coded. Rule-vs-hand agreement 92% on a fresh sample.");
 assert.strictEqual(canData.coverage.partial, true);
 assert.strictEqual(canData.coverage.hand_checked, false);
 assert.strictEqual(canData.coverage.method, "rule_v1");
+assert.deepStrictEqual(canData.coverage.coding_methods, { rule_v1: 2080, hand: 35 });
 assert.strictEqual(canData.coverage.show_outlet_comparisons, false);
 assert.strictEqual(canData.coverage.examples_are_defended_or_cited, true);
-assert.strictEqual(canData.coverage.outlets_included, 3);
+assert.strictEqual(canData.coverage.outlets_included, 7);
 assert.strictEqual(canData.coverage.outlets_planned, 7);
-assert.deepStrictEqual(canData.coverage.outlets,
-  ["Global News", "National Post", "Toronto Sun"]);
-assert.strictEqual(canData.coverage.date_start, "2021-01-12");
-assert.strictEqual(canData.coverage.date_end, "2026-11-27");
+assert.deepStrictEqual(canData.coverage.outlets, [
+  "CBC", "Globe and Mail", "Toronto Star", "Global News",
+  "CTV News", "National Post", "Toronto Sun"
+]);
+assert.deepStrictEqual(canData.coverage.outlets_effectively_missing, [
+  { label: "Toronto Star", rows: 2 }
+]);
+assert.strictEqual(canData.coverage.rule_vs_hand_agreement, "92% on a fresh sample");
+assert.strictEqual(canData.coverage.date_start, "2021-01-07");
+assert.strictEqual(canData.coverage.date_end, "2026-11-28");
+assert.ok(/PROVISIONAL/.test(canData.coverage.label));
+assert.ok(/Toronto Star blocked \(2 rows only\)/.test(canData.coverage.label));
+assert.ok(/92% on a fresh sample/.test(canData.coverage.label));
 
 // Counts come from the aggregator; do not invent or "round" them.
-assert.strictEqual(canData.news.n, 923);
+assert.strictEqual(canData.news.n, 1442);
 assert.deepStrictEqual(canData.news.themes, {
-  antiwhite: 0,
-  anti_ethnic_jewish: 300,
-  anti_black: 54,
-  anti_asian: 50,
-  other: 519
+  antiwhite: 1,
+  anti_ethnic_jewish: 450,
+  anti_black: 99,
+  anti_asian: 63,
+  other: 829
 });
 assert.strictEqual(
   Object.keys(canData.news.themes).reduce(function (s, k) { return s + canData.news.themes[k]; }, 0),
   canData.news.n
 );
-assert.strictEqual(canData.opinion.n, 629);
+assert.strictEqual(canData.opinion.n, 673);
 assert.deepStrictEqual(canData.opinion.themes, {
   antiwhite: 0,
-  anti_ethnic_jewish: 407,
+  anti_ethnic_jewish: 445,
   anti_black: 11,
-  anti_asian: 10,
-  other: 201
+  anti_asian: 12,
+  other: 205
 });
 assert.strictEqual(
   Object.keys(canData.opinion.themes).reduce(function (s, k) { return s + canData.opinion.themes[k]; }, 0),
   canData.opinion.n
 );
-assert.strictEqual(canData.opinion.examples_n, 629);
+assert.strictEqual(canData.opinion.examples_n, 673);
 assert.deepStrictEqual(canData.opinion.examples, {
-  ethnic_european: 5,
-  ethnic_jewish: 461,
-  black: 62,
+  ethnic_european: 6,
+  ethnic_jewish: 493,
+  black: 66,
   asian: 39,
-  other: 191
+  other: 212
 });
 
 var newsSlices = api.themeSlices(data, canData, "news");
-assert.strictEqual(newsSlices.n, 923);
+assert.strictEqual(newsSlices.n, 1442);
 assert.strictEqual(newsSlices.slices[0].id, "antiwhite");
-assert.strictEqual(newsSlices.slices[0].count, 0);
-assert.strictEqual(newsSlices.slices[1].count, 300);
+assert.strictEqual(newsSlices.slices[0].count, 1);
+assert.strictEqual(newsSlices.slices[1].count, 450);
 var opinionSlices = api.themeSlices(data, canData, "opinion");
-assert.strictEqual(opinionSlices.n, 629);
+assert.strictEqual(opinionSlices.n, 673);
 var examples = api.exampleRows(data, canData);
-assert.strictEqual(examples.n, 629);
-assert.strictEqual(examples.rows[0].count, 5);
-assert.ok(Math.abs(examples.rows[0].share - (5 / 629) * 100) < 1e-9);
+assert.strictEqual(examples.n, 673);
+assert.strictEqual(examples.rows[0].count, 6);
+assert.ok(Math.abs(examples.rows[0].share - (6 / 673) * 100) < 1e-9);
 assert.ok(examples.rows.reduce(function (a, r) { return a + r.share; }, 0) > 100);
+
+var frame = canData.frame_white_as_perpetrator;
+assert.ok(frame, "Canada should show white-as-perpetrator framing counts");
+assert.strictEqual(frame.n, 17);
+assert.strictEqual(frame.news, 17);
+assert.strictEqual(frame.opinion, 0);
+assert.strictEqual(frame.denominator, 2115);
+assert.strictEqual(frame.author_voice, 10);
+assert.strictEqual(frame.quoted_source, 7);
+assert.strictEqual(frame.opinion_not_hand_checked, true);
+assert.deepStrictEqual(api.frameBlock(canData), frame);
+assert.strictEqual(api.frameBlock({ id: "USA", status: "pending" }), null);
+assert.strictEqual(api.frameBlock({ frame_white_as_perpetrator: { n: 0 } }), null);
 
 assert.strictEqual(
   api.formatList(["Global News", "National Post", "Toronto Sun"]),
@@ -276,6 +299,10 @@ assert.ok(readme.indexOf("antiwhite") !== -1);
 var script = fs.readFileSync(path.join(root, "scripts/aggregate_racism_concepts.py"), "utf8");
 assert.ok(script.indexOf("theme_hand") !== -1, "aggregator must honour a theme_hand override");
 assert.ok(script.indexOf("antiwhite_hand") !== -1 || script.indexOf("_hand") !== -1);
+assert.ok(script.indexOf("primary_theme") !== -1, "aggregator must use primary_theme when present");
+assert.ok(script.indexOf("coding_method") !== -1, "aggregator must count coding_method");
+assert.ok(script.indexOf("frame_white_as_perpetrator") !== -1, "aggregator must read the frame flag");
+assert.ok(script.indexOf("anti_south_asian") !== -1);
 assert.ok(script.indexOf("canada.csv") !== -1);
 assert.ok(!fs.existsSync(path.join(root, "data/racism_concepts/canada.csv")), "do not commit the full CSV");
 assert.ok(!fs.existsSync(path.join(root, "data/racism_concepts/pieces.csv")), "do not commit the full CSV");
@@ -283,8 +310,15 @@ assert.ok(!fs.existsSync(path.join(root, "data/racism_concepts/pieces.csv")), "d
 assert.ok(js.indexOf("coverage.label") !== -1 || js.indexOf("cov.label") !== -1, "view must show the coverage label");
 assert.ok(js.indexOf("show_outlet_comparisons") !== -1, "view must be able to suppress outlet comparisons");
 assert.ok(js.indexOf("coverage_no_outlet_compare") !== -1);
+assert.ok(js.indexOf("frame_white_as_perpetrator") !== -1, "view must be able to show the frame counts");
+assert.ok(js.indexOf("frame_caveat") !== -1, "view must label the frame flag caveat");
+assert.ok(js.indexOf("method_mixed") !== -1);
 assert.ok(readme.indexOf("aggregate_racism_concepts.py") !== -1, "schema should document the aggregator");
 assert.ok(readme.indexOf("theme_hand") !== -1, "schema should document hand-code overrides");
+assert.ok(readme.indexOf("primary_theme") !== -1);
+assert.ok(readme.indexOf("frame_white_as_perpetrator") !== -1);
 assert.ok(readme.indexOf("defended") !== -1);
+assert.ok(/antiwhite/.test(enRc.theme_antiwhite));
+assert.strictEqual(enRc.frame_caveat, "Opinion rows not yet hand-checked for this flag.");
 
 console.log("All racism-concepts checks passed.");

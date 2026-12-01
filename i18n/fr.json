@@ -648,7 +648,18 @@
     "date_range_file": "Dates dans ce fichier : {start} à {end}.",
     "n_summary": "{news} ; {opinion}.",
     "method_machine": "Les textes sont codés automatiquement par règles ({method}) et n’ont pas été vérifiés à la main.",
-    "opinion_examples_desc_defended_or_cited": "Part des textes d’opinion qui défendent le groupe ou citent un exemple de discrimination à son encontre. Un texte peut nommer plus d’un groupe, donc les parts peuvent dépasser 100 %."
+    "opinion_examples_desc_defended_or_cited": "Part des textes d’opinion qui défendent le groupe ou citent un exemple de discrimination à son encontre. Un texte peut nommer plus d’un groupe, donc les parts peuvent dépasser 100 %.",
+    "method_mixed": "{rule_n} textes sont codés automatiquement par règles ({method}) et {hand_n} sont codés à la main.",
+    "frame_h": "Cadrage des Blancs comme auteurs",
+    "frame_desc": "Nombre de textes qui attribuent un méfait, un préjudice ou un avantage indu aux personnes blanches en tant que groupe. Un groupe extrémiste nommé, un accusé nommé ou une affirmation citée que le texte conteste ne sont pas comptés.",
+    "frame_caveat": "Les textes d’opinion n’ont pas encore été vérifiés à la main pour cet indicateur.",
+    "frame_n": "{n} textes",
+    "frame_news": "{n} articles d’actualité",
+    "frame_opinion": "{n} textes d’opinion",
+    "frame_author_voice": "{n} dans la voix de l’auteur ou de l’autrice",
+    "frame_quoted_source": "{n} citant une source",
+    "frame_summary": "{total}; {news}; {opinion}.",
+    "frame_voice_summary": "{author}; {quoted}."
   },
   "demographics": {
     "tab": "Démographie",

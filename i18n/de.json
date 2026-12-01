@@ -612,7 +612,18 @@
     "date_range_file": "Daten in dieser Datei: {start} bis {end}.",
     "n_summary": "{news}; {opinion}.",
     "method_machine": "Beiträge sind maschinell nach Regeln kodiert ({method}) und wurden nicht von Hand geprüft.",
-    "opinion_examples_desc_defended_or_cited": "Anteil der Meinungsbeiträge, die die Gruppe verteidigen oder ein Beispiel für Diskriminierung gegen sie anführen. Ein Beitrag kann mehr als eine Gruppe nennen, daher können die Anteile zusammen über 100 % liegen."
+    "opinion_examples_desc_defended_or_cited": "Anteil der Meinungsbeiträge, die die Gruppe verteidigen oder ein Beispiel für Diskriminierung gegen sie anführen. Ein Beitrag kann mehr als eine Gruppe nennen, daher können die Anteile zusammen über 100 % liegen.",
+    "method_mixed": "{rule_n} Beiträge sind maschinell nach Regeln kodiert ({method}) und {hand_n} von Hand kodiert.",
+    "frame_h": "Framing von Weißen als Tätergruppe",
+    "frame_desc": "Anzahl der Beiträge, die weißen Menschen als Gruppe Unrecht, Schaden oder unverdienten Vorteil zuschreiben. Eine genannte extremistische Gruppe, ein namentlich genannter Angeklagter oder eine zitierte und bestrittene Behauptung wird nicht gezählt.",
+    "frame_caveat": "Meinungstexte sind für dieses Merkmal noch nicht von Hand geprüft.",
+    "frame_n": "{n} Beiträge",
+    "frame_news": "{n} Nachrichtenbeiträge",
+    "frame_opinion": "{n} Meinungstexte",
+    "frame_author_voice": "{n} in der Stimme der Autorin oder des Autors",
+    "frame_quoted_source": "{n} mit Zitat einer Quelle",
+    "frame_summary": "{total}; {news}; {opinion}.",
+    "frame_voice_summary": "{author}; {quoted}."
   },
   "demographics": {
     "tab": "Demografie",

@@ -610,7 +610,18 @@
     "date_range_file": "Fechas en este archivo: {start} a {end}.",
     "n_summary": "{news}; {opinion}.",
     "method_machine": "Los textos están codificados por reglas automáticas ({method}) y no han sido revisados a mano.",
-    "opinion_examples_desc_defended_or_cited": "Porcentaje de artículos de opinión que defienden al grupo o citan un ejemplo de discriminación contra él. Un texto puede nombrar a más de un grupo, así que las cuotas pueden sumar más del 100 %."
+    "opinion_examples_desc_defended_or_cited": "Porcentaje de artículos de opinión que defienden al grupo o citan un ejemplo de discriminación contra él. Un texto puede nombrar a más de un grupo, así que las cuotas pueden sumar más del 100 %.",
+    "method_mixed": "{rule_n} textos están codificados por reglas automáticas ({method}) y {hand_n} están codificados a mano.",
+    "frame_h": "Encuadre de los blancos como perpetradores",
+    "frame_desc": "Recuento de textos que atribuyen fechorías, daño o una ventaja no merecida a las personas blancas como grupo. No se cuenta un grupo extremista nombrado, un acusado nombrado ni una afirmación citada que el texto disputa.",
+    "frame_caveat": "Las columnas de opinión aún no se han revisado a mano para esta marca.",
+    "frame_n": "{n} textos",
+    "frame_news": "{n} noticias",
+    "frame_opinion": "{n} textos de opinión",
+    "frame_author_voice": "{n} en la voz del autor o la autora",
+    "frame_quoted_source": "{n} que citan una fuente",
+    "frame_summary": "{total}; {news}; {opinion}.",
+    "frame_voice_summary": "{author}; {quoted}."
   },
   "demographics": {
     "tab": "Demografía",
