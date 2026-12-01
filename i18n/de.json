@@ -569,7 +569,7 @@
     "title": "Rassismuskonzepte",
     "lede": "Wie oft Nachrichten und Meinungsbeiträge Rassismus als antiwhite rahmen, im Vergleich zu anderen Formen (gegen ethnische Juden, gegen Schwarze, gegen Asiaten und andere). Bei Meinungsbeiträgen zeigt ein zweites Feld den Anteil, dessen Beispiele für Rassismus Diskriminierung gegen ethnische Europäer, ethnische Juden, Schwarze, Asiaten und andere einschließen.",
     "badge_draft": "Entwurf",
-    "draft_note": "Diese Ansicht ist vorläufig und keine veröffentlichte Feststellung. Zahlen erscheinen erst, wenn kodierte Beiträge in der Datendatei stehen.",
+    "draft_note": "Diese Ansicht ist vorläufig und keine veröffentlichte Feststellung.",
     "in_progress": "Datenerhebung läuft",
     "in_progress_body": "Beiträge für dieses Land werden gerade kodiert. Es werden keine Zahlen gezeigt, bis kodierte Zeilen in der Datendatei stehen.",
     "pending_body": "Die Erhebung für dieses Land hat noch nicht begonnen. Kanada ist zuerst an der Reihe und umfasst Januar 2021 bis November 2026.",
@@ -606,7 +606,13 @@
     "country_eastern_europe": "Osteuropa",
     "method_h": "Methode",
     "method_desc": "Jeder Nachrichten- oder Meinungsbeitrag erhält einen primären Rahmen. Meinungsbeiträge werden außerdem mit 0 oder 1 dafür kodiert, welche Gruppen in ihren Beispielen für Rassismus vorkommen. Die erste Erhebung umfasst Kanada von Januar 2021 bis November 2026. Spätere Länder folgen derselben Methode.",
-    "period_note": "Erhebungszeitraum: {start} bis {end}."
+    "period_note": "Erhebungszeitraum: {start} bis {end}.",
+    "coverage_outlets": "Medien in dieser Datei: {list}.",
+    "coverage_no_outlet_compare": "Solange die Erhebung unvollständig ist, werden keine Vergleiche zwischen einzelnen Medien gezeigt.",
+    "date_range_file": "Daten in dieser Datei: {start} bis {end}.",
+    "n_summary": "{news}; {opinion}.",
+    "method_machine": "Beiträge sind maschinell nach Regeln kodiert ({method}) und wurden nicht von Hand geprüft.",
+    "opinion_examples_desc_defended_or_cited": "Anteil der Meinungsbeiträge, die die Gruppe verteidigen oder ein Beispiel für Diskriminierung gegen sie anführen. Ein Beitrag kann mehr als eine Gruppe nennen, daher können die Anteile zusammen über 100 % liegen."
   },
   "demographics": {
     "tab": "Demografie",

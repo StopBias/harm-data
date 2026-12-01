@@ -5,11 +5,20 @@ Media tab’s Racism concepts view. The view is provisional and is not a
 published finding. Do not invent counts or fill the JSON with example
 numbers; only coded rows belong here.
 
-Joseph’s working files may also live outside the repo in
-`/home/box/shared/stopbias-team/race_discourse/` (`canada/`, `raw/`,
-`scripts/`). When coded CSVs are ready, drop a copy into
-`data/racism_concepts/` (this folder) and roll the counts into
-`data/racism_concepts.json`.
+Joseph’s working files live outside the repo in
+`/home/box/shared/stopbias-team/audit/racism_concepts/` (the dashboard
+CSV, e.g. `canada.csv`) and `/home/box/shared/stopbias-team/race_discourse/`
+(`canada/`, `raw/`, `scripts/`, `codebook.md`). Do not commit the full
+piece-level CSV unless it is under 1 MB and contains no names of minors;
+prefer the aggregate in `data/racism_concepts.json`. Rebuild the
+aggregate with:
+
+```
+python3 scripts/aggregate_racism_concepts.py
+```
+
+The script is read-only on the CSV and can be re-run when a later
+file lands. It also accepts `--input PATH` and `--country CAN`.
 
 Terms: write **antiwhite** as one word; write **ethnic Jewish** and
 **ethnic European**.
@@ -44,7 +53,22 @@ and, when it differs, on the country).
 
 Omit `news` and `opinion` (or omit `n`) until counts are real. A missing
 `n` is “no data yet”, not zero. Use `n: 0` only when a finished pass
-found no qualifying stories.
+found no qualifying stories. Canada is `coded` while still
+**PROVISIONAL**: the first file is partial (3 of 7 outlets), machine
+rule-coded (`rule_v1`), and not hand-checked. The view must show that
+label, the date range, *n* per type, and the outlet list, and must not
+compare outlets until the collection is complete.
+
+A country may include a `coverage` object:
+
+- `label` — the provisional line shown on the page (English source text).
+- `partial`, `hand_checked`, `method` (`rule_v1` until a hand pass lands).
+- `outlets`, `outlets_included`, `outlets_planned`.
+- `show_outlet_comparisons` — `false` while the collection is partial.
+- `examples_are_defended_or_cited` — `true` when the 0/1 flags mean
+  defended *or* cited (Joseph’s dashboard file), not cited-only.
+- `date_start`, `date_end` — first and last publication dates in the file
+  (`YYYY-MM-DD`).
 
 ## Piece-level CSV (drop-in)
 
@@ -73,6 +97,48 @@ Put one row per story or opinion piece. Suggested filename:
 Leave the example columns empty on news rows. A single opinion piece can
 have more than one example flag set to `1`; those shares are not a pie
 and can add up to more than 100%.
+
+### Joseph’s dashboard CSV
+
+The Canada file (`audit/racism_concepts/canada.csv`) uses a slightly
+different header: `title,outlet,date,url,type,theme,groups_defended,
+examples_cited,antiwhite,antisemitic,antiblack,antiasian,other,
+coding_notes`. `type` is `news` or `opinion` (analysis and editorials
+are already folded into `opinion`). The 0/1 flags are 1 when the piece
+**defends the group or cites a concrete example**, not cited-only.
+
+`theme` follows Joseph’s codebook, not the five view ids. One dominant
+label, or several joined by `;` when the headline names more than one:
+`antisemitism`, `anti_white`, `islamophobia_anti_arab`, `anti_black`,
+`anti_indigenous`, `anti_asian`, `racism_general`. The aggregator maps
+these onto the view buckets as follows:
+
+| Raw theme | View bucket |
+| --- | --- |
+| `anti_white` / `antiwhite` | `antiwhite` |
+| `antisemitism` / `antisemitic` / `anti_ethnic_jewish` | `anti_ethnic_jewish` |
+| `anti_black` / `antiblack` | `anti_black` |
+| `anti_asian` / `antiasian` | `anti_asian` |
+| `racism_general`, `islamophobia_anti_arab`, `anti_indigenous`, `anti_south_asian`, `other`, or any unknown token | `other` |
+
+If every token in a multi-theme cell maps to the same bucket, that
+bucket is used. If they disagree, the row is counted as `other` — the
+view allows only one primary frame, and the script does not pick one.
+
+The 0/1 flags map to the example bars: `antiwhite` → ethnic European,
+`antisemitic` → ethnic Jewish, `antiblack` → Black, `antiasian` →
+Asian, `other` → other.
+
+Hand-code columns, when present and non-empty, overrule the rule-coded
+value: `theme_hand` / `hand_theme` for the theme, and `<flag>_hand` /
+`hand_<flag>` for each flag. A later official hand-check column should
+use those names so a re-run picks it up.
+
+The Canada collection is designed around seven outlets (CBC, the Globe
+and Mail, the Toronto Star, Global News, CTV News, the National Post
+and the Toronto Sun). Until the Media Cloud pass lands, the file only
+has outlet-site full-text hits from Global News, the National Post and
+the Toronto Sun. French-language outlets are not in this run.
 
 ## Aggregated JSON
 

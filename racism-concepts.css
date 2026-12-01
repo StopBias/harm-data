@@ -11,6 +11,21 @@ body.racism-concepts-active .layout { display: none !important; }
 .rc-inner .ex-lede { font-size: 0.95rem; line-height: 1.5; color: var(--muted); max-width: 860px; margin: 0 0 12px; }
 .rc-draft-note { font-size: 0.86rem; line-height: 1.5; color: var(--muted); max-width: 860px; margin: 0 0 18px; }
 
+.rc-coverage { max-width: 860px; margin: 0 0 18px; }
+.rc-coverage-label {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #6b4a00;
+  background: #fff3cd;
+  border: 1px solid #e0a100;
+  border-radius: 4px;
+}
+.rc-coverage .rc-desc { margin: 0 0 6px; }
+.rc-coverage .rc-desc:last-child { margin-bottom: 0; }
+
 .rc-switcher-wrap { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; margin: 0 0 18px; max-width: 100%; }
 .rc-switcher {
   display: flex; flex-wrap: wrap; gap: 0; background: #fff; border-radius: 4px;

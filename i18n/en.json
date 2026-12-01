@@ -563,7 +563,7 @@
     "title": "Racism concepts",
     "lede": "How often news coverage and opinion pieces frame racism as antiwhite, compared with other forms (anti-ethnic-Jewish, anti-Black, anti-Asian, and others). For opinion pieces, a second panel shows the share whose examples of racism include discrimination against ethnic Europeans, ethnic Jews, Black people, Asian people, and others.",
     "badge_draft": "Draft",
-    "draft_note": "This view is provisional and is not a published finding. Counts appear only after coded stories are added to the data file.",
+    "draft_note": "This view is provisional and is not a published finding.",
     "in_progress": "Data collection in progress",
     "in_progress_body": "Stories are being coded for this country. No counts are shown until coded rows are in the data file.",
     "pending_body": "Collection for this country has not started. Canada is first, covering January 2021 to November 2026.",
@@ -600,7 +600,13 @@
     "country_eastern_europe": "Eastern Europe",
     "method_h": "Method",
     "method_desc": "Each news story or opinion piece is coded with one primary frame. Opinion pieces are also coded 0 or 1 for each group that appears in their examples of racism. The first collection covers Canada from January 2021 to November 2026. Later countries will use the same method.",
-    "period_note": "Coverage period: {start} to {end}."
+    "period_note": "Coverage period: {start} to {end}.",
+    "coverage_outlets": "Outlets in this file: {list}.",
+    "coverage_no_outlet_compare": "Outlet-to-outlet comparisons are not shown while the collection is partial.",
+    "date_range_file": "Dates in this file: {start} to {end}.",
+    "n_summary": "{news}; {opinion}.",
+    "method_machine": "Pieces are machine rule-coded ({method}) and have not been hand-checked.",
+    "opinion_examples_desc_defended_or_cited": "Share of opinion pieces that defend the group or cite an example of discrimination against it. A piece can name more than one group, so the shares can add up to more than 100%."
   },
   "demographics": {
     "tab": "Demographics",

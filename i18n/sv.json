@@ -568,7 +568,7 @@
     "title": "Rasismbegrepp",
     "lede": "Hur ofta nyheter och opinionsartiklar ramar in rasism som antiwhite, jämfört med andra former (mot etniska judar, mot svarta, mot asiater och andra). För opinionsartiklar visar en andra panel andelen vars exempel på rasism innefattar diskriminering mot etniska européer, etniska judar, svarta, asiater och andra.",
     "badge_draft": "Utkast",
-    "draft_note": "Den här vyn är provisorisk och är inte ett publicerat resultat. Siffror visas först när kodade artiklar har lagts till i datafilen.",
+    "draft_note": "Den här vyn är provisorisk och är inte ett publicerat resultat.",
     "in_progress": "Datainsamling pågår",
     "in_progress_body": "Artiklar för det här landet kodas just nu. Inga siffror visas förrän kodade rader finns i datafilen.",
     "pending_body": "Insamlingen för det här landet har inte börjat. Kanada kommer först, från januari 2021 till november 2026.",
@@ -605,7 +605,13 @@
     "country_eastern_europe": "Östeuropa",
     "method_h": "Metod",
     "method_desc": "Varje nyhetsartikel eller opinionsartikel kodas med en primär inramning. Opinionsartiklar kodas också 0 eller 1 för varje grupp som förekommer i deras exempel på rasism. Den första insamlingen täcker Kanada från januari 2021 till november 2026. Senare länder använder samma metod.",
-    "period_note": "Bevakningsperiod: {start} till {end}."
+    "period_note": "Bevakningsperiod: {start} till {end}.",
+    "coverage_outlets": "Medier i den här filen: {list}.",
+    "coverage_no_outlet_compare": "Så länge insamlingen är ofullständig visas inga jämförelser mellan medier.",
+    "date_range_file": "Datum i den här filen: {start} till {end}.",
+    "n_summary": "{news}; {opinion}.",
+    "method_machine": "Texter är maskinkodade med regler ({method}) och har inte kontrollerats för hand.",
+    "opinion_examples_desc_defended_or_cited": "Andel opinionstexter som försvarar gruppen eller nämner ett exempel på diskriminering mot den. En text kan nämna mer än en grupp, så andelarna kan tillsammans överstiga 100 %."
   },
   "demographics": {
     "tab": "Demografi",

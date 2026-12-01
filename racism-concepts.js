@@ -126,7 +126,8 @@
 
   const api = {
     byId, countries, defaultCountry, countryFromHash, hashForCountry,
-    countryI18nKey, numericN, hasCounts, isDraft, roundTo, slicePercents, themeSlices, exampleRows
+    countryI18nKey, numericN, hasCounts, isDraft, roundTo, slicePercents, themeSlices, exampleRows,
+    formatList, coverageOf
   };
 
   if (typeof module !== "undefined" && module.exports) {
@@ -194,6 +195,25 @@
     if (!m) return ym || "";
     const date = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, 1));
     return date.toLocaleDateString(locale(), { month: "long", year: "numeric", timeZone: "UTC" });
+  }
+
+  function formatDay(ymd) {
+    const m = String(ymd || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return formatYearMonth(ymd) || ymd || "";
+    const date = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+    return date.toLocaleDateString(locale(), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  }
+
+  function formatList(items) {
+    const list = (items || []).map(v => String(v == null ? "" : v).trim()).filter(Boolean);
+    if (!list.length) return "";
+    if (list.length === 1) return list[0];
+    if (list.length === 2) return list[0] + " and " + list[1];
+    return list.slice(0, -1).join(", ") + " and " + list[list.length - 1];
+  }
+
+  function coverageOf(country) {
+    return (country && country.coverage) || null;
   }
 
   function formatPeriod(period) {
@@ -274,6 +294,41 @@
     </div>`;
   }
 
+  function renderCoverage(country) {
+    const cov = coverageOf(country);
+    if (!cov) return "";
+    const parts = [];
+    if (cov.label) {
+      parts.push(`<p class="rc-coverage-label" role="status">${esc(cov.label)}${enOnlyBadge()}</p>`);
+    }
+    const fileDates = (cov.date_start && cov.date_end)
+      ? t("date_range_file", { start: formatDay(cov.date_start), end: formatDay(cov.date_end) })
+      : "";
+    const window = formatPeriod(periodOf(country));
+    if (fileDates || window) {
+      parts.push(`<p class="rc-desc">${esc([fileDates, window].filter(Boolean).join(" "))}</p>`);
+    }
+    const newsN = numericN(country.news);
+    const opinionN = numericN(country.opinion);
+    const counts = [];
+    if (newsN != null) counts.push(t("n_news", { n: fmtCount(newsN) }));
+    if (opinionN != null) counts.push(t("n_opinion", { n: fmtCount(opinionN) }));
+    if (counts.length === 2) {
+      parts.push(`<p class="rc-desc">${esc(t("n_summary", { news: counts[0], opinion: counts[1] }))}</p>`);
+    } else if (counts.length === 1) {
+      parts.push(`<p class="rc-desc">${esc(counts[0])}</p>`);
+    }
+    if (Array.isArray(cov.outlets) && cov.outlets.length) {
+      let outlets = t("coverage_outlets", { list: formatList(cov.outlets) });
+      if (cov.show_outlet_comparisons === false) {
+        outlets += " " + t("coverage_no_outlet_compare");
+      }
+      parts.push(`<p class="rc-desc">${esc(outlets)}</p>`);
+    }
+    if (!parts.length) return "";
+    return `<section class="rc-coverage" aria-label="${esc(cov.label || t("method_h"))}">${parts.join("")}</section>`;
+  }
+
   function renderEmpty(country) {
     const period = formatPeriod(periodOf(country));
     const bodyKey = country.status === "pending" ? "pending_body" : "in_progress_body";
@@ -319,7 +374,7 @@
     const exampleBlock = examples
       ? `<section class="rc-section rc-examples" aria-labelledby="rc-examples-h">
           <h3 class="rc-h" id="rc-examples-h">${esc(t("opinion_examples_h"))}</h3>
-          <p class="rc-desc">${esc(t("opinion_examples_desc"))}</p>
+          <p class="rc-desc">${esc(t((coverageOf(country) && coverageOf(country).examples_are_defended_or_cited) ? "opinion_examples_desc_defended_or_cited" : "opinion_examples_desc"))}</p>
           <p class="rc-desc">${esc(t("n_opinion", { n: fmtCount(examples.n) }))}</p>
           ${renderBars(examples)}
         </section>`
@@ -349,10 +404,11 @@
       <p class="ex-lede">${esc(t("lede"))}</p>
       <p class="rc-draft-note" role="note">${esc(t("draft_note"))}</p>
       ${renderSwitcher(country)}
+      ${hasCounts(country) ? renderCoverage(country) : ""}
       ${charts}
       <section class="rc-section" aria-labelledby="rc-method-h">
         <h3 class="rc-h" id="rc-method-h">${esc(t("method_h"))}</h3>
-        <p class="rc-desc">${esc(t("method_desc"))}${enOnlyBadge()}</p>
+        <p class="rc-desc">${esc(t("method_desc"))}${((coverageOf(country) && coverageOf(country).method && !coverageOf(country).hand_checked) ? " " + t("method_machine", { method: coverageOf(country).method }) : "")}${enOnlyBadge()}</p>
       </section>
     </div>`;
     if (window.refreshTermTips) window.refreshTermTips();

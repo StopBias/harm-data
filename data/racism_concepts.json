@@ -55,10 +55,57 @@
     {
       "id": "CAN",
       "label": "Canada",
-      "status": "in_progress",
+      "status": "coded",
+      "provisional": true,
       "period": {
         "start": "2021-01",
         "end": "2026-11"
+      },
+      "coverage": {
+        "provisional": true,
+        "partial": true,
+        "hand_checked": false,
+        "method": "rule_v1",
+        "label": "PROVISIONAL, partial: 3 of 7 outlets, machine rule-coded, not hand-checked",
+        "outlets": [
+          "Global News",
+          "National Post",
+          "Toronto Sun"
+        ],
+        "outlets_included": 3,
+        "outlets_planned": 7,
+        "show_outlet_comparisons": false,
+        "examples_are_defended_or_cited": true,
+        "date_start": "2021-01-12",
+        "date_end": "2026-11-27"
+      },
+      "news": {
+        "n": 923,
+        "themes": {
+          "antiwhite": 0,
+          "anti_ethnic_jewish": 300,
+          "anti_black": 54,
+          "anti_asian": 50,
+          "other": 519
+        }
+      },
+      "opinion": {
+        "n": 629,
+        "themes": {
+          "antiwhite": 0,
+          "anti_ethnic_jewish": 407,
+          "anti_black": 11,
+          "anti_asian": 10,
+          "other": 201
+        },
+        "examples_n": 629,
+        "examples": {
+          "ethnic_european": 5,
+          "ethnic_jewish": 461,
+          "black": 62,
+          "asian": 39,
+          "other": 191
+        }
       }
     },
     {

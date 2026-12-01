@@ -568,7 +568,7 @@
     "title": "Rasszizmusfogalmak",
     "lede": "Milyen gyakran keretezik a hírek és a véleménycikkek a rasszizmust antiwhite-ként, más formákhoz képest (etnikai zsidók ellen, feketék ellen, ázsiaiak ellen és mások). A véleménycikkeknél egy második mező azt mutatja, hogy a rasszizmusra hozott példák mekkora hányada tartalmaz diszkriminációt etnikai európaiak, etnikai zsidók, feketék, ázsiaiak és mások ellen.",
     "badge_draft": "Vázlat",
-    "draft_note": "Ez a nézet ideiglenes, és nem közzétett megállapítás. Számok csak akkor jelennek meg, ha kódolt cikkek kerültek az adatfájlba.",
+    "draft_note": "Ez a nézet ideiglenes, és nem közzétett megállapítás.",
     "in_progress": "Az adatgyűjtés folyamatban van",
     "in_progress_body": "Ennek az országnak a cikkeit éppen kódoljuk. Számok addig nem jelennek meg, amíg kódolt sorok nincsenek az adatfájlban.",
     "pending_body": "Ennek az országnak a gyűjtése még nem kezdődött el. Elsőként Kanada következik, 2021 januárjától 2026 novemberéig.",
@@ -605,7 +605,13 @@
     "country_eastern_europe": "Kelet-Európa",
     "method_h": "Módszer",
     "method_desc": "Minden hír vagy véleménycikk egy elsődleges keretet kap. A véleménycikkeket emellett 0-val vagy 1-gyel kódoljuk minden csoportra, amely a rasszizmusra hozott példáikban szerepel. Az első gyűjtés Kanada, 2021 januárjától 2026 novemberéig. A későbbi országok ugyanezt a módszert használják.",
-    "period_note": "Időszak: {start}–{end}."
+    "period_note": "Időszak: {start}–{end}.",
+    "coverage_outlets": "Kiadók ebben a fájlban: {list}.",
+    "coverage_no_outlet_compare": "Amíg az adatgyűjtés részleges, nem jelenítünk meg kiadók közti összehasonlítást.",
+    "date_range_file": "Dátumok ebben a fájlban: {start}–{end}.",
+    "n_summary": "{news}; {opinion}.",
+    "method_machine": "A szövegeket gépi szabályok kódolták ({method}), kézi ellenőrzés még nincs.",
+    "opinion_examples_desc_defended_or_cited": "Azoknak a véleménycikkeknek az aránya, amelyek védik a csoportot, vagy példát hoznak a vele szembeni diszkriminációra. Egy cikk több csoportot is említhet, ezért az arányok összege meghaladhatja a 100%-ot."
   },
   "demographics": {
     "tab": "Demográfia",

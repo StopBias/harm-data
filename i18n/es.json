@@ -567,7 +567,7 @@
     "title": "Conceptos de racismo",
     "lede": "Con qué frecuencia las noticias y los artículos de opinión enmarcan el racismo como antiwhite, en comparación con otras formas (contra judíos étnicos, contra personas negras, contra personas asiáticas y otras). En los artículos de opinión, un segundo panel muestra la proporción cuyos ejemplos de racismo incluyen discriminación contra europeos étnicos, judíos étnicos, personas negras, personas asiáticas y otros.",
     "badge_draft": "Borrador",
-    "draft_note": "Esta vista es provisional y no es un hallazgo publicado. Las cifras aparecen solo cuando hay piezas codificadas en el archivo de datos.",
+    "draft_note": "Esta vista es provisional y no es un hallazgo publicado.",
     "in_progress": "Recogida de datos en curso",
     "in_progress_body": "Se están codificando piezas de este país. No se muestran cifras hasta que haya filas codificadas en el archivo de datos.",
     "pending_body": "La recogida para este país aún no ha comenzado. Canadá es el primero, de enero de 2021 a noviembre de 2026.",
@@ -604,7 +604,13 @@
     "country_eastern_europe": "Europa del Este",
     "method_h": "Método",
     "method_desc": "Cada noticia o artículo de opinión se codifica con un marco principal. Los artículos de opinión también se codifican con 0 o 1 para cada grupo que aparece en sus ejemplos de racismo. La primera recogida cubre Canadá de enero de 2021 a noviembre de 2026. Los países posteriores usarán el mismo método.",
-    "period_note": "Periodo de cobertura: {start} a {end}."
+    "period_note": "Periodo de cobertura: {start} a {end}.",
+    "coverage_outlets": "Medios en este archivo: {list}.",
+    "coverage_no_outlet_compare": "Mientras la recopilación sea parcial, no se muestran comparaciones entre medios.",
+    "date_range_file": "Fechas en este archivo: {start} a {end}.",
+    "n_summary": "{news}; {opinion}.",
+    "method_machine": "Los textos están codificados por reglas automáticas ({method}) y no han sido revisados a mano.",
+    "opinion_examples_desc_defended_or_cited": "Porcentaje de artículos de opinión que defienden al grupo o citan un ejemplo de discriminación contra él. Un texto puede nombrar a más de un grupo, así que las cuotas pueden sumar más del 100 %."
   },
   "demographics": {
     "tab": "Demografía",

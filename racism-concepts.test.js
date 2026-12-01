@@ -24,20 +24,89 @@ var expectedOrder = [
 assert.deepStrictEqual(data.countries.map(function (c) { return c.id; }), expectedOrder);
 assert.ok(data.countries.every(function (c) { return c && c.id && c.label && c.status; }));
 
-// Committed file must not invent counts.
-data.countries.forEach(function (c) {
+// Other countries still have no counts; a missing n is "no data", not zero.
+data.countries.slice(1).forEach(function (c) {
   assert.strictEqual(api.hasCounts(c), false, c.id + " should have no counts yet");
   assert.strictEqual(api.numericN(c.news), null, c.id + " news.n must be absent");
   assert.strictEqual(api.numericN(c.opinion), null, c.id + " opinion.n must be absent");
   assert.strictEqual(api.themeSlices(data, c, "news"), null);
   assert.strictEqual(api.themeSlices(data, c, "opinion"), null);
   assert.strictEqual(api.exampleRows(data, c), null);
+  var blob = JSON.stringify(c);
+  assert.ok(!/"n"\s*:/.test(blob), c.id + " must not include count fields");
 });
 
-var dump = JSON.stringify(data);
-assert.ok(!/"n"\s*:/.test(dump), "committed JSON must not include count fields");
-assert.ok(data.countries[0].status === "in_progress", "Canada is the in-progress first collection");
-assert.deepStrictEqual(data.countries[0].period, { start: "2021-01", end: "2026-11" });
+var canData = data.countries[0];
+assert.strictEqual(canData.id, "CAN");
+assert.strictEqual(canData.status, "coded", "Canada has coded provisional counts");
+assert.strictEqual(canData.provisional, true);
+assert.deepStrictEqual(canData.period, { start: "2021-01", end: "2026-11" });
+assert.ok(api.hasCounts(canData));
+assert.strictEqual(canData.coverage.label,
+  "PROVISIONAL, partial: 3 of 7 outlets, machine rule-coded, not hand-checked");
+assert.strictEqual(canData.coverage.partial, true);
+assert.strictEqual(canData.coverage.hand_checked, false);
+assert.strictEqual(canData.coverage.method, "rule_v1");
+assert.strictEqual(canData.coverage.show_outlet_comparisons, false);
+assert.strictEqual(canData.coverage.examples_are_defended_or_cited, true);
+assert.strictEqual(canData.coverage.outlets_included, 3);
+assert.strictEqual(canData.coverage.outlets_planned, 7);
+assert.deepStrictEqual(canData.coverage.outlets,
+  ["Global News", "National Post", "Toronto Sun"]);
+assert.strictEqual(canData.coverage.date_start, "2021-01-12");
+assert.strictEqual(canData.coverage.date_end, "2026-11-27");
+
+// Counts come from the aggregator; do not invent or "round" them.
+assert.strictEqual(canData.news.n, 923);
+assert.deepStrictEqual(canData.news.themes, {
+  antiwhite: 0,
+  anti_ethnic_jewish: 300,
+  anti_black: 54,
+  anti_asian: 50,
+  other: 519
+});
+assert.strictEqual(
+  Object.keys(canData.news.themes).reduce(function (s, k) { return s + canData.news.themes[k]; }, 0),
+  canData.news.n
+);
+assert.strictEqual(canData.opinion.n, 629);
+assert.deepStrictEqual(canData.opinion.themes, {
+  antiwhite: 0,
+  anti_ethnic_jewish: 407,
+  anti_black: 11,
+  anti_asian: 10,
+  other: 201
+});
+assert.strictEqual(
+  Object.keys(canData.opinion.themes).reduce(function (s, k) { return s + canData.opinion.themes[k]; }, 0),
+  canData.opinion.n
+);
+assert.strictEqual(canData.opinion.examples_n, 629);
+assert.deepStrictEqual(canData.opinion.examples, {
+  ethnic_european: 5,
+  ethnic_jewish: 461,
+  black: 62,
+  asian: 39,
+  other: 191
+});
+
+var newsSlices = api.themeSlices(data, canData, "news");
+assert.strictEqual(newsSlices.n, 923);
+assert.strictEqual(newsSlices.slices[0].id, "antiwhite");
+assert.strictEqual(newsSlices.slices[0].count, 0);
+assert.strictEqual(newsSlices.slices[1].count, 300);
+var opinionSlices = api.themeSlices(data, canData, "opinion");
+assert.strictEqual(opinionSlices.n, 629);
+var examples = api.exampleRows(data, canData);
+assert.strictEqual(examples.n, 629);
+assert.strictEqual(examples.rows[0].count, 5);
+assert.ok(Math.abs(examples.rows[0].share - (5 / 629) * 100) < 1e-9);
+assert.ok(examples.rows.reduce(function (a, r) { return a + r.share; }, 0) > 100);
+
+assert.strictEqual(
+  api.formatList(["Global News", "National Post", "Toronto Sun"]),
+  "Global News, National Post and Toronto Sun"
+);
 
 var can = api.defaultCountry(data);
 assert.strictEqual(can.id, "CAN");
@@ -203,5 +272,19 @@ var readme = fs.readFileSync(path.join(root, "data/racism_concepts.md"), "utf8")
 assert.ok(readme.indexOf("pieces.csv") !== -1, "README should describe the drop-in CSV");
 assert.ok(readme.indexOf("example_ethnic_european") !== -1);
 assert.ok(readme.indexOf("antiwhite") !== -1);
+
+var script = fs.readFileSync(path.join(root, "scripts/aggregate_racism_concepts.py"), "utf8");
+assert.ok(script.indexOf("theme_hand") !== -1, "aggregator must honour a theme_hand override");
+assert.ok(script.indexOf("antiwhite_hand") !== -1 || script.indexOf("_hand") !== -1);
+assert.ok(script.indexOf("canada.csv") !== -1);
+assert.ok(!fs.existsSync(path.join(root, "data/racism_concepts/canada.csv")), "do not commit the full CSV");
+assert.ok(!fs.existsSync(path.join(root, "data/racism_concepts/pieces.csv")), "do not commit the full CSV");
+
+assert.ok(js.indexOf("coverage.label") !== -1 || js.indexOf("cov.label") !== -1, "view must show the coverage label");
+assert.ok(js.indexOf("show_outlet_comparisons") !== -1, "view must be able to suppress outlet comparisons");
+assert.ok(js.indexOf("coverage_no_outlet_compare") !== -1);
+assert.ok(readme.indexOf("aggregate_racism_concepts.py") !== -1, "schema should document the aggregator");
+assert.ok(readme.indexOf("theme_hand") !== -1, "schema should document hand-code overrides");
+assert.ok(readme.indexOf("defended") !== -1);
 
 console.log("All racism-concepts checks passed.");

@@ -605,7 +605,7 @@
     "title": "Concepts de racisme",
     "lede": "À quelle fréquence les actualités et les textes d’opinion cadrent le racisme comme antiwhite, par rapport à d’autres formes (contre les Juifs ethniques, contre les Noirs, contre les Asiatiques, et d’autres). Pour les textes d’opinion, un second volet montre la part dont les exemples de racisme incluent une discrimination envers les Européens ethniques, les Juifs ethniques, les Noirs, les Asiatiques et d’autres.",
     "badge_draft": "Brouillon",
-    "draft_note": "Cette vue est provisoire et n’est pas un constat publié. Les chiffres n’apparaissent qu’une fois des articles codés ajoutés au fichier de données.",
+    "draft_note": "Cette vue est provisoire et n’est pas un constat publié.",
     "in_progress": "Collecte des données en cours",
     "in_progress_body": "Des articles de ce pays sont en cours de codage. Aucun chiffre n’est affiché tant que des lignes codées ne figurent pas dans le fichier de données.",
     "pending_body": "La collecte pour ce pays n’a pas encore commencé. Le Canada est le premier, de janvier 2021 à novembre 2026.",
@@ -642,7 +642,13 @@
     "country_eastern_europe": "Europe de l’Est",
     "method_h": "Méthode",
     "method_desc": "Chaque article d’actualité ou texte d’opinion reçoit un cadre principal. Les textes d’opinion sont aussi codés 0 ou 1 pour chaque groupe qui apparaît dans leurs exemples de racisme. La première collecte couvre le Canada de janvier 2021 à novembre 2026. Les pays suivants suivront la même méthode.",
-    "period_note": "Période couverte : {start} à {end}."
+    "period_note": "Période couverte : {start} à {end}.",
+    "coverage_outlets": "Médias dans ce fichier : {list}.",
+    "coverage_no_outlet_compare": "Les comparaisons entre médias ne sont pas affichées tant que la collecte est partielle.",
+    "date_range_file": "Dates dans ce fichier : {start} à {end}.",
+    "n_summary": "{news} ; {opinion}.",
+    "method_machine": "Les textes sont codés automatiquement par règles ({method}) et n’ont pas été vérifiés à la main.",
+    "opinion_examples_desc_defended_or_cited": "Part des textes d’opinion qui défendent le groupe ou citent un exemple de discrimination à son encontre. Un texte peut nommer plus d’un groupe, donc les parts peuvent dépasser 100 %."
   },
   "demographics": {
     "tab": "Démographie",

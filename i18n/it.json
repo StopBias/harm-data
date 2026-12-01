@@ -605,7 +605,7 @@
     "title": "Concetti di razzismo",
     "lede": "Quanto spesso le notizie e gli articoli di opinione inquadrano il razzismo come antiwhite, rispetto ad altre forme (contro gli ebrei etnici, contro i neri, contro gli asiatici e altre). Per gli articoli di opinione, un secondo riquadro mostra la quota i cui esempi di razzismo includono discriminazione contro europei etnici, ebrei etnici, neri, asiatici e altri.",
     "badge_draft": "Bozza",
-    "draft_note": "Questa vista è provvisoria e non è un risultato pubblicato. I conteggi compaiono solo dopo che i pezzi codificati sono stati aggiunti al file dei dati.",
+    "draft_note": "Questa vista è provvisoria e non è un risultato pubblicato.",
     "in_progress": "Raccolta dati in corso",
     "in_progress_body": "I pezzi di questo paese sono in fase di codifica. Non vengono mostrati conteggi finché nel file dei dati non ci sono righe codificate.",
     "pending_body": "La raccolta per questo paese non è ancora iniziata. Il Canada è il primo, da gennaio 2021 a novembre 2026.",
@@ -642,7 +642,13 @@
     "country_eastern_europe": "Europa orientale",
     "method_h": "Metodo",
     "method_desc": "Ogni notizia o articolo di opinione è codificato con un inquadramento principale. Gli articoli di opinione sono anche codificati 0 o 1 per ciascun gruppo che compare nei loro esempi di razzismo. La prima raccolta riguarda il Canada da gennaio 2021 a novembre 2026. I paesi successivi useranno lo stesso metodo.",
-    "period_note": "Periodo di copertura: {start}–{end}."
+    "period_note": "Periodo di copertura: {start}–{end}.",
+    "coverage_outlets": "Testate in questo file: {list}.",
+    "coverage_no_outlet_compare": "Finché la raccolta è parziale, non vengono mostrati confronti tra testate.",
+    "date_range_file": "Date in questo file: {start}–{end}.",
+    "n_summary": "{news}; {opinion}.",
+    "method_machine": "I testi sono codificati automaticamente con regole ({method}) e non sono stati controllati a mano.",
+    "opinion_examples_desc_defended_or_cited": "Quota dei testi di opinione che difendono il gruppo o citano un esempio di discriminazione nei suoi confronti. Un testo può nominare più di un gruppo, quindi le quote possono superare il 100%."
   },
   "demographics": {
     "tab": "Demografia",
