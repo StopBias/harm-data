@@ -844,7 +844,7 @@
   },
   "finances": {
     "title": "Finances",
-    "lede": "Published funding figures for North America, the United Kingdom, Australia, New Zealand, France and Germany, plus a Municipalities view that starts with Calgary. Communal organization totals are the main regional comparison; North America also has a JFNA-only view. The region, city and comparison lists come from the data files.",
+    "lede": "Published funding figures for North America, the United Kingdom, Australia, New Zealand, France, Germany and Spain, plus a Municipalities view that starts with Calgary. Communal organization totals are the main regional comparison; North America also has a JFNA-only view. The region, city and comparison lists come from the data files.",
     "badge_provisional": "Provisional",
     "regions_label": "Region",
     "per_capita_h": "Funding per person",
@@ -915,7 +915,15 @@
     "all_label": "All",
     "col_ratio_vs": "Ratio vs {group}",
     "map_legend_nodata": "No data",
-    "map_legend_zero": "Both 0"
+    "map_legend_zero": "Both 0",
+    "region_spain": "Spain",
+    "spain_measure": "Public subsidies 2025, not total income; not comparable with other regions",
+    "spain_side_european": "Ethnic European",
+    "spain_side_jewish": "Ethnic Jewish",
+    "geo_southern_europe": "Southern Europe",
+    "col_group": "Group",
+    "col_total": "Total",
+    "org_count": "{n} organizations"
   },
   "municipal_finances": {
     "title": "Municipal finances",

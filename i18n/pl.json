@@ -854,7 +854,7 @@
     "gap_per_person": "Luka na osobę",
     "gap_vs": "ethnic Jewish {jewish} wobec ethnic European {european}",
     "gap_ratio": "ok. {ratio}:1",
-    "lede": "Opublikowane dane o finansowaniu dla Ameryki Północnej, Zjednoczonego Królestwa, Australii, Nowej Zelandii, Francji i Niemiec oraz widok Gminy, który zaczyna się od Calgary. Sumy organizacji wspólnotowych to główne porównanie regionalne; Ameryka Północna ma też widok tylko JFNA. Listy regionów, miast i porównań pochodzą z plików danych.",
+    "lede": "Opublikowane dane o finansowaniu dla Ameryki Północnej, Zjednoczonego Królestwa, Australii, Nowej Zelandii, Francji, Niemiec i Hiszpanii oraz widok Gminy, który zaczyna się od Calgary. Sumy organizacji wspólnotowych to główne porównanie regionalne; Ameryka Północna ma też widok tylko JFNA. Listy regionów, miast i porównań pochodzą z plików danych.",
     "title": "Finances",
     "badge_provisional": "Provisional",
     "regions_label": "Region",
@@ -916,7 +916,14 @@
     "all_label": "Wszystkie",
     "col_ratio_vs": "Stosunek do {group}",
     "map_legend_nodata": "Brak danych",
-    "map_legend_zero": "Obie 0"
+    "map_legend_zero": "Obie 0",
+    "region_spain": "Hiszpania",
+    "spain_measure": "Dotacje publiczne w 2025 r., nie całkowity dochód; nieporównywalne z innymi regionami",
+    "spain_side_european": "Etniczni Europejczycy",
+    "spain_side_jewish": "Etniczni Żydzi",
+    "col_group": "Grupa",
+    "col_total": "Suma",
+    "org_count": "{n} organizacji"
   },
   "municipal_finances": {
     "title": "Finanse gminne",

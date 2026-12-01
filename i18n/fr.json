@@ -854,7 +854,7 @@
     "gap_per_person": "Écart par personne",
     "gap_vs": "ethnic Jewish {jewish} contre ethnic European {european}",
     "gap_ratio": "environ {ratio}:1",
-    "lede": "Chiffres de financement publiés pour l'Amérique du Nord, le Royaume-Uni, l'Australie, la Nouvelle-Zélande, la France et l'Allemagne, ainsi qu'une vue Municipalités qui commence par Calgary. Les totaux des organisations communautaires sont la comparaison régionale principale ; l'Amérique du Nord a aussi une vue JFNA seulement. Les listes de régions, de villes et de comparaisons proviennent des fichiers de données.",
+    "lede": "Chiffres de financement publiés pour l'Amérique du Nord, le Royaume-Uni, l'Australie, la Nouvelle-Zélande, la France, l'Allemagne et l'Espagne, ainsi qu'une vue Municipalités qui commence par Calgary. Les totaux des organisations communautaires sont la comparaison régionale principale ; l'Amérique du Nord a aussi une vue JFNA seulement. Les listes de régions, de villes et de comparaisons proviennent des fichiers de données.",
     "title": "Finances",
     "badge_provisional": "Provisional",
     "regions_label": "Region",
@@ -916,7 +916,14 @@
     "all_label": "Tous",
     "col_ratio_vs": "Ratio vs {group}",
     "map_legend_nodata": "Pas de données",
-    "map_legend_zero": "Les deux à 0"
+    "map_legend_zero": "Les deux à 0",
+    "region_spain": "Espagne",
+    "spain_measure": "Subventions publiques 2025, pas le revenu total ; non comparable aux autres régions",
+    "spain_side_european": "Européen ethnique",
+    "spain_side_jewish": "Juif ethnique",
+    "col_group": "Groupe",
+    "col_total": "Total",
+    "org_count": "{n} organisations"
   },
   "municipal_finances": {
     "title": "Finances municipales",

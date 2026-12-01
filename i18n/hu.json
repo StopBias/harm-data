@@ -817,7 +817,7 @@
     "gap_per_person": "Fejenkénti rés",
     "gap_vs": "ethnic Jewish {jewish} vs ethnic European {european}",
     "gap_ratio": "kb. {ratio}:1",
-    "lede": "Közzétett finanszírozási adatok Észak-Amerikára, az Egyesült Királyságra, Ausztráliára, Új-Zélandra, Franciaországra és Németországra, plusz egy Önkormányzatok nézet, amely Calgaryval kezdődik. A közösségi szervezetek összesenjei a fő regionális összevetés; Észak-Amerikának JFNA-only nézete is van. A régió-, város- és összevetéslisták az adatfájlokból származnak.",
+    "lede": "Közzétett finanszírozási adatok Észak-Amerikára, az Egyesült Királyságra, Ausztráliára, Új-Zélandra, Franciaországra, Németországra és Spanyolországra, plusz egy Önkormányzatok nézet, amely Calgaryval kezdődik. A közösségi szervezetek összesenjei a fő regionális összevetés; Észak-Amerikának JFNA-only nézete is van. A régió-, város- és összevetéslisták az adatfájlokból származnak.",
     "title": "Finances",
     "badge_provisional": "Provisional",
     "regions_label": "Region",
@@ -879,7 +879,14 @@
     "all_label": "Mind",
     "col_ratio_vs": "Arány {group} csoporthoz",
     "map_legend_nodata": "Nincs adat",
-    "map_legend_zero": "Mindkettő 0"
+    "map_legend_zero": "Mindkettő 0",
+    "region_spain": "Spanyolország",
+    "spain_measure": "2025. évi állami támogatások, nem a teljes jövedelem; más régiókkal nem hasonlítható össze",
+    "spain_side_european": "Etnikai európai",
+    "spain_side_jewish": "Etnikai zsidó",
+    "col_group": "Csoport",
+    "col_total": "Összesen",
+    "org_count": "{n} szervezet"
   },
   "municipal_finances": {
     "title": "Önkormányzati pénzügyek",

@@ -818,7 +818,7 @@
     "gap_per_person": "Pro-Kopf-Lücke",
     "gap_vs": "ethnic Jewish {jewish} gegenüber ethnic European {european}",
     "gap_ratio": "etwa {ratio}:1",
-    "lede": "Veröffentlichte Finanzierungszahlen für Nordamerika, das Vereinigte Königreich, Australien, Neuseeland, Frankreich und Deutschland sowie eine Kommunenansicht, die mit Calgary beginnt. Die Summen kommunaler Organisationen sind der wichtigste regionale Vergleich; Nordamerika hat zusätzlich eine nur-JFNA-Ansicht. Regionen, Städte und Vergleiche stammen aus den Datendateien.",
+    "lede": "Veröffentlichte Finanzierungszahlen für Nordamerika, das Vereinigte Königreich, Australien, Neuseeland, Frankreich, Deutschland und Spanien sowie eine Kommunenansicht, die mit Calgary beginnt. Die Summen kommunaler Organisationen sind der wichtigste regionale Vergleich; Nordamerika hat zusätzlich eine nur-JFNA-Ansicht. Regionen, Städte und Vergleiche stammen aus den Datendateien.",
     "pie_totals": "Summen",
     "pie_excl_religious": "Ohne religiöse",
     "col_excl_religious": "Ohne religiöse",
@@ -880,7 +880,14 @@
     "all_label": "Alle",
     "col_ratio_vs": "Verhältnis zu {group}",
     "map_legend_nodata": "Keine Daten",
-    "map_legend_zero": "Beide 0"
+    "map_legend_zero": "Beide 0",
+    "region_spain": "Spanien",
+    "spain_measure": "Öffentliche Zuschüsse 2025, nicht das Gesamteinkommen; nicht mit anderen Regionen vergleichbar",
+    "spain_side_european": "Ethnische Europäer",
+    "spain_side_jewish": "Ethnische Juden",
+    "col_group": "Gruppe",
+    "col_total": "Summe",
+    "org_count": "{n} Organisationen"
   },
   "municipal_finances": {
     "title": "Kommunale Finanzen",
