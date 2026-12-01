@@ -46,7 +46,7 @@ const expectedBefore = {
 };
 
 const expectedAfter = {
-  DEU: { change: -11.7, band: "Strongly declining", first_year: 1933, latest_year: 2024, first: 99.98, latest: 88.29 },
+  DEU: { change: -14, band: "Strongly declining", first_year: 1933, latest_year: 2024, first: 99.98, latest: 86.03 },
   FRA: { change: -13.1, band: "Strongly declining", first_year: 1931, latest_year: 2021, first: 99.54, latest: 86.47 },
   ESP: { change: -15.3, band: "Very strongly declining", first_year: 1930, latest_year: 2026, first: 99.94, latest: 84.63 },
   GBR: { change: -17.5, band: "Very strongly declining", first_year: 1931, latest_year: 2021, first: 98.98, latest: 81.7 },

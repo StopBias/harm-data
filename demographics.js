@@ -365,6 +365,7 @@
         <div class="dv-banner" id="dv-banner" hidden></div>
         <p class="dv-desc" id="dv-lede"></p>
         <p class="dv-prov-note" id="dv-prov-note"></p>
+        <p class="dv-prov-note" id="dv-freshness-note"></p>
       </div>
       <section class="dv-section dv-records" aria-labelledby="dv-records-h">
         <h3 class="dv-h" id="dv-records-h"></h3>
@@ -421,6 +422,7 @@
     set("#dv-title", t("title"));
     set("#dv-lede", t("lede"));
     set("#dv-prov-note", t("provisional_note"));
+    set("#dv-freshness-note", t("freshness_policy"));
     set("#dv-records-h", t("records_h"));
     set("#dv-records-p1", t("records_p1"));
     set("#dv-records-p2", t("records_p2"));
@@ -906,7 +908,7 @@
     const Tip = (typeof window !== "undefined" && window.HarmSourceTip) || null;
     if (!Tip) return source || "";
     const figure = share == null ? "" : fmt(share, { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + "%";
-    return Tip.describe({
+      const base = Tip.describe({
       figure: figure,
       year: year == null ? "" : fmtYear(year),
       source: source || "",
@@ -916,6 +918,10 @@
       const s = t(key);
       return s && s !== key ? s : "";
     });
+    if ((c && (c.iso3 === "DEU" || c.id === "DEU")) && Number(year) === 2024) {
+      return base + " " + t("working_estimate_note");
+    }
+    return base;
   }
 
   function latestOriginSource(c, year) {
@@ -996,10 +1002,42 @@
     }
   }
 
+  function trendExtras(c) {
+    const extra = [];
+    const row = pre1950ByIso[c.iso3] || pre1950ByIso[c.id];
+    if (row && row.founding_share_pct != null && row.baseline_year != null) {
+      const src = row.sources && row.sources[0] ? (row.sources[0].title || row.sources[0].publisher || "") : "";
+      extra.push({
+        year: Number(row.baseline_year),
+        share: Number(row.founding_share_pct),
+        source: src,
+        definition: "pre1950",
+        type: "pre1950"
+      });
+    }
+    const block = originData && originData.countries && (originData.countries[c.iso3] || originData.countries[c.id]);
+    (block && block.series || []).forEach(p => {
+      if (p.ethnic_european_founding_pct == null) return;
+      const oldFrame = /2011/.test(String(p.frame || "")) && !/2022/.test(String(p.frame || ""));
+      extra.push({
+        year: Number(p.year),
+        share: (p.working_estimate && p.working_estimate.working_pct != null)
+          ? Number(p.working_estimate.working_pct)
+          : Number(p.ethnic_european_founding_pct),
+        unadjusted: Number(p.ethnic_european_founding_pct),
+        source: p.source_table || "",
+        definition: oldFrame ? "origin-2011" : "origin",
+        type: "origin",
+        provisional: /provisional/i.test(String(p.status || ""))
+      });
+    });
+    return extra;
+  }
+
   function trendBlock(c) {
     const Trend = (typeof window !== "undefined" && window.HarmDemographicsTrend) || null;
     if (!Trend || !c) return "";
-    const model = Trend.buildTrend(c);
+    const model = Trend.buildTrend(c, trendExtras(c));
     if (!model.points.length) return "";
     const fmtShareN = n => fmt(n, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const pool = poolLabel((c.census && c.census.founding_pool) || c.primary_pool);
@@ -1055,7 +1093,11 @@
       const pills = [];
       if (data && data.provisional) pills.push(`<span class="dv-pill dv-pill-prov">${esc(t("provisional_badge"))}</span>`);
       el.hidden = false;
-      el.innerHTML = `<h3>${esc(countryName(c))}</h3><p>${pills.join(" ")}</p><p>${esc(notScored.popupText(c))}${enOnlyBadge()}</p>`;
+      el.innerHTML = `<h3>${esc(countryName(c))}</h3>` +
+        `<section data-sec="snapshot"><p>${pills.join(" ")}</p><p class="dv-missing">${esc(t("section_na"))}</p></section>` +
+        `<section data-sec="trend"><p class="dv-missing">${esc(t("section_na"))}</p></section>` +
+        `<section data-sec="pie"><p class="dv-missing">${esc(t("section_na"))}</p></section>` +
+        `<section data-sec="explanation"><p>${esc(notScored.popupText(c))}${enOnlyBadge()}</p></section>`;
       return;
     }
     const pills = [];
@@ -1158,8 +1200,83 @@
     } else if (c.mapping_note) {
       lines.push(`<p class="dv-meta">${esc(c.mapping_note)}${enOnlyBadge()}</p>`);
     }
+    const snap = snapshotBlock(c, pills);
+    const trend = trendBlock(c) || `<p class="dv-missing">${esc(t("section_na"))}</p>`;
+    const pie = demoPie(c) || `<p class="dv-missing">${esc(t("section_na"))}</p>`;
+    const explanation = lines.join("") + proxyList(c) + (ce ? checkpointTable(c) : "") + originBlock(c);
     el.hidden = false;
-    el.innerHTML = `<h3>${esc(countryName(c))}</h3><p>${pills.join(" ")}</p>${lines.join("")}${proxyList(c)}${ce ? checkpointTable(c) : ""}${originBlock(c)}`;
+    el.innerHTML = `<h3>${esc(countryName(c))}</h3>` +
+      `<section data-sec="snapshot">${snap}</section>` +
+      `<section data-sec="trend">${trend}</section>` +
+      `<section data-sec="pie">${pie}</section>` +
+      `<section data-sec="explanation">${explanation}</section>`;
+  }
+
+  function snapshotBlock(c, pills) {
+    const Trend = window.HarmDemographicsTrend;
+    const model = Trend ? Trend.buildTrend(c, trendExtras(c)) : null;
+    const points = model && model.points || [];
+    if (!points.length) return `<p>${pills.join(" ")}</p><p class="dv-missing">${esc(t("section_na"))}</p>`;
+    const earliest = points[0];
+    const solid = points.filter(p => !p.provisional);
+    const latest = solid.length ? solid[solid.length - 1] : points[points.length - 1];
+    const numbers = Trend.snapshotNumbers(earliest, latest);
+    const pool = poolLabel((c.census && c.census.founding_pool) || c.primary_pool);
+    const arrow = numbers.direction === "down" ? "↓" : (numbers.direction === "up" ? "↑" : "→");
+    const pointsTxt = fmt(numbers.points, { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "exceptZero" });
+    const relTxt = numbers.relative == null ? "—" : fmt(numbers.relative, { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "exceptZero" });
+    const source = latest.source || earliest.source || "";
+    const germany = (c.iso3 === "DEU" || c.id === "DEU") ? germanyHeadlineHtml() : "";
+    return `<p>${pills.join(" ")}</p>${germany}` +
+      `<p>${esc(t("snapshot_latest", { pool: pool, share: fmt(latest.share, { minimumFractionDigits: 1, maximumFractionDigits: 2 }), year: fmtYear(latest.year) }))}</p>` +
+      `<p class="dv-meta">${esc(t("snapshot_change", { arrow: arrow, points: pointsTxt, rel: relTxt, year: fmtYear(earliest.year) }))}</p>` +
+      (source ? `<p class="dv-meta">${esc(t("snapshot_source", { source: source }))}</p>` : "");
+  }
+
+  function germanyHeadlineHtml() {
+    const G = window.GermanyWorkingEstimate;
+    if (!G) return "";
+    const h = G.headline();
+    const share = fmt(h.latest_share, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return `<p><span class="dv-pill dv-pill-prov" data-badge="working-estimate">${esc(t("working_provisional_badge"))}</span> ${esc(t("working_about", { share: String(Math.round(h.latest_share)) }))} (${esc(share)}%)</p>` +
+      `<p>${esc(t("headline_decline", { first: fmt(h.first_share, { minimumFractionDigits: 2, maximumFractionDigits: 2 }), latest: share, points: fmt(h.points, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }))}</p>` +
+      `<p>${esc(t("headline_decline_alt", { alt: fmt(h.alternative_share, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), count: fmt(h.jewish_1933, { maximumFractionDigits: 0 }), latest: share, points: fmt(h.alternative_points, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }))}</p>` +
+      `<p>${esc(t("headline_decline_range"))}</p>` +
+      `<p class="dv-meta">${esc(t("working_estimate_note"))}</p>`;
+  }
+
+  function demoPie(c) {
+    const Pie = window.HarmPopulationPie;
+    const Fin = window.HarmFinances;
+    if (Fin && typeof Fin.regionIdForIso === "function" && typeof Fin.populationSlices === "function" && window.HarmFinancesData) {
+      const regionId = Fin.regionIdForIso(c.iso3);
+      const region = regionId && (window.HarmFinancesData.regions || []).filter(r => r.id === regionId)[0];
+      if (region) {
+        const model = Fin.populationSlices(region);
+        if (model && Pie) {
+          return Pie.render({
+            title: t("pie_h"),
+            explainer: t("residual_caveat"),
+            slices: model.slices,
+            omitted: model.omitted,
+            empty: t("section_na")
+          }, n => fmt(n, { maximumFractionDigits: 0 }));
+        }
+      }
+    }
+    const ce = c.census;
+    const rows = ce && ce.rows;
+    const year = ce && ce.latest_year;
+    const row = rows && (rows[String(year)] || rows.latest);
+    if (!row || !Pie) return proxyList(c);
+    const slices = Object.keys(row).filter(k => row[k] != null && isFinite(Number(row[k]))).map(k => ({
+      id: k === (ce.founding_pool) ? "european" : k.toLowerCase(),
+      label: k === ce.founding_pool ? poolLabel(k) : k,
+      count: Number(row[k]),
+      source: ce.source || "",
+      badge: k === ce.founding_pool ? "" : ""
+    }));
+    return Pie.render({ title: t("pie_h"), explainer: t("pie_share_note"), slices: slices, empty: t("section_na") }, n => fmt(n, { maximumFractionDigits: 1 }));
   }
 
   function proxyList(c) {

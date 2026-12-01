@@ -851,7 +851,21 @@
     "source_type_un_estimate": "UN DESA migrációsállomány-becslés",
     "source_type_community_register": "közösségi nyilvántartás",
     "source_type_demographer_estimate": "demográfusi becslés",
-    "source_not_recorded": "a forrás nincs feljegyezve"
+    "source_not_recorded": "a forrás nincs feljegyezve",
+    "section_na": "Nem érhető el, mert ennek az országnak nincs ilyen sora az adatfájlban.",
+    "snapshot_latest": "{pool} {share}% {year}-ben",
+    "snapshot_change": "{arrow} {points} pont / {rel}% {year} óta",
+    "snapshot_source": "Forrás: {source}",
+    "pie_h": "Az utolsó alapítói arányhoz használt népesség",
+    "pie_share_note": "A szeletek a legutóbb rögzített csoportarányok, nem külön népességbecslés.",
+    "residual_caveat": "Az Ethnic European a hivatalos teljes népesség mínusz minden nem európai csoport, amelynek van népességszáma. A számmal nem rendelkező csoportokat nem vonjuk le, ezért az Ethnic European létszám magasabb, a fejenkénti összeg pedig alacsonyabb, mint egy teljes levonásnál.",
+    "freshness_policy": "Egy ország alapítói arányának utolsó pontja nem régebbi 2023-nál, ha újabb népszámlálás, nyilvántartás, háztartásfelmérés vagy a UN DESA 2024 közepi száma el van tárolva. Ha nincs, a tárolt pont marad.",
+    "working_estimate_note": "Munkabecslés (előzetes): a 2024-es Mikrozensus migrációs háttere, az ismeretlen származásúakat nem európaiként számolva, az etnikai zsidó népességet (2011-es Zensus) levonva. A harmadik nemzedék jobb módszere még hiányzik; a valódi szám valószínűleg alacsonyabb, mert a bevándorlók unokái és a közös szálláson élő menekültek még nincsenek beleszámolva.",
+    "working_provisional_badge": "Előzetes",
+    "working_about": "körülbelül {share}%",
+    "headline_decline": "Állampolgársági maradék, 1933-ban {first}%-ról {latest}%-ra: {points} százalékpontos csökkenés.",
+    "headline_decline_alt": "Alternatív etnikai európai alap {alt}% (1933-as népszámlálás: {count} izraelita vallású személy levonva) {latest}%-ig: {points} százalékpontos csökkenés.",
+    "headline_decline_range": "A csökkenés körülbelül 13–14 pont az 1933-as meghatározástól függően."
   },
   "finances": {
     "sub_aria": "Pénzügyi szakasz",
@@ -973,7 +987,13 @@
     "map_no_per_person": "Nincs fejenkénti adat",
     "bias_antinonwhite_tip": "Nemfehérellenes elfogultság: elfogultság minden olyan emberrel szemben, aki nem etnikailag európai származású (például sémi, ideértve az etnikai zsidó közösséget, ázsiai, szubszaharai afrikai és más nem európai csoportok).",
     "map_hint_title": "Válasszon országot",
-    "map_hint": "Kattintson egy színezett országra a régió finanszírozási összehasonlításának megnyitásához."
+    "map_hint": "Kattintson egy színezett országra a régió finanszírozási összehasonlításának megnyitásához.",
+    "pop_pie_title": "Az utolsó alapítói arányhoz használt népesség",
+    "pop_pie_explainer": "Az Ethnic European a hivatalos teljes népesség mínusz minden nem európai csoport, amelynek van népességszáma. A számmal nem rendelkező csoportokat nem vonjuk le, ezért az Ethnic European létszám magasabb, a fejenkénti összeg pedig alacsonyabb, mint egy teljes levonásnál.",
+    "pop_pie_empty": "Nem érhető el, mert ennek az országnak nincs ilyen sora az adatfájlban.",
+    "pop_pie_tiny": "Small slices:",
+    "pop_pie_omitted": "Not subtracted, no population figure:",
+    "residual_caveat": "Az Ethnic European a hivatalos teljes népesség mínusz minden nem európai csoport, amelynek van népességszáma. A számmal nem rendelkező csoportokat nem vonjuk le, ezért az Ethnic European létszám magasabb, a fejenkénti összeg pedig alacsonyabb, mint egy teljes levonásnál."
   },
   "municipal_finances": {
     "title": "Etnikai szervezetek finanszírozása városonként",

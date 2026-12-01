@@ -49,6 +49,8 @@ Two supplements are additional and do not change the default map colours or any 
 
 The pre-1950 baselines in `data/demographics/baseline_pre1950.json` (v1.16.0) are the first point of that same percent change on the default map for Germany, France, Spain, the United Kingdom, Ireland, New Zealand and Italy. Italy runs from the 1936 citizenship residual (99.98% ethnic European) to the UN estimate for 2020 (95.467% ethnic European). The shown change stays −4.5%. Australia’s 1911 official race figure is an indicator in the country popup only and does not change Australia’s map score. There is no separate control for this, and it does not use the 1960–79 file. Each scored row has a concept or territory break against its latest point. Germany, France and Spain use the latest verified origin-series share, so their default score is no longer the UN proxy. Italy’s latest point remains that UN estimate.
 
+No country’s latest founding-share point should be older than 2023 when a newer official census, population register, labour-force or household survey, or the UN DESA International Migrant Stock 2024 mid-2024 cross-pool share is stored. A newer non-census figure is added as its own labelled point and is not spliced into an older census. Where that newer official figure is not in the file, the stored point is kept and the country is listed as not updated, with the reason, in `demographics-freshness.js`. The 2024 UN cross-pool shares are not stored, so those countries stay on the 2020 reference year. France, the United Kingdom, Canada and Italy are not updated for the reasons in that file. Germany’s displayed 2024 point is the provisional 86.03% working estimate.
+
 ## Adding / analysing a country
 1. Make sure its ISO 3166-1 alpha-3 code is in `IN_SCOPE` (all European states except Cyprus and the dependencies already are).
 2. Add one entry to `tracked`:
@@ -299,13 +301,21 @@ Natural Earth codes to know: Kosovo = XKX, Northern Cyprus = CYN, Somaliland = S
 - `us-data.json` and `us.geojson` at the repo root are from the earlier version and are not used by `index.html`.
 
 
+## Germany founding share
+
+The Mikrozensus 2024 table 12211-53 figure of 88.29% stays stored as the unadjusted Ethnic European share. The Demographics headline, map, ranked list, snapshot, trend point and tooltip use a provisional working estimate of 86.03% (shown as about 86%). In thousands: private households 82,777, minus non-European migration background 9,694, minus undetermined 796 and no information 994 (1,790, counted as non-European), minus Ethnic Jewish 83.43 (Zensus 2011, 83,430 people), divided by 82,777. The steps are 88.29, then 86.13 after unknown origin, then 86.03 after Ethnic Jewish. The same inputs exist for the 2023 and 2025 Mikrozensus rows (table 12211-53), so those years are adjusted the same way. The 2021 row is the Fachserie table, not table 12211-53, and is left at 89.71%.
+
+The panel states the decline from the stored 1933 nationality residual, 99.98% to 86.03%, which is 13.95 percentage points. An alternative 1933 baseline of 99.2% subtracts the 499,682 people of the Jewish religion counted on 16 June 1933 in Germany without the Saarland (Statistisches Jahrbuch für das Deutsche Reich 1937, table 12; Statistik des Deutschen Reichs, Band 451). That path is 99.2% to 86.03%, or 13.17 points. The decline is about 13 to 14 points depending on the 1933 definition. Both lines are provisional because the 2024 endpoint is the working estimate.
+
 ## Finances tab
 
 Regional and Ethnic funding by city share a group-A vs group-B comparator. The default pair is ethnic Jewish vs ethnic European, so existing pages keep that comparison until you change it. The selected pair drives the comparison figures and, on Ethnic funding by city, the city-marker colours and the per-person ratio column.
 
 Finance-native groups: ethnic European; ethnic Jewish; Muslim; Chinese; Japanese; South Asian / Hindu / Sikh; African/Black. City- or region-specific extras (Roma, Armenian, Irish Traveller, Mixed) appear in the lists where they are present. African is shown as African/Black. The top presets in each menu are ethnic European, ethnic Jewish, and All (the mechanical sum of every non-selected group in that place).
 
-Per-person figures and ratios are shown only where both groups have Oracle denominators. For All, per-person is shown only if every summed group has a denominator; otherwise the view shows amounts only and says which groups lack one. A group that is not in the source file is grey “no data” on the map, never a typed zero, unless Oracle reports a true 0 (for example Lisbon). Comparisons stay within one city or one region; different money measures are not ranked across places.
+Where a region sets `european_denominator_method` to `residual`, the Ethnic European population is the official total minus every non-European group that has a population figure. Groups with no figure are not subtracted, so that Ethnic European count is larger, and the per-person amount smaller, than a complete subtraction. France uses the DellaPergola Ethnic Jewish estimate (438,500 on 1 January 2024, not an official census). Germany uses the Zensus 2011 Jewish community count (83,430); the Zensus 2022 religion table has no national Jewish count. ZWST 89,197 (end 2024) and DellaPergola 125,000 are stored as alternatives and are not subtracted.
+
+Per-person figures and ratios are shown only where both groups have denominators. For All, per-person is shown only if every summed group has a denominator; otherwise the view shows amounts only and says which groups lack one. A group that is not in the source file is grey “no data” on the map, never a typed zero, unless Oracle reports a true 0 (for example Lisbon). Comparisons stay within one city or one region; different money measures are not ranked across places.
 
 Demographics crosswalk: ethnic European → European descent; ethnic Jewish and Muslim → Semitic / Middle East and North Africa; Chinese and Japanese → East Asian; South Asian / Hindu / Sikh → South Asian; African/Black → Sub-Saharan African; Armenian → Caucasus. Roma, Irish Traveller and Mixed have no Demographics equivalent.
 

@@ -66,9 +66,14 @@ function originLatest(iso, originData) {
   const usable = originSeriesPoints(iso, originData);
   if (!usable.length) return null;
   const pt = usable[usable.length - 1];
+  const working = pt.working_estimate && pt.working_estimate.provisional && pt.working_estimate.working_pct != null
+    ? Number(pt.working_estimate.working_pct)
+    : null;
   return {
     year: Number(pt.year),
-    share: Number(pt.ethnic_european_founding_pct),
+    share: working != null ? working : Number(pt.ethnic_european_founding_pct),
+    unadjusted_share: Number(pt.ethnic_european_founding_pct),
+    provisional: working != null,
     source: "origin_series"
   };
 }
@@ -130,16 +135,25 @@ function officialLatest(country, originData) {
   return censusLatest(country) || originLatest(iso, originData);
 }
 
-// The site's existing Italy endpoint: ethnic European share in 2020 is
-// 100 minus the UN cross-pool foreign-born share. Used only when a
-// verified pre-1950 row has no census or origin-series latest share.
+// Ethnic European share is 100 minus the cross-pool foreign-born share.
+// The mid-2024 UN DESA figure is used when it is stored. Otherwise the
+// stored 2020 reference year is kept. Used only when a verified pre-1950
+// row has no census or origin-series latest share.
 function unProxyLatest(country) {
-  if (!country || !finite(country.cross_pool_fb_pct_2020)) return null;
-  return {
-    year: 2020,
-    share: 100 - Number(country.cross_pool_fb_pct_2020),
-    source: "un_proxy"
-  };
+  if (!country) return null;
+  const pairs = [
+    [2024, country.cross_pool_fb_pct_2024],
+    [2020, country.cross_pool_fb_pct_2020]
+  ];
+  for (let i = 0; i < pairs.length; i++) {
+    if (!finite(pairs[i][1])) continue;
+    return {
+      year: pairs[i][0],
+      share: 100 - Number(pairs[i][1]),
+      source: "un_proxy"
+    };
+  }
+  return null;
 }
 
 function latestPoint(row, country, originData) {

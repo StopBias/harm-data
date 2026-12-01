@@ -851,7 +851,21 @@
     "source_type_un_estimate": "UN DESA-skattning av migrantstock",
     "source_type_community_register": "gemenskapsregister",
     "source_type_demographer_estimate": "demografisk skattning",
-    "source_not_recorded": "källa inte antecknad"
+    "source_not_recorded": "källa inte antecknad",
+    "section_na": "Inte tillgängligt eftersom landet saknar den serien i datafilen.",
+    "snapshot_latest": "{pool} {share} % {year}",
+    "snapshot_change": "{arrow} {points} punkter / {rel} % sedan {year}",
+    "snapshot_source": "Källa: {source}",
+    "pie_h": "Befolkning som används för den senaste grundarandelen",
+    "pie_share_note": "Tårtbitarna är de senast registrerade gruppandelarna, inte en separat befolkningsskattning.",
+    "residual_caveat": "Ethnic European är den officiella totalbefolkningen minus varje icke-europeisk grupp som har en befolkningssiffra. Grupper utan siffra dras inte av, så Ethnic European-talet blir högre och beloppet per person lägre än vid en fullständig subtraktion.",
+    "freshness_policy": "Ingen lands senaste grundarandel är äldre än 2023 när en nyare folkräkning, ett register, en hushållsundersökning eller UN DESA:s siffra för mitten av 2024 finns lagrad. Annars behålls den lagrade punkten.",
+    "working_estimate_note": "Arbetsestimat (preliminärt): migrationsbakgrund i Mikrozensus 2024, personer med okänt ursprung räknade som icke-europeiska och etniska judar (Zensus 2011) fråndragna. En bättre metod för tredje generationen saknas; den verkliga andelen är troligen lägre, eftersom invandrares barnbarn och flyktingar i gemensamt boende ännu inte räknas.",
+    "working_provisional_badge": "Preliminärt",
+    "working_about": "omkring {share} %",
+    "headline_decline": "Medborgarskapsrest, från {first} % 1933 till {latest} %: en minskning med {points} procentenheter.",
+    "headline_decline_alt": "Alternativ etniskt europeisk bas {alt} % (folkräkningen 1933: {count} personer av judisk tro fråndragna) till {latest} %: en minskning med {points} procentenheter.",
+    "headline_decline_range": "Minskningen är omkring 13 till 14 punkter beroende på 1933 års definition."
   },
   "finances": {
     "sub_aria": "Finansavsnitt",
@@ -973,7 +987,13 @@
     "map_no_per_person": "Inga uppgifter per person",
     "bias_antinonwhite_tip": "Antiickevit bias: bias mot alla människor som inte är av etniskt europeiskt ursprung (till exempel semitiska, inklusive den etniskt judiska gemenskapen, asiatiska, afrikanska söder om Sahara och andra icke-europeiska grupper).",
     "map_hint_title": "Välj ett land",
-    "map_hint": "Klicka på ett färglagt land för att öppna den regionens finansieringsjämförelse."
+    "map_hint": "Klicka på ett färglagt land för att öppna den regionens finansieringsjämförelse.",
+    "pop_pie_title": "Befolkning som används för den senaste grundarandelen",
+    "pop_pie_explainer": "Ethnic European är den officiella totalbefolkningen minus varje icke-europeisk grupp som har en befolkningssiffra. Grupper utan siffra dras inte av, så Ethnic European-talet blir högre och beloppet per person lägre än vid en fullständig subtraktion.",
+    "pop_pie_empty": "Inte tillgängligt eftersom landet saknar den serien i datafilen.",
+    "pop_pie_tiny": "Small slices:",
+    "pop_pie_omitted": "Not subtracted, no population figure:",
+    "residual_caveat": "Ethnic European är den officiella totalbefolkningen minus varje icke-europeisk grupp som har en befolkningssiffra. Grupper utan siffra dras inte av, så Ethnic European-talet blir högre och beloppet per person lägre än vid en fullständig subtraktion."
   },
   "municipal_finances": {
     "title": "Finansiering av etniska organisationer per stad",

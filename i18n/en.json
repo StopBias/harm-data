@@ -886,7 +886,21 @@
     "source_type_un_estimate": "UN DESA migrant-stock estimate",
     "source_type_community_register": "community register",
     "source_type_demographer_estimate": "demographer estimate",
-    "source_not_recorded": "source not recorded"
+    "source_not_recorded": "source not recorded",
+    "section_na": "Not available because this country does not have that series in the data file.",
+    "snapshot_latest": "{pool} {share}% in {year}",
+    "snapshot_change": "{arrow} {points} points / {rel}% since {year}",
+    "snapshot_source": "Source: {source}",
+    "pie_h": "Population used for the latest founding share",
+    "pie_share_note": "Slices are the latest recorded group shares, not a separate population estimate.",
+    "residual_caveat": "Ethnic European is the official total population minus every non-European group that has a population figure. Groups with no figure are not subtracted, so the Ethnic European count is higher, and the per-person amount lower, than a complete count.",
+    "freshness_policy": "No country’s latest founding-share point is older than 2023 when a newer official census, population register, household survey, or the UN DESA International Migrant Stock 2024 mid-2024 figure is stored. If that figure is not available, the stored point is kept.",
+    "working_estimate_note": "Working estimate (provisional): Mikrozensus 2024 migration background, with people of unknown origin counted as non-European and Ethnic Jewish people (Zensus 2011) subtracted. Pending better third-generation methodology; the true figure is likely lower, because third-generation descendants of immigrants and refugees in shared housing are not yet counted.",
+    "working_provisional_badge": "Provisional",
+    "working_about": "about {share}%",
+    "headline_decline": "Nationality residual, 1933 {first}% to {latest}%: a decline of {points} percentage points.",
+    "headline_decline_alt": "Alternative Ethnic European baseline {alt}% (census count of {count} people of Jewish religion in 1933 subtracted) to {latest}%: a decline of {points} percentage points.",
+    "headline_decline_range": "The decline is about 13 to 14 points depending on the 1933 definition."
   },
   "finances": {
     "title": "Finances",
@@ -1009,7 +1023,13 @@
     "map_no_per_person": "No per-person data",
     "bias_antinonwhite_tip": "Antinonwhite bias: bias against all people who are not of ethnic European descent (for example Semitic, including the ethnic Jewish community, Asian, Sub-Saharan African and other non-European groups).",
     "map_hint_title": "Select a country",
-    "map_hint": "Click a coloured country to open that region's funding comparison."
+    "map_hint": "Click a coloured country to open that region's funding comparison.",
+    "pop_pie_title": "Population used for per-person figures",
+    "pop_pie_explainer": "Ethnic European is the official total population minus every non-European group that has a population figure. Groups with no figure are not subtracted, so the Ethnic European count is higher, and the per-person amount lower, than a complete count.",
+    "pop_pie_empty": "No population data",
+    "pop_pie_tiny": "Small slices:",
+    "pop_pie_omitted": "Not subtracted, no population figure:",
+    "residual_caveat": "Ethnic European is the official total population minus every non-European group that has a population figure. Groups with no figure are not subtracted, so the Ethnic European count is higher, and the per-person amount lower, than a complete count."
   },
   "municipal_finances": {
     "title": "Ethnic organization funding by city",

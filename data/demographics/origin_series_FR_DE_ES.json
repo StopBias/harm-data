@@ -298,7 +298,17 @@
      "frame": "Census 2022 (Zensus 2022) Hochrechnung",
      "status": "end results (Endergebnisse)",
      "source_table": "Statistischer Bericht Mikrozensus Bevölkerung nach Migrationshintergrund 2023, table 12211-53",
-     "verified": true
+     "verified": true,
+     "working_estimate": {
+      "provisional": true,
+      "adjustment_method": "Mikrozensus private-household population minus non-European migration background, minus undetermined and no-information origin (counted as non-European), minus Ethnic Jewish 83.43 thousand (Zensus 2011, 83,430), divided by the private-household population. Thousands, table 12211-53.",
+      "unadjusted_pct": 88.88,
+      "after_unknown_origin_pct": 86.94,
+      "working_pct": 86.84,
+      "unknown_origin_thousands": 1599,
+      "ethnic_jewish_thousands": 83.43,
+      "displayed_about_pct": 87
+     }
     },
     {
      "year": 2024,
@@ -330,7 +340,17 @@
      "frame": "Census 2022 (Zensus 2022) Hochrechnung",
      "status": "end results (Endergebnisse)",
      "source_table": "Statistischer Bericht Mikrozensus Bevölkerung nach Migrationshintergrund 2024, table 12211-53",
-     "verified": true
+     "verified": true,
+     "working_estimate": {
+      "provisional": true,
+      "adjustment_method": "Mikrozensus private-household population minus non-European migration background, minus undetermined and no-information origin (counted as non-European), minus Ethnic Jewish 83.43 thousand (Zensus 2011, 83,430), divided by the private-household population. Thousands, table 12211-53.",
+      "unadjusted_pct": 88.29,
+      "after_unknown_origin_pct": 86.13,
+      "working_pct": 86.03,
+      "unknown_origin_thousands": 1790,
+      "ethnic_jewish_thousands": 83.43,
+      "displayed_about_pct": 86
+     }
     },
     {
      "year": 2025,
@@ -363,7 +383,17 @@
      "frame": "Census 2022 (Zensus 2022) Hochrechnung",
      "status": "FIRST RESULTS (Erstergebnisse), provisional",
      "source_table": "Statistischer Bericht Mikrozensus Bevölkerung nach Migrationshintergrund 2025, table 12211-53",
-     "verified": true
+     "verified": true,
+     "working_estimate": {
+      "provisional": true,
+      "adjustment_method": "Mikrozensus private-household population minus non-European migration background, minus undetermined and no-information origin (counted as non-European), minus Ethnic Jewish 83.43 thousand (Zensus 2011, 83,430), divided by the private-household population. Thousands, table 12211-53.",
+      "unadjusted_pct": 87.99,
+      "after_unknown_origin_pct": 85.84,
+      "working_pct": 85.74,
+      "unknown_origin_thousands": 1780,
+      "ethnic_jewish_thousands": 83.43,
+      "displayed_about_pct": 86
+     }
     }
    ],
    "consistent_series": "2023–2025 (Census 2022 frame, table 12211-53). 2021 is shown on the Census 2011 frame from the Fachserie and is NOT chained with 2023–2025.",

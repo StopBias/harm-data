@@ -888,7 +888,21 @@
     "source_type_un_estimate": "estimation du stock migratoire d’UN DESA",
     "source_type_community_register": "registre communautaire",
     "source_type_demographer_estimate": "estimation d’un démographe",
-    "source_not_recorded": "source non enregistrée"
+    "source_not_recorded": "source non enregistrée",
+    "section_na": "Indisponible : ce pays n’a pas cette série dans le fichier de données.",
+    "snapshot_latest": "{pool} {share} % en {year}",
+    "snapshot_change": "{arrow} {points} points / {rel} % depuis {year}",
+    "snapshot_source": "Source : {source}",
+    "pie_h": "Population utilisée pour la dernière part fondatrice",
+    "pie_share_note": "Les parts sont les dernières parts de groupe enregistrées, pas une estimation séparée.",
+    "residual_caveat": "Ethnic European est la population officielle totale moins chaque groupe non européen qui a un chiffre de population. Les groupes sans chiffre ne sont pas soustraits, donc le nombre Ethnic European est plus élevé et le montant par personne plus bas qu’un décompte complet.",
+    "freshness_policy": "Le dernier point de la part fondatrice d’un pays n’est pas antérieur à 2023 lorsqu’un recensement, un registre, une enquête auprès des ménages ou le chiffre mi-2024 d’UN DESA plus récent est enregistré. Sinon, le point enregistré est conservé.",
+    "working_estimate_note": "Estimation de travail (provisoire) : origine migratoire du Mikrozensus 2024, personnes d’origine inconnue comptées comme non européennes et personnes ethniquement juives (Zensus 2011) soustraites. Une meilleure méthode pour la troisième génération reste à faire ; le chiffre réel est probablement plus bas, car les petits-enfants d’immigrés et les réfugiés en logement collectif ne sont pas encore comptés.",
+    "working_provisional_badge": "Provisoire",
+    "working_about": "environ {share} %",
+    "headline_decline": "Résidu de nationalité, de {first} % en 1933 à {latest} % : une baisse de {points} points de pourcentage.",
+    "headline_decline_alt": "Base ethniquement européenne de remplacement {alt} % (recensement de 1933 : {count} personnes de religion juive soustraites) jusqu’à {latest} % : une baisse de {points} points de pourcentage.",
+    "headline_decline_range": "La baisse est d’environ 13 à 14 points selon la définition de 1933."
   },
   "finances": {
     "sub_aria": "Section finances",
@@ -1010,7 +1024,13 @@
     "map_no_per_person": "Pas de données par personne",
     "bias_antinonwhite_tip": "Biais antinonblanc : biais contre toutes les personnes qui ne sont pas d’ascendance ethnique européenne (par exemple sémitiques, y compris la communauté ethnique juive, asiatiques, africaines subsahariennes et d’autres groupes non européens).",
     "map_hint_title": "Choisir un pays",
-    "map_hint": "Cliquez sur un pays coloré pour ouvrir la comparaison de financement de cette région."
+    "map_hint": "Cliquez sur un pays coloré pour ouvrir la comparaison de financement de cette région.",
+    "pop_pie_title": "Population utilisée pour la dernière part fondatrice",
+    "pop_pie_explainer": "Ethnic European est la population officielle totale moins chaque groupe non européen qui a un chiffre de population. Les groupes sans chiffre ne sont pas soustraits, donc le nombre Ethnic European est plus élevé et le montant par personne plus bas qu’un décompte complet.",
+    "pop_pie_empty": "Indisponible : ce pays n’a pas cette série dans le fichier de données.",
+    "pop_pie_tiny": "Small slices:",
+    "pop_pie_omitted": "Not subtracted, no population figure:",
+    "residual_caveat": "Ethnic European est la population officielle totale moins chaque groupe non européen qui a un chiffre de population. Les groupes sans chiffre ne sont pas soustraits, donc le nombre Ethnic European est plus élevé et le montant par personne plus bas qu’un décompte complet."
   },
   "municipal_finances": {
     "title": "Financement des organisations ethniques par ville",

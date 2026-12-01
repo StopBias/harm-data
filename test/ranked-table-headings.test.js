@@ -363,7 +363,7 @@ assert.strictEqual(rank.formatChangePct(-10.07, "en-US", 2), "-10.07%");
 
 const deuMarkup = rowMarkup("DEU");
 assert.ok(deuMarkup.includes("%"));
-assert.ok(deuMarkup.includes("88.29%") || /88\.29%/.test(deuMarkup));
+assert.ok(deuMarkup.includes("86.03%") || /86\.03%/.test(deuMarkup));
 assert.ok(deuMarkup.includes("title="));
 assert.ok(!deuMarkup.includes(">" + String(preBy.DEU.ethnic_european_count) + "<"));
 

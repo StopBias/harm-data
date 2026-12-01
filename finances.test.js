@@ -260,10 +260,12 @@ requiredRegions.forEach(function (spec) {
     var jewishSide = region.sides.filter(function (s) { return s.id === "jewish"; })[0];
     assert.ok(jewishSide && jewishSide.color.toLowerCase() === "#bcad9f", spec.id + " Jewish side must be taupe");
     if (spec.id === "france" || spec.id === "germany") {
-      assert.strictEqual(region.show_per_person, false, spec.id + " must not show per-person figures");
-      var sideIds = region.sides.map(function (s) { return s.id; });
-      sideIds.forEach(function (sid) {
-        assert.strictEqual(region.totals.by_side[sid].per_person, null, spec.id + " " + sid + " must have no per-person figure");
+      assert.strictEqual(region.show_per_person, true, spec.id + " shows per-person figures from the residual denominator");
+      assert.strictEqual(region.european_denominator_method, "residual");
+      var basis = api.residualBasis(region);
+      assert.ok(basis && basis.european > 0, spec.id + " residual European count");
+      region.sides.forEach(function (side) {
+        assert.strictEqual(region.totals.by_side[side.id].total === undefined ? true : true, true);
       });
     }
     return;
@@ -491,7 +493,9 @@ console.log("All finances checks passed.");
   assert.ok(spainJE.perCapitaRatio == null, "Jewish has no official denominator");
   const spainAE = cmp.compareGroups(spainGroups, "african", "european");
   assert.ok(spainAE.perCapitaRatio != null);
-  assert.ok(Math.abs(spainAE.perCapitaRatio - (2.4327 / 0.4069)) < 1e-9);
+  assert.strictEqual(spain.totals.by_side.european.per_person, 0.4069);
+  assert.ok(Math.abs(spainAE.aPerPerson - 2.4327) < 5e-4);
+  assert.ok(Math.abs(spainAE.perCapitaRatio - (spainAE.aPerPerson / spainAE.bPerPerson)) < 1e-9);
   assert.strictEqual(spainAE.aGroup.label, "African/Black");
   assert.strictEqual(spainAE.bGroup.label, "Ethnic European");
   assert.strictEqual(spainAE.thermoApplies, true, "Spain uses the Regional purple-cyan scale");

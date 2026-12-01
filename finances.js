@@ -324,6 +324,123 @@
     })).filter(s => s.a && s.b);
   }
 
+  function isEuropeanSide(id) {
+    const raw = String(id || "").toLowerCase();
+    return raw === "european" || raw.indexOf("european") !== -1 || raw.indexOf("heritage_") === 0;
+  }
+
+  function isAlternativePopulation(pop) {
+    return !!(pop && (pop.use_in_residual === false || pop.role === "alternative"));
+  }
+
+  // Ethnic European = official total minus every non-European group that has
+  // a count. Groups with no figure are listed and not subtracted.
+  function residualBasis(region) {
+    if (!region || region.european_denominator_method !== "residual") return null;
+    const meta = region.total_population;
+    const total = meta && Number(meta.count);
+    if (!isFinite(total) || total <= 0) return null;
+    const used = [];
+    const omitted = [];
+    const seen = {};
+    (region.populations || []).forEach(pop => {
+      if (!pop || isAlternativePopulation(pop)) return;
+      const side = pop.side || pop.id;
+      if (isEuropeanSide(side)) return;
+      seen[side] = true;
+      if (pop.count == null || !isFinite(Number(pop.count))) {
+        omitted.push({ id: side, label: pop.label || side });
+        return;
+      }
+      used.push(pop);
+    });
+    (region.sides || []).forEach(side => {
+      if (!side || isEuropeanSide(side.id) || seen[side.id]) return;
+      omitted.push({ id: side.id, label: side.label || side.id });
+    });
+    const subtracted = used.reduce((sum, pop) => sum + Number(pop.count), 0);
+    return {
+      total: total,
+      european: total - subtracted,
+      subtracted: subtracted,
+      used: used,
+      omitted: omitted,
+      totalMeta: meta
+    };
+  }
+
+  function storedDirectEuropean(region) {
+    const pops = region && region.populations || [];
+    for (let i = 0; i < pops.length; i++) {
+      const pop = pops[i];
+      if (!pop || isAlternativePopulation(pop)) continue;
+      const side = pop.side || pop.id;
+      if (isEuropeanSide(side) && pop.count != null && isFinite(Number(pop.count))) return Number(pop.count);
+    }
+    return null;
+  }
+
+  // When one side was already stored as a converted USD total, compare both
+  // sides in that stored USD total. No new exchange rate is applied.
+  function storedUsdAmount(region, groupId) {
+    const side = region && region.totals && region.totals.by_side && region.totals.by_side[groupId];
+    if (!side || side.total_usd == null || !isFinite(Number(side.total_usd))) return null;
+    const mixed = Object.keys(region.totals.by_side).some(id => {
+      const row = region.totals.by_side[id];
+      return row && Array.isArray(row.currencies) && row.currencies.length > 1;
+    });
+    return mixed ? Number(side.total_usd) : null;
+  }
+
+  function withResidualDenominators(region, groups) {
+    const basis = residualBasis(region);
+    if (!basis || !groups) return groups || [];
+    return groups.map(group => {
+      const next = Object.assign({}, group);
+      const usd = storedUsdAmount(region, group.id);
+      if (usd != null) {
+        next.amount = usd;
+        next.currency = "USD";
+      }
+      if (isEuropeanSide(group.id)) {
+        next.denominator = basis.european;
+        if (next.amount != null && basis.european) next.per_person = Number(next.amount) / basis.european;
+        return next;
+      }
+      const pop = basis.used.filter(item => (item.side || item.id) === group.id)[0];
+      if (pop) {
+        next.denominator = Number(pop.count);
+        if (next.amount != null && next.denominator) next.per_person = Number(next.amount) / next.denominator;
+      }
+      return next;
+    });
+  }
+
+  function populationSlices(region) {
+    const basis = residualBasis(region);
+    if (!basis) return null;
+    const slices = [{
+      id: "european",
+      label: "Ethnic European",
+      count: basis.european,
+      badge: "residual",
+      source: (basis.totalMeta && basis.totalMeta.label) || "",
+      proxy: false
+    }];
+    basis.used.forEach(pop => {
+      slices.push({
+        id: pop.side || pop.id,
+        label: pop.label || pop.side || pop.id,
+        count: Number(pop.count),
+        badge: pop.proxy ? (pop.source_type === "demographer_estimate" ? "estimate" : "proxy") : "",
+        source: pop.source || pop.label || "",
+        sourceType: pop.source_type || "",
+        proxy: !!pop.proxy
+      });
+    });
+    return { slices: slices, omitted: basis.omitted, total: basis.total };
+  }
+
   const api = {
     byId, orgMap, groupOrgIds, sumGroup, seriesAmount, resolveAmount, population,
     regionCurrency, amountUsd,
@@ -332,6 +449,7 @@
     sectionFromHash,
     tabChrome, computeGap, formatRatio, regionPresentIds, regionGroupsForComparator,
     jfnaGapScenarios,
+    residualBasis, storedDirectEuropean, withResidualDenominators, populationSlices,
     REGION_ISOS, regionIdForIso
   };
 
@@ -1154,7 +1272,7 @@
   function regionGroupsForComparator(region) {
     if (!Cmp || !region) return [];
     if (region.layout === "sides" || (region.totals && region.totals.by_side)) {
-      return Cmp.groupsFromEntity(region);
+      return withResidualDenominators(region, Cmp.groupsFromEntity(region));
     }
     const popIds = {
       "north-america": { jewish: "ethnic_jewish_na", european: "ethnic_european_na" },
@@ -1185,7 +1303,7 @@
         denominator: den
       });
     });
-    return groups;
+    return withResidualDenominators(region, groups);
   }
 
   function renderComparator(region, comparison) {
@@ -1216,6 +1334,35 @@
     const groups = regionGroupsForComparator(region);
     const result = Cmp.compareGroups(groups, pair.a, pair.b);
     return Cmp.renderControls("fv-compare", pair, present, tr, groups) + Cmp.renderResult(result, fmt);
+  }
+
+  function renderPopulationSection(region) {
+    const Pie = (typeof window !== "undefined" && window.HarmPopulationPie) || null;
+    const model = populationSlices(region);
+    if (!Pie || !model) return "";
+    const Tip = window.HarmSourceTip;
+    const slices = model.slices.map(sl => {
+      const figure = grouped(sl.count, { maximumFractionDigits: 0 });
+      const tip = Tip ? Tip.describe({
+        figure: figure,
+        year: (sl.id === "european" ? (region.total_population && region.total_population.year) : "") || "",
+        source: sl.source || "",
+        sourceType: sl.sourceType || (sl.badge === "estimate" ? "demographer_estimate" : "")
+      }, type => {
+        const s = t("source_type_" + type);
+        return s && s !== "source_type_" + type ? s : "";
+      }) : (sl.label + " " + figure);
+      return Object.assign({}, sl, { tip: tip });
+    });
+    return Pie.render({
+      title: t("pop_pie_title") || "Population used for per-person figures",
+      explainer: t("pop_pie_explainer") || "Ethnic European is the official total minus every non-European group that has a population figure.",
+      empty: t("pop_pie_empty") || "No population data",
+      tinyLabel: t("pop_pie_tiny") || "Small slices:",
+      omittedLabel: t("pop_pie_omitted") || "Not subtracted, no population figure:",
+      slices: slices,
+      omitted: model.omitted
+    }, n => grouped(n, { maximumFractionDigits: 0 }));
   }
 
   function renderSwitchers(region, comparison) {
@@ -1250,6 +1397,7 @@
       <div class="ex-head"><h2 id="fv-title">${esc(t("title"))}</h2>${badge}</div>
       <p class="ex-lede">${esc(t("lede"))}${enOnlyBadge()}</p>
       ${renderSwitchers(region, comparison)}
+      ${renderPopulationSection(region)}
       ${renderComparator(region, comparison)}
       ${region.layout === "sides" ? renderSideCharts(region, comparison) : renderCharts(region, comparison)}
       ${renderGaps(region, comparison)}
@@ -1311,7 +1459,7 @@
     view.innerHTML = `<div class="fv-inner"><p class="ex-lede">${esc(t("loading"))}</p></div>`;
     loading = fetch(DATA_URL)
       .then(r => { if (!r.ok) throw new Error(DATA_URL + ": HTTP " + r.status); return r.json(); })
-      .then(json => { data = json; render(); })
+      .then(json => { data = json; window.HarmFinancesData = json; render(); })
       .catch(err => {
         console.error(err);
         loading = null;

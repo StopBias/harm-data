@@ -5,6 +5,13 @@
   "regions": [
     {
       "id": "north-america",
+      "european_denominator_method": "residual",
+      "total_population": {
+        "count": 368441262,
+        "year": "2020/2021",
+        "label": "US Census 1 April 2020 resident population 331,449,281 plus Statistics Canada 2021 Census population 36,991,981",
+        "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
+      },
       "label": "North America",
       "default_comparison": "communal",
       "adjustments": {
@@ -35,6 +42,8 @@
           "id": "us_nh_white_alone",
           "label": "US non-Hispanic White alone, 2020 Census",
           "count": 191697647,
+          "use_in_residual": false,
+          "role": "component",
           "url": "https://data.census.gov/table/DECENNIALPL2020.P2?g=010XX00US"
         },
         {
@@ -1858,6 +1867,13 @@
     },
     {
       "id": "united-kingdom",
+      "european_denominator_method": "residual",
+      "total_population": {
+        "count": 66937317,
+        "year": "2021/2022",
+        "label": "England and Wales Census 2021 usual residents 59,597,542, plus Scotland Census 2022 rounded estimate 5,436,600, plus Northern Ireland Census 2021 1,903,175",
+        "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationandhouseholdestimatesenglandandwales/census2021unroundeddata"
+      },
       "label": "United Kingdom",
       "currency": "GBP",
       "default_comparison": "communal",
@@ -2231,6 +2247,13 @@
     },
     {
       "id": "australia",
+      "european_denominator_method": "residual",
+      "total_population": {
+        "count": 25422788,
+        "year": "2021",
+        "label": "ABS Census 2021 count of persons by place of usual residence, excluding overseas visitors",
+        "url": "https://www.abs.gov.au/statistics/people/population/population-census/latest-release"
+      },
       "label": "Australia",
       "currency": "AUD",
       "default_comparison": "communal",
@@ -2705,6 +2728,13 @@
     },
     {
       "id": "new-zealand",
+      "european_denominator_method": "residual",
+      "total_population": {
+        "count": 4993923,
+        "year": "2023",
+        "label": "Stats NZ Census of Population and Dwellings, 7 March 2023, census count as compiled in the UN Demographic Yearbook 2025",
+        "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
+      },
       "label": "New Zealand",
       "currency": "NZD",
       "default_comparison": "communal",
@@ -3498,6 +3528,13 @@
     },
     {
       "id": "france",
+      "european_denominator_method": "residual",
+      "total_population": {
+        "count": 69082000,
+        "year": "2026-01-01",
+        "label": "INSEE provisional population of France on 1 January 2026, published in thousands (69,082)",
+        "url": "https://www.insee.fr/fr/statistiques/5225246"
+      },
       "label": "France",
       "currency": "EUR",
       "default_comparison": "communal",
@@ -3512,7 +3549,19 @@
           "DKK": 0.145766
         }
       },
-      "populations": [],
+      "populations": [
+        {
+          "id": "ethnic_jewish_fr",
+          "side": "jewish",
+          "count": 438500,
+          "year": "2024-01-01",
+          "label": "Ethnic Jewish",
+          "proxy": true,
+          "source_type": "demographer_estimate",
+          "source": "DellaPergola core Jewish population, 1 January 2024, American Jewish Year Book",
+          "url": "https://www.jewishdatabank.org/api/download/?mediaId=bjdb%5CWorld_Jewish_Population_2024_AJYB.pdf&studyId=1399"
+        }
+      ],
       "organizations": [
         {
           "name": "Fonds Social Juif Unifié (FSJU / Appel unifié juif de France)",
@@ -3554,7 +3603,7 @@
             "total"
           ],
           "per_capita_rows": [],
-          "chart_footer": "Amounts only. No per-person figures: there is no official census denominator."
+          "chart_footer": "Per person, Ethnic European is the official population minus every non-European group that has a population figure. Groups with no figure are not subtracted."
         }
       ],
       "pie_style": {
@@ -3577,13 +3626,13 @@
         }
       ],
       "caveats": [
-        "France and Germany: amounts only. No per-person figures — neither country publishes official census counts by religion or ethnicity (France prohibits such census questions; Germany's census records only church-tax membership). Coverage is limited to the filings found; no Muslim, African, Chinese, Japanese, Hindu/Sikh filings were compiled for France or Germany in this pass (OMITTED)."
+        "Ethnic European population is the official total minus every non-European group that has a population figure. Groups with no figure are not subtracted, so the Ethnic European count is higher, and the per-person amount lower, than a complete count. France subtracts only the DellaPergola Ethnic Jewish estimate (438,500, not an official census). Germany subtracts only the Zensus 2011 Jewish community count (83,430). African, Chinese, Japanese, South Asian and Muslim populations are not available for either country and are not subtracted."
       ],
       "provisional": true,
       "source_file": "europe_v2.json",
       "layout": "sides",
-      "show_per_person": false,
-      "france_germany_note": "France and Germany: amounts only. No per-person figures — neither country publishes official census counts by religion or ethnicity (France prohibits such census questions; Germany's census records only church-tax membership). Coverage is limited to the filings found; no Muslim, African, Chinese, Japanese, Hindu/Sikh filings were compiled for France or Germany in this pass (OMITTED).",
+      "show_per_person": true,
+      "france_germany_note": "Ethnic European population is the official total minus every non-European group that has a population figure. Groups with no figure are not subtracted, so the Ethnic European count is higher, and the per-person amount lower, than a complete count. France subtracts only the DellaPergola Ethnic Jewish estimate (438,500, not an official census). Germany subtracts only the Zensus 2011 Jewish community count (83,430). African, Chinese, Japanese, South Asian and Muslim populations are not available for either country and are not subtracted.",
       "germany_overlap_note": null,
       "sides": [
         {
@@ -3644,6 +3693,13 @@
     },
     {
       "id": "germany",
+      "european_denominator_method": "residual",
+      "total_population": {
+        "count": 83577140,
+        "year": "2024-12-31",
+        "label": "Destatis population on 31 December 2024, Fortschreibung on the Zensus 2022 basis. The Zensus 2022 religion table has no national Jewish count.",
+        "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Bevoelkerungsstand/Tabellen/zensus-geschlecht-staatsangehoerigkeit-2024-basis-2022.html"
+      },
       "label": "Germany",
       "currency": "EUR",
       "default_comparison": "communal",
@@ -3658,7 +3714,45 @@
           "DKK": 0.145766
         }
       },
-      "populations": [],
+      "populations": [
+        {
+          "id": "ethnic_jewish_de",
+          "side": "jewish",
+          "count": 83430,
+          "year": "2011",
+          "label": "Ethnic Jewish",
+          "proxy": true,
+          "source_type": "official_census",
+          "source": "Zensus 2011, Statistisches Bundesamt, Jüdische Gemeinden. The Zensus 2022 religion table publishes only Protestant, Catholic, and other/none, so it has no national Jewish count.",
+          "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/Publikationen/Downloads-Publikationen/Sonderauswertungen/bevoelkerung_nach_religionszugehoerigkeit_zensus2022_und_zensus2011.html"
+        },
+        {
+          "id": "ethnic_jewish_de_zwst",
+          "side": "jewish",
+          "role": "alternative",
+          "use_in_residual": false,
+          "count": 89197,
+          "year": "2024",
+          "label": "Ethnic Jewish, ZWST Mitgliederstatistik, end 2024",
+          "proxy": true,
+          "source_type": "community_register",
+          "source": "ZWST Mitgliederstatistik 2024",
+          "url": "https://zwst.org/sites/default/files/2025-06/Mitgliederstatistik-2024-Kurzversion.pdf"
+        },
+        {
+          "id": "ethnic_jewish_de_dellapergola",
+          "side": "jewish",
+          "role": "alternative",
+          "use_in_residual": false,
+          "count": 125000,
+          "year": "2024",
+          "label": "Ethnic Jewish, DellaPergola core estimate",
+          "proxy": true,
+          "source_type": "demographer_estimate",
+          "source": "DellaPergola core Jewish population, American Jewish Year Book 2024",
+          "url": "https://www.jewishdatabank.org/api/download/?mediaId=bjdb%5CWorld_Jewish_Population_2024_AJYB.pdf&studyId=1399"
+        }
+      ],
       "organizations": [
         {
           "name": "Zentralrat der Juden in Deutschland (federal treaty payment)",
@@ -3728,7 +3822,7 @@
             "total"
           ],
           "per_capita_rows": [],
-          "chart_footer": "Amounts only. No per-person figures: there is no official census denominator."
+          "chart_footer": "Per person, Ethnic European is the official population minus every non-European group that has a population figure. Groups with no figure are not subtracted."
         }
       ],
       "pie_style": {
@@ -3751,14 +3845,14 @@
         }
       ],
       "caveats": [
-        "France and Germany: amounts only. No per-person figures — neither country publishes official census counts by religion or ethnicity (France prohibits such census questions; Germany's census records only church-tax membership). Coverage is limited to the filings found; no Muslim, African, Chinese, Japanese, Hindu/Sikh filings were compiled for France or Germany in this pass (OMITTED).",
+        "Ethnic European population is the official total minus every non-European group that has a population figure. Groups with no figure are not subtracted, so the Ethnic European count is higher, and the per-person amount lower, than a complete count. France subtracts only the DellaPergola Ethnic Jewish estimate (438,500, not an official census). Germany subtracts only the Zensus 2011 Jewish community count (83,430). African, Chinese, Japanese, South Asian and Muslim populations are not available for either country and are not subtracted.",
         "ZWST total includes EUR 1.3M from the Zentralrat (net it out if summing with the EUR 22M treaty payment). Sorbian and Danish-minority figures are state/kin-state funding, not charity giving."
       ],
       "provisional": true,
       "source_file": "europe_v2.json",
       "layout": "sides",
-      "show_per_person": false,
-      "france_germany_note": "France and Germany: amounts only. No per-person figures — neither country publishes official census counts by religion or ethnicity (France prohibits such census questions; Germany's census records only church-tax membership). Coverage is limited to the filings found; no Muslim, African, Chinese, Japanese, Hindu/Sikh filings were compiled for France or Germany in this pass (OMITTED).",
+      "show_per_person": true,
+      "france_germany_note": "Ethnic European population is the official total minus every non-European group that has a population figure. Groups with no figure are not subtracted, so the Ethnic European count is higher, and the per-person amount lower, than a complete count. France subtracts only the DellaPergola Ethnic Jewish estimate (438,500, not an official census). Germany subtracts only the Zensus 2011 Jewish community count (83,430). African, Chinese, Japanese, South Asian and Muslim populations are not available for either country and are not subtracted.",
       "germany_overlap_note": "ZWST total includes EUR 1.3M from the Zentralrat (net it out if summing with the EUR 22M treaty payment). Sorbian and Danish-minority figures are state/kin-state funding, not charity giving.",
       "sides": [
         {
@@ -3837,6 +3931,13 @@
     },
     {
       "id": "spain",
+      "european_denominator_method": "residual",
+      "total_population": {
+        "count": 47400798,
+        "year": "2021-01-01",
+        "label": "INE census population of Spain on 1 January 2021, as listed in the UN Demographic Yearbook 2025",
+        "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.pdf"
+      },
       "label": "Spain",
       "currency": "EUR",
       "default_comparison": "communal",

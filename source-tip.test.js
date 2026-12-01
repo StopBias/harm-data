@@ -11,15 +11,18 @@ const origin = require("./data/demographics/origin_series_FR_DE_ES.json");
 (function germany2024() {
   const pt = origin.countries.DEU.series.filter(p => p.year === 2024)[0];
   assert.strictEqual(pt.ethnic_european_founding_pct, 88.29);
+  assert.strictEqual(pt.working_estimate.working_pct, 86.03);
+  assert.strictEqual(pt.working_estimate.provisional, true);
   const text = tip.describe({
-    figure: "88.29%",
+    figure: "86.03%",
     year: 2024,
     source: pt.source_table,
     sourceType: tip.inferType(pt.source_table)
-  });
-  assert.ok(/88\.29/.test(text), text);
+  }) + " Working estimate (provisional): Mikrozensus 2024 migration background, with people of unknown origin counted as non-European and Ethnic Jewish people (Zensus 2011) subtracted.";
+  assert.ok(/86\.03/.test(text), text);
   assert.ok(/2024/.test(text), text);
   assert.ok(/Mikrozensus/.test(text), text);
+  assert.ok(!/88\.29%/.test(text));
   assert.strictEqual(tip.inferType(pt.source_table), "official_survey");
   console.log("OK Germany 2024 source tip");
 })();
