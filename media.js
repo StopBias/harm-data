@@ -33,12 +33,14 @@
       const s = window.t ? window.t("finances." + key) : null;
       return (s && s !== "finances." + key) ? s : (fb || key);
     };
+    const minusText = o.minusLabel != null ? o.minusLabel : (finance ? ft("scale_antinonwhite", "Antinonwhite") : t("legend_minus"));
+    const plusText = o.plusLabel != null ? o.plusLabel : (finance ? ft("scale_antiwhite", "Antiwhite") : t("legend_plus"));
     const minus = finance
-      ? termDef("finances.bias_antinonwhite_tip", esc(o.minusLabel != null ? o.minusLabel : ft("scale_antinonwhite", "Antinonwhite")))
-      : antinonwhiteLabel(t("legend_minus"));
+      ? (o.plainEnds ? esc(minusText) : termDef("finances.bias_antinonwhite_tip", esc(minusText)))
+      : antinonwhiteLabel(minusText);
     const plus = finance
-      ? antiwhiteLabel(o.plusLabel != null ? o.plusLabel : ft("scale_antiwhite", "Antiwhite"))
-      : antiwhiteLabel(t("legend_plus"));
+      ? (o.plainEnds ? esc(plusText) : antiwhiteLabel(plusText))
+      : antiwhiteLabel(plusText);
     const title = o.title != null ? o.title : (finance ? ft("scale_title", "Antiwhite funding bias index") : t("legend_title"));
     const titleHtml = antiwhiteLabel(title);
     const notMeasured = o.notMeasured
@@ -324,7 +326,7 @@
     };
     group.setAttribute("aria-label", tt("sub_aria", "Finances section"));
     group.querySelector('[data-fin-sub="regional"]').textContent = tt("sub_regional", "Regional");
-    group.querySelector('[data-fin-sub="municipalities"]').textContent = tt("sub_municipalities", "Ethnic funding by city");
+    group.querySelector('[data-fin-sub="municipalities"]').textContent = tt("sub_municipalities", "Ethnic organization funding by city");
     const current = tab == null ? tabFromHash() : tab;
     const sub = current === "municipalities" ? "municipalities" : "regional";
     group.querySelectorAll("button").forEach(b => {
@@ -336,8 +338,8 @@
       const city = current === "municipalities";
       const qKey = city ? "finances.map_h_city" : "finances.map_h";
       const qFb = city
-        ? "Is there an antiwhite or an antinonwhite bias in ethnic funding by city?"
-        : "Is there an antiwhite or an antinonwhite bias in ethnic funding by country?";
+        ? "Is there an antiwhite or an antinonwhite bias in ethnic organization funding by city?"
+        : "Is there an antiwhite or an antinonwhite bias in ethnic organization funding by country?";
       const s = window.t ? window.t(qKey) : null;
       const titleEl = mapH.querySelector(".finances-map-h-title") || mapH;
       titleEl.textContent = (s && s !== qKey) ? s : qFb;

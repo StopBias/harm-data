@@ -48,11 +48,11 @@ assert.ok(calgary.sides.length === 7, "seven sides");
 assert.deepStrictEqual(calgary.sides.map(function (s) { return s.id; }), [
   "european", "jewish", "african", "chinese", "japanese", "south-asian-hindu-sikh", "muslim"
 ]);
-assert.strictEqual(api.byId(calgary.sides, "european").color.toLowerCase(), "#0cc0df");
-assert.strictEqual(api.byId(calgary.sides, "jewish").color.toLowerCase(), "#a455fe");
+assert.strictEqual(api.byId(calgary.sides, "european").color.toLowerCase(), "#ffffff");
+assert.strictEqual(api.byId(calgary.sides, "jewish").color.toLowerCase(), "#bcad9f");
 ["african", "chinese", "japanese", "south-asian-hindu-sikh", "muslim"].forEach(function (id) {
   var c = api.byId(calgary.sides, id).color.toLowerCase();
-  assert.ok(c && c !== "#0cc0df" && c !== "#a455fe", id + " needs a distinct purple shade");
+  assert.ok(c && c !== "#ffffff" && c !== "#bcad9f" && c !== "#0cc0df" && c !== "#a455fe", id + " needs a distinct taupe shade");
 });
 assert.ok(calgary.classes.length >= 3);
 assert.ok(api.byId(calgary.classes, "heritage-cultural"));
@@ -219,17 +219,17 @@ assert.ok(mfJs.indexOf("mf-country") !== -1 && mfJs.indexOf("mf-city") !== -1, "
 assert.ok(mfJs.indexOf("No sourced advocacy organizations yet") === -1, "empty-class copy belongs in i18n");
 
 var labels = {
-  en: "Ethnic funding by city",
-  de: "Ethnische Finanzierung nach Stadt",
-  es: "Financiación étnica por ciudad",
-  fr: "Financement ethnique par ville",
-  it: "Finanziamento etnico per città",
-  pt: "Financiamento étnico por cidade",
-  ru: "Этническое финансирование по городам",
-  uk: "Етнічне фінансування за містами",
-  pl: "Finansowanie etniczne według miast",
-  hu: "Etnikai finanszírozás városonként",
-  sv: "Etnisk finansiering per stad"
+  en: "Ethnic organization funding by city",
+  de: "Finanzierung ethnischer Organisationen nach Stadt",
+  es: "Financiación de organizaciones étnicas por ciudad",
+  fr: "Financement des organisations ethniques par ville",
+  it: "Finanziamento delle organizzazioni etniche per città",
+  pt: "Financiamento de organizações étnicas por cidade",
+  ru: "Финансирование этнических организаций по городам",
+  uk: "Фінансування етнічних організацій за містами",
+  pl: "Finansowanie organizacji etnicznych według miast",
+  hu: "Etnikai szervezetek finanszírozása városonként",
+  sv: "Finansiering av etniska organisationer per stad"
 };
 var regional = {
   en: "Regional", de: "Regional", es: "Regional", fr: "Régional",
@@ -753,7 +753,13 @@ assert.ok(romaF.properties.compareColor === api.cityHigherColor("no-european") |
     aGroup: { id: "jewish", per_person: 5, amount: 5, status: "ok" },
     bGroup: { id: "muslim", per_person: 1, amount: 1, status: "ok" }
   };
-  assert.strictEqual(api.cityHigherKind(noEur), "no-european");
+  assert.strictEqual(api.cityHigherKind(noEur), "ethnicEuropeanHigher");
+  const noEurSwapped = {
+    mapStatus: "ratio",
+    aGroup: noEur.bGroup,
+    bGroup: noEur.aGroup
+  };
+  assert.strictEqual(api.cityHigherKind(noEurSwapped), api.cityHigherKind(noEur));
   assert.notStrictEqual(api.cityHigherColor("no-european"), colors.ethnicEuropeanHigher);
   assert.notStrictEqual(api.cityHigherColor("no-european"), colors.nonEuropeanHigher);
   const chip = api.cityHigherChip("ethnicEuropeanHigher");

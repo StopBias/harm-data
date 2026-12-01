@@ -31,21 +31,42 @@ describe("HarmFinanceScale", () => {
     assert.strictEqual(api.markerLeftPercent(0), 50);
   });
 
-  it("colours Ethnic European cyan and other groups purple shades around the Media purple", () => {
-    assert.strictEqual(api.colorForGroup("european"), "#0CC0DF");
-    assert.strictEqual(api.colorForGroup("european_heritage_gross"), "#0CC0DF");
-    assert.strictEqual(api.colorForGroup("heritage_narrow"), "#0CC0DF");
-    assert.strictEqual(api.colorForGroup("jewish"), "#A455FE");
-    assert.strictEqual(api.colorForGroup("jewish_communal_gross"), "#A455FE");
-    assert.strictEqual(api.colorForGroup("jfna_unrestricted"), "#A455FE");
-    assert.strictEqual(api.colorForGroup("african"), "#C68DFD");
-    assert.strictEqual(api.colorForGroup("japanese"), "#E1C2FB");
-    assert.strictEqual(api.colorForGroup("chinese"), "#8A3FE0");
+  it("colours Ethnic European white and other groups taupe shades, separate from the bias scale", () => {
+    assert.strictEqual(api.colorForGroup("european"), "#FFFFFF");
+    assert.strictEqual(api.colorForGroup("european_heritage_gross"), "#FFFFFF");
+    assert.strictEqual(api.colorForGroup("heritage_narrow"), "#FFFFFF");
+    assert.strictEqual(api.colorForGroup("jewish"), "#BCAD9F");
+    assert.strictEqual(api.colorForGroup("jewish_communal_gross"), "#BCAD9F");
+    assert.strictEqual(api.colorForGroup("jfna_unrestricted"), "#BCAD9F");
+    assert.strictEqual(api.colorForGroup("african"), "#A99785");
+    assert.strictEqual(api.colorForGroup("japanese"), "#CFC3B8");
+    assert.strictEqual(api.colorForGroup("chinese"), "#927C67");
     assert.notStrictEqual(api.colorForGroup("muslim"), api.colorForGroup("african"));
     assert.notStrictEqual(api.colorForGroup("chinese"), api.colorForGroup("european"));
     assert.notStrictEqual(api.colorForGroup("chinese"), api.colorForGroup("jewish"));
+    assert.notStrictEqual(api.colorForGroup("european").toLowerCase(), api.FINANCE_ANTIWHITE);
+    assert.notStrictEqual(api.colorForGroup("jewish").toLowerCase(), api.FINANCE_ANTINONWHITE);
     assert.ok(/^#/.test(api.colorForGroup("unknown-non-european")));
-    assert.strictEqual(api.colorForGroup("unknown-non-european"), "#A455FE");
+    assert.strictEqual(api.colorForGroup("unknown-non-european"), "#BCAD9F");
+    const euroFirst = api.assignComparisonRoles(
+      { id: "european", label: "Ethnic European" },
+      { id: "jewish", label: "Ethnic Jewish" }
+    );
+    const euroSecond = api.assignComparisonRoles(
+      { id: "jewish", label: "Ethnic Jewish" },
+      { id: "european", label: "Ethnic European" }
+    );
+    assert.strictEqual(euroFirst.europeanRole.id, "european");
+    assert.strictEqual(euroSecond.europeanRole.id, "european");
+    assert.strictEqual(euroFirst.europeanColor, "#FFFFFF");
+    assert.strictEqual(euroSecond.nonEuropeanColor, "#BCAD9F");
+    assert.strictEqual(euroFirst.namedEnds, false);
+    const jm = api.assignComparisonRoles({ id: "jewish", label: "Ethnic Jewish" }, { id: "muslim", label: "Muslim" });
+    const mj = api.assignComparisonRoles({ id: "muslim", label: "Muslim" }, { id: "jewish", label: "Ethnic Jewish" });
+    assert.strictEqual(jm.europeanRole.id, mj.europeanRole.id);
+    assert.strictEqual(jm.nonEuropeanRole.id, mj.nonEuropeanRole.id);
+    assert.strictEqual(jm.namedEnds, true);
+    assert.strictEqual(jm.europeanRole.id, "jewish");
   });
 
   it("takes the bias stops from the Media scale file", () => {

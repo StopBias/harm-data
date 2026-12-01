@@ -187,6 +187,22 @@ assert.strictEqual(na.organizations.filter(function (o) { return o.bucket === "j
 assert.strictEqual(na.organizations.filter(function (o) { return o.bucket === "european_heritage"; }).length, 24);
 assert.strictEqual(na.excluded_organizations && na.excluded_organizations.length, 12);
 assert.strictEqual(na.excluded_organizations.every(function (o) { return (o.tags || []).indexOf("ins") !== -1 && o.reason.indexOf("fraternal insurer") === 0; }), true);
+var cmpDisplay = require("./finance-comparator.js");
+assert.strictEqual(na.excluded_organizations.filter(function (o) { return !cmpDisplay.isFraternalInsurerRecord(o); }).length, 0);
+var jewishEuroBefore = {
+  jewish: Math.round(api.sumGroup(na, "jewish_communal_gross").sum),
+  european: Math.round(api.sumGroup(na, "european_heritage_gross").sum)
+};
+assert.strictEqual(jewishEuroBefore.jewish, 4453402230);
+assert.strictEqual(jewishEuroBefore.european, 63109523);
+var adjustedSub = na.comparisons.filter(function (c) { return c.id === "communal"; })[0].pies[1].subtitle;
+var scrubbedSub = cmpDisplay.scrubFraternalText(adjustedSub);
+assert.ok(/donor-advised funds/.test(scrubbedSub), scrubbedSub);
+assert.ok(!/fraternal/i.test(scrubbedSub), scrubbedSub);
+assert.strictEqual(Math.round(api.sumGroup(na, "jewish_communal_gross").sum), jewishEuroBefore.jewish);
+assert.strictEqual(Math.round(api.sumGroup(na, "european_heritage_gross").sum), jewishEuroBefore.european);
+assert.strictEqual(Math.round(api.sumGroup(na, "jewish_communal_adjusted").sum), 2956636517);
+assert.strictEqual(Math.round(api.sumGroup(na, "european_heritage_adjusted").sum), 63109523);
 
 // Wiki figure must not appear as the Canadian denominator
 var dump = JSON.stringify(na.populations);
@@ -242,7 +258,7 @@ requiredRegions.forEach(function (spec) {
   if (region.layout === "sides") {
     assert.ok(region.sides && region.sides.length >= 1, spec.id + " needs sides");
     var jewishSide = region.sides.filter(function (s) { return s.id === "jewish"; })[0];
-    assert.ok(jewishSide && jewishSide.color.toLowerCase() === "#a455fe", spec.id + " Jewish side must be the Media purple");
+    assert.ok(jewishSide && jewishSide.color.toLowerCase() === "#bcad9f", spec.id + " Jewish side must be taupe");
     if (spec.id === "france" || spec.id === "germany") {
       assert.strictEqual(region.show_per_person, false, spec.id + " must not show per-person figures");
       var sideIds = region.sides.map(function (s) { return s.id; });
@@ -254,8 +270,8 @@ requiredRegions.forEach(function (spec) {
   }
   var communal = api.byId(region.comparisons, region.default_comparison) || region.comparisons[0];
   assert.ok(communal && communal.pies && communal.pies.length >= 2, spec.id + " needs broad and adjusted pies");
-  assert.strictEqual(communal.pies[0].slices[0].color, "#0CC0DF", spec.id + " first slice must be logo cyan (ethnic European)");
-  assert.strictEqual(communal.pies[1].slices[1].color, "#A455FE", spec.id + " Jewish slice must be the Media purple");
+  assert.strictEqual(communal.pies[0].slices[0].color, "#FFFFFF", spec.id + " first slice must be white (ethnic European)");
+  assert.strictEqual(communal.pies[1].slices[1].color, "#BCAD9F", spec.id + " Jewish slice must be taupe");
 
   (region.groups || []).forEach(function (g) {
     var result = api.sumGroup(region, g.id);
@@ -541,8 +557,8 @@ console.log("All finances checks passed.");
   assert.ok(mediaSrc.indexOf("setMode(\"finances\")") !== -1, "Finances tab sets map mode finances");
   var en = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "i18n/en.json"), "utf8"));
   assert.strictEqual(en.finances.scale_title, "Antiwhite funding bias index");
-  assert.strictEqual(en.finances.map_h, "Is there an antiwhite or an antinonwhite bias in ethnic funding by country?");
-  assert.strictEqual(en.finances.map_h_city, "Is there an antiwhite or an antinonwhite bias in ethnic funding by city?");
+  assert.strictEqual(en.finances.map_h, "Is there an antiwhite or an antinonwhite bias in ethnic organization funding by country?");
+  assert.strictEqual(en.finances.map_h_city, "Is there an antiwhite or an antinonwhite bias in ethnic organization funding by city?");
   assert.ok(/Cyan cities give ethnic European groups less/.test(en.finances.map_h_city_note));
   assert.ok(/Purple cities give ethnic European groups more/.test(en.finances.map_h_city_note));
   assert.strictEqual(en.media.bias_antiwhite_tip, "Antiwhite bias: bias against people of ethnic European descent.");
@@ -562,7 +578,13 @@ console.log("All finances checks passed.");
     assert.ok(loc.finances.map_h_city_note, "finances.map_h_city_note missing in " + lang);
     ["map_h","map_h_city","map_h_city_note","scale_title"].forEach(function (key) {
       assert.ok(!/anti-white|anti-nonwhite|anti-non-white|anti-Black/i.test(loc.finances[key] || ""), "hyphenated coined term in " + lang + "." + key);
+      assert.ok(!/ethnocultural/i.test(loc.finances[key] || ""), "ethnocultural does not belong in " + lang + "." + key);
     });
+    assert.ok(loc.finances.preservation_tip, "preservation_tip missing in " + lang);
+    assert.strictEqual(loc.finances.preservation_tip.length > 0, true);
+    assert.ok(loc.finances.ethnocultural_preservation, "ethnocultural_preservation missing in " + lang);
+    assert.ok(/\{preservation\}/.test(loc.finances.cmp_ratio_line || ""), "cmp_ratio_line preservation placeholder missing in " + lang);
+    assert.ok(/\{preservation\}/.test(loc.finances.cmp_ratio_sentence || ""), "cmp_ratio_sentence preservation placeholder missing in " + lang);
   });
   var html = require("fs").readFileSync(require("path").join(__dirname, "index.html"), "utf8");
   assert.ok(html.indexOf('id="finances-map-h-title"') !== -1 && html.indexOf('id="finances-map-h-note"') !== -1, "finances map heading must have title and note spans");

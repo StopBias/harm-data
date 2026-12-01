@@ -32,13 +32,15 @@
     if (result.mapStatus === "zero") return "zero";
     const a = result.aGroup, b = result.bGroup;
     if (!a || !b) return "no-data";
-    if (a.id !== "european" && b.id !== "european") return "no-european";
     if (a.currency && b.currency && a.currency !== b.currency) return "no-data";
+    const roles = financeScale && typeof financeScale.assignComparisonRoles === "function"
+      ? financeScale.assignComparisonRoles(a, b) : null;
+    const euroIsA = roles && roles.europeanRole && String(roles.europeanRole.id) === String(a.id);
     const usePc = a.per_person != null && isFinite(Number(a.per_person))
       && b.per_person != null && isFinite(Number(b.per_person));
-    const eur = a.id === "european" ? (usePc ? Number(a.per_person) : Number(a.amount))
+    const eur = euroIsA ? (usePc ? Number(a.per_person) : Number(a.amount))
       : (usePc ? Number(b.per_person) : Number(b.amount));
-    const other = a.id === "european" ? (usePc ? Number(b.per_person) : Number(b.amount))
+    const other = euroIsA ? (usePc ? Number(b.per_person) : Number(b.amount))
       : (usePc ? Number(a.per_person) : Number(a.amount));
     if (!isFinite(eur) || !isFinite(other)) return "no-data";
     if (eur === other) return "equal";
@@ -256,6 +258,10 @@
         label: (Cmp ? Cmp.normalizeAfricanLabel(side.id, side.label) : side.label)
       });
     });
+    if (slices.length === 2 && financeScale && typeof financeScale.assignComparisonRoles === "function") {
+      const roles = financeScale.assignComparisonRoles(slices[0], slices[1]);
+      slices.forEach(s => { s.color = financeScale.roleColorFor(s, roles); });
+    }
     return slices;
   }
 
@@ -292,6 +298,8 @@
   const t = (key, vars) => (window.t ? window.t("municipal_finances." + key, vars) : key);
   const locale = () => (window.currentLocale ? window.currentLocale() : (document.documentElement.lang || "en"));
   const esc = v => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const hideInsurer = x => Cmp && Cmp.isFraternalInsurerRecord && Cmp.isFraternalInsurerRecord(x);
+  const scrub = text => (Cmp && Cmp.scrubFraternalText) ? Cmp.scrubFraternalText(text) : text;
 
   const view = document.getElementById("municipal-finances-view");
   if (!view) return;
@@ -607,7 +615,7 @@
     if (item.tax_no) name += `<span class="fv-ein"> ${esc(t("tax_no_label", { tax_no: item.tax_no }))}</span>`;
     const notes = [];
     if (item.national_body) notes.push(t("national_body_flag"));
-    if (item.description) notes.push(item.description);
+    if (item.description && !hideInsurer(item)) notes.push(scrub(item.description));
     if (item.note && item.note !== item.description) notes.push(item.note);
     if (item.class_note) notes.push(item.class_note);
     if (item.footnote) notes.push(item.footnote);
@@ -816,8 +824,10 @@
       const label = esc(c.label);
       const amt = esc(fmtMoney(val, currency));
       const count = esc(t("org_count", { n: fmtCount(c.org_count) }));
+      const fill = c.color || "#888";
+      const whiteBar = /^#fff(?:fff)?$/i.test(String(fill).trim());
       const bar = w > 0
-        ? `<rect x="${left}" y="${y + 8}" width="${w.toFixed(2)}" height="${barH}" fill="${esc(c.color || "#888")}"></rect>`
+        ? `<rect x="${left}" y="${y + 8}" width="${w.toFixed(2)}" height="${barH}" fill="${esc(fill)}"${whiteBar ? ' stroke="#2a2a2a" stroke-width="1"' : ""}></rect>`
         : "";
       return `<g>
         <text x="${left - 8}" y="${y + 21}" text-anchor="end" fill="#f2f2f2" font-size="12">${label}</text>
@@ -937,8 +947,8 @@
       return `<details class="mf-details"><summary>${esc(sideLabel(city, side))} (${esc(fmtCount(names.length))})</summary><ul class="mf-name-list">${items}</ul></details>`;
     }).join("");
 
-    const excluded = (city.excluded || []).map(x => `<li>${listedLine(x, city)}</li>`).join("");
-    const separate = (city.separately_listed || []).map(x => {
+    const excluded = (city.excluded || []).filter(x => !hideInsurer(x)).map(x => `<li>${listedLine(x, city)}</li>`).join("");
+    const separate = (city.separately_listed || []).filter(x => !hideInsurer(x)).map(x => {
       const bits = [x.name];
       if (x.bn) bits.push("BN " + x.bn);
       if (hasSourcedAmount(x.revenue_local) || hasSourcedAmount(x.amount)) {
@@ -953,7 +963,8 @@
 
     const listedGroups = {};
     (city.listed_not_totalled || []).forEach(x => {
-      const key = x.reason || t("listed_not_totalled_h");
+      if (hideInsurer(x)) return;
+      const key = scrub(x.reason) || t("listed_not_totalled_h");
       (listedGroups[key] = listedGroups[key] || []).push(x);
     });
     const listedHtml = Object.keys(listedGroups).map(reason => {
@@ -962,8 +973,8 @@
       return `<details class="mf-details"><summary>${esc(reason)} (${esc(fmtCount(items.length))})</summary><ul class="mf-name-list">${lis}</ul></details>`;
     }).join("");
 
-    const hq = (city.excluded_national_hqs || []).map(x => `<li>${listedLine(x, city)}</li>`).join("");
-    const noRev = (city.no_revenue_reported || []).map(x => `<li>${listedLine(x, city)}</li>`).join("");
+    const hq = (city.excluded_national_hqs || []).filter(x => !hideInsurer(x)).map(x => `<li>${listedLine(x, city)}</li>`).join("");
+    const noRev = (city.no_revenue_reported || []).filter(x => !hideInsurer(x)).map(x => `<li>${listedLine(x, city)}</li>`).join("");
 
     const fedNote = notes.federation_advocacy_source_note || notes.federation_advocacy;
     let extraNotes = "";
@@ -993,7 +1004,7 @@
       ${renderNationalScope(city)}
       ${calgaryNotes}
       ${hq ? `<h4 class="mf-subh">${esc(t("excluded_national_hqs_h"))}</h4><p class="fv-desc">${esc(t("excluded_national_hqs_desc"))}</p><ul class="fv-caveats">${hq}</ul>` : ""}
-      ${city.exclusion_categories && city.exclusion_categories.length ? `<h4 class="mf-subh">${esc(t("excluded_categories_h"))}</h4><ul class="fv-caveats">${city.exclusion_categories.map(c => `<li>${esc(c.reason)} (${esc(fmtCount(c.org_count))})</li>`).join("")}</ul>` : ""}
+      ${city.exclusion_categories && city.exclusion_categories.length ? `<h4 class="mf-subh">${esc(t("excluded_categories_h"))}</h4><ul class="fv-caveats">${city.exclusion_categories.filter(c => !hideInsurer(c) && !/fraternal/i.test(c.reason || "")).map(c => `<li>${esc(scrub(c.reason))} (${esc(fmtCount(c.org_count))})</li>`).join("")}</ul>` : ""}
       ${listedHtml ? `<h4 class="mf-subh">${esc(t("listed_not_totalled_h"))}</h4><p class="fv-desc">${esc(t("listed_not_totalled_desc"))}</p>${listedHtml}` : ""}
       ${npfBlocks ? `<h4 class="mf-subh">${esc(t("no_public_financials_h"))}</h4><p class="fv-desc">${esc((npf.note || "") + "")}</p>${npfBlocks}` : ""}
       ${noRev ? `<h4 class="mf-subh">${esc(t("no_revenue_reported_h"))}</h4><ul class="fv-caveats">${noRev}</ul>` : ""}

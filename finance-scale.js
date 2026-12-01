@@ -4,9 +4,9 @@
 // Title: "Antiwhite funding bias index".
 // L = log2(other / european). Ends saturate at ±4× (L = ±2).
 // Parity grey and the no-data grey stay as they were.
-// Group swatches are separate: Ethnic European uses the cyan end;
-// Ethnic Jewish uses the purple end; other non-European groups use
-// shades around that purple.
+// Group swatches are separate from this scale. Ethnic European is white.
+// Ethnic Jewish is taupe #BCAD9F. Other non-European groups use warmer
+// and cooler steps of that same taupe so a shared chart stays readable.
 (function (root) {
   "use strict";
 
@@ -47,29 +47,23 @@
     return "linear-gradient(to right, " + stops.join(", ") + ")";
   }
 
-  // Uppercase so stored swatches match the data files. The digits are Media's.
-  function hex(value) {
-    return String(value).toUpperCase();
-  }
-
-  // Shades around the Media purple end. #C68DFD and #E1C2FB are Media's
-  // intermediate purple stops. #8A3FE0 is darker than the end; the rest
-  // step between those so groups that share a chart stay distinct.
+  // Warm taupe family around #BCAD9F (hue about 29°). Lightness steps keep
+  // groups that share a pie distinct. None of these are the scale cyan or purple.
   const FINANCE_GROUP_COLORS = {
-    european: hex(FINANCE_ANTIWHITE),
-    jewish: hex(FINANCE_ANTINONWHITE),
-    muslim: "#B57AFC",
-    african: hex(colorForL(-4 / 3)),
-    chinese: "#8A3FE0",
-    japanese: hex(colorForL(-2 / 3)),
-    "south-asian-hindu-sikh": "#9A4EF0",
-    roma: "#EBD6FE",
-    "roma-classification-problem": "#EBD6FE",
-    armenian: "#6E28C8",
-    "armenian-classification-problem": "#6E28C8",
-    "irish-traveller": "#D4A6FC",
-    mixed: "#C9A0F8",
-    identity_advocacy: "#B57AFC"
+    european: "#FFFFFF",
+    jewish: "#BCAD9F",
+    muslim: "#7D6A57",
+    african: "#A99785",
+    chinese: "#927C67",
+    japanese: "#CFC3B8",
+    "south-asian-hindu-sikh": "#DDD4CB",
+    roma: "#E6DDD4",
+    "roma-classification-problem": "#E6DDD4",
+    armenian: "#6A5848",
+    "armenian-classification-problem": "#6A5848",
+    "irish-traveller": "#B7A690",
+    mixed: "#C4B6A8",
+    identity_advocacy: "#8C7968"
   };
 
   function groupKey(id) {
@@ -96,6 +90,88 @@
     return FINANCE_GROUP_COLORS.jewish;
   }
 
+  // Comparison roles are a property of the two groups, never of the Group A /
+  // Group B selector slot.
+  //
+  // 1. If one group is Ethnic European (id "european", "european_*" or
+  //    "heritage_*"), it always takes the European role: white #FFFFFF in
+  //    pies, bars and legends, and the cyan #0CC0DF side of the bias scale.
+  //    Being funded less moves the thermometer toward that cyan Antiwhite end.
+  //    The other group takes the non-European role: taupe #BCAD9F, and the
+  //    purple #A455FE Antinonwhite end. Extra non-European groups that share
+  //    a chart keep the nearby taupe shades from colorForGroup.
+  // 2. If neither group is Ethnic European, the stand-in for the European
+  //    role is the group whose id sorts first, case-insensitive. The other
+  //    takes the non-European role. The same pair always assigns the same
+  //    roles, whichever selector order the caller used. Thermometer ends then
+  //    use the group names ("favours …"), not Antiwhite / Antinonwhite.
+  //    The scale colours stay cyan and purple.
+  const ROLE_EUROPEAN_COLOR = "#FFFFFF";
+  const ROLE_NON_EUROPEAN_COLOR = "#BCAD9F";
+
+  function isEuropeanGroupId(id) {
+    const raw = String(id == null ? "" : id).toLowerCase();
+    if (!raw || raw === "all") return false;
+    return raw === "european" || raw.startsWith("european_") || raw.startsWith("heritage_");
+  }
+
+  function assignComparisonRoles(groupA, groupB) {
+    const a = groupA || { id: "", label: "" };
+    const b = groupB || { id: "", label: "" };
+    const aEuro = isEuropeanGroupId(a.id);
+    const bEuro = isEuropeanGroupId(b.id);
+    let europeanRole;
+    let nonEuropeanRole;
+    let namedEnds;
+    if (aEuro !== bEuro) {
+      europeanRole = aEuro ? a : b;
+      nonEuropeanRole = aEuro ? b : a;
+      namedEnds = false;
+    } else {
+      const ak = String(a.id || "").toLowerCase();
+      const bk = String(b.id || "").toLowerCase();
+      if (ak <= bk) {
+        europeanRole = a;
+        nonEuropeanRole = b;
+      } else {
+        europeanRole = b;
+        nonEuropeanRole = a;
+      }
+      namedEnds = !aEuro;
+    }
+    return {
+      europeanRole: europeanRole,
+      nonEuropeanRole: nonEuropeanRole,
+      namedEnds: namedEnds,
+      europeanColor: ROLE_EUROPEAN_COLOR,
+      nonEuropeanColor: ROLE_NON_EUROPEAN_COLOR
+    };
+  }
+
+  function roleColorFor(group, roles) {
+    if (!roles || !group) return null;
+    const id = String(group.id || "");
+    if (id && roles.europeanRole && id === String(roles.europeanRole.id || "")) return roles.europeanColor;
+    return roles.nonEuropeanColor;
+  }
+
+  function thermometerEndLabels(roles, translate) {
+    const tr = typeof translate === "function" ? translate : function (_k, fb) { return fb || ""; };
+    if (!roles || !roles.namedEnds) return { namedEnds: false, minus: null, plus: null };
+    const favours = (label) => {
+      let s = tr("cmp_favours", "favours {group}", { group: label });
+      if (s.indexOf("{group}") !== -1) s = s.split("{group}").join(label == null ? "" : String(label));
+      return s;
+    };
+    const euroName = (roles.europeanRole && (roles.europeanRole.label || roles.europeanRole.id)) || "";
+    const otherName = (roles.nonEuropeanRole && (roles.nonEuropeanRole.label || roles.nonEuropeanRole.id)) || "";
+    return {
+      namedEnds: true,
+      minus: favours(euroName),
+      plus: favours(otherName)
+    };
+  }
+
   const api = {
     FINANCE_PENDING_COLOR,
     FINANCE_ANTIWHITE,
@@ -108,7 +184,13 @@
     markerLeftPercent,
     barCssGradient,
     groupKey,
-    colorForGroup
+    colorForGroup,
+    isEuropeanGroupId,
+    assignComparisonRoles,
+    roleColorFor,
+    thermometerEndLabels,
+    ROLE_EUROPEAN_COLOR,
+    ROLE_NON_EUROPEAN_COLOR
   };
 
   root.HarmFinanceScale = api;
