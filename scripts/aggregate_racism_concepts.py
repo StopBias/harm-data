@@ -7,10 +7,10 @@ Re-run this script when a new canada.csv (or another country file) lands.
 Default Canada input:
   /home/box/shared/stopbias-team/audit/racism_concepts/canada.csv
 
-Theme pies use the `theme` column, mapped onto the five view buckets
-(antiwhite, anti_ethnic_jewish, anti_black, anti_asian, other). Joseph's
-codebook allows one dominant theme, or several joined by ';' when the
-headline names more than one. A single token maps as follows:
+Theme pies use `primary_theme` when it is present (Joseph's single
+first-headline-or-lede label), falling back to `theme`. Hand-code
+columns override both: theme_hand / <flag>_hand / frame_white_as_perpetrator_hand
+win when they are non-empty. A single token maps as follows:
 
   anti_white / antiwhite          -> antiwhite
   antisemitism / antisemitic /
@@ -30,15 +30,21 @@ antiblack, antiasian, other). In Joseph's dashboard file those flags
 are 1 when the piece defends the group OR cites a concrete example,
 not cited-only. News flags are ignored.
 
-Hand-code override: if a future hand column is present and non-empty,
+Hand-code override: if a hand column is present and non-empty,
 it overrules the rule-coded value for that field.
-  theme           <- theme_hand or hand_theme
-  antiwhite, ...  <- <flag>_hand or hand_<flag>
-  type / genre    <- type_hand or hand_type (or genre_hand / hand_genre)
-A row-level method / coding_method column is recorded but does not
-change a value unless a matching hand column is also filled; once
-Joseph writes hand codes into the main columns, those values are
-already final.
+  theme / primary_theme <- theme_hand or hand_theme
+  antiwhite, ...        <- <flag>_hand or hand_<flag>
+  frame_white_as_perpetrator <- frame_white_as_perpetrator_hand
+  type / genre          <- type_hand or hand_type (or genre_hand / hand_genre)
+coding_method (rule_v1 or hand) is counted on the coverage object.
+The white-as-perpetrator frame flag is aggregated when that column
+is in the file. Voice (author's voice vs quoted source) is read from
+coding_notes when every frame=1 row has a parseable cue.
+
+Canada quality notes that cannot be computed from the CSV (the 92%
+rule-vs-hand agreement on a fresh sample, and that opinion rows are
+not yet hand-checked for the frame flag) are copied from Joseph's
+NOTES.md when the Canada file is large enough to be that collection.
 
 Usage:
   python3 scripts/aggregate_racism_concepts.py
@@ -51,6 +57,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -141,6 +148,27 @@ CANADA_PLANNED_OUTLETS = [
     "Toronto Sun",
 ]
 
+# Joseph's NOTES.md, 2026-12-01, for the full Canada dashboard file.
+# These figures are not computed from the CSV and must be updated from
+# NOTES.md if a later Canada pass changes them.
+CANADA_SOURCE_NOTES = {
+    "rule_vs_hand_agreement": "92% on a fresh sample",
+    "frame_opinion_not_hand_checked": True,
+}
+# Apply those notes only to a full-size Canada file, not to self-tests
+# or a partial extract.
+CANADA_SOURCE_NOTES_MIN_ROWS = 1000
+
+# An outlet is "effectively missing" when it has some coded rows but
+# fewer than this, while at least one other outlet has many.
+EFFECTIVELY_MISSING_MAX_ROWS = 10
+EFFECTIVELY_MISSING_PEER_MIN = 100
+
+FRAME_COL = "frame_white_as_perpetrator"
+FRAME_VOICE_RE = re.compile(
+    r"frame_white_as_perpetrator=1 \((author's voice|quoted source)\)"
+)
+
 TYPE_NORMALIZE = {
     "news": "news",
     "opinion": "opinion",
@@ -163,12 +191,30 @@ def _first_filled(*values):
     return ""
 
 
+def row_is_hand_coded(row):
+    """True when Joseph marked the row as hand-coded, or method is absent.
+
+    `*_hand` columns sometimes hold scratch values on rule_v1 rows
+    (the frame-flag check). Joseph's NOTES.md: use the *_hand value
+    where coding_method=hand. If coding_method is missing, a filled
+    hand column is still honoured (older files and self-tests).
+    """
+    method = _norm(row.get("coding_method") or row.get("method")).lower()
+    if method == "hand":
+        return True
+    if method in ("rule_v1", "rule", "machine"):
+        return False
+    return True
+
+
 def hand_or_rule(row, *names):
     """Return the first non-empty hand column, else the first non-empty rule column.
 
     Hand names are tried first, in the order given after any name that
     starts with 'hand' or ends with '_hand' has been collected from the
     explicit list and from conventional suffixes of the rule names.
+    Hand columns are used only when the row is hand-coded (see
+    row_is_hand_coded).
     """
     fields = {k: _norm(v) for k, v in row.items()}
     hand_names = []
@@ -180,9 +226,10 @@ def hand_or_rule(row, *names):
             rule_names.append(name)
             hand_names.append(name + "_hand")
             hand_names.append("hand_" + name)
-    for name in hand_names:
-        if fields.get(name):
-            return fields[name]
+    if row_is_hand_coded(row):
+        for name in hand_names:
+            if fields.get(name):
+                return fields[name]
     for name in rule_names:
         if fields.get(name):
             return fields[name]
@@ -233,8 +280,94 @@ def parse_date(raw):
     return None
 
 
-def build_coverage_label(outlets_included, outlets_planned, hand_checked):
-    """Exact wording used on the Canada view for the current partial file."""
+def _fmt_int(n):
+    return f"{int(n):,}"
+
+
+def theme_cell(row):
+    """Theme used for the pie: hand override, else primary_theme, else theme.
+
+    Joseph's `theme` column can list several codebook labels joined by
+    ';'. `primary_theme` is the single first-headline-or-lede label.
+    When theme_hand / hand_theme is filled, that value wins.
+    """
+    if row_is_hand_coded(row):
+        hand = _first_filled(row.get("theme_hand"), row.get("hand_theme"))
+        if hand:
+            return hand
+    return _first_filled(row.get("primary_theme"), row.get("theme"))
+
+
+def parse_frame_voice(notes):
+    match = FRAME_VOICE_RE.search(_norm(notes))
+    if not match:
+        return None
+    if match.group(1) == "author's voice":
+        return "author_voice"
+    return "quoted_source"
+
+
+def effectively_missing_outlets(counts):
+    """Return thin outlets when peers are clearly complete.
+
+    Used for Toronto Star (2 coded rows) in the Canada file. An outlet
+    with no rows at all is simply absent, not listed here.
+    """
+    if not counts:
+        return []
+    max_n = max(counts.values())
+    missing = []
+    if max_n < EFFECTIVELY_MISSING_PEER_MIN:
+        return []
+    for name, n in counts.items():
+        if 0 < n < EFFECTIVELY_MISSING_MAX_ROWS:
+            missing.append({"label": name, "rows": int(n)})
+    return missing
+
+
+def build_coverage_label(
+    outlets_included,
+    outlets_planned,
+    hand_checked,
+    methods=None,
+    missing=None,
+    agreement=None,
+):
+    """Coverage line shown on the country view."""
+    methods = methods or {}
+    missing = list(missing or [])
+    rule_n = int(methods.get("rule_v1") or 0)
+    hand_n = int(methods.get("hand") or 0)
+
+    if missing:
+        missing_bits = []
+        for item in missing:
+            name = item["label"]
+            rows = item["rows"]
+            if name == "Toronto Star":
+                missing_bits.append(
+                    f"Toronto Star blocked ({_fmt_int(rows)} rows only)"
+                )
+            else:
+                missing_bits.append(
+                    f"{name} effectively missing ({_fmt_int(rows)} rows only)"
+                )
+        missing_text = "; ".join(missing_bits)
+        if hand_n:
+            method_text = (
+                f"{_fmt_int(rule_n)} pieces machine rule-coded (rule_v1), "
+                f"{_fmt_int(hand_n)} hand-coded"
+            )
+        elif not hand_checked:
+            method_text = "machine rule-coded, not hand-checked"
+        else:
+            method_text = "hand-checked"
+        label = f"PROVISIONAL. {missing_text}. {method_text}."
+        if agreement:
+            label += f" Rule-vs-hand agreement {agreement}."
+        return label
+
+    # No effectively-missing outlet: keep the established wording.
     if not hand_checked and outlets_planned and outlets_included < outlets_planned:
         return (
             f"PROVISIONAL, partial: {outlets_included} of {outlets_planned} "
@@ -263,7 +396,14 @@ def aggregate_rows(rows, country_id="CAN"):
     examples = Counter()
     outlets = []
     seen_outlets = set()
+    outlet_row_counts = Counter()
     dates = []
+    frame_present = False
+    frame_n = 0
+    frame_news = 0
+    frame_opinion = 0
+    frame_voices = Counter()
+    frame_unparsed_voice = 0
     quality = {
         "rows": 0,
         "skipped_bad_type": 0,
@@ -288,9 +428,10 @@ def aggregate_rows(rows, country_id="CAN"):
         quality["rows"] += 1
         # Detect whether a hand column actually overrode a rule value.
         theme_rule = _first_filled(row.get("theme"))
-        theme_raw = hand_or_rule(row, "theme")
-        if theme_raw != theme_rule and theme_raw:
+        hand_theme_val = _first_filled(row.get("theme_hand"), row.get("hand_theme"))
+        if row_is_hand_coded(row) and hand_theme_val and hand_theme_val != theme_rule:
             quality["hand_column_overrides"] += 1
+        theme_raw = theme_cell(row)
         type_raw = hand_or_rule(row, "type", "genre")
         side = normalize_type(type_raw)
         if side not in ("news", "opinion"):
@@ -326,10 +467,27 @@ def aggregate_rows(rows, country_id="CAN"):
                 if flag_is_one(flag_val):
                     examples[example_id] += 1
 
+        if FRAME_COL in row or f"{FRAME_COL}_hand" in row:
+            frame_present = True
+            frame_val = hand_or_rule(row, FRAME_COL)
+            if flag_is_one(frame_val):
+                frame_n += 1
+                if side == "news":
+                    frame_news += 1
+                else:
+                    frame_opinion += 1
+                voice = parse_frame_voice(row.get("coding_notes"))
+                if voice:
+                    frame_voices[voice] += 1
+                else:
+                    frame_unparsed_voice += 1
+
         label = outlet_label(row.get("outlet"))
-        if label and label not in seen_outlets:
-            seen_outlets.add(label)
-            outlets.append(label)
+        if label:
+            outlet_row_counts[label] += 1
+            if label not in seen_outlets:
+                seen_outlets.add(label)
+                outlets.append(label)
 
         parsed = parse_date(row.get("date"))
         if parsed is None:
@@ -381,8 +539,26 @@ def aggregate_rows(rows, country_id="CAN"):
 
     included = len(ordered)
     planned_n = len(planned) if planned else included
-    hand_checked = False  # no finished hand-check column / pass yet
-    label = build_coverage_label(included, planned_n if planned else 0, hand_checked)
+    hand_checked = False  # no finished full hand-check pass yet
+    missing = effectively_missing_outlets(outlet_row_counts)
+    # Keep missing outlets in a stable planned-first order.
+    missing_order = {name: i for i, name in enumerate(ordered)}
+    missing.sort(key=lambda item: missing_order.get(item["label"], 10**6))
+    use_canada_notes = (
+        country_id == "CAN"
+        and quality["rows"] >= CANADA_SOURCE_NOTES_MIN_ROWS
+    )
+    agreement = (
+        CANADA_SOURCE_NOTES["rule_vs_hand_agreement"] if use_canada_notes else None
+    )
+    label = build_coverage_label(
+        included,
+        planned_n if planned else 0,
+        hand_checked,
+        methods=quality["methods"],
+        missing=missing,
+        agreement=agreement,
+    )
 
     date_start = min(dates).isoformat() if dates else None
     date_end = max(dates).isoformat() if dates else None
@@ -395,13 +571,15 @@ def aggregate_rows(rows, country_id="CAN"):
         "period": {"start": "2021-01", "end": "2026-11"},
         "coverage": {
             "provisional": True,
-            "partial": bool(planned and included < planned_n),
+            "partial": bool((planned and included < planned_n) or missing),
             "hand_checked": hand_checked,
             "method": "rule_v1",
+            "coding_methods": {k: int(v) for k, v in quality["methods"].most_common()},
             "label": label,
             "outlets": ordered,
             "outlets_included": included,
             "outlets_planned": planned_n if planned else included,
+            "outlets_effectively_missing": missing,
             "show_outlet_comparisons": False,
             "examples_are_defended_or_cited": True,
             "date_start": date_start,
@@ -418,6 +596,21 @@ def aggregate_rows(rows, country_id="CAN"):
             "examples": example_block(examples),
         },
     }
+    if use_canada_notes:
+        country["coverage"]["rule_vs_hand_agreement"] = agreement
+    if frame_present:
+        frame = {
+            "n": frame_n,
+            "news": frame_news,
+            "opinion": frame_opinion,
+            "denominator": news_n + opinion_n,
+        }
+        if frame_n and frame_unparsed_voice == 0:
+            frame["author_voice"] = int(frame_voices.get("author_voice", 0))
+            frame["quoted_source"] = int(frame_voices.get("quoted_source", 0))
+        if use_canada_notes and CANADA_SOURCE_NOTES["frame_opinion_not_hand_checked"]:
+            frame["opinion_not_hand_checked"] = True
+        country["frame_white_as_perpetrator"] = frame
     return country, quality
 
 
@@ -533,6 +726,133 @@ class SelfTests(unittest.TestCase):
             "PROVISIONAL, partial: 2 of 7 outlets, machine rule-coded, not hand-checked",
         )
 
+    def test_primary_theme_and_frame_flag(self):
+        rows = [
+            {
+                "title": "A",
+                "outlet": "Global",
+                "date": "2022-01-15",
+                "url": "https://example.test/a",
+                "type": "news",
+                "theme": "antisemitism;anti_black",
+                "primary_theme": "antisemitism",
+                "coding_method": "rule_v1",
+                "antiwhite": "0",
+                "antisemitic": "1",
+                "antiblack": "1",
+                "antiasian": "0",
+                "other": "0",
+                "frame_white_as_perpetrator": "1",
+                "coding_notes": "frame_white_as_perpetrator=1 (author's voice): example",
+            },
+            {
+                "title": "B",
+                "outlet": "Star",
+                "date": "2022-02-01",
+                "url": "https://example.test/b",
+                "type": "news",
+                "theme": "racism_general",
+                "primary_theme": "racism_general",
+                "theme_hand": "anti_black",
+                "coding_method": "hand",
+                "antiwhite": "0",
+                "antisemitic": "0",
+                "antiblack": "0",
+                "antiblack_hand": "1",
+                "antiasian": "0",
+                "other": "0",
+                "frame_white_as_perpetrator": "0",
+                "frame_white_as_perpetrator_hand": "1",
+                "coding_notes": "frame_white_as_perpetrator=1 (quoted source): example",
+            },
+            {
+                "title": "C",
+                "outlet": "Sun",
+                "date": "2022-03-01",
+                "url": "https://example.test/c",
+                "type": "opinion",
+                "theme": "anti_south_asian",
+                "primary_theme": "anti_south_asian",
+                "coding_method": "rule_v1",
+                "antiwhite": "0",
+                "antisemitic": "0",
+                "antiblack": "0",
+                "antiasian": "0",
+                "other": "1",
+                "frame_white_as_perpetrator": "0",
+                "coding_notes": "",
+            },
+        ]
+        country, quality = aggregate_rows(rows, "CAN")
+        self.assertEqual(country["news"]["n"], 2)
+        # primary_theme maps antisemitism;anti_black to anti_ethnic_jewish,
+        # not to other (the old multi-conflict path).
+        self.assertEqual(country["news"]["themes"]["anti_ethnic_jewish"], 1)
+        # theme_hand overrides primary_theme.
+        self.assertEqual(country["news"]["themes"]["anti_black"], 1)
+        self.assertEqual(country["opinion"]["n"], 1)
+        self.assertEqual(country["opinion"]["themes"]["other"], 1)
+        self.assertEqual(quality["methods"]["rule_v1"], 2)
+        self.assertEqual(quality["methods"]["hand"], 1)
+        self.assertEqual(country["coverage"]["coding_methods"]["rule_v1"], 2)
+        self.assertEqual(country["coverage"]["coding_methods"]["hand"], 1)
+        frame = country["frame_white_as_perpetrator"]
+        self.assertEqual(frame["n"], 2)
+        self.assertEqual(frame["news"], 2)
+        self.assertEqual(frame["opinion"], 0)
+        self.assertEqual(frame["author_voice"], 1)
+        self.assertEqual(frame["quoted_source"], 1)
+        self.assertNotIn("rule_vs_hand_agreement", country["coverage"])
+        self.assertNotIn("opinion_not_hand_checked", frame)
+
+    def test_star_blocked_label_and_missing_outlet(self):
+        rows = []
+        for i in range(100):
+            rows.append({
+                "title": f"G{i}",
+                "outlet": "Global",
+                "date": "2022-01-15",
+                "url": f"https://example.test/g{i}",
+                "type": "news",
+                "theme": "antisemitism",
+                "primary_theme": "antisemitism",
+                "coding_method": "rule_v1",
+                "antiwhite": "0",
+                "antisemitic": "1",
+                "antiblack": "0",
+                "antiasian": "0",
+                "other": "0",
+            })
+        for i in range(2):
+            rows.append({
+                "title": f"S{i}",
+                "outlet": "Star",
+                "date": "2022-01-16",
+                "url": f"https://example.test/s{i}",
+                "type": "news",
+                "theme": "anti_black",
+                "primary_theme": "anti_black",
+                "coding_method": "rule_v1",
+                "antiwhite": "0",
+                "antisemitic": "0",
+                "antiblack": "1",
+                "antiasian": "0",
+                "other": "0",
+            })
+        country, quality = aggregate_rows(rows, "CAN")
+        self.assertTrue(country["coverage"]["partial"])
+        self.assertEqual(
+            country["coverage"]["outlets_effectively_missing"],
+            [{"label": "Toronto Star", "rows": 2}],
+        )
+        self.assertFalse(country["coverage"]["show_outlet_comparisons"])
+        self.assertEqual(
+            country["coverage"]["label"],
+            "PROVISIONAL. Toronto Star blocked (2 rows only). "
+            "machine rule-coded, not hand-checked.",
+        )
+        self.assertEqual(country["news"]["n"], 102)
+
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -566,6 +886,10 @@ def main(argv=None):
     print("coverage:", country["coverage"]["label"])
     print("outlets:", ", ".join(country["coverage"]["outlets"]))
     print("dates:", country["coverage"]["date_start"], "to", country["coverage"]["date_end"])
+    print("coding_methods:", country["coverage"].get("coding_methods"))
+    frame = country.get("frame_white_as_perpetrator")
+    if frame:
+        print("frame_white_as_perpetrator:", frame)
     return 0
 
 

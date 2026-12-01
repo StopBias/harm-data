@@ -49,6 +49,31 @@ assert.strictEqual(api.routeFromHash(data, "#finances/regional/north-america/jfn
 assert.strictEqual(api.sectionFromHash("#finances/regional/united-kingdom"), "regional");
 assert.strictEqual(api.sectionFromHash("#finances/municipalities/calgary"), "municipalities");
 assert.strictEqual(api.routeFromHash(data, "#finances/municipalities/calgary").region.id, "north-america");
+
+// Regional vs Municipalities chrome: city picker, map heading, continent
+// buttons and city markers belong only to Municipalities. Regional shows
+// the gap view and must not keep the municipal map chrome selected.
+var regionalChrome = api.tabChrome("regional");
+assert.strictEqual(regionalChrome.showRegionalView, true);
+assert.strictEqual(regionalChrome.showMunicipalView, false);
+assert.strictEqual(regionalChrome.showLayoutMap, false);
+assert.strictEqual(regionalChrome.showMunicipalHeading, false);
+assert.strictEqual(regionalChrome.showRegionButtons, false);
+assert.strictEqual(regionalChrome.showCityPicker, false);
+assert.strictEqual(regionalChrome.municipalLayerVisible, false);
+assert.strictEqual(regionalChrome.pressedSub, "regional");
+assert.deepStrictEqual(api.tabChrome("finances").pressedSub, "regional");
+assert.strictEqual(api.tabChrome("finances").showRegionalView, true);
+assert.strictEqual(api.tabChrome("finances").municipalLayerVisible, false);
+var municipalChrome = api.tabChrome("municipalities");
+assert.strictEqual(municipalChrome.showRegionalView, false);
+assert.strictEqual(municipalChrome.showMunicipalView, true);
+assert.strictEqual(municipalChrome.showLayoutMap, true);
+assert.strictEqual(municipalChrome.showMunicipalHeading, true);
+assert.strictEqual(municipalChrome.showRegionButtons, true);
+assert.strictEqual(municipalChrome.showCityPicker, true);
+assert.strictEqual(municipalChrome.municipalLayerVisible, true);
+assert.strictEqual(municipalChrome.pressedSub, "municipalities");
 assert.strictEqual(api.routeFromHash(data, "#finances").comparison.id, "communal");
 
 // Official Canadian denominator: 0.525 × 36,328,475, not the Wikipedia 19,062,115.
@@ -357,3 +382,28 @@ assert.ok(financesSrc.indexOf("148:1") === -1 && financesSrc.indexOf("1260") ===
 
 assert.strictEqual(mismatches.length, 0, "data mismatches:\n" + mismatches.join("\n"));
 console.log("All finances checks passed.");
+
+(function regionalComparator() {
+  const finances = require("./data/finances.json");
+  const api = require("./finances.js");
+  const cmp = require("./finance-comparator.js");
+  const na = finances.regions.filter(r => r.id === "north-america")[0];
+  const groups = api.regionGroupsForComparator(na);
+  assert.ok(groups.some(g => g.id === "jewish"));
+  assert.ok(groups.some(g => g.id === "european"));
+  assert.ok(groups.some(g => g.id === "armenian"));
+  const je = cmp.compareGroups(groups, "jewish", "european");
+  assert.ok(je.aAmount > 0 && je.bAmount > 0);
+  assert.ok(je.perCapitaRatio != null);
+  const all = cmp.allGroup(groups, "jewish");
+  // All = european + armenian (both have amounts; armenian has no denom → amounts only)
+  assert.strictEqual(all.amount, groups.filter(g => g.id !== "jewish").reduce((s, g) => s + g.amount, 0));
+  assert.ok(all.per_person == null);
+  assert.ok(/denominator/.test(all.perCapitaReason));
+  const uk = finances.regions.filter(r => r.id === "united-kingdom")[0];
+  const ukIds = api.regionPresentIds(uk);
+  assert.ok(ukIds.indexOf("african") !== -1);
+  const ukCmp = cmp.compareGroups(api.regionGroupsForComparator(uk), "jewish", "european");
+  assert.ok(ukCmp.perCapitaRatio != null);
+  console.log("OK regional comparator groups");
+})();

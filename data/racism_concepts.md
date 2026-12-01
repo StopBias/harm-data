@@ -54,21 +54,29 @@ and, when it differs, on the country).
 Omit `news` and `opinion` (or omit `n`) until counts are real. A missing
 `n` is “no data yet”, not zero. Use `n: 0` only when a finished pass
 found no qualifying stories. Canada is `coded` while still
-**PROVISIONAL**: the first file is partial (3 of 7 outlets), machine
-rule-coded (`rule_v1`), and not hand-checked. The view must show that
-label, the date range, *n* per type, and the outlet list, and must not
-compare outlets until the collection is complete.
+**PROVISIONAL**. The current file covers all seven planned outlets, but
+the Toronto Star is effectively missing (2 rows only; the rest were
+blocked). Most rows are machine rule-coded (`rule_v1`); a minority are
+hand-coded. The view must show that label, the date range, *n* per type,
+the outlet list, and the stated caveats, and must not compare outlets
+while an outlet is missing.
 
 A country may include a `coverage` object:
 
 - `label` — the provisional line shown on the page (English source text).
-- `partial`, `hand_checked`, `method` (`rule_v1` until a hand pass lands).
+- `partial`, `hand_checked`, `method` (`rule_v1` until a full hand pass lands).
+- `coding_methods` — counts by `coding_method` (`rule_v1`, `hand`).
 - `outlets`, `outlets_included`, `outlets_planned`.
-- `show_outlet_comparisons` — `false` while the collection is partial.
+- `outlets_effectively_missing` — outlets present with too few coded
+  rows to compare (Toronto Star, 2 rows).
+- `show_outlet_comparisons` — `false` while the collection is partial
+  or an outlet is effectively missing.
 - `examples_are_defended_or_cited` — `true` when the 0/1 flags mean
   defended *or* cited (Joseph’s dashboard file), not cited-only.
 - `date_start`, `date_end` — first and last publication dates in the file
   (`YYYY-MM-DD`).
+- `rule_vs_hand_agreement` — Joseph’s stated figure for this file
+  (“92% on a fresh sample”), not computed by the aggregator.
 
 ## Piece-level CSV (drop-in)
 
@@ -103,15 +111,19 @@ and can add up to more than 100%.
 The Canada file (`audit/racism_concepts/canada.csv`) uses a slightly
 different header: `title,outlet,date,url,type,theme,groups_defended,
 examples_cited,antiwhite,antisemitic,antiblack,antiasian,other,
-coding_notes`. `type` is `news` or `opinion` (analysis and editorials
-are already folded into `opinion`). The 0/1 flags are 1 when the piece
-**defends the group or cites a concrete example**, not cited-only.
+coding_notes,coding_method,primary_theme,theme_hand,<flag>_hand,
+frame_white_as_perpetrator,frame_white_as_perpetrator_hand`. `type` is
+`news` or `opinion` (analysis and editorials are already folded into
+`opinion`). The 0/1 flags are 1 when the piece **defends the group or
+cites a concrete example**, not cited-only.
 
-`theme` follows Joseph’s codebook, not the five view ids. One dominant
-label, or several joined by `;` when the headline names more than one:
-`antisemitism`, `anti_white`, `islamophobia_anti_arab`, `anti_black`,
-`anti_indigenous`, `anti_asian`, `racism_general`. The aggregator maps
-these onto the view buckets as follows:
+`theme` follows Joseph’s codebook and can list several labels joined
+by `;`. Theme pies use `primary_theme` (the first theme in the
+headline, else the lede) when it is present, falling back to `theme`.
+Codebook labels include `antisemitism`, `anti_white`,
+`islamophobia_anti_arab`, `anti_black`, `anti_indigenous`,
+`anti_asian`, `anti_south_asian`, `racism_general`. The aggregator
+maps these onto the view buckets as follows:
 
 | Raw theme | View bucket |
 | --- | --- |
@@ -121,24 +133,33 @@ these onto the view buckets as follows:
 | `anti_asian` / `antiasian` | `anti_asian` |
 | `racism_general`, `islamophobia_anti_arab`, `anti_indigenous`, `anti_south_asian`, `other`, or any unknown token | `other` |
 
-If every token in a multi-theme cell maps to the same bucket, that
-bucket is used. If they disagree, the row is counted as `other` — the
-view allows only one primary frame, and the script does not pick one.
+If a pie is built from a multi-theme `theme` cell (no `primary_theme`
+and no hand override) and every token maps to the same bucket, that
+bucket is used. If they disagree, the row is counted as `other`.
 
 The 0/1 flags map to the example bars: `antiwhite` → ethnic European,
 `antisemitic` → ethnic Jewish, `antiblack` → Black, `antiasian` →
 Asian, `other` → other.
 
-Hand-code columns, when present and non-empty, overrule the rule-coded
-value: `theme_hand` / `hand_theme` for the theme, and `<flag>_hand` /
-`hand_<flag>` for each flag. A later official hand-check column should
-use those names so a re-run picks it up.
+Hand-code columns overrule the rule-coded value only when
+`coding_method` is `hand`: `theme_hand` / `hand_theme` for the theme,
+and `<flag>_hand` / `hand_<flag>` for each flag, including
+`frame_white_as_perpetrator_hand`. Scratch values in those columns on
+`rule_v1` rows are ignored.
+
+`frame_white_as_perpetrator` is 1 when the piece attributes
+wrongdoing, harm or unearned advantage to white people as a group.
+The view shows the counts only when `n` is a positive number, with
+author-voice and quoted-source totals when every frame=1 row has a
+parseable cue in `coding_notes`. Opinion rows are not yet hand-checked
+for this flag; that caveat is shown on the page.
 
 The Canada collection is designed around seven outlets (CBC, the Globe
 and Mail, the Toronto Star, Global News, CTV News, the National Post
-and the Toronto Sun). Until the Media Cloud pass lands, the file only
-has outlet-site full-text hits from Global News, the National Post and
-the Toronto Sun. French-language outlets are not in this run.
+and the Toronto Sun). The current file includes all seven, but the
+Toronto Star is blocked (2 coded rows). French-language outlets are
+not in this run. Outlet-to-outlet comparisons stay hidden while that
+gap remains.
 
 ## Aggregated JSON
 
@@ -239,3 +260,8 @@ other.
 3. **Opinion examples** — of opinion pieces, the share whose examples of
    racism include discrimination against ethnic Europeans, ethnic Jews,
    Black people, Asian people, or other groups (0/1 per group).
+4. **White-as-perpetrator framing** — count of pieces (news and
+   opinion) that attribute wrongdoing, harm or unearned advantage to
+   white people as a group, shown only when the file includes this
+   flag and at least one piece is coded 1. Voice counts (author vs
+   quoted source) are shown when they can be read from the notes.

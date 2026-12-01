@@ -22,7 +22,8 @@
     "capitals": "2026-12-01 08:36 (America/Edmonton)",
     "capitals_turn2": "2026-12-01",
     "capitals_turn3": "2026-12-01",
-    "capitals_turn4": "2026-12-01T09:51 America/Edmonton"
+    "capitals_turn4": "2026-12-01T09:51 America/Edmonton",
+    "capitals_turn5": "2026-12-01T09:59 America/Edmonton"
   },
   "coordinate_sources": {
     "Canada": {
@@ -101,6 +102,14 @@
       "attribution": "© OpenStreetMap contributors, ODbL."
     },
     "Belgium": {
+      "method": "OpenStreetMap administrative-boundary centroid returned by Nominatim, checked 2026-12-01.",
+      "attribution": "© OpenStreetMap contributors, ODbL."
+    },
+    "Ireland": {
+      "method": "OpenStreetMap administrative-boundary centroid returned by Nominatim, checked 2026-12-01.",
+      "attribution": "© OpenStreetMap contributors, ODbL."
+    },
+    "Portugal": {
       "method": "OpenStreetMap administrative-boundary centroid returned by Nominatim, checked 2026-12-01.",
       "attribution": "© OpenStreetMap contributors, ODbL."
     }
@@ -220038,9 +220047,12 @@
       "separately_listed": [
         {
           "name": "OEUVRE DE SECOURS AUX ENFANTS (OSE)",
+          "side": "jewish",
+          "source_side": "Jewish",
           "amount": 2391030.0,
           "revenue_local": 2391030.0,
-          "reason": "Jewish-founded child-welfare/health provider delivering public social services (treated like hospitals/aged care: listed, not counted)"
+          "reason": "Jewish-founded child-welfare/health provider delivering public social services (treated like hospitals/aged care: listed, not counted)",
+          "source_url": "https://opendata.paris.fr/explore/dataset/subventions-associations-votees-/"
         }
       ],
       "excluded": [
@@ -220615,6 +220627,1622 @@
       },
       "lat": 50.8467372,
       "lon": 4.352493
+    },
+    {
+      "id": "dublin",
+      "label": "Dublin",
+      "country": "Ireland",
+      "geography": "County Dublin (registered charities, latest gross income)",
+      "status": "provisional",
+      "status_note": "PROVISIONAL, partial",
+      "currency": "EUR",
+      "classification_method": "name-matching",
+      "source_dataset": {
+        "name": "PARTIAL (PROVISIONAL): registered charities with a Primary Address in County Dublin (3,152 of 11,475 registered), latest gross income from the Charities Regulator annual-reports file. Recipients found by name keyword and hand-classified. Gross income includes donations, trading and state income; not a grant-only measure (comparable to Warsaw/Copenhagen, not to Paris/Berlin grants).",
+        "url": null,
+        "file": "capitals.json"
+      },
+      "source_file": "capitals.json",
+      "method": "Replicates calgary_v2.json: ethnic-specific congregations counted as religious on their side; churches with general (non-ethnic) membership, overseas relief/aid, bilateral friendship/business funds, generic schools and non-ethnic bodies excluded; Christian congregations of South Asian origin excluded because the South Asian side uses Hindu/Sikh proxies plus South Asian cultural bodies; aged-care operators listed separately. Accounts ending before 2023-01-01 are listed but not counted. Per-person only where an official city-level census/register count exists; ratios only where both sides have per-person figures.",
+      "coverage": "PARTIAL (PROVISIONAL): registered charities with a Primary Address in County Dublin (3,152 of 11,475 registered), latest gross income from the Charities Regulator annual-reports file. Recipients found by name keyword and hand-classified. Gross income includes donations, trading and state income; not a grant-only measure (comparable to Warsaw/Copenhagen, not to Paris/Berlin grants).",
+      "is_capital": true,
+      "caveats_kind": "capital",
+      "amounts_only": true,
+      "not_comparable": true,
+      "money_measure": "Gross income, latest annual report filed",
+      "show_per_person": true,
+      "show_totals": true,
+      "sides": [
+        {
+          "id": "european",
+          "label": "ethnic European",
+          "color": "#ffffff",
+          "source_side": "European"
+        },
+        {
+          "id": "jewish",
+          "label": "ethnic Jewish",
+          "color": "#e01010",
+          "source_side": "Jewish"
+        },
+        {
+          "id": "african",
+          "label": "African/Black",
+          "color": "#f4b942",
+          "source_side": "African"
+        },
+        {
+          "id": "chinese",
+          "label": "Chinese",
+          "color": "#4aa3df",
+          "source_side": "Chinese"
+        },
+        {
+          "id": "japanese",
+          "label": "Japanese",
+          "color": "#d17ad4",
+          "source_side": "Japanese"
+        },
+        {
+          "id": "south-asian-hindu-sikh",
+          "label": "South Asian / Hindu / Sikh",
+          "color": "#3cbf7a",
+          "source_side": "South Asian"
+        },
+        {
+          "id": "muslim",
+          "label": "Muslim",
+          "color": "#e8963a",
+          "source_side": "Muslim"
+        },
+        {
+          "id": "irish-traveller",
+          "label": "Irish Traveller",
+          "color": "#c47b2b",
+          "source_side": "Irish Traveller"
+        }
+      ],
+      "classes": [
+        {
+          "id": "heritage-cultural",
+          "label": "Heritage / cultural",
+          "source_class": "heritage/cultural",
+          "description": "ethnic cultural, language, arts, seniors, social-service and communal bodies"
+        },
+        {
+          "id": "mixed",
+          "label": "Mixed",
+          "source_class": "mixed",
+          "description": "community bodies that also run worship (counted with non-religious, as Calgary did)"
+        },
+        {
+          "id": "religious",
+          "label": "Religious",
+          "source_class": "religious",
+          "description": "congregations/temples/mosques/gurdwaras and religious trusts"
+        },
+        {
+          "id": "advocacy",
+          "label": "Advocacy",
+          "source_class": "advocacy",
+          "description": "representative/advocacy bodies"
+        }
+      ],
+      "organizations": [
+        {
+          "name": "Dublin Jewish Board of Guardians",
+          "side": "jewish",
+          "source_side": "Jewish",
+          "class": "mixed",
+          "source_class": "mixed",
+          "amount": 351600.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20002879"
+        },
+        {
+          "name": "Dublin Hebrew Congregation",
+          "side": "jewish",
+          "source_side": "Jewish",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 336396.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20000806"
+        },
+        {
+          "name": "Jewish Representative Council of Ireland",
+          "side": "jewish",
+          "source_side": "Jewish",
+          "class": "advocacy",
+          "source_class": "advocacy",
+          "amount": 195266.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20045579"
+        },
+        {
+          "name": "Dublin Jewish Holy Burial Society",
+          "side": "jewish",
+          "source_side": "Jewish",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 90303.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20003494"
+        },
+        {
+          "name": "Dublin Jewish Progressive Congregation",
+          "side": "jewish",
+          "source_side": "Jewish",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 50759.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-11-30",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20006136"
+        },
+        {
+          "name": "Dublin Jewish Burial Society",
+          "side": "jewish",
+          "source_side": "Jewish",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 18534.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2023-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20083410"
+        },
+        {
+          "name": "Irish Jewish Museum",
+          "side": "jewish",
+          "source_side": "Jewish",
+          "class": "heritage-cultural",
+          "source_class": "heritage",
+          "amount": 12332.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2020-10-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "latest report period ends 2020-10-31",
+          "rcn": "20012441",
+          "stale": "latest report period ends 2020-10-31"
+        },
+        {
+          "name": "Holocaust Education Trust Ireland",
+          "side": "jewish",
+          "source_side": "Jewish",
+          "class": "heritage-cultural",
+          "source_class": "heritage",
+          "amount": 243933.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2022-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Holocaust education; latest report period ends 2022-12-31",
+          "description": "Holocaust education",
+          "rcn": "20058609",
+          "stale": "latest report period ends 2022-12-31"
+        },
+        {
+          "name": "Holocaust Education Ireland",
+          "side": "jewish",
+          "source_side": "Jewish",
+          "class": "heritage-cultural",
+          "source_class": "heritage",
+          "amount": 206018.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Holocaust education",
+          "description": "Holocaust education",
+          "rcn": "20206485"
+        },
+        {
+          "name": "Islamic Cultural Foundation of Ireland Company Limited By Guarantee",
+          "side": "muslim",
+          "source_side": "Muslim",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 1872597.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "mixed (Clonskeagh mosque/ICCI)",
+          "description": "mixed (Clonskeagh mosque/ICCI)",
+          "rcn": "20036027"
+        },
+        {
+          "name": "Islamic Foundation of Ireland",
+          "side": "muslim",
+          "source_side": "Muslim",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 808651.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-10-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "mixed (South Circular Rd mosque)",
+          "description": "mixed (South Circular Rd mosque)",
+          "rcn": "20012809"
+        },
+        {
+          "name": "Irish Islamic Da'Awah and Education Trust",
+          "side": "muslim",
+          "source_side": "Muslim",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 97904.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "mixed",
+          "description": "mixed",
+          "rcn": "20069506"
+        },
+        {
+          "name": "Muslim Association Forum- Ireland",
+          "side": "muslim",
+          "source_side": "Muslim",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 63368.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "mixed",
+          "description": "mixed",
+          "rcn": "20043704"
+        },
+        {
+          "name": "Muslim Community of North Dublin CLG",
+          "side": "muslim",
+          "source_side": "Muslim",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 44748.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2025-04-30",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "mixed",
+          "description": "mixed",
+          "rcn": "20067168"
+        },
+        {
+          "name": "Annur Islamic Foundation Balbriggan Company Limited By Guarantee",
+          "side": "muslim",
+          "source_side": "Muslim",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 44716.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2019-09-28",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "mixed; latest report period ends 2019-09-28",
+          "description": "mixed",
+          "rcn": "20081317",
+          "stale": "latest report period ends 2019-09-28"
+        },
+        {
+          "name": "Islamic Cultural Centre Swords (Iccs) Company Limited By Guarantee",
+          "side": "muslim",
+          "source_side": "Muslim",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 37996.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "mixed",
+          "description": "mixed",
+          "rcn": "20206091"
+        },
+        {
+          "name": "Al-Awal Quranic and Islamic Centre",
+          "side": "muslim",
+          "source_side": "Muslim",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 5575.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "mixed",
+          "description": "mixed",
+          "rcn": "20083809"
+        },
+        {
+          "name": "The Islamic Progressive Centre (Ireland) Company Limited By Guarantee",
+          "side": "muslim",
+          "source_side": "Muslim",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 1510.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2022-01-16",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "mixed; latest report period ends 2022-01-16",
+          "description": "mixed",
+          "rcn": "20073473",
+          "stale": "latest report period ends 2022-01-16"
+        },
+        {
+          "name": "Ahlul-Bait Association Ireland Company Limited By Guarantee",
+          "side": "muslim",
+          "source_side": "Muslim",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 5881.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2025-04-30",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Shia (mixed)",
+          "description": "Shia (mixed)",
+          "rcn": "20158705"
+        },
+        {
+          "name": "Nasfat (Nasrul-Lahi-Fathi-Society of Nigeria) Ireland Company Limited By Guarantee",
+          "side": "muslim",
+          "source_side": "Muslim",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 4749.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-11-30",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Nigerian Muslim society",
+          "description": "Nigerian Muslim society",
+          "rcn": "20206445"
+        },
+        {
+          "name": "Akina Dada Wa Africa Company Limited By Guarantee",
+          "side": "african",
+          "source_side": "African",
+          "class": "advocacy",
+          "source_class": "advocacy",
+          "amount": 765716.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "AkiDwA, migrant women network",
+          "description": "AkiDwA, migrant women network",
+          "rcn": "20063641"
+        },
+        {
+          "name": "St Mary of Debrework Ethiopian Orthodox Tewahedo Church of Dublin, Ireland",
+          "side": "african",
+          "source_side": "African",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 149219.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2025-06-28",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Ethiopian Orthodox congregation",
+          "description": "Ethiopian Orthodox congregation",
+          "rcn": "20141967"
+        },
+        {
+          "name": "Africa Solidarity Centre Company Limited By Guarantee",
+          "side": "african",
+          "source_side": "African",
+          "class": "advocacy",
+          "source_class": "advocacy",
+          "amount": 21040.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20050344"
+        },
+        {
+          "name": "Association of Malawians In Ireland (Amai)",
+          "side": "african",
+          "source_side": "African",
+          "class": "heritage-cultural",
+          "source_class": "heritage",
+          "amount": 11790.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Malawian",
+          "description": "Malawian",
+          "rcn": "20165451"
+        },
+        {
+          "name": "The African Cultural Project Company Limited By Guarantee",
+          "side": "african",
+          "source_side": "African",
+          "class": "heritage-cultural",
+          "source_class": "heritage",
+          "amount": 9750.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20030728"
+        },
+        {
+          "name": "Eritrean Community Network Ireland",
+          "side": "african",
+          "source_side": "African",
+          "class": "heritage-cultural",
+          "source_class": "heritage",
+          "amount": 2000.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2025-01-30",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Eritrean",
+          "description": "Eritrean",
+          "rcn": "20165444"
+        },
+        {
+          "name": "Somali Cultural Centre of Dublin",
+          "side": "african",
+          "source_side": "African",
+          "class": "heritage-cultural",
+          "source_class": "heritage",
+          "amount": 2095.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2020-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Somali; latest report period ends 2020-12-31",
+          "description": "Somali",
+          "rcn": "20204740",
+          "stale": "latest report period ends 2020-12-31"
+        },
+        {
+          "name": "Chinese Gospel Church of Dublin Trust",
+          "side": "chinese",
+          "source_side": "Chinese",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 492166.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2022-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Chinese congregation; latest report period ends 2022-12-31",
+          "description": "Chinese congregation",
+          "rcn": "20027452",
+          "stale": "latest report period ends 2022-12-31"
+        },
+        {
+          "name": "The Chinese Society of Ireland",
+          "side": "chinese",
+          "source_side": "Chinese",
+          "class": "heritage-cultural",
+          "source_class": "heritage",
+          "amount": 0.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2020-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "latest report period ends 2020-12-31",
+          "rcn": "20080945",
+          "stale": "latest report period ends 2020-12-31"
+        },
+        {
+          "name": "Dublin School For Japanese Children Company Limited By Guarantee",
+          "side": "japanese",
+          "source_side": "Japanese",
+          "class": "heritage-cultural",
+          "source_class": "heritage",
+          "amount": 167409.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2025-03-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Japanese supplementary school",
+          "description": "Japanese supplementary school",
+          "rcn": "20201146"
+        },
+        {
+          "name": "Japanese School of Ireland Company Limited By Guarantee",
+          "side": "japanese",
+          "source_side": "Japanese",
+          "class": "heritage-cultural",
+          "source_class": "heritage",
+          "amount": 67149.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2025-03-30",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Japanese supplementary school",
+          "description": "Japanese supplementary school",
+          "rcn": "20078003"
+        },
+        {
+          "name": "Gurdwara Guru Nanak Darbar Company Limited By Guarantee",
+          "side": "south-asian-hindu-sikh",
+          "source_side": "South Asian",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 402878.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2025-06-30",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Sikh gurdwara",
+          "description": "Sikh gurdwara",
+          "rcn": "20204752"
+        },
+        {
+          "name": "Vedic Hindu Cultural Centre, Ireland CLG",
+          "side": "south-asian-hindu-sikh",
+          "source_side": "South Asian",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 304526.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Hindu temple",
+          "description": "Hindu temple",
+          "rcn": "20149666"
+        },
+        {
+          "name": "Ecosikh Ireland",
+          "side": "south-asian-hindu-sikh",
+          "source_side": "South Asian",
+          "class": "advocacy",
+          "source_class": "advocacy",
+          "amount": 2395.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Sikh",
+          "description": "Sikh",
+          "rcn": "20206522"
+        },
+        {
+          "name": "The Indian Orthodox Church Company Limited By Guarantee",
+          "side": "south-asian-hindu-sikh",
+          "source_side": "South Asian",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 119126.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Kerala Christian congregation (Indian Orthodox)",
+          "description": "Kerala Christian congregation (Indian Orthodox)",
+          "rcn": "20066734"
+        },
+        {
+          "name": "St.Gregorios Jacobite Syrian Orthodox Church, Dublin",
+          "side": "south-asian-hindu-sikh",
+          "source_side": "South Asian",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 234653.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Kerala Christian congregation (Jacobite)",
+          "description": "Kerala Christian congregation (Jacobite)",
+          "rcn": "20101367"
+        },
+        {
+          "name": "St.Ignatius Noorono Jacobite Syrian Orthodox Church Tallaght",
+          "side": "south-asian-hindu-sikh",
+          "source_side": "South Asian",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 51981.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Kerala Christian congregation (Jacobite)",
+          "description": "Kerala Christian congregation (Jacobite)",
+          "rcn": "20206327"
+        },
+        {
+          "name": "Jacobite Syrian Orthodox Church Ireland",
+          "side": "south-asian-hindu-sikh",
+          "source_side": "South Asian",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 37229.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Kerala Christian congregation (Jacobite)",
+          "description": "Kerala Christian congregation (Jacobite)",
+          "rcn": "20151058"
+        },
+        {
+          "name": "The Romanian Pentecostal Church 'Mount Zion'",
+          "side": "european",
+          "source_side": "European",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 1407616.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Romanian congregation",
+          "description": "Romanian congregation",
+          "rcn": "20070861"
+        },
+        {
+          "name": "Romanian Orthodox Church In Ireland Company Limited By Guarantee",
+          "side": "european",
+          "source_side": "European",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 946595.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2025-04-30",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Romanian Orthodox",
+          "description": "Romanian Orthodox",
+          "rcn": "20062033"
+        },
+        {
+          "name": "Polish Teacher's Association",
+          "side": "european",
+          "source_side": "European",
+          "class": "heritage-cultural",
+          "source_class": "heritage",
+          "amount": 720081.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Polish",
+          "description": "Polish",
+          "rcn": "20080099"
+        },
+        {
+          "name": "Association of Ukrainians In Republic of Ireland Company Limited By Guarantee",
+          "side": "european",
+          "source_side": "European",
+          "class": "heritage-cultural",
+          "source_class": "heritage",
+          "amount": 581597.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Ukrainian",
+          "description": "Ukrainian",
+          "rcn": "20070489"
+        },
+        {
+          "name": "Ukrainian Action In Ireland Company Limited By Guarantee",
+          "side": "european",
+          "source_side": "European",
+          "class": "mixed",
+          "source_class": "mixed",
+          "amount": 401557.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Ukrainian; part of activity may be aid to Ukraine",
+          "description": "Ukrainian; part of activity may be aid to Ukraine",
+          "rcn": "20206588"
+        },
+        {
+          "name": "The Romanian Orthodox Parish of ''The Annunciation'' and ''The Sunday of The Romanian Saints'' Company Limited By Guarantee",
+          "side": "european",
+          "source_side": "European",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 214396.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-10-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Romanian Orthodox",
+          "description": "Romanian Orthodox",
+          "rcn": "20075934"
+        },
+        {
+          "name": "The Russian Orthodox Patriarchal Church In Ireland",
+          "side": "european",
+          "source_side": "European",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 163829.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2019-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Russian Orthodox; latest report period ends 2019-12-31",
+          "description": "Russian Orthodox",
+          "rcn": "20047658",
+          "stale": "latest report period ends 2019-12-31"
+        },
+        {
+          "name": "Betesda Romanian Pentecostal Worship Church Company Limited By Guarantee",
+          "side": "european",
+          "source_side": "European",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 119910.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2025-03-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Romanian Pentecostal",
+          "description": "Romanian Pentecostal",
+          "rcn": "20206154"
+        },
+        {
+          "name": "Grace Baptist Romanian Church",
+          "side": "european",
+          "source_side": "European",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 51968.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Romanian Baptist",
+          "description": "Romanian Baptist",
+          "rcn": "20062620"
+        },
+        {
+          "name": "Romanian Community of Ireland Company Limited By Guarantee",
+          "side": "european",
+          "source_side": "European",
+          "class": "heritage-cultural",
+          "source_class": "heritage",
+          "amount": 12595.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Romanian",
+          "description": "Romanian",
+          "rcn": "20059118"
+        },
+        {
+          "name": "Evangelical Lithuanian Community Company Limited By Guarantee",
+          "side": "european",
+          "source_side": "European",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 5889.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2025-06-30",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Lithuanian",
+          "description": "Lithuanian",
+          "rcn": "20206754"
+        },
+        {
+          "name": "Greek Orthodox Church of Great Britain and Ireland",
+          "side": "european",
+          "source_side": "European",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 30923.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2023-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Greek Orthodox",
+          "description": "Greek Orthodox",
+          "rcn": "20020187"
+        },
+        {
+          "name": "Polish Pentecostal Church In Ireland",
+          "side": "european",
+          "source_side": "European",
+          "class": "religious",
+          "source_class": "religious",
+          "amount": 0.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "note": "Polish Pentecostal",
+          "description": "Polish Pentecostal",
+          "rcn": "20143275"
+        },
+        {
+          "name": "Dublin Travellers Education & Development Group CLG",
+          "side": "irish-traveller",
+          "source_side": "Irish Traveller",
+          "class": "advocacy",
+          "source_class": "advocacy",
+          "amount": 3353323.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20032258"
+        },
+        {
+          "name": "Irish Traveller Movement Company Limited By Guarantee",
+          "side": "irish-traveller",
+          "source_side": "Irish Traveller",
+          "class": "advocacy",
+          "source_class": "advocacy",
+          "amount": 1106062.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20045418"
+        },
+        {
+          "name": "Southside Travellers Action Group Company Limited By Guarantee",
+          "side": "irish-traveller",
+          "source_side": "Irish Traveller",
+          "class": "advocacy",
+          "source_class": "advocacy",
+          "amount": 741029.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2023-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20021023"
+        },
+        {
+          "name": "Travellers Support Group Blanchardstown Company Limited By Guarantee",
+          "side": "irish-traveller",
+          "source_side": "Irish Traveller",
+          "class": "advocacy",
+          "source_class": "advocacy",
+          "amount": 663270.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2022-05-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20037987"
+        },
+        {
+          "name": "Northside Travellers Support Company Limited By Guarantee",
+          "side": "irish-traveller",
+          "source_side": "Irish Traveller",
+          "class": "advocacy",
+          "source_class": "advocacy",
+          "amount": 557264.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2021-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20205673"
+        },
+        {
+          "name": "The Clondalkin Travellers Development Group Company Limited By Guarantee",
+          "side": "irish-traveller",
+          "source_side": "Irish Traveller",
+          "class": "advocacy",
+          "source_class": "advocacy",
+          "amount": 500570.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20024949"
+        },
+        {
+          "name": "Traveller Counselling Service Company Limited By Guarantee",
+          "side": "irish-traveller",
+          "source_side": "Irish Traveller",
+          "class": "advocacy",
+          "source_class": "advocacy",
+          "amount": 463899.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20071851"
+        },
+        {
+          "name": "National Traveller Womens Forum",
+          "side": "irish-traveller",
+          "source_side": "Irish Traveller",
+          "class": "advocacy",
+          "source_class": "advocacy",
+          "amount": 364841.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20045364"
+        },
+        {
+          "name": "Ballyfermot Travellers Action Project Company Limited By Guarantee",
+          "side": "irish-traveller",
+          "source_side": "Irish Traveller",
+          "class": "advocacy",
+          "source_class": "advocacy",
+          "amount": 312616.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20051303"
+        },
+        {
+          "name": "National Traveller Money Advice & Budgeting Service Mabs Company Limited By Guarantee",
+          "side": "irish-traveller",
+          "source_side": "Irish Traveller",
+          "class": "advocacy",
+          "source_class": "advocacy",
+          "amount": 294088.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20058388"
+        },
+        {
+          "name": "Tallaght Travellers Community Development Project",
+          "side": "irish-traveller",
+          "source_side": "Irish Traveller",
+          "class": "advocacy",
+          "source_class": "advocacy",
+          "amount": 287169.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2024-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20050467"
+        },
+        {
+          "name": "St. Margarets Travellers Community Association Company Limited By Guarantee",
+          "side": "irish-traveller",
+          "source_side": "Irish Traveller",
+          "class": "advocacy",
+          "source_class": "advocacy",
+          "amount": 266593.0,
+          "amount_field": "amount_local",
+          "currency": "EUR",
+          "fiscal_year": "2023-12-31",
+          "source_url": "Charities Regulator Public Register + Annual Reports CSVs (effective 7 Jun 2026 / 3 May 2026): https://www.charitiesregulator.ie/media/d52jwriz/register-of-charities.csv ; https://www.charitiesregulator.ie/media/yeia3rfc/charity-annual-reports.csv",
+          "measure": "Gross income, latest annual report filed",
+          "rcn": "20053864"
+        }
+      ],
+      "listed_not_totalled": [],
+      "separately_listed": [
+        {
+          "name": "Islamic National School; North Dublin Muslim NS",
+          "side": "muslim",
+          "source_side": "Muslim",
+          "reason": "state-funded schools report income in bands; no exact figure",
+          "amount_display": "banded only: €250k-€500k and €501k-€2m"
+        },
+        {
+          "name": "Stratford College; Scoil Náisiúnta Stratford",
+          "side": "jewish",
+          "source_side": "Jewish",
+          "reason": "Jewish-ethos state-funded schools, banded income",
+          "amount_display": "banded only: €501k-€2m and <€250k"
+        }
+      ],
+      "excluded": [
+        {
+          "name": "Islamic Relief Ireland, Ethiopiaid, Aids Partnership With Africa, Missionaries of Africa, Franciscan Missionary Sisters for Africa, St Peter Claver (African Missions), RCCG Africa Missions, Water for Cameroon, Malawi Girls Education Fund, Kenyan Child Foundation, SupportAfrica, Outreach Moldova, Effective Aid Ukraine, Caring for China's Children, Brighter Future Nepal, SOAR Armenian relief, Tanner Romanian Mission (overseas aid/missions)",
+          "reason": null
+        },
+        {
+          "name": "Irish Refugee Council, Immigrant Council, Migrant Information Centre, Jesuit Refugee Service (generic migrant bodies)",
+          "reason": null
+        },
+        {
+          "name": "Proudly Made in Africa (trade development), Ireland China Institute, Islamic Finance Council, Irish Assoc. of Russian & East European Studies (bilateral/professional)",
+          "reason": null
+        },
+        {
+          "name": "Antiochian Orthodox (Arab Christian, no side)",
+          "reason": null
+        },
+        {
+          "name": "Name false positives (Blackrock, Black Church Print Studio, Zion Trust, etc.)",
+          "reason": null
+        }
+      ],
+      "totals": {
+        "by_side": {
+          "european": {
+            "total": 4656956.0,
+            "total_local": 4656956.0,
+            "total_usd": 5073268,
+            "total_excl_religious": 1715830.0,
+            "total_excl_religious_local": 1715830.0,
+            "org_count": 12,
+            "avg_per_org": 388080,
+            "avg_per_org_local": 388080,
+            "per_person": 27.029,
+            "per_person_excl_religious": 9.959,
+            "denominator": 172297,
+            "ratio_vs_european_per_person": 1.0,
+            "ratio_vs_european_per_person_excl_religious": 1.0,
+            "ratio_vs_european": 1.0
+          },
+          "jewish": {
+            "total": 1505141.0,
+            "total_local": 1505141.0,
+            "total_usd": 1639694,
+            "total_excl_religious": 1009149.0,
+            "total_excl_religious_local": 1009149.0,
+            "org_count": 9,
+            "avg_per_org": 167238,
+            "avg_per_org_local": 167238,
+            "per_person": null,
+            "per_person_excl_religious": null,
+            "denominator": null,
+            "ratio_vs_european_per_person": null,
+            "ratio_vs_european_per_person_excl_religious": null,
+            "ratio_vs_european": null
+          },
+          "african": {
+            "total": 961610.0,
+            "total_local": 961610.0,
+            "total_usd": 1047574,
+            "total_excl_religious": 812391.0,
+            "total_excl_religious_local": 812391.0,
+            "org_count": 7,
+            "avg_per_org": 137373,
+            "avg_per_org_local": 137373,
+            "per_person": 29.928,
+            "per_person_excl_religious": 25.284,
+            "denominator": 32131,
+            "ratio_vs_european_per_person": 1.11,
+            "ratio_vs_european_per_person_excl_religious": 2.54,
+            "ratio_vs_european": 1.11
+          },
+          "chinese": {
+            "total": 492166.0,
+            "total_local": 492166.0,
+            "total_usd": 536164,
+            "total_excl_religious": 0,
+            "total_excl_religious_local": 0,
+            "org_count": 1,
+            "avg_per_org": 492166,
+            "avg_per_org_local": 492166,
+            "per_person": null,
+            "per_person_excl_religious": null,
+            "denominator": null,
+            "ratio_vs_european_per_person": null,
+            "ratio_vs_european_per_person_excl_religious": null,
+            "ratio_vs_european": null
+          },
+          "japanese": {
+            "total": 234558.0,
+            "total_local": 234558.0,
+            "total_usd": 255527,
+            "total_excl_religious": 234558.0,
+            "total_excl_religious_local": 234558.0,
+            "org_count": 2,
+            "avg_per_org": 117279,
+            "avg_per_org_local": 117279,
+            "per_person": null,
+            "per_person_excl_religious": null,
+            "denominator": null,
+            "ratio_vs_european_per_person": null,
+            "ratio_vs_european_per_person_excl_religious": null,
+            "ratio_vs_european": null
+          },
+          "south-asian-hindu-sikh": {
+            "total": 1152788.0,
+            "total_local": 1152788.0,
+            "total_usd": 1255842,
+            "total_excl_religious": 2395.0,
+            "total_excl_religious_local": 2395.0,
+            "org_count": 7,
+            "avg_per_org": 164684,
+            "avg_per_org_local": 164684,
+            "per_person": null,
+            "per_person_excl_religious": null,
+            "denominator": null,
+            "ratio_vs_european_per_person": null,
+            "ratio_vs_european_per_person_excl_religious": null,
+            "ratio_vs_european": null
+          },
+          "muslim": {
+            "total": 2987695.0,
+            "total_local": 2987695.0,
+            "total_usd": 3254782,
+            "total_excl_religious": 0,
+            "total_excl_religious_local": 0,
+            "org_count": 11,
+            "avg_per_org": 271609,
+            "avg_per_org_local": 271609,
+            "per_person": 81.212,
+            "per_person_excl_religious": 0.0,
+            "denominator": 36789,
+            "ratio_vs_european_per_person": 3.0,
+            "ratio_vs_european_per_person_excl_religious": null,
+            "ratio_vs_european": 3.0
+          },
+          "irish-traveller": {
+            "total": 8910724.0,
+            "total_local": 8910724.0,
+            "total_usd": 9707305,
+            "total_excl_religious": 8910724.0,
+            "total_excl_religious_local": 8910724.0,
+            "org_count": 12,
+            "avg_per_org": 742560,
+            "avg_per_org_local": 742560,
+            "per_person": null,
+            "per_person_excl_religious": null,
+            "denominator": null,
+            "ratio_vs_european_per_person": null,
+            "ratio_vs_european_per_person_excl_religious": null,
+            "ratio_vs_european": null
+          }
+        },
+        "by_side_class": {
+          "european": {
+            "religious": {
+              "total": 2941126.0,
+              "org_count": 9
+            },
+            "heritage-cultural": {
+              "total": 1314273.0,
+              "org_count": 3
+            },
+            "mixed": {
+              "total": 401557.0,
+              "org_count": 1
+            }
+          },
+          "jewish": {
+            "mixed": {
+              "total": 351600.0,
+              "org_count": 1
+            },
+            "religious": {
+              "total": 495992.0,
+              "org_count": 4
+            },
+            "advocacy": {
+              "total": 195266.0,
+              "org_count": 1
+            },
+            "heritage-cultural": {
+              "total": 462283.0,
+              "org_count": 3
+            }
+          },
+          "african": {
+            "advocacy": {
+              "total": 786756.0,
+              "org_count": 2
+            },
+            "religious": {
+              "total": 149219.0,
+              "org_count": 1
+            },
+            "heritage-cultural": {
+              "total": 25635.0,
+              "org_count": 4
+            }
+          },
+          "chinese": {
+            "religious": {
+              "total": 492166.0,
+              "org_count": 1
+            },
+            "heritage-cultural": {
+              "total": 0.0,
+              "org_count": 1
+            }
+          },
+          "japanese": {
+            "heritage-cultural": {
+              "total": 234558.0,
+              "org_count": 2
+            }
+          },
+          "south-asian-hindu-sikh": {
+            "religious": {
+              "total": 1150393.0,
+              "org_count": 6
+            },
+            "advocacy": {
+              "total": 2395.0,
+              "org_count": 1
+            }
+          },
+          "muslim": {
+            "religious": {
+              "total": 2987695.0,
+              "org_count": 11
+            }
+          },
+          "irish-traveller": {
+            "advocacy": {
+              "total": 8910724.0,
+              "org_count": 12
+            }
+          }
+        }
+      },
+      "populations": [
+        {
+          "id": "european-denominator",
+          "side": "european",
+          "count": 172297,
+          "label": "CSO Census 2022: SAP2022T2T2CTY (ethnicity by administrative county) and F5051 (religion by county and city), https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/{table}/JSON-stat/2.0/en",
+          "source_key": "other_white",
+          "geo": "County Dublin (registered charities, latest gross income)",
+          "context_only": false
+        },
+        {
+          "id": "african-denominator",
+          "side": "african",
+          "count": 32131,
+          "label": "CSO Census 2022: SAP2022T2T2CTY (ethnicity by administrative county) and F5051 (religion by county and city), https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/{table}/JSON-stat/2.0/en",
+          "source_key": "black_or_black_irish",
+          "geo": "County Dublin (registered charities, latest gross income)",
+          "context_only": false
+        },
+        {
+          "id": "muslim-denominator",
+          "side": "muslim",
+          "count": 36789,
+          "label": "CSO Census 2022: SAP2022T2T2CTY (ethnicity by administrative county) and F5051 (religion by county and city), https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/{table}/JSON-stat/2.0/en",
+          "source_key": "islam",
+          "geo": "County Dublin (registered charities, latest gross income)",
+          "context_only": false
+        }
+      ],
+      "notes": {
+        "coverage": "PARTIAL (PROVISIONAL): registered charities with a Primary Address in County Dublin (3,152 of 11,475 registered), latest gross income from the Charities Regulator annual-reports file. Recipients found by name keyword and hand-classified. Gross income includes donations, trading and state income; not a grant-only measure (comparable to Warsaw/Copenhagen, not to Paris/Berlin grants).",
+        "per_person_note": "Valid per-person: European (Other White), African (Black or Black Irish), Muslim (Islam). Jewish: no official count, so NO Jewish ratio. Chinese/Japanese/South Asian: no county-level split. Other White includes UK/US/other white residents, so European per-person is understated relative to a continental-European-only count. Muslim per-person is religious income per Muslim resident (all Muslim bodies here are mosques/religious).",
+        "european_capitals_classification_problem": "In a European capital the majority population is itself European, so 'European heritage organisations' cannot mean the majority's own cultural sector (which is mostly state, church or general charity). It is defined here as diaspora/minority bodies of OTHER European nations plus recognised national-minority bodies. Problems: (1) majority-language national churches abroad (Church of Sweden in Norway etc.) are diaspora bodies but also general churches; (2) in Norway, Romania, Sweden, Poland, Hungary and the Czech Republic, Jews are themselves a legally recognised national minority alongside European minorities; (3) Roma, Tatars, Turks and Armenians do not fit 'another European nation' cleanly; (4) the denominator (immigrants of other European origin) captures only recent migrants, not long-settled minorities.",
+        "method": "Replicates calgary_v2.json: ethnic-specific congregations counted as religious on their side; churches with general (non-ethnic) membership, overseas relief/aid, bilateral friendship/business funds, generic schools and non-ethnic bodies excluded; Christian congregations of South Asian origin excluded because the South Asian side uses Hindu/Sikh proxies plus South Asian cultural bodies; aged-care operators listed separately. Accounts ending before 2023-01-01 are listed but not counted. Per-person only where an official city-level census/register count exists; ratios only where both sides have per-person figures.",
+        "figure_footnote": "Figures are sourced from the register, accounts or grant decision named on each row, not from a T3010 or Form 990.",
+        "supplementary_per_person": {
+          "hindu_sikh_bodies_per_hindu_resident_EUR": 36.58,
+          "note": "Gurdwara + Vedic Hindu centre + Ecosikh income divided by Hindu residents only (Sikh not published): overstated; shown for context, not used in ratios."
+        },
+        "irish_traveller_note": "Irish Traveller bodies are shown as an extra line, not compared.",
+        "denominator_source": "CSO Census 2022: SAP2022T2T2CTY (ethnicity by administrative county) and F5051 (religion by county and city), https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/{table}/JSON-stat/2.0/en"
+      },
+      "list_order": 1,
+      "coord_source": {
+        "method": "OpenStreetMap administrative-boundary centroid returned by Nominatim, checked 2026-12-01.",
+        "attribution": "© OpenStreetMap contributors, ODbL.",
+        "lat": 53.4065148,
+        "lon": -6.2866677,
+        "osm": "relation 282800",
+        "query": "County Dublin, Ireland",
+        "feature": "boundary administrative County Dublin (admin_level 6, county, Wikidata Q173500). Coverage is county-wide (Dublin City, Dún Laoghaire-Rathdown, Fingal and South Dublin). The Dublin City relation 1109531 (admin_level 7, Wikidata Q1761) has centroid 53.3493795, -6.2605593."
+      },
+      "lat": 53.4065148,
+      "lon": -6.2866677
+    },
+    {
+      "id": "lisbon",
+      "label": "Lisbon",
+      "country": "Portugal",
+      "geography": "Lisbon (City of Lisbon subsidies, 2025; all 1,203 entries read)",
+      "status": "provisional",
+      "status_note": "PROVISIONAL, partial",
+      "currency": "EUR",
+      "classification_method": "name-matching",
+      "source_dataset": {
+        "name": "COVERED, NO QUALIFYING RECIPIENTS (PROVISIONAL): full 'Subvenções CML 2025' list (33 pp, 1,203 entries, total €107,240,467 incl. fee waivers and multi-year decisions) read with pdftotext. Name search found no Jewish, Muslim, African, Chinese, Japanese, South Asian or European-diaspora heritage/religious/advocacy recipient.",
+        "url": null,
+        "file": "capitals.json"
+      },
+      "source_file": "capitals.json",
+      "method": "Replicates calgary_v2.json: ethnic-specific congregations counted as religious on their side; churches with general (non-ethnic) membership, overseas relief/aid, bilateral friendship/business funds, generic schools and non-ethnic bodies excluded; Christian congregations of South Asian origin excluded because the South Asian side uses Hindu/Sikh proxies plus South Asian cultural bodies; aged-care operators listed separately. Accounts ending before 2023-01-01 are listed but not counted. Per-person only where an official city-level census/register count exists; ratios only where both sides have per-person figures.",
+      "coverage": "COVERED, NO QUALIFYING RECIPIENTS (PROVISIONAL): full 'Subvenções CML 2025' list (33 pp, 1,203 entries, total €107,240,467 incl. fee waivers and multi-year decisions) read with pdftotext. Name search found no Jewish, Muslim, African, Chinese, Japanese, South Asian or European-diaspora heritage/religious/advocacy recipient.",
+      "is_capital": true,
+      "caveats_kind": "capital",
+      "amounts_only": true,
+      "not_comparable": true,
+      "money_measure": "full 'Subvenções CML 2025' list (33 pp, 1,203 entries, total €107,240,467 incl. fee waivers and multi-year decisions) read with pdftotext. Name search found no Jewish, Muslim, African, Chinese, Japanese, South Asian or European-diaspora heritage/religious/advocacy recipient.",
+      "show_per_person": false,
+      "show_totals": true,
+      "sides": [
+        {
+          "id": "european",
+          "label": "ethnic European",
+          "color": "#ffffff",
+          "source_side": "European"
+        },
+        {
+          "id": "jewish",
+          "label": "ethnic Jewish",
+          "color": "#e01010",
+          "source_side": "Jewish"
+        },
+        {
+          "id": "african",
+          "label": "African/Black",
+          "color": "#f4b942",
+          "source_side": "African"
+        },
+        {
+          "id": "chinese",
+          "label": "Chinese",
+          "color": "#4aa3df",
+          "source_side": "Chinese"
+        },
+        {
+          "id": "japanese",
+          "label": "Japanese",
+          "color": "#d17ad4",
+          "source_side": "Japanese"
+        },
+        {
+          "id": "south-asian-hindu-sikh",
+          "label": "South Asian / Hindu / Sikh",
+          "color": "#3cbf7a",
+          "source_side": "South Asian"
+        },
+        {
+          "id": "muslim",
+          "label": "Muslim",
+          "color": "#e8963a",
+          "source_side": "Muslim"
+        }
+      ],
+      "classes": [
+        {
+          "id": "heritage-cultural",
+          "label": "Heritage / cultural",
+          "source_class": "heritage/cultural",
+          "description": "ethnic cultural, language, arts, seniors, social-service and communal bodies"
+        },
+        {
+          "id": "mixed",
+          "label": "Mixed",
+          "source_class": "mixed",
+          "description": "community bodies that also run worship (counted with non-religious, as Calgary did)"
+        },
+        {
+          "id": "religious",
+          "label": "Religious",
+          "source_class": "religious",
+          "description": "congregations/temples/mosques/gurdwaras and religious trusts"
+        },
+        {
+          "id": "advocacy",
+          "label": "Advocacy",
+          "source_class": "advocacy",
+          "description": "representative/advocacy bodies"
+        }
+      ],
+      "organizations": [],
+      "listed_not_totalled": [],
+      "separately_listed": [
+        {
+          "name": "Fundação Aga Khan Portugal",
+          "source_side": "Muslim (Ismaili-affiliated)",
+          "amount": 432016.43,
+          "revenue_local": 432016.43,
+          "reason": "Delivers municipal urban-regeneration programmes (Marvila BIP/ZIP, Bytes4Future) for the general public; treated like hospitals/social providers: listed, not counted. Most decisions dated 2021-2023 though listed in the 2025 report.",
+          "source_url": "https://www.lisboa.pt/fileadmin/portal/municipio/organizacao/financas/2025/subvencoes_2025.pdf",
+          "amount_2025_decisions": 13579.1
+        }
+      ],
+      "excluded": [
+        {
+          "name": "Embassy parking/fee exemptions (Israel, India, Pakistan, China, Angola, Russia, Poland, South Africa, etc.): diplomatic, not community",
+          "reason": null
+        },
+        {
+          "name": "CPLP and São Tomé government: intergovernmental",
+          "reason": null
+        },
+        {
+          "name": "Associação Sons da Lusofonia (Lusophone music association, €80,000): cannot assign to one side",
+          "reason": null
+        },
+        {
+          "name": "Renovar a Mouraria, NIALP Intercultural, Clube Intercultural Europeu, Conselho Português para os Refugiados: generic intercultural/refugee bodies",
+          "reason": null
+        }
+      ],
+      "totals": {
+        "by_side": {
+          "european": {
+            "total": 0,
+            "total_local": 0,
+            "total_usd": 0,
+            "total_excl_religious": 0,
+            "total_excl_religious_local": 0,
+            "org_count": 0,
+            "avg_per_org": null,
+            "avg_per_org_local": null,
+            "denominator": null
+          },
+          "jewish": {
+            "total": 0,
+            "total_local": 0,
+            "total_usd": 0,
+            "total_excl_religious": 0,
+            "total_excl_religious_local": 0,
+            "org_count": 0,
+            "avg_per_org": null,
+            "avg_per_org_local": null,
+            "denominator": null
+          },
+          "african": {
+            "total": 0,
+            "total_local": 0,
+            "total_usd": 0,
+            "total_excl_religious": 0,
+            "total_excl_religious_local": 0,
+            "org_count": 0,
+            "avg_per_org": null,
+            "avg_per_org_local": null,
+            "denominator": null
+          },
+          "chinese": {
+            "total": 0,
+            "total_local": 0,
+            "total_usd": 0,
+            "total_excl_religious": 0,
+            "total_excl_religious_local": 0,
+            "org_count": 0,
+            "avg_per_org": null,
+            "avg_per_org_local": null,
+            "denominator": null
+          },
+          "japanese": {
+            "total": 0,
+            "total_local": 0,
+            "total_usd": 0,
+            "total_excl_religious": 0,
+            "total_excl_religious_local": 0,
+            "org_count": 0,
+            "avg_per_org": null,
+            "avg_per_org_local": null,
+            "denominator": null
+          },
+          "south-asian-hindu-sikh": {
+            "total": 0,
+            "total_local": 0,
+            "total_usd": 0,
+            "total_excl_religious": 0,
+            "total_excl_religious_local": 0,
+            "org_count": 0,
+            "avg_per_org": null,
+            "avg_per_org_local": null,
+            "denominator": null
+          },
+          "muslim": {
+            "total": 0,
+            "total_local": 0,
+            "total_usd": 0,
+            "total_excl_religious": 0,
+            "total_excl_religious_local": 0,
+            "org_count": 0,
+            "avg_per_org": null,
+            "avg_per_org_local": null,
+            "denominator": null
+          }
+        },
+        "by_side_class": {}
+      },
+      "populations": [],
+      "notes": {
+        "coverage": "COVERED, NO QUALIFYING RECIPIENTS (PROVISIONAL): full 'Subvenções CML 2025' list (33 pp, 1,203 entries, total €107,240,467 incl. fee waivers and multi-year decisions) read with pdftotext. Name search found no Jewish, Muslim, African, Chinese, Japanese, South Asian or European-diaspora heritage/religious/advocacy recipient.",
+        "per_person_note": "No denominators fetched: every side is 0, so no per-person ratio is possible. Portugal's 2021 census asked religion (INE), which would allow Jewish/Muslim counts if a non-zero side appears. Lisbon's Jewish and Muslim communities (Comunidade Israelita de Lisboa, Comunidade Islâmica de Lisboa) receive no city subsidy in this list; national funding (e.g., religious-freedom commission) not checked.",
+        "european_capitals_classification_problem": "In a European capital the majority population is itself European, so 'European heritage organisations' cannot mean the majority's own cultural sector (which is mostly state, church or general charity). It is defined here as diaspora/minority bodies of OTHER European nations plus recognised national-minority bodies. Problems: (1) majority-language national churches abroad (Church of Sweden in Norway etc.) are diaspora bodies but also general churches; (2) in Norway, Romania, Sweden, Poland, Hungary and the Czech Republic, Jews are themselves a legally recognised national minority alongside European minorities; (3) Roma, Tatars, Turks and Armenians do not fit 'another European nation' cleanly; (4) the denominator (immigrants of other European origin) captures only recent migrants, not long-settled minorities.",
+        "method": "Replicates calgary_v2.json: ethnic-specific congregations counted as religious on their side; churches with general (non-ethnic) membership, overseas relief/aid, bilateral friendship/business funds, generic schools and non-ethnic bodies excluded; Christian congregations of South Asian origin excluded because the South Asian side uses Hindu/Sikh proxies plus South Asian cultural bodies; aged-care operators listed separately. Accounts ending before 2023-01-01 are listed but not counted. Per-person only where an official city-level census/register count exists; ratios only where both sides have per-person figures.",
+        "figure_footnote": "Figures are sourced from the register, accounts or grant decision named on each row, not from a T3010 or Form 990."
+      },
+      "list_order": 1,
+      "coord_source": {
+        "method": "OpenStreetMap administrative-boundary centroid returned by Nominatim, checked 2026-12-01.",
+        "attribution": "© OpenStreetMap contributors, ODbL.",
+        "lat": 38.7077507,
+        "lon": -9.1365919,
+        "osm": "relation 5400890",
+        "query": "Lisbon, Portugal",
+        "feature": "boundary administrative Lisboa (admin_level 7, city, Wikidata Q597). The district/county relation 2897141 (admin_level 6, Wikidata Q207199) has centroid 38.9952469, -9.1435928."
+      },
+      "lat": 38.7077507,
+      "lon": -9.1365919
     }
   ]
 }

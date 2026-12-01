@@ -66,46 +66,70 @@
         "partial": true,
         "hand_checked": false,
         "method": "rule_v1",
-        "label": "PROVISIONAL, partial: 3 of 7 outlets, machine rule-coded, not hand-checked",
+        "coding_methods": {
+          "rule_v1": 2080,
+          "hand": 35
+        },
+        "label": "PROVISIONAL. Toronto Star blocked (2 rows only). 2,080 pieces machine rule-coded (rule_v1), 35 hand-coded. Rule-vs-hand agreement 92% on a fresh sample.",
         "outlets": [
+          "CBC",
+          "Globe and Mail",
+          "Toronto Star",
           "Global News",
+          "CTV News",
           "National Post",
           "Toronto Sun"
         ],
-        "outlets_included": 3,
+        "outlets_included": 7,
         "outlets_planned": 7,
+        "outlets_effectively_missing": [
+          {
+            "label": "Toronto Star",
+            "rows": 2
+          }
+        ],
         "show_outlet_comparisons": false,
         "examples_are_defended_or_cited": true,
-        "date_start": "2021-01-12",
-        "date_end": "2026-11-27"
+        "date_start": "2021-01-07",
+        "date_end": "2026-11-28",
+        "rule_vs_hand_agreement": "92% on a fresh sample"
       },
       "news": {
-        "n": 923,
+        "n": 1442,
         "themes": {
-          "antiwhite": 0,
-          "anti_ethnic_jewish": 300,
-          "anti_black": 54,
-          "anti_asian": 50,
-          "other": 519
+          "antiwhite": 1,
+          "anti_ethnic_jewish": 450,
+          "anti_black": 99,
+          "anti_asian": 63,
+          "other": 829
         }
       },
       "opinion": {
-        "n": 629,
+        "n": 673,
         "themes": {
           "antiwhite": 0,
-          "anti_ethnic_jewish": 407,
+          "anti_ethnic_jewish": 445,
           "anti_black": 11,
-          "anti_asian": 10,
-          "other": 201
+          "anti_asian": 12,
+          "other": 205
         },
-        "examples_n": 629,
+        "examples_n": 673,
         "examples": {
-          "ethnic_european": 5,
-          "ethnic_jewish": 461,
-          "black": 62,
+          "ethnic_european": 6,
+          "ethnic_jewish": 493,
+          "black": 66,
           "asian": 39,
-          "other": 191
+          "other": 212
         }
+      },
+      "frame_white_as_perpetrator": {
+        "n": 17,
+        "news": 17,
+        "opinion": 0,
+        "denominator": 2115,
+        "author_voice": 10,
+        "quoted_source": 7,
+        "opinion_not_hand_checked": true
       }
     },
     {

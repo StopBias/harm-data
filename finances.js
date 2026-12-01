@@ -6,6 +6,7 @@
 (function (root) {
   "use strict";
 
+  const Cmp = root.HarmFinanceComparator || (typeof require !== "undefined" ? require("./finance-comparator.js") : null);
   const DATA_URL = "data/finances.json";
   const HERITAGE_COLOR = "#ffffff";
 
@@ -183,6 +184,25 @@
     return null;
   }
 
+  // What the Regional vs Municipalities sub-tab should show. Regional is the
+  // gap view only; the map heading, continent buttons, city picker and city
+  // markers belong exclusively to Municipalities.
+  function tabChrome(section) {
+    const municipalities = section === "municipalities";
+    const regional = section === "regional" || section === "finances";
+    return {
+      showFinSubviews: municipalities || regional,
+      pressedSub: municipalities ? "municipalities" : "regional",
+      showRegionalView: !municipalities && regional,
+      showMunicipalView: municipalities,
+      showLayoutMap: municipalities,
+      showMunicipalHeading: municipalities,
+      showRegionButtons: municipalities,
+      showCityPicker: municipalities,
+      municipalLayerVisible: municipalities
+    };
+  }
+
   function routeFromHash(data, hash) {
     const raw = String(hash || "").replace(/^#/, "");
     const parts = raw.split("/").filter(Boolean);
@@ -227,7 +247,8 @@
     regionCurrency, amountUsd,
     perCapitaValue, roundTo, slicePercents, defaultRegion, defaultComparison,
     routeFromHash, regionFromHash, hashForRoute, hashForRegion,
-    sectionFromHash, computeGap, formatRatio
+    sectionFromHash,
+    tabChrome, computeGap, formatRatio, regionPresentIds, regionGroupsForComparator
   };
 
   if (typeof module !== "undefined" && module.exports) {
@@ -815,6 +836,81 @@
     return `<div class="fv-switcher" role="group" aria-label="${esc(t(ariaKey))}">${buttons}</div>`;
   }
 
+
+  function regionPresentIds(region) {
+    if (!Cmp || !region) return [];
+    if (region.sides && region.sides.length) return Cmp.presentIdsFromSides(region.sides);
+    const map = {
+      jewish_communal_gross: "jewish",
+      jewish_communal_adjusted: "jewish",
+      european_heritage_gross: "european",
+      european_heritage_adjusted: "european",
+      armenian: "armenian"
+    };
+    const ids = [];
+    (region.groups || []).forEach(g => {
+      const id = g && map[g.id];
+      if (id && ids.indexOf(id) === -1) ids.push(id);
+    });
+    return ids;
+  }
+
+  function regionGroupsForComparator(region) {
+    if (!Cmp || !region) return [];
+    if (region.layout === "sides" || (region.totals && region.totals.by_side)) {
+      return Cmp.groupsFromEntity(region);
+    }
+    const popIds = {
+      "north-america": { jewish: "ethnic_jewish_na", european: "ethnic_european_na" },
+      "new-zealand": { jewish: "ethnic_jewish_nz", european: "ethnic_european_nz" }
+    };
+    const mapping = [
+      { id: "jewish", groupId: "jewish_communal_gross", popKey: "jewish" },
+      { id: "european", groupId: "european_heritage_gross", popKey: "european" },
+      { id: "armenian", groupId: "armenian", popKey: null }
+    ];
+    const groups = [];
+    const pops = popIds[region.id] || {};
+    mapping.forEach(m => {
+      const g = sumGroup(region, m.groupId);
+      if (!g || (g.missing && g.missing.length)) return;
+      const pop = m.popKey && pops[m.popKey] ? population(region, pops[m.popKey]) : null;
+      const amount = g.sum;
+      const den = pop && pop.count != null && isFinite(Number(pop.count)) && Number(pop.count) !== 0
+        ? Number(pop.count) : null;
+      const pp = den != null ? amount / den : null;
+      groups.push({
+        id: m.id,
+        label: Cmp.knownLabel(m.id),
+        color: null,
+        amount: amount,
+        status: Number(amount) === 0 ? "zero" : "ok",
+        per_person: pp,
+        denominator: den
+      });
+    });
+    return groups;
+  }
+
+  function renderComparator(region) {
+    if (!Cmp || !region) return "";
+    const pair = Cmp.getPair();
+    const present = regionPresentIds(region);
+    const result = Cmp.compareGroups(regionGroupsForComparator(region), pair.a, pair.b);
+    const currency = regionCurrency(region);
+    const tr = (k, fb) => {
+      const s = t(k);
+      return (s && s !== k) ? s : fb;
+    };
+    const fmt = {
+      t: tr,
+      money: (n) => (n == null || !isFinite(Number(n))) ? "—" : fmtMoney(n, { currency: currency }),
+      per: (n) => (n == null || !isFinite(Number(n))) ? "—" : fmtPerCapita(n, 2, currency),
+      ratio: (n) => formatRatio(n) != null ? String(formatRatio(n)) : "—"
+    };
+    return Cmp.renderControls("fv-compare", pair, present, tr) + Cmp.renderResult(result, fmt);
+  }
+
   function renderSwitchers(region, comparison) {
     return `<div class="fv-switcher-wrap">
       ${switcher(data.regions, region.id, "data-region", "regions_label")}
@@ -847,11 +943,13 @@
       <div class="ex-head"><h2 id="fv-title">${esc(t("title"))}</h2>${badge}</div>
       <p class="ex-lede">${esc(t("lede"))}${enOnlyBadge()}</p>
       ${renderSwitchers(region, comparison)}
+      ${renderComparator(region)}
       ${region.layout === "sides" ? renderSideCharts(region, comparison) : renderCharts(region, comparison)}
       ${renderGaps(region, comparison)}
       ${region.layout === "sides" ? renderSideTotals(region) + renderAlternatives(region) + renderFgOrgs(region) : renderPerCapita(region, comparison) + renderSources(region, comparison)}
       ${renderCaveats(region)}
     </div>`;
+    if (Cmp) Cmp.bindControls("fv-compare");
     if (window.refreshTermTips) window.refreshTermTips();
   }
 
@@ -887,6 +985,14 @@
   }
   window.addEventListener("hashchange", onHash);
   window.addEventListener("popstate", onHash);
+
+  if (Cmp && typeof Cmp.onChange === "function") {
+    Cmp.onChange(function () {
+      if (!data || !view || view.hidden) return;
+      render();
+    });
+  }
+
 
   function load() {
     if (data) return render();

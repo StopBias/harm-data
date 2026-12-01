@@ -7,6 +7,7 @@
 (function (root) {
   "use strict";
 
+  const Cmp = root.HarmFinanceComparator || (typeof require !== "undefined" ? require("./finance-comparator.js") : null);
   const DATA_URL = "data/municipal_finances.json";
   const HASH_BASE = "#finances/municipalities";
 
@@ -125,14 +126,28 @@
       });
   }
 
-  function cityFeatures(data) {
+  function cityFeatures(data, pair) {
+    const p = (Cmp && (pair || Cmp.getPair())) || { a: "jewish", b: "european" };
     const features = cities(data).filter(c =>
       c && c.id && c.lat != null && c.lon != null && isFinite(Number(c.lat)) && isFinite(Number(c.lon))
-    ).map(c => ({
-      type: "Feature",
-      geometry: { type: "Point", coordinates: [Number(c.lon), Number(c.lat)] },
-      properties: { id: c.id, name: c.label || c.id, country: countryOf(c) }
-    }));
+    ).map(c => {
+      const result = Cmp ? Cmp.compareEntity(c, p.a, p.b) : null;
+      const money = (n) => (c.currency ? (Cmp && result ? String(n) : String(n)) : String(n));
+      return {
+        type: "Feature",
+        geometry: { type: "Point", coordinates: [Number(c.lon), Number(c.lat)] },
+        properties: {
+          id: c.id,
+          name: c.label || c.id,
+          country: countryOf(c),
+          compareStatus: result ? result.mapStatus : "",
+          compareColor: result ? result.color : "#0b3a6e",
+          compareTooltip: result && Cmp
+            ? Cmp.tooltipText(result, c.label || c.id)
+            : (c.label || c.id)
+        }
+      };
+    });
     return { type: "FeatureCollection", features: features };
   }
 
@@ -155,7 +170,7 @@
         id: side.id,
         amount: Number(amount),
         color: side.color,
-        label: side.label
+        label: (Cmp ? Cmp.normalizeAfricanLabel(side.id, side.label) : side.label)
       });
     });
     return slices;
@@ -249,6 +264,13 @@
 
   function sideLabel(city, side) {
     if (!side) return "";
+    if (side.id === "african") {
+      const key = i18nKey("side", side.id);
+      const translated = t(key);
+      if (translated && translated !== key && translated !== "municipal_finances." + key
+          && /african\/black/i.test(translated)) return translated;
+      return "African/Black";
+    }
     const key = i18nKey("side", side.id);
     const translated = t(key);
     if (translated && translated !== key && translated !== "municipal_finances." + key) return translated;
@@ -419,22 +441,33 @@
       const tot = sideTotal(city, side.id);
       return hasSourcedAmount(tot && tot.ratio_vs_european_per_person_excl_religious);
     });
+    const pair = Cmp ? Cmp.getPair() : { a: "jewish", b: "european" };
+    const bIsEuropean = pair.b === "european";
+    const bGroup = Cmp ? Cmp.resolveGroup(Cmp.groupsFromEntity(city), pair.b, pair.a) : null;
+    const bLabel = (bGroup && bGroup.label) || "ethnic European";
+    const showVsB = !bIsEuropean;
     const rows = sides.map(side => {
       const tot = sideTotal(city, side.id);
       const pop = (city.populations || []).filter(p => p.side === side.id)[0];
       const hasPp = hasSourcedAmount(tot && tot.per_person);
       const hasPpx = hasSourcedAmount(tot && tot.per_person_excl_religious);
-      const hasRatio = hasSourcedAmount(tot && tot.ratio_vs_european_per_person);
-      const hasRatioX = hasSourcedAmount(tot && tot.ratio_vs_european_per_person_excl_religious);
+      const hasRatioX = bIsEuropean && hasSourcedAmount(tot && tot.ratio_vs_european_per_person_excl_religious);
+      let ratioVal = null;
+      if (bIsEuropean && hasSourcedAmount(tot && tot.ratio_vs_european_per_person)) {
+        ratioVal = tot.ratio_vs_european_per_person;
+      } else if (hasPp && bGroup && bGroup.per_person != null && Number(bGroup.per_person) !== 0) {
+        ratioVal = Number(tot.per_person) / Number(bGroup.per_person);
+      }
+      const hasRatio = ratioVal != null;
       const na = esc(t("no_per_person"));
-      const exclCell = showExclRatio
+      const exclCell = showExclRatio && bIsEuropean
         ? `<td class="num">${hasRatioX ? esc(fmtRatio(tot.ratio_vs_european_per_person_excl_religious)) : na}</td>`
         : "";
       return `<tr>
         <th scope="row">${esc(sideLabel(city, side))}</th>
         <td class="num">${hasPp ? esc(fmtPerCapita(tot.per_person, 2, currency)) : na}</td>
         <td class="num">${hasPpx ? esc(fmtPerCapita(tot.per_person_excl_religious, 2, currency)) : na}</td>
-        <td class="num">${hasRatio ? esc(fmtRatio(tot.ratio_vs_european_per_person)) : na}</td>
+        <td class="num">${hasRatio ? esc(fmtRatio(ratioVal)) : na}</td>
         ${exclCell}
         <td>${popLinks(pop, city)}</td>
       </tr>`;
@@ -460,8 +493,8 @@
               <th>${esc(t("col_group"))}</th>
               <th class="num">${esc(t("col_per_capita"))}</th>
               <th class="num">${esc(t("col_per_capita_excl_religious"))}</th>
-              <th class="num">${esc(t("col_ratio"))}</th>
-              ${showExclRatio ? `<th class="num">${esc(t("col_ratio_excl"))}</th>` : ""}
+              <th class="num">${esc(showVsB ? t("col_ratio_vs", { group: bLabel }) : t("col_ratio"))}</th>
+              ${showExclRatio && bIsEuropean ? `<th class="num">${esc(t("col_ratio_excl"))}</th>` : ""}
               <th>${esc(t("col_population"))}</th>
             </tr>
           </thead>
@@ -484,6 +517,7 @@
     if (item.ein) name += `<span class="fv-ein"> ${esc(t("ein_label", { ein: item.ein }))}</span>`;
     if (item.abn) name += `<span class="fv-ein"> ${esc(t("abn_label", { abn: item.abn }))}</span>`;
     if (item.reg) name += `<span class="fv-ein"> ${esc(t("reg_label", { reg: item.reg }))}</span>`;
+    if (item.rcn) name += `<span class="fv-ein"> ${esc(t("rcn_label", { rcn: item.rcn }))}</span>`;
     if (item.orgnr) name += `<span class="fv-ein"> ${esc(t("orgnr_label", { orgnr: item.orgnr }))}</span>`;
     if (item.krs) name += `<span class="fv-ein"> ${esc(t("krs_label", { krs: item.krs }))}</span>`;
     if (item.tax_no) name += `<span class="fv-ein"> ${esc(t("tax_no_label", { tax_no: item.tax_no }))}</span>`;
@@ -583,6 +617,16 @@
       if (notes.berlin_funding_additional) items.push(`<li>${esc(notes.berlin_funding_additional)}</li>`);
       if (notes.legal_basis) items.push(`<li>${esc(notes.legal_basis)}</li>`);
       if (notes.per_person_note) items.push(`<li>${esc(notes.per_person_note)}</li>`);
+      if (notes.irish_traveller_note) items.push(`<li>${esc(notes.irish_traveller_note)}</li>`);
+      if (notes.supplementary_per_person) {
+        const sup = notes.supplementary_per_person;
+        const bits = [];
+        if (sup.note) bits.push(sup.note);
+        if (sup.hindu_sikh_bodies_per_hindu_resident_EUR != null) {
+          bits.push("hindu_sikh_bodies_per_hindu_resident_EUR: " + String(sup.hindu_sikh_bodies_per_hindu_resident_EUR));
+        }
+        if (bits.length) items.push(`<li>${esc(bits.join(" "))}</li>`);
+      }
       if (notes.denominator_source) items.push(`<li>${esc(notes.denominator_source)}</li>`);
       if (notes.denominator_scope) items.push(`<li>${esc(notes.denominator_scope)}</li>`);
       if (notes.city_level_2026_continental_only) {
@@ -813,9 +857,13 @@
     const separate = (city.separately_listed || []).map(x => {
       const bits = [x.name];
       if (x.bn) bits.push("BN " + x.bn);
-      if (hasSourcedAmount(x.revenue_local)) bits.push(fmtMoney(x.revenue_local, city.currency));
+      if (hasSourcedAmount(x.revenue_local) || hasSourcedAmount(x.amount)) {
+        bits.push(fmtMoney(x.revenue_local != null ? x.revenue_local : x.amount, city.currency));
+      }
+      if (x.amount_display) bits.push(x.amount_display);
       if (x.fiscal_year) bits.push(x.fiscal_year);
       if (x.note) bits.push(x.note);
+      if (x.reason) bits.push(x.reason);
       return `<li>${esc(bits.join(" — "))}</li>`;
     }).join("");
 
@@ -935,6 +983,66 @@
     return `<section class="mf-measure" aria-label="${esc(t("money_measure_label"))}">${bits.join("")}</section>`;
   }
 
+
+  function renderComparator(city) {
+    if (!Cmp || !city) return "";
+    const pair = Cmp.getPair();
+    const present = Cmp.presentIdsFromSides(city.sides);
+    const result = Cmp.compareEntity(city, pair.a, pair.b);
+    const currency = city.currency || "CAD";
+    const tr = (k, fb) => {
+      const s = t(k);
+      return (s && s !== k) ? s : fb;
+    };
+    const fmt = {
+      t: tr,
+      money: (n) => (n == null || !isFinite(Number(n))) ? "—" : fmtMoney(n, currency),
+      per: (n) => (n == null || !isFinite(Number(n))) ? "—" : fmtPerCapita(n, 2, currency),
+      ratio: (n) => {
+        if (n == null || !isFinite(Number(n))) return "—";
+        const v = Number(n);
+        if (v >= 200) return String(Math.round(v));
+        return String(Math.round(v * 10) / 10);
+      }
+    };
+    return Cmp.renderControls("mf-compare", pair, present, tr) + Cmp.renderResult(result, fmt);
+  }
+
+  function pushMunicipalCities() {
+    if (!data || !window.HarmMap || typeof window.HarmMap.setMunicipalCities !== "function") return;
+    window.HarmMap.setMunicipalCities(cityFeatures(data, Cmp && Cmp.getPair()));
+  }
+
+  function updateCompareLegend() {
+    const host = document.getElementById("finances-map-h");
+    if (!host) return;
+    let el = document.getElementById("finances-compare-legend");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "finances-compare-legend";
+      host.insertAdjacentElement("afterend", el);
+    }
+    if (!Cmp) {
+      el.hidden = true;
+      return;
+    }
+    const pair = Cmp.getPair();
+    const aLabel = Cmp.knownLabel(pair.a);
+    const bLabel = Cmp.knownLabel(pair.b);
+    el.hidden = false;
+    el.innerHTML = `<div class="fv-map-legend" aria-label="Comparator map colours">
+      <span class="fv-map-swatch" style="background:${Cmp.COLOR_NODATA}"></span>
+      <span>No data</span>
+      <span class="fv-map-swatch" style="background:${Cmp.COLOR_ZERO}"></span>
+      <span>Both 0</span>
+      <span class="fv-map-swatch" style="background:#0b3a6e"></span>
+      <span>${Cmp.escapeHtml(bLabel)} higher</span>
+      <span class="fv-map-swatch fv-map-swatch-scale"></span>
+      <span class="fv-map-swatch" style="background:#c01010"></span>
+      <span>${Cmp.escapeHtml(aLabel)} higher</span>
+    </div>`;
+  }
+
   function render() {
     if (!data) return;
     const city = cityFromHash(data, location.hash);
@@ -961,6 +1069,7 @@
         ${source}
         ${city.added_for_completeness && city.added_for_completeness_note ? `<p class="fv-desc">${esc(city.added_for_completeness_note)}</p>` : ""}
         ${renderMeasure(city)}
+        ${renderComparator(city)}
         ${renderCoverage(city)}
         ${renderCharts(city)}
         ${renderTotals(city)}
@@ -972,6 +1081,9 @@
       </div>
     </div>`;
     bindPickers();
+    if (Cmp) Cmp.bindControls("mf-compare");
+    pushMunicipalCities();
+    updateCompareLegend();
     if (window.refreshTermTips) window.refreshTermTips();
   }
 
@@ -1014,11 +1126,18 @@
     render();
   }
   window.addEventListener("hashchange", onHash);
+
+  if (Cmp && typeof Cmp.onChange === "function") {
+    Cmp.onChange(function () {
+      if (!data || !view || view.hidden) return;
+      render();
+    });
+  }
+
   window.addEventListener("popstate", onHash);
 
   function publishCities() {
-    if (!data || !window.HarmMap || typeof window.HarmMap.setMunicipalCities !== "function") return;
-    window.HarmMap.setMunicipalCities(cityFeatures(data));
+    pushMunicipalCities();
   }
 
   function load() {

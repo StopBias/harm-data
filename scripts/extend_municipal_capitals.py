@@ -40,6 +40,7 @@ SIDE_META = {
     "Muslim": ("muslim", "Muslim", "#e8963a"),
     "Roma": ("roma", "Roma", "#8a6a3d"),
     "Armenian": ("armenian", "Armenian", "#6b7fbf"),
+    "Irish Traveller": ("irish-traveller", "Irish Traveller", "#c47b2b"),
     "Roma (classification problem)": (
         "roma-classification-problem",
         "Roma (classification problem)",
@@ -65,6 +66,7 @@ SIDE_ORDER = [
     "Roma (classification problem)",
     "Armenian",
     "Armenian (classification problem)",
+    "Irish Traveller",
 ]
 
 # OSM administrative-boundary centroids, checked via Nominatim 2026-12-01.
@@ -181,6 +183,20 @@ COORDS = {
         "osm": "relation 58274",
         "query": "Brussels, Belgium",
         "feature": "boundary administrative Bruxelles - Brussel (admin_level 8, municipality, Wikidata Q239, the City of Brussels commune). Not the Brussels-Capital Region relation 54094 (admin_level 4, Wikidata Q240, centroid 50.8387951, 4.3753041).",
+    },
+    "dublin": {
+        "lat": 53.4065148,
+        "lon": -6.2866677,
+        "osm": "relation 282800",
+        "query": "County Dublin, Ireland",
+        "feature": "boundary administrative County Dublin (admin_level 6, county, Wikidata Q173500). Coverage is county-wide (Dublin City, Dún Laoghaire-Rathdown, Fingal and South Dublin). The Dublin City relation 1109531 (admin_level 7, Wikidata Q1761) has centroid 53.3493795, -6.2605593.",
+    },
+    "lisbon": {
+        "lat": 38.7077507,
+        "lon": -9.1365919,
+        "osm": "relation 5400890",
+        "query": "Lisbon, Portugal",
+        "feature": "boundary administrative Lisboa (admin_level 7, city, Wikidata Q597). The district/county relation 2897141 (admin_level 6, Wikidata Q207199) has centroid 38.9952469, -9.1435928.",
     },
 }
 
@@ -332,6 +348,24 @@ CITIES = [
         "label": "Brussels",
         "country": "Belgium",
         "geography": "City of Brussels commune (one of 19 communes in the Brussels-Capital Region)",
+        "list_order": 1,
+        "amounts_only": True,
+    },
+    {
+        "src": "Dublin",
+        "id": "dublin",
+        "label": "Dublin",
+        "country": "Ireland",
+        "geography": "County Dublin (registered charities, latest gross income)",
+        "list_order": 1,
+        "amounts_only": True,
+    },
+    {
+        "src": "Lisbon",
+        "id": "lisbon",
+        "label": "Lisbon",
+        "country": "Portugal",
+        "geography": "Lisbon (City of Lisbon subsidies, 2025; all 1,203 entries read)",
         "list_order": 1,
         "amounts_only": True,
     },
@@ -537,6 +571,11 @@ def build_org(o, currency, default_source_url=None):
     }
     if o.get("reg"):
         org["reg"] = o["reg"]
+    if o.get("rcn"):
+        org["rcn"] = o["rcn"]
+    if o.get("stale"):
+        org["stale"] = o["stale"]
+        org["note"] = ((org.get("note") or "") + ("; " if org.get("note") else "") + str(o["stale"])).strip()
     if o.get("abn"):
         org["abn"] = o["abn"]
     if o.get("orgnr"):
@@ -624,14 +663,15 @@ DENOM_KEYS = (
         "european_background_excl_FI_TR",
         "european_est",
         "european_nationals_excl_Turkey",
+        "other_white",
         "european",
     )),
     ("jewish", ("jewish_ethnic", "jewish_est", "jewish")),
-    ("african", ("africa_excl_Morocco_Algeria_Tunisia_Egypt", "african")),
+    ("african", ("africa_excl_Morocco_Algeria_Tunisia_Egypt", "black_or_black_irish", "african")),
     ("chinese", ("chinese_incl_HK_MO_TW", "chinese")),
     ("japanese", ("japanese",)),
     ("south-asian-hindu-sikh", ("south_asian_IN_PK_BD_NP", "south_asian")),
-    ("muslim", ("muslim_religion", "muslim")),
+    ("muslim", ("muslim_religion", "islam", "muslim")),
     ("roma", ("roma_est", "roma")),
     ("armenian", ("armenian",)),
 )
@@ -857,6 +897,12 @@ def build_city(spec, raw, root):
         notes["jewish_treaty_context"] = raw["jewish_treaty_context"]
     if raw.get("ratio_range_note"):
         notes["ratio_range_note"] = raw["ratio_range_note"]
+    if raw.get("supplementary_per_person"):
+        notes["supplementary_per_person"] = raw["supplementary_per_person"]
+    if "Irish Traveller" in (raw.get("totals_by_side") or {}):
+        notes["irish_traveller_note"] = (
+            "Irish Traveller bodies are shown as an extra line, not compared."
+        )
     if raw.get("classification_notes"):
         notes["classification_notes"] = raw["classification_notes"]
     if raw.get("missing"):
@@ -879,12 +925,22 @@ def build_city(spec, raw, root):
         listed.append({"name": item if isinstance(item, str) else item.get("name"), "reason": "Location unverified, not counted"})
     for item in raw.get("listed_not_counted") or []:
         if isinstance(item, dict):
-            separate.append({
+            raw_amt = item.get("amount_local") if item.get("amount_local") is not None else item.get("amount")
+            numeric = raw_amt if not isinstance(raw_amt, str) else None
+            entry = {
                 "name": item.get("name"),
-                "amount": clean(item.get("amount_local") if item.get("amount_local") is not None else item.get("amount")),
-                "revenue_local": clean(item.get("amount_local") if item.get("amount_local") is not None else item.get("amount")),
+                "side": (side_meta(item.get("side")) or (None, None, None))[0],
+                "source_side": item.get("side"),
+                "amount": clean(numeric),
+                "revenue_local": clean(numeric),
                 "reason": item.get("reason") or "Listed, not counted",
-            })
+                "source_url": item.get("source_url"),
+            }
+            if isinstance(raw_amt, str):
+                entry["amount_display"] = raw_amt
+            if item.get("amount_2025_decisions") is not None:
+                entry["amount_2025_decisions"] = clean(item.get("amount_2025_decisions"))
+            separate.append({k: v for k, v in entry.items() if v is not None})
         else:
             separate.append({"name": str(item), "reason": "Listed, not counted"})
 
@@ -953,6 +1009,7 @@ def build_city(spec, raw, root):
                     "PARTIAL (PROVISIONAL): ",
                     "PARTIAL: ",
                     "PROVISIONAL: ",
+                    "COVERED, NO QUALIFYING RECIPIENTS (PROVISIONAL): ",
                 ):
                     if money_measure.startswith(prefix):
                         money_measure = money_measure[len(prefix):]
@@ -1038,6 +1095,8 @@ def main():
         gf["capitals_turn3"] = root.get("generated_turn3")
     if root.get("generated_turn4"):
         gf["capitals_turn4"] = root.get("generated_turn4")
+    if root.get("generated_turn5"):
+        gf["capitals_turn5"] = root.get("generated_turn5")
     data["generated_from"] = gf
 
     cs = dict(data.get("coordinate_sources") or {})
@@ -1057,6 +1116,8 @@ def main():
         "Czech Republic",
         "France",
         "Belgium",
+        "Ireland",
+        "Portugal",
     ):
         cs[country] = dict(COORD_SOURCE)
     # Do not replace the existing Australia GCCSA note; Canberra's own

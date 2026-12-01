@@ -736,6 +736,7 @@
   <script src="pre1950-baselines.js" defer></script>
   <script src="demographics-rank.js" defer></script>
   <script src="demographics.js" defer></script>
+  <script src="finance-comparator.js" defer></script>
   <script src="finances.js" defer></script>
   <script src="municipal-finances.js" defer></script>
   <script src="map-controls.js"></script>
@@ -1651,7 +1652,13 @@
           layout: { visibility: municipalLayerWanted ? "visible" : "none" },
           paint: {
             "circle-radius": 7,
-            "circle-color": "#0b3a6e",
+            "circle-color": [
+              "case",
+              ["==", ["get", "compareStatus"], "no-data"], "#9aa3ad",
+              ["==", ["get", "compareStatus"], "zero"], "#5c6b7a",
+              ["has", "compareColor"], ["get", "compareColor"],
+              "#0b3a6e"
+            ],
             "circle-stroke-width": 2,
             "circle-stroke-color": "#ffffff"
           }
@@ -1740,7 +1747,8 @@
       if (hoveredId) clearHover();
       map.getCanvas().style.cursor = "pointer";
       const name = (f.properties && f.properties.name) || "";
-      tooltip.setLngLat(e.lngLat).setHTML(`<div class="tt-title">${esc(name)}</div>`).addTo(map);
+      const tip = (f.properties && f.properties.compareTooltip) || name;
+      tooltip.setLngLat(e.lngLat).setHTML(`<div class="tt-title">${esc(name)}</div><div class="tt-sub">${esc(tip)}</div>`).addTo(map);
     });
     map.on("mouseleave", "municipal-cities", () => {
       tooltip.remove();
