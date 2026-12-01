@@ -33,8 +33,9 @@ assert.ok(data.source_files.indexOf("calgary_antiracism_census.json") !== -1);
 assert.ok(data.source_files.indexOf("us_cities.json") !== -1);
 assert.ok(data.source_files.indexOf("europe_v2.json") !== -1);
 assert.ok(data.source_files.indexOf("australia_v2.json") !== -1);
+assert.ok(data.source_files.indexOf("capitals.json") !== -1);
 assert.strictEqual(data.default_city, "calgary");
-assert.ok(Array.isArray(data.cities) && data.cities.length === 28, "six Canadian, twelve US, five UK and five Australian cities");
+assert.ok(Array.isArray(data.cities) && data.cities.length === 40, "28 previous cities plus twelve provisional capitals");
 
 var calgary = api.byId(data.cities, "calgary");
 assert.ok(calgary, "calgary city missing");
@@ -176,7 +177,7 @@ assert.strictEqual(sum, 9438858 + 38763073 + 5032399 + 15381614 + 796915 + 23347
 
 var fc = api.cityFeatures(data);
 assert.strictEqual(fc.type, "FeatureCollection");
-assert.strictEqual(fc.features.length, 28);
+assert.strictEqual(fc.features.length, 40);
 var calgFeat = fc.features.filter(function (f) { return f.properties.id === "calgary"; })[0];
 assert.ok(calgFeat);
 assert.deepStrictEqual(calgFeat.geometry.coordinates, [-114.06444, 51.053338]);
@@ -265,13 +266,26 @@ var byIdCity = function (id) { return api.byId(data.cities, id); };
   assert.ok(isFinite(c.lat) && isFinite(c.lon));
   assert.strictEqual(c.currency, "GBP");
 });
-["sydney","melbourne","brisbane","perth","adelaide"].forEach(function (id) {
+["sydney","melbourne","brisbane","perth","adelaide","canberra"].forEach(function (id) {
   var c = byIdCity(id);
   assert.ok(c, id + " missing");
   assert.strictEqual(c.country, "Australia");
   assert.strictEqual(c.status, "provisional");
   assert.ok(isFinite(c.lat) && isFinite(c.lon));
   assert.strictEqual(c.currency, "AUD");
+});
+["wellington","canberra","oslo","copenhagen","berlin","bucharest","vienna","madrid","warsaw","stockholm","helsinki","budapest"].forEach(function (id) {
+  var c = byIdCity(id);
+  assert.ok(c, id + " missing");
+  assert.strictEqual(c.status, "provisional");
+  assert.ok(c.is_capital);
+  assert.strictEqual(c.caveats_kind, "capital");
+  assert.ok(isFinite(c.lat) && isFinite(c.lon));
+  assert.ok(c.money_measure);
+  assert.ok(c.not_comparable);
+});
+["dublin","amsterdam","prague","paris","brussels","rome","lisbon","athens"].forEach(function (id) {
+  assert.ok(!byIdCity(id), id + " is not covered and must be omitted");
 });
 
 var tor = byIdCity("toronto");
@@ -328,10 +342,131 @@ assert.strictEqual(sydney.lat, -33.8698439);
 assert.strictEqual(sydney.lon, 151.2082848);
 assert.strictEqual(byIdCity("perth").totals.by_side.african.per_person, null);
 
-assert.deepStrictEqual(api.countriesOf(data).map(function (c) { return c.id; }), ["Australia", "Canada", "United Kingdom", "United States"]);
+assert.deepStrictEqual(api.countriesOf(data).map(function (c) { return c.id; }), [
+  "Australia", "Austria", "Canada", "Denmark", "Finland", "Germany", "Hungary",
+  "New Zealand", "Norway", "Poland", "Romania", "Spain", "Sweden",
+  "United Kingdom", "United States"
+]);
+assert.strictEqual(api.citiesInCountry(data, "Australia").length, 6);
 assert.ok(/antiwhite/.test(enMf.antiracism_headline_antiwhite));
 assert.ok(enMf.intl_method_diff);
 assert.ok(enMf.us_european_denom_note);
 assert.ok(enMf.caveat_name_matching);
+assert.ok(enMf.capital_european_heritage);
+assert.ok(enMf.capital_national_bodies);
+assert.ok(enMf.capital_muslim_name_tags);
+assert.ok(enMf.capital_not_comparable);
+assert.ok(enMf.badge_provisional_partial);
+
+var wellington = byIdCity("wellington");
+assert.strictEqual(wellington.country, "New Zealand");
+assert.strictEqual(wellington.currency, "NZD");
+assert.strictEqual(wellington.totals.by_side.jewish.total, 2279466);
+assert.strictEqual(wellington.totals.by_side.jewish.per_person, 3362.04);
+assert.strictEqual(wellington.totals.by_side.jewish.ratio_vs_european_per_person, 257.0);
+assert.strictEqual(wellington.totals.by_side.european.total, 1912220);
+assert.strictEqual(wellington.totals.by_side.european.per_person, 13.08);
+assert.strictEqual(wellington.totals.by_side.japanese.per_person, null);
+assert.strictEqual(wellington.lat, -41.2527531);
+assert.strictEqual(wellington.lon, 174.7184709);
+
+var canberra = byIdCity("canberra");
+assert.strictEqual(canberra.totals.by_side.european.per_person, null);
+assert.strictEqual(canberra.totals.by_side.european.ratio_vs_european_per_person, null);
+assert.strictEqual(canberra.totals.by_side.jewish.per_person, 4224.49);
+assert.strictEqual(canberra.totals.by_side.jewish.ratio_vs_european_per_person, null);
+assert.strictEqual(canberra.totals.by_side.jewish.total, 3742900);
+assert.strictEqual(canberra.separately_listed[0].amount, 16505661);
+
+var oslo = byIdCity("oslo");
+assert.strictEqual(oslo.totals.by_side.european.total, 49878900);
+assert.strictEqual(oslo.totals.by_side.european.per_person, 515.85);
+assert.strictEqual(oslo.totals.by_side.jewish.total, 39844222);
+assert.strictEqual(oslo.totals.by_side.jewish.per_person, null);
+assert.strictEqual(oslo.totals.by_side.muslim.per_person, null);
+
+var copenhagen = byIdCity("copenhagen");
+assert.strictEqual(copenhagen.show_per_person, false);
+assert.strictEqual(copenhagen.amounts_only, true);
+assert.ok(!copenhagen.totals.by_side.jewish);
+assert.strictEqual(copenhagen.organizations.filter(function (o) { return o.side === "jewish"; })[0].amount, 43846980);
+assert.strictEqual(copenhagen.organizations.filter(function (o) { return o.side === "muslim"; })[0].amount, 5858733);
+
+var berlin = byIdCity("berlin");
+assert.strictEqual(berlin.show_per_person, false);
+assert.strictEqual(berlin.totals.by_side.jewish.total, 25935726.14);
+assert.strictEqual(berlin.currency, "EUR");
+
+var bucharest = byIdCity("bucharest");
+assert.strictEqual(bucharest.show_per_person, false);
+assert.strictEqual(bucharest.total_ron, 296365000);
+assert.strictEqual(bucharest.totals.by_side.european.total, 209226840);
+assert.strictEqual(bucharest.totals.by_side.jewish.total, 9841680);
+assert.strictEqual(bucharest.totals.by_side["roma-classification-problem"].total, 41000000);
+
+var vienna = byIdCity("vienna");
+assert.strictEqual(vienna.show_per_person, false);
+assert.strictEqual(vienna.organizations[0].amount, 4000000);
+
+var madrid = byIdCity("madrid");
+assert.strictEqual(madrid.show_per_person, false);
+assert.strictEqual(madrid.organizations.filter(function (o) { return o.side === "jewish"; })[0].amount, 216000);
+assert.strictEqual(madrid.organizations.filter(function (o) { return o.side === "muslim"; })[0].amount, 444000);
+assert.strictEqual(madrid.separately_listed[0].amount, 540000);
+
+var warsaw = byIdCity("warsaw");
+assert.strictEqual(warsaw.country, "Poland");
+assert.strictEqual(warsaw.currency, "PLN");
+assert.strictEqual(warsaw.show_per_person, false);
+assert.strictEqual(warsaw.money_measure, "Total revenue 2025 per OPP report");
+assert.strictEqual(warsaw.totals.by_side.jewish.total, 9200192.52);
+assert.strictEqual(warsaw.totals.by_side.european.total, 8831801.8);
+assert.strictEqual(warsaw.totals.by_side.african.total, 105278.51);
+assert.ok(warsaw.totals.by_side.jewish.per_person == null);
+assert.ok(warsaw.totals.by_side.jewish.ratio_vs_european_per_person == null);
+assert.strictEqual(warsaw.lat, 52.2319581);
+assert.strictEqual(warsaw.lon, 21.0067249);
+assert.strictEqual(warsaw.organizations.length, 6);
+
+var stockholm = byIdCity("stockholm");
+assert.strictEqual(stockholm.currency, "SEK");
+assert.strictEqual(stockholm.show_per_person, false);
+assert.ok(/MUCF/.test(stockholm.money_measure));
+assert.strictEqual(stockholm.totals.by_side.muslim.total, 11310393);
+assert.strictEqual(stockholm.totals.by_side.european.total, 7902088);
+assert.strictEqual(stockholm.totals.by_side.jewish.total, 928315);
+assert.strictEqual(stockholm.totals.by_side.roma.total, 215892);
+assert.strictEqual(stockholm.organizations.length, 24);
+
+var helsinki = byIdCity("helsinki");
+assert.strictEqual(helsinki.currency, "EUR");
+assert.strictEqual(helsinki.show_per_person, false);
+assert.ok(/OKM/.test(helsinki.money_measure));
+assert.strictEqual(helsinki.totals.by_side.jewish.total, 6591);
+assert.strictEqual(helsinki.totals.by_side.muslim.total, 26234);
+assert.strictEqual(helsinki.totals.by_side.african.total, 2978);
+assert.strictEqual(helsinki.organizations.length, 5);
+
+var budapest = byIdCity("budapest");
+assert.strictEqual(budapest.currency, "HUF");
+assert.strictEqual(budapest.show_per_person, false);
+assert.strictEqual(budapest.totals.by_side.jewish.total, 14711387);
+assert.strictEqual(budapest.totals.by_side.european.total, 13506418);
+assert.strictEqual(budapest.totals.by_side.roma.total, 1120838);
+assert.strictEqual(budapest.totals.by_side.armenian.total, 491698);
+assert.strictEqual(budapest.organizations.length, 72);
+assert.strictEqual(budapest.separately_listed[0].amount, 2882541);
+assert.ok(budapest.sides.some(function (s) { return s.label === "ethnic Jewish"; }));
+assert.ok(budapest.sides.some(function (s) { return s.label === "ethnic European"; }));
+
+var capitalsJson = loadOracleSource("capitals.json");
+if (capitalsJson) {
+  assert.strictEqual(wellington.organizations.length, capitalsJson.cities.Wellington.organisations.filter(function (o) { return o.counted !== false; }).length);
+  assert.strictEqual(wellington.totals.by_side.jewish.total, capitalsJson.cities.Wellington.totals_by_side.Jewish.total);
+  assert.strictEqual(warsaw.totals.by_side.jewish.total, capitalsJson.cities.Warsaw.totals_by_side.Jewish.total_local);
+  assert.strictEqual(stockholm.totals.by_side.muslim.total, capitalsJson.cities.Stockholm.totals_by_side.Muslim.total_local);
+  assert.strictEqual(helsinki.totals.by_side.jewish.total, capitalsJson.cities.Helsinki.totals_by_side.Jewish.total_local);
+  assert.strictEqual(budapest.totals.by_side.jewish.total, capitalsJson.cities.Budapest.totals_by_side.Jewish.total_local);
+}
 
 console.log("All municipal-finances checks passed.");

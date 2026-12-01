@@ -324,18 +324,29 @@
   }
 
   function renderCharts(city) {
-    const title = t("chart_title", { city: cityLabel(city) });
+    const totalSlices = pieSlices(city, "total");
+    const showPp = city.show_per_person !== false;
+    const ppSlices = showPp ? pieSlices(city, "per_person") : [];
+    if (!totalSlices.length && !ppSlices.length) return "";
+    const title = city.money_measure
+      ? (city.money_measure + ", " + cityLabel(city))
+      : t("chart_title", { city: cityLabel(city) });
+    const totalSub = city.money_measure || t("pie_totals");
+    const pies = [renderPie(city, "total", totalSub)];
+    if (showPp && ppSlices.length) pies.push(renderPie(city, "per_person", t("pie_per_capita")));
     return `<section class="fv-charts" aria-labelledby="mf-chart-title">
       <h3 id="mf-chart-title" class="fv-chart-title">${esc(title)}</h3>
       <div class="fv-pies">
-        ${renderPie(city, "total", t("pie_totals"))}
-        ${renderPie(city, "per_person", t("pie_per_capita"))}
+        ${pies.join("")}
       </div>
       <p class="fv-chart-footer">${esc(t("pie_footer"))}</p>
     </section>`;
   }
 
   function renderTotals(city) {
+    if (city.show_totals === false) return "";
+    const bySide = city.totals && city.totals.by_side;
+    if (!bySide || !Object.keys(bySide).length) return "";
     const currency = city.currency || "CAD";
     const sides = city.sides || [];
     const classes = city.classes || [];
@@ -364,7 +375,7 @@
     }).join("");
     return `<section class="fv-section" aria-labelledby="mf-totals-h">
       <h3 class="fv-h" id="mf-totals-h">${esc(t("totals_h"))}</h3>
-      <p class="fv-desc">${esc(t("totals_desc"))}</p>
+      <p class="fv-desc">${esc(city.money_measure ? t("totals_desc_capital") : t("totals_desc"))}</p>
       <div class="fv-table-wrap">
         <table class="fv-table mf-totals-table">
           <thead>${head}</thead>
@@ -374,7 +385,7 @@
     </section>`;
   }
 
-  function popLinks(pop) {
+  function popLinks(pop, city) {
     if (!pop) return "—";
     const hasCount = pop.count != null && isFinite(Number(pop.count));
     const label = (pop.label || "") + (hasCount ? " (" + fmtCount(pop.count) + ")" : "");
@@ -384,12 +395,14 @@
     ).join("; ");
     let html = esc(label || "—") + (links ? " — " + links : "");
     if (pop.context_only) {
-      html = `<div class="mf-context">${esc(t("us_county_context"))}</div>` + html;
+      const ctxKey = pop.context_label_key || (city && countryIs(city, "United States") ? "us_county_context" : "context_only");
+      html = `<div class="mf-context">${esc(t(ctxKey))}</div>` + html;
     }
     return html;
   }
 
   function renderPerCapita(city) {
+    if (city.show_per_person === false) return "";
     const currency = city.currency || "CAD";
     const sides = city.sides || [];
     const rows = sides.map(side => {
@@ -404,7 +417,7 @@
         <td class="num">${hasPp ? esc(fmtPerCapita(tot.per_person, 2, currency)) : na}</td>
         <td class="num">${hasPpx ? esc(fmtPerCapita(tot.per_person_excl_religious, 2, currency)) : na}</td>
         <td class="num">${hasRatio ? esc(fmtRatio(tot.ratio_vs_european_per_person)) : na}</td>
-        <td>${popLinks(pop)}</td>
+        <td>${popLinks(pop, city)}</td>
       </tr>`;
     }).join("");
     let extra = "";
@@ -445,11 +458,21 @@
     let name = esc(item.name);
     if (item.bn) name += `<span class="fv-ein"> ${esc(t("bn_label", { bn: item.bn }))}</span>`;
     if (item.ein) name += `<span class="fv-ein"> ${esc(t("ein_label", { ein: item.ein }))}</span>`;
+    if (item.abn) name += `<span class="fv-ein"> ${esc(t("abn_label", { abn: item.abn }))}</span>`;
+    if (item.reg) name += `<span class="fv-ein"> ${esc(t("reg_label", { reg: item.reg }))}</span>`;
+    if (item.orgnr) name += `<span class="fv-ein"> ${esc(t("orgnr_label", { orgnr: item.orgnr }))}</span>`;
+    if (item.krs) name += `<span class="fv-ein"> ${esc(t("krs_label", { krs: item.krs }))}</span>`;
+    if (item.tax_no) name += `<span class="fv-ein"> ${esc(t("tax_no_label", { tax_no: item.tax_no }))}</span>`;
     const notes = [];
+    if (item.national_body) notes.push(t("national_body_flag"));
     if (item.description) notes.push(item.description);
+    if (item.note && item.note !== item.description) notes.push(item.note);
     if (item.class_note) notes.push(item.class_note);
     if (item.footnote) notes.push(item.footnote);
     if (item.subgroup) notes.push(item.subgroup);
+    if (item.group) notes.push(item.group);
+    if (item.grant) notes.push(item.grant);
+    if (item.donors != null) notes.push(t("donors_label", { n: fmtCount(item.donors) }));
     if (notes.length) {
       name += notes.map(n => `<div class="fv-row-note">${esc(n)}</div>`).join("");
     }
@@ -476,7 +499,7 @@
     }).join("");
     return `<section class="fv-section" aria-labelledby="mf-orgs-h">
       <h3 class="fv-h" id="mf-orgs-h">${esc(t("orgs_h"))}</h3>
-      <p class="fv-desc">${esc(t("orgs_desc"))}</p>
+      <p class="fv-desc">${esc(city.money_measure ? t("orgs_desc_capital") : t("orgs_desc"))}</p>
       <div class="fv-table-wrap">
         <table class="fv-table">
           <thead>
@@ -515,7 +538,21 @@
   function renderCoverage(city) {
     const currency = city.currency || "CAD";
     const items = [];
-    if (countryIs(city, "Canada")) {
+    if (city.caveats_kind === "capital") {
+      items.push(`<li>${esc(t("capital_european_heritage"))}</li>`);
+      items.push(`<li>${esc(t("capital_national_bodies"))}</li>`);
+      items.push(`<li>${esc(t("capital_muslim_name_tags"))}</li>`);
+      const notes = city.notes || {};
+      if (city.coverage) items.push(`<li>${esc(city.coverage)}</li>`);
+      if (notes.coverage_note) items.push(`<li>${esc(notes.coverage_note)}</li>`);
+      if (notes.classification_note) items.push(`<li>${esc(notes.classification_note)}</li>`);
+      if (notes.not_covered) items.push(`<li>${esc(notes.not_covered)}</li>`);
+      if (notes.denominator_note) items.push(`<li>${esc(notes.denominator_note)}</li>`);
+      if (notes.berlin_funding_additional) items.push(`<li>${esc(notes.berlin_funding_additional)}</li>`);
+      if (notes.legal_basis) items.push(`<li>${esc(notes.legal_basis)}</li>`);
+      if (notes.per_person_note) items.push(`<li>${esc(notes.per_person_note)}</li>`);
+      items.push(`<li>${esc(t("capital_not_comparable"))}</li>`);
+    } else if (countryIs(city, "Canada")) {
       items.push(`<li>${esc(t("caveat_name_matching"))}</li>`);
       const amt = hasSourcedAmount(city.national_scope_name_amount)
         ? fmtMoney(city.national_scope_name_amount, currency)
@@ -580,6 +617,11 @@
     const bits = [x.name];
     if (x.bn) bits.push("BN " + x.bn);
     if (x.ein) bits.push("EIN " + x.ein);
+    if (x.abn) bits.push("ABN " + x.abn);
+    if (x.reg) bits.push(x.reg);
+    if (x.orgnr) bits.push(x.orgnr);
+    if (x.krs) bits.push("KRS " + x.krs);
+    if (x.tax_no) bits.push(x.tax_no);
     if (x.reason) bits.push(x.reason);
     if (hasSourcedAmount(x.revenue != null ? x.revenue : x.revenue_local)) {
       bits.push(fmtMoney(x.revenue != null ? x.revenue : x.revenue_local, city.currency));
@@ -754,10 +796,12 @@
     if (city.added_for_completeness && city.added_for_completeness_note) {
       extraNotes += `<li>${esc(city.added_for_completeness_note)}</li>`;
     }
+    (notes.missing || []).forEach(function (m) {
+      extraNotes += `<li>${esc(typeof m === "string" ? m : (m.name || m.reason || ""))}</li>`;
+    });
 
-    const footnote = countryIs(city, "United States")
-      ? (notes.form_990 || t("footnote_990"))
-      : t("footnote_t3010");
+    const footnote = notes.figure_footnote
+      || (countryIs(city, "United States") ? (notes.form_990 || t("footnote_990")) : t("footnote_t3010"));
 
     const calgaryNotes = (namedList || otherList || fedNote && city.id === "calgary") ? `
       ${city.id === "calgary" && fedNote ? `<ul class="fv-caveats"><li>${esc(fedNote)}</li></ul>` : ""}
@@ -805,6 +849,20 @@
     </div>`;
   }
 
+  function renderMeasure(city) {
+    if (!city || (!city.money_measure && !city.currency && !city.not_comparable && !city.amounts_only)) return "";
+    const bits = [];
+    if (city.money_measure) {
+      bits.push(`<p class="mf-measure-line"><span class="mf-measure-k">${esc(t("money_measure_label"))}</span> ${esc(city.money_measure)}</p>`);
+    }
+    if (city.currency) {
+      bits.push(`<p class="mf-measure-line"><span class="mf-measure-k">${esc(t("currency_label"))}</span> ${esc(city.currency)}</p>`);
+    }
+    if (city.amounts_only) bits.push(`<p class="fv-desc">${esc(t("amounts_only_note"))}</p>`);
+    if (city.not_comparable) bits.push(`<p class="fv-desc">${esc(t("capital_not_comparable"))}</p>`);
+    return `<section class="mf-measure" aria-label="${esc(t("money_measure_label"))}">${bits.join("")}</section>`;
+  }
+
   function render() {
     if (!data) return;
     const city = cityFromHash(data, location.hash);
@@ -813,8 +871,9 @@
       return;
     }
     currentId = city.id;
+    const partial = city.amounts_only || (city.status_note && /partial/i.test(city.status_note));
     const badge = (data.draft || city.status === "provisional")
-      ? `<span class="badge fv-badge">${esc(t("badge_provisional"))}</span>`
+      ? `<span class="badge fv-badge">${esc(t(partial ? "badge_provisional_partial" : "badge_provisional"))}</span>`
       : "";
     const geo = city.geography ? `<p class="mf-geo">${esc(city.geography)}</p>` : "";
     const source = city.source_dataset
@@ -829,6 +888,7 @@
         ${geo}
         ${source}
         ${city.added_for_completeness && city.added_for_completeness_note ? `<p class="fv-desc">${esc(city.added_for_completeness_note)}</p>` : ""}
+        ${renderMeasure(city)}
         ${renderCoverage(city)}
         ${renderCharts(city)}
         ${renderTotals(city)}

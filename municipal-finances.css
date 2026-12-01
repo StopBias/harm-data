@@ -106,3 +106,14 @@
 @media (max-width: 768px) {
   .mf-total-cards { grid-template-columns: 1fr; }
 }
+
+.mf-measure {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--line, #ccc);
+  border-left: 4px solid var(--io, #c00);
+  background: #fafafa;
+}
+.mf-measure-line { margin: 0 0 6px; font-size: 1rem; line-height: 1.4; }
+.mf-measure-k { font-weight: 700; margin-right: 0.35em; }
+.mf-measure .fv-desc { margin: 8px 0 0; }
