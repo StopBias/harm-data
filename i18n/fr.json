@@ -829,7 +829,19 @@
     "band_growing": "Growing",
     "band_growing_range": "(above +2%)",
     "key_growing": "Growing",
-    "key_colour_dark_green": "dark green"
+    "key_colour_dark_green": "dark green",
+    "col_first_year": "Première année",
+    "col_first_share": "Part fondatrice de la première année %",
+    "col_latest_year": "Dernière année",
+    "col_latest_share": "Part fondatrice de la dernière année %",
+    "col_rel_change": "Variation en pourcentage de la part fondatrice",
+    "regional_explainer": "Comment fonctionne l’indice : l’indice de dissimilarité de l’ONU sur l’origine des migrants (D) mesure à quel point la composition de la population d’un pays selon l’origine a changé de 1990 à 2020. Il utilise le décompte de l’ONU des personnes nées à l’étranger et de leur pays de naissance. Chacun est placé dans un groupe : le groupe fondateur (personnes nées dans le pays et migrants du même groupe d’origine) ou l’un des autres groupes d’origine. D est la moitié de la somme des variations de la part de chaque groupe dans la population, en points de pourcentage. Il va de 0 (la composition n’a pas changé) à 100 (entièrement différente). Un D de 5 signifie qu’environ 5 % de la population devrait se trouver dans un autre groupe pour que la composition de 2020 corresponde à celle de 1990. Plus le chiffre est élevé, plus le changement est important. Comme il ne compte que les personnes nées à l’étranger, il omet leurs enfants nés dans le pays et sous-estime le changement : au Canada, D vaut 9,6, alors que la part fondatrice au recensement a chuté de 28,9 % de 1971 à 2021. Les chiffres régionaux sont des moyennes des valeurs nationales pondérées par la population. D compte le changement dans les deux sens, de sorte qu’un départ d’anciens migrants l’augmente autant que de nouvelles arrivées.",
+    "regional_scale_note": "L’échelle de couleurs est logarithmique en dessous de 2, afin que les petits écarts restent visibles. Le vert indique peu de changement, le jaune et l’orange davantage, le rouge 2 ou plus.",
+    "regional_scale_over": "2 et plus",
+    "regional_flag_cac": "Signalé pour examen : l’indice de cette région s’explique par une baisse, et non une hausse, des personnes nées hors du groupe fondateur (8,7 % en 1990 à 2,9 % en 2020). L’ONU compte comme migrants les personnes nées ailleurs dans l’Union soviétique avant 1991, si bien que le départ de colons de l’ère soviétique, surtout des Européens ethniques, apparaît comme un changement.",
+    "tooltip_count_split_eur": "Européen ethnique : {founding}. Non européen ethnique : {other}. Total : {total}.",
+    "tooltip_count_split": "Population fondatrice : {founding}. Autres : {other}. Total : {total}.",
+    "tooltip_latest_counts_missing": "Effectifs de la dernière année pas encore sourcés"
   },
   "finances": {
     "sub_aria": "Section finances",

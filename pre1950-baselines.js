@@ -50,22 +50,77 @@ function isProvisionalOriginPoint(pt) {
   return false;
 }
 
-function originLatest(iso, originData) {
+function originSeriesPoints(iso, originData) {
   const block = originData && originData.countries && (originData.countries[iso] || null);
-  if (!block) return null;
+  if (!block) return [];
   let points = [];
   if (iso === "ESP") {
     points = Array.isArray(block.series_stock_68525_2021_2026) ? block.series_stock_68525_2021_2026 : [];
   } else if (Array.isArray(block.series)) {
     points = block.series;
   }
-  const usable = points.filter(pt => !isProvisionalOriginPoint(pt) && finite(pt.ethnic_european_founding_pct) && finite(pt.year));
+  return points.filter(pt => !isProvisionalOriginPoint(pt) && finite(pt.ethnic_european_founding_pct) && finite(pt.year));
+}
+
+function originLatest(iso, originData) {
+  const usable = originSeriesPoints(iso, originData);
   if (!usable.length) return null;
   const pt = usable[usable.length - 1];
   return {
     year: Number(pt.year),
     share: Number(pt.ethnic_european_founding_pct),
     source: "origin_series"
+  };
+}
+
+function peopleFromThousands(n) {
+  if (!finite(n)) return null;
+  return Math.round(Number(n) * 1000);
+}
+
+// Official counts from the same origin-series point as the displayed
+// latest share. Not derived from pop_2024.
+function originCountSplit(iso, originData, year) {
+  const usable = originSeriesPoints(iso, originData);
+  if (!usable.length) return null;
+  const pt = usable[usable.length - 1];
+  if (year != null && Number(pt.year) !== Number(year)) return null;
+  if (finite(pt.population) && finite(pt.non_european_born)) {
+    const total = Number(pt.population);
+    const other = Number(pt.non_european_born);
+    return {
+      founding: total - other,
+      other: other,
+      total: total,
+      year: Number(pt.year),
+      pool: "EUR",
+      stored: true
+    };
+  }
+  const total = peopleFromThousands(pt.population_thousands || pt.population_private_households_thousands);
+  const other = peopleFromThousands(pt.non_european_origin_thousands);
+  if (total == null || other == null) return null;
+  return {
+    founding: total - other,
+    other: other,
+    total: total,
+    year: Number(pt.year),
+    pool: "EUR",
+    stored: true
+  };
+}
+
+function firstCountSplit(row) {
+  if (!row || !finite(row.ethnic_european_count) || !finite(row.total)) return null;
+  const founding = Number(row.ethnic_european_count);
+  const total = Number(row.total);
+  return {
+    founding: founding,
+    other: total - founding,
+    total: total,
+    year: finite(row.baseline_year) ? Number(row.baseline_year) : null,
+    pool: "EUR",
+    stored: true
   };
 }
 
@@ -140,6 +195,8 @@ function indexRows(dataset) {
 return {
   verifiedRow,
   officialLatest,
+  originCountSplit,
+  firstCountSplit,
   resolve,
   indexRows
 };

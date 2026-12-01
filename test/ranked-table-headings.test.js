@@ -9,6 +9,7 @@ const path = require("path");
 const rank = require("../demographics-rank.js");
 const scale = require("../demographics-scale.js");
 const pre1950 = require("../pre1950-baselines.js");
+const splits = require("../demographics-count-splits.js");
 
 const root = path.join(__dirname, "..");
 const read = rel => JSON.parse(fs.readFileSync(path.join(root, rel), "utf8"));
@@ -21,7 +22,7 @@ const CENSUS_HEADER = "Census data";
 const PROXY_HEADER = "Proxies";
 
 assert.strictEqual(en.ranked_h, "Founding population, census first");
-assert.ok(en.ranked_desc.indexOf("dash") !== -1);
+assert.ok(en.ranked_desc.indexOf("hover") !== -1);
 assert.strictEqual(en.group_census, CENSUS_HEADER);
 assert.strictEqual(en.group_proxy, PROXY_HEADER);
 assert.strictEqual(rank.HEADER_KEYS.census, "group_census");
@@ -118,26 +119,24 @@ assert.ok(censusHtml.includes(CENSUS_HEADER));
 assert.ok(proxyHtml.includes(PROXY_HEADER));
 assert.ok(censusHtml.includes('class="dv-rank-section"'));
 assert.ok(proxyHtml.includes('class="dv-rank-section is-proxy"'));
-assert.ok(censusHtml.includes('colspan="7"'));
-assert.ok(proxyHtml.includes('colspan="7"'));
+assert.ok(censusHtml.includes('colspan="6"'));
+assert.ok(proxyHtml.includes('colspan="6"'));
 assert.ok(!censusHtml.includes("data-id"));
 assert.ok(!/concept break/i.test(censusHtml + proxyHtml));
 assert.ok(rank.sectionRowMarkup("census", 'A & B <C> "D"').includes("A &amp; B &lt;C&gt; &quot;D&quot;"));
 assert.deepStrictEqual(rank.COLUMN_KEYS, [
   "col_country",
   "col_first_year",
-  "col_first_count",
   "col_first_share",
   "col_latest_year",
-  "col_latest_count",
+  "col_latest_share",
   "col_rel_change"
 ]);
 assert.strictEqual(en.col_first_year, "First year");
-assert.strictEqual(en.col_first_count, "First-year founding population");
-assert.strictEqual(en.col_first_share, "First-year founding share");
+assert.strictEqual(en.col_first_share, "First year founding share %");
 assert.strictEqual(en.col_latest_year, "Latest year");
-assert.strictEqual(en.col_latest_count, "Latest founding population");
-assert.strictEqual(en.col_rel_change, "Change in founding share");
+assert.strictEqual(en.col_latest_share, "Latest year founding share %");
+assert.strictEqual(en.col_rel_change, "Percentage change in founding share");
 assert.ok(!/concept break/i.test(en.pre1950_break));
 assert.ok(!/concept break/i.test(en.pre1950_break_un));
 assert.ok(!/concept break/i.test(en.pre1950_tooltip));
@@ -273,12 +272,22 @@ function rowMarkup(id) {
       change: shown.value
     };
   }
+  if (spec.pre) {
+    spec.firstSplit = pre1950.firstCountSplit(preBy[c.iso3] || preBy[c.id] || {});
+    spec.latestSplit = resolved.latest_source === "origin_series"
+      ? pre1950.originCountSplit(c.iso3 || c.id, origin, resolved.latest_year)
+      : null;
+  } else if (shown.kind === "census") {
+    spec.firstSplit = splits.censusFirst(c);
+    spec.latestSplit = splits.censusLatest(c);
+  }
   return rank.countryRowMarkup(spec, {
     year: v => String(v),
-    count: v => String(v),
-    share: v => String(v),
-    change: v => String(v),
-    changeProxy: v => String(v)
+    share: v => rank.formatSharePct(v, "en-US"),
+    change: v => rank.formatChangePct(v, "en-US", 1),
+    changeProxy: v => rank.formatChangePct(v, "en-US", 2),
+    counts: split => "Ethnic European: " + split.founding + ". Non-ethnic European: " + split.other + ". Total: " + split.total + ".",
+    missingLatest: "Latest-year counts not yet sourced"
   });
 }
 
@@ -299,36 +308,69 @@ function rowMarkup(id) {
   });
   assert.strictEqual(end.kind, "census");
   assert.strictEqual(end.firstCount, preBy[id].ethnic_european_count);
-  assert.strictEqual(end.latestCount, null);
-  assert.ok(markup.includes(String(preBy[id].ethnic_european_count)));
-  assert.ok(markup.includes("\u2014"));
+  assert.ok(markup.includes('title="Ethnic European: ' + preBy[id].ethnic_european_count));
+  assert.ok(markup.includes("%"));
+  if (id === "ITA") {
+    assert.strictEqual(end.latestCount, null);
+    assert.ok(markup.includes("Latest-year counts not yet sourced"));
+  }
 });
 
 const missingLatest = [];
 const missingFirst = [];
 const hasFirst = [];
+const hasLatest = [];
 countries.forEach(c => {
   const resolved = pre1950.resolve(preBy[c.iso3] || preBy[c.id], c, origin, scale);
+  const preOn = resolved && resolved.use;
+  const firstSplit = preOn
+    ? pre1950.firstCountSplit(preBy[c.iso3] || preBy[c.id] || {})
+    : (kindOf(c) === "census" ? splits.censusFirst(c) : null);
+  const latestSplit = preOn && resolved.latest_source === "origin_series"
+    ? pre1950.originCountSplit(c.iso3 || c.id, origin, resolved.latest_year)
+    : (kindOf(c) === "census" ? splits.censusLatest(c) : null);
   const end = rank.rankedEndpoint({
-    pre: resolved && resolved.use ? resolved : null,
-    preCount: resolved && resolved.use ? (preBy[c.iso3] || {}).ethnic_european_count : null,
-    latestCount: null,
-    census: !resolved.use && kindOf(c) === "census" ? { change: 0 } : null,
-    proxy: !resolved.use && kindOf(c) === "proxy" ? { change: 0, firstShare: 1, latestShare: 1 } : null
+    pre: preOn ? resolved : null,
+    preCount: firstSplit ? firstSplit.founding : null,
+    latestCount: latestSplit ? latestSplit.founding : null,
+    census: !preOn && kindOf(c) === "census" ? { change: 0, first_count: firstSplit && firstSplit.founding, latest_count: latestSplit && latestSplit.founding } : null,
+    proxy: !preOn && kindOf(c) === "proxy" ? { change: 0, firstShare: 1, latestShare: 1 } : null
   });
   if (end.latestCount == null) missingLatest.push(c.id);
+  else hasLatest.push(c.id);
   if (end.firstCount == null) missingFirst.push(c.id);
   else hasFirst.push(c.id);
 });
-assert.deepStrictEqual(hasFirst.sort(), ["DEU", "ESP", "FRA", "GBR", "IRL", "ITA", "NZL"]);
-assert.strictEqual(missingLatest.length, countries.length);
+assert.deepStrictEqual(hasFirst.sort(), ["DEU", "ESP", "FRA", "GBR", "IRL", "ITA", "NZL", "ZAF"]);
+assert.deepStrictEqual(hasLatest.sort(), ["BOL", "DEU", "ESP", "FRA", "KGZ", "ZAF"]);
 assert.ok(missingFirst.includes("CAN"));
 assert.ok(missingFirst.includes("AUS"));
 assert.ok(!hasFirst.includes("AUS"));
+assert.ok(missingLatest.includes("USA"));
+assert.ok(missingLatest.includes("CAN"));
+assert.ok(missingLatest.includes("NZL"));
+assert.ok(missingLatest.includes("ZWE"));
+assert.ok(missingLatest.includes("IDN"));
+
+
+assert.strictEqual(rank.formatSharePct(85.3, "en-US"), "85.3%");
+assert.strictEqual(rank.formatSharePct(99.98, "en-US"), "99.98%");
+assert.strictEqual(rank.formatSharePct(85, "en-US"), "85%");
+assert.strictEqual(rank.formatSharePct(0.853, "en-US"), "0.85%");
+assert.strictEqual(rank.formatChangePct(-11.7, "en-US", 1), "-11.7%");
+assert.strictEqual(rank.formatChangePct(0, "en-US", 1), "0.0%");
+assert.strictEqual(rank.formatChangePct(-10.07, "en-US", 2), "-10.07%");
+
+const deuMarkup = rowMarkup("DEU");
+assert.ok(deuMarkup.includes("%"));
+assert.ok(deuMarkup.includes("88.29%") || /88\.29%/.test(deuMarkup));
+assert.ok(deuMarkup.includes("title="));
+assert.ok(!deuMarkup.includes(">" + String(preBy.DEU.ethnic_european_count) + "<"));
 
 console.log("ranked-table-headings.test.js: ok");
 console.log("first-year count present: " + hasFirst.join(", "));
 console.log("no first-year count: " + missingFirst.length + " countries");
+console.log("latest-year count present: " + hasLatest.join(", "));
 console.log("no latest-year count: " + missingLatest.length + " countries");
 console.log("census block " + censusIds[0] + " .. " + censusIds[censusIds.length - 1] + " (" + censusIds.length + ")");
 console.log("UN block " + proxyIds[0] + " .. " + proxyIds[proxyIds.length - 1] + " (" + proxyIds.length + ")");

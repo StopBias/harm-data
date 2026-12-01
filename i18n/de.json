@@ -793,7 +793,19 @@
     "band_growing": "Growing",
     "band_growing_range": "(above +2%)",
     "key_growing": "Growing",
-    "key_colour_dark_green": "dark green"
+    "key_colour_dark_green": "dark green",
+    "col_first_year": "Erstes Jahr",
+    "col_first_share": "Anteil der Gründungsbevölkerung im ersten Jahr %",
+    "col_latest_year": "Jüngstes Jahr",
+    "col_latest_share": "Anteil der Gründungsbevölkerung im jüngsten Jahr %",
+    "col_rel_change": "Prozentuale Veränderung des Anteils der Gründungsbevölkerung",
+    "regional_explainer": "So funktioniert der Index: Der UN-Unähnlichkeitsindex (D) zur Migrationsherkunft misst, wie stark sich die Zusammensetzung der Bevölkerung eines Landes nach Herkunft von 1990 bis 2020 verändert hat. Er verwendet die UN-Zahlen zu im Ausland geborenen Personen und deren Geburtsland. Jede Person wird einer Gruppe zugeordnet: der Gründungsgruppe (im Inland Geborene sowie Migranten derselben Herkunftsgruppe) oder einer der anderen Herkunftsgruppen. D ist die Hälfte der Summe der Veränderungen des Anteils jeder Gruppe an der Bevölkerung, in Prozentpunkten. Der Wert reicht von 0 (die Zusammensetzung hat sich nicht verändert) bis 100 (völlig anders). Ein D von 5 bedeutet, dass etwa 5 % der Bevölkerung in einer anderen Gruppe sein müssten, damit die Zusammensetzung von 2020 der von 1990 entspricht. Höher bedeutet mehr Veränderung. Weil nur im Ausland Geborene gezählt werden, fehlen ihre im Inland geborenen Kinder, und die Veränderung wird unterschätzt: In Kanada liegt D bei 9,6, während der Gründungsanteil laut Zensus von 1971 bis 2021 um 28,9 % sank. Die regionalen Werte sind bevölkerungsgewichtete Mittel der Länderwerte. D zählt Veränderungen in beide Richtungen, daher erhöht ein Wegzug früherer Migranten den Wert ebenso wie neue Zuzüge.",
+    "regional_scale_note": "Die Farbskala ist unterhalb von 2 logarithmisch, damit kleine Unterschiede sichtbar bleiben. Grün bedeutet wenig Veränderung, Gelb und Orange mehr, Rot 2 oder mehr.",
+    "regional_scale_over": "2 und mehr",
+    "regional_flag_cac": "Zur Prüfung gekennzeichnet: Der Index dieser Region wird durch einen Rückgang, nicht durch einen Anstieg, der außerhalb der Gründungsgruppe Geborenen bestimmt (8,7 % im Jahr 1990 auf 2,9 % im Jahr 2020). Die UN zählt Personen, die vor 1991 anderswo in der Sowjetunion geboren wurden, als Migranten, sodass der Wegzug sowjetzeitlicher Siedler, überwiegend ethnische Europäer, als Veränderung erscheint.",
+    "tooltip_count_split_eur": "Ethnisch europäisch: {founding}. Nicht ethnisch europäisch: {other}. Insgesamt: {total}.",
+    "tooltip_count_split": "Gründungsbevölkerung: {founding}. Übrige: {other}. Insgesamt: {total}.",
+    "tooltip_latest_counts_missing": "Zahlen für das jüngste Jahr noch nicht erfasst"
   },
   "finances": {
     "sub_aria": "Finanzenbereich",

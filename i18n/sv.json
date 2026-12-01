@@ -792,7 +792,19 @@
     "band_growing": "Growing",
     "band_growing_range": "(above +2%)",
     "key_growing": "Growing",
-    "key_colour_dark_green": "dark green"
+    "key_colour_dark_green": "dark green",
+    "col_first_year": "Första året",
+    "col_first_share": "Den grundande gruppens andel första året %",
+    "col_latest_year": "Senaste året",
+    "col_latest_share": "Den grundande gruppens andel senaste året %",
+    "col_rel_change": "Procentuell förändring av den grundande gruppens andel",
+    "regional_explainer": "Så fungerar indexet: FN:s olikhetsindex för migranters ursprung (D) mäter hur mycket ett lands befolkningssammansättning efter ursprung förändrades från 1990 till 2020. Det använder FN:s antal utrikes födda och deras födelseland. Varje person räknas till en grupp: den grundande gruppen (födda i landet plus migranter från samma ursprunggrupp) eller någon av de andra ursprunggrupperna. D är hälften av summan av förändringarna i varje grupps andel av befolkningen, i procentenheter. Det går från 0 (sammansättningen ändrades inte) till 100 (helt annorlunda). Ett D på 5 betyder att omkring 5% av befolkningen skulle behöva tillhöra en annan grupp för att 2020 års sammansättning ska stämma med 1990. Högre betyder mer förändring. Eftersom endast utrikes födda räknas missas deras barn födda i landet, och förändringen underskattas: i Kanada är D 9,6 medan den grundande andelen enligt folkräkningen föll med 28,9% från 1971 till 2021. De regionala värdena är befolkningsvägda medelvärden av landsvärdena. D räknar förändring i båda riktningarna, så ett utflöde av tidigare migranter höjer det lika mycket som nya ankomster.",
+    "regional_scale_note": "Färgskalan är logaritmisk under 2 så att små skillnader syns. Grönt är liten förändring, gult och orange mer, rött 2 eller mer.",
+    "regional_scale_over": "2 eller mer",
+    "regional_flag_cac": "Flagga för granskning: den här regionens index drivs av en minskning, inte en ökning, av personer födda utanför den grundande gruppen (från 8,7% år 1990 till 2,9% år 2020). FN räknar personer födda någon annanstans i Sovjetunionen före 1991 som migranter, så avresan av bosättare från sovjettiden, mestadels etniska européer, syns som en förändring.",
+    "tooltip_count_split_eur": "Etniska européer: {founding}. Icke etniska européer: {other}. Totalt: {total}.",
+    "tooltip_count_split": "Grundande befolkning: {founding}. Övriga: {other}. Totalt: {total}.",
+    "tooltip_latest_counts_missing": "Antal för det senaste året är ännu inte källbelagda"
   },
   "finances": {
     "sub_aria": "Finansavsnitt",

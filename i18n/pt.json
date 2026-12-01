@@ -784,7 +784,19 @@
     "band_growing": "Growing",
     "band_growing_range": "(above +2%)",
     "key_growing": "Growing",
-    "key_colour_dark_green": "dark green"
+    "key_colour_dark_green": "dark green",
+    "col_first_year": "Primeiro ano",
+    "col_first_share": "Parcela fundadora do primeiro ano %",
+    "col_latest_year": "Ano mais recente",
+    "col_latest_share": "Parcela fundadora do ano mais recente %",
+    "col_rel_change": "Variação percentual da parcela fundadora",
+    "regional_explainer": "Como funciona o índice: O índice de dissimilaridade da ONU sobre a origem dos migrantes (D) mede o quanto a composição da população de um país por origem mudou de 1990 a 2020. Usa a contagem da ONU de pessoas nascidas no estrangeiro e o respetivo país de nascimento. Cada pessoa é colocada num grupo: o grupo fundador (nascidos no país e migrantes do mesmo grupo de origem) ou um dos outros grupos de origem. D é metade da soma das alterações da parcela de cada grupo na população, em pontos percentuais. Vai de 0 (a composição não mudou) a 100 (completamente diferente). Um D de 5 significa que cerca de 5% da população teria de estar noutro grupo para que a composição de 2020 coincidisse com a de 1990. Um valor mais alto significa mais mudança. Como conta apenas pessoas nascidas no estrangeiro, omite os filhos nascidos no país e subestima a mudança: no Canadá, D é 9,6, enquanto a parcela fundadora do censo caiu 28,9% de 1971 a 2021. Os valores regionais são médias dos valores nacionais ponderadas pela população. D conta a mudança em qualquer direção, pelo que a saída de migrantes anteriores o eleva tanto quanto as novas chegadas.",
+    "regional_scale_note": "A escala de cores é logarítmica abaixo de 2 para que pequenas diferenças continuem visíveis. O verde é pouca mudança, o amarelo e o laranja mais, o vermelho 2 ou mais.",
+    "regional_scale_over": "2 ou mais",
+    "regional_flag_cac": "Sinalizado para revisão: o índice desta região deve-se a uma queda, e não a um aumento, das pessoas nascidas fora do grupo fundador (de 8,7% em 1990 para 2,9% em 2020). A ONU conta como migrantes as pessoas nascidas noutro ponto da União Soviética antes de 1991, pelo que a partida de colonos da era soviética, na maioria europeus étnicos, aparece como mudança.",
+    "tooltip_count_split_eur": "Europeu étnico: {founding}. Não europeu étnico: {other}. Total: {total}.",
+    "tooltip_count_split": "População fundadora: {founding}. Outros: {other}. Total: {total}.",
+    "tooltip_latest_counts_missing": "Contagens do ano mais recente ainda não foram obtidas"
   },
   "finances": {
     "sub_aria": "Secção de finanças",

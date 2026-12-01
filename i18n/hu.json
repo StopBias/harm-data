@@ -792,7 +792,19 @@
     "band_growing": "Growing",
     "band_growing_range": "(above +2%)",
     "key_growing": "Growing",
-    "key_colour_dark_green": "dark green"
+    "key_colour_dark_green": "dark green",
+    "col_first_year": "Első év",
+    "col_first_share": "Első évi alapító arány %",
+    "col_latest_year": "Legutóbbi év",
+    "col_latest_share": "Legutóbbi évi alapító arány %",
+    "col_rel_change": "Az alapító arány százalékos változása",
+    "regional_explainer": "Hogyan működik az index: Az ENSZ migrációs származási eltérési indexe (D) azt méri, mennyit változott egy ország népességének származás szerinti összetétele 1990 és 2020 között. Az ENSZ külföldön születettekre és születési országukra vonatkozó számait használja. Mindenki egy csoportba kerül: az alapító csoportba (az országban születettek, plusz ugyanabból a származási csoportból érkező migránsok) vagy a többi származási csoport egyikébe. A D az egyes csoportok népességen belüli arányváltozásainak összegének fele, százalékpontban. 0-tól (az összetétel nem változott) 100-ig (teljesen más) terjed. Az 5-ös D azt jelenti, hogy a népesség körülbelül 5%-ának másik csoportban kellene lennie ahhoz, hogy a 2020-as összetétel megegyezzen az 1990-essel. A magasabb érték nagyobb változást jelent. Mivel csak a külföldön születetteket számolja, kihagyja a már az országban született gyermekeiket, és alulbecsüli a változást: Kanadában a D 9,6, miközben a népszámlálási alapító arány 1971 és 2021 között 28,9%-kal csökkent. A regionális értékek az országadatok népességsúlyozott átlagai. A D mindkét irányú változást számítja, ezért a korábbi migránsok elvándorlása ugyanúgy növeli, mint az újonnan érkezők.",
+    "regional_scale_note": "A színskála 2 alatt logaritmikus, hogy a kis különbségek is láthatók maradjanak. A zöld kevés változást jelent, a sárga és a narancs többet, a piros 2 vagy afeletti értéket.",
+    "regional_scale_over": "2 vagy afelett",
+    "regional_flag_cac": "Felülvizsgálatra jelölve: ennek a régiónak az indexét az alapító csoporton kívül születettek arányának csökkenése, nem a növekedése hajtja (1990-ben 8,7%-ról 2020-ra 2,9%-ra). Az ENSZ az 1991 előtti, a Szovjetunió más részén születetteket migránsként számolja, ezért a többségében európai etnikumú, szovjet kori telepesek távozása változásként jelenik meg.",
+    "tooltip_count_split_eur": "Európai etnikumú: {founding}. Nem európai etnikumú: {other}. Összesen: {total}.",
+    "tooltip_count_split": "Alapító népesség: {founding}. Egyéb: {other}. Összesen: {total}.",
+    "tooltip_latest_counts_missing": "A legutóbbi év létszámai még nincsenek forrásolva"
   },
   "finances": {
     "sub_aria": "Pénzügyi szakasz",
