@@ -1,0 +1,926 @@
+// Municipal finances view (under the Finances tab).
+// Reads data/municipal_finances.json. User-facing chrome lives in
+// i18n/*.json under municipal_finances.* (the Finances sub-buttons are
+// finances.sub_regional and finances.sub_municipalities).
+// Every figure comes from the data file. A class with no sourced
+// organizations is shown as empty, never as a typed zero.
+(function (root) {
+  "use strict";
+
+  const DATA_URL = "data/municipal_finances.json";
+  const HASH_BASE = "#finances/municipalities";
+
+  function byId(list, id) {
+    if (!Array.isArray(list)) return null;
+    for (let i = 0; i < list.length; i++) {
+      if (list[i] && list[i].id === id) return list[i];
+    }
+    return null;
+  }
+
+  function cities(data) {
+    return (data && Array.isArray(data.cities)) ? data.cities : [];
+  }
+
+  function defaultCity(data) {
+    const list = cities(data);
+    return byId(list, data && data.default_city) || list[0] || null;
+  }
+
+  function sectionFromHash(hash) {
+    const raw = String(hash || "").replace(/^#/, "");
+    const parts = raw.split("/").filter(Boolean);
+    if (parts[0] === "finances" && parts[1] === "municipalities") return "municipalities";
+    if (parts[0] === "finances") return "regional";
+    return null;
+  }
+
+  function cityFromHash(data, hash) {
+    const raw = String(hash || "").replace(/^#/, "");
+    const parts = raw.split("/").filter(Boolean);
+    const list = cities(data);
+    if (parts[0] === "finances" && parts[1] === "municipalities" && parts[2]) {
+      const found = byId(list, decodeURIComponent(parts[2]));
+      if (found) return found;
+    }
+    return defaultCity(data);
+  }
+
+  function hashForCity(data, city) {
+    const def = defaultCity(data);
+    if (!city || !city.id || (def && city.id === def.id)) return HASH_BASE;
+    return HASH_BASE + "/" + encodeURIComponent(city.id);
+  }
+
+  function sideOf(city, id) {
+    return byId((city && city.sides) || [], id);
+  }
+
+  function classOf(city, id) {
+    return byId((city && city.classes) || [], id);
+  }
+
+  function hasSourcedAmount(amount) {
+    return amount != null && amount !== "" && isFinite(Number(amount));
+  }
+
+  function classCell(city, sideId, classId) {
+    const block = city && city.totals && city.totals.by_side_class
+      && city.totals.by_side_class[sideId]
+      && city.totals.by_side_class[sideId][classId];
+    if (!block) {
+      return { empty: true, total: null, org_count: 0, per_person: null };
+    }
+    const count = block.org_count == null ? 0 : Number(block.org_count);
+    const empty = !count;
+    return {
+      empty: empty,
+      total: empty ? null : block.total,
+      org_count: count,
+      per_person: empty ? null : block.per_person
+    };
+  }
+
+  function sideTotal(city, sideId) {
+    return city && city.totals && city.totals.by_side && city.totals.by_side[sideId] || null;
+  }
+
+  function filterCities(list, query) {
+    const q = String(query || "").trim().toLowerCase();
+    if (!q) return (list || []).slice();
+    return (list || []).filter(c => {
+      const bits = [c.id, c.label, c.country, c.geography];
+      return bits.some(v => v && String(v).toLowerCase().indexOf(q) !== -1);
+    });
+  }
+
+  function countryOf(city) {
+    return (city && city.country) ? String(city.country) : "";
+  }
+
+  function countriesOf(data) {
+    const seen = {};
+    const list = [];
+    cities(data).forEach(c => {
+      const name = countryOf(c);
+      if (!name || seen[name]) return;
+      seen[name] = true;
+      list.push({ id: name, label: name });
+    });
+    list.sort((a, b) => a.label.localeCompare(b.label));
+    return list;
+  }
+
+  function citiesInCountry(data, country) {
+    return cities(data).filter(c => countryOf(c) === country)
+      .slice()
+      .sort((a, b) => {
+        const ao = a.list_order, bo = b.list_order;
+        const aHas = ao != null && isFinite(Number(ao));
+        const bHas = bo != null && isFinite(Number(bo));
+        if (aHas && bHas && Number(ao) !== Number(bo)) return Number(ao) - Number(bo);
+        if (aHas && !bHas) return -1;
+        if (!aHas && bHas) return 1;
+        return String(a.label || a.id).localeCompare(String(b.label || b.id));
+      });
+  }
+
+  function cityFeatures(data) {
+    const features = cities(data).filter(c =>
+      c && c.id && c.lat != null && c.lon != null && isFinite(Number(c.lat)) && isFinite(Number(c.lon))
+    ).map(c => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [Number(c.lon), Number(c.lat)] },
+      properties: { id: c.id, name: c.label || c.id, country: countryOf(c) }
+    }));
+    return { type: "FeatureCollection", features: features };
+  }
+
+  function hashForCitySlug(slug) {
+    if (!slug) return HASH_BASE;
+    return HASH_BASE + "/" + encodeURIComponent(slug);
+  }
+
+  function pieSlices(city, kind) {
+    // kind: "total" uses totals.by_side.total; "per_person" uses per_person.
+    // Empty sides are omitted. Amounts come only from the published totals.
+    const sides = (city && city.sides) || [];
+    const slices = [];
+    sides.forEach(side => {
+      const tot = sideTotal(city, side.id);
+      if (!tot) return;
+      const amount = kind === "per_person" ? tot.per_person : tot.total;
+      if (!hasSourcedAmount(amount) || Number(amount) <= 0) return;
+      slices.push({
+        id: side.id,
+        amount: Number(amount),
+        color: side.color,
+        label: side.label
+      });
+    });
+    return slices;
+  }
+
+  function slicePercents(amounts) {
+    const total = amounts.reduce((a, b) => a + b, 0);
+    if (!total) return amounts.map(() => 0);
+    return amounts.map(a => (a / total) * 100);
+  }
+
+  function roundTo(n, decimals) {
+    const f = Math.pow(10, decimals);
+    return Math.round(Number(n) * f) / f;
+  }
+
+  function i18nKey(prefix, id) {
+    return prefix + "_" + String(id || "").replace(/-/g, "_");
+  }
+
+  const api = {
+    byId, cities, defaultCity, sectionFromHash, cityFromHash, hashForCity,
+    sideOf, classOf, hasSourcedAmount, classCell, sideTotal, filterCities,
+    pieSlices, slicePercents, roundTo, i18nKey, HASH_BASE,
+    countryOf, countriesOf, citiesInCountry, cityFeatures, hashForCitySlug
+  };
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+  }
+  root.HarmMunicipalFinances = api;
+
+  if (typeof document === "undefined") return;
+
+  const t = (key, vars) => (window.t ? window.t("municipal_finances." + key, vars) : key);
+  const locale = () => (window.currentLocale ? window.currentLocale() : (document.documentElement.lang || "en"));
+  const esc = v => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const view = document.getElementById("municipal-finances-view");
+  if (!view) return;
+
+  let data = null, loading = null, currentId = null;
+
+  function enOnlyBadge() {
+    const lang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
+    if (lang === "en") return "";
+    const label = window.t ? window.t("shown_in_english") : "Shown in English";
+    return ` <span class="en-only">${esc(label)}</span>`;
+  }
+
+  function fmtMoney(n, currency) {
+    if (!hasSourcedAmount(n)) return "—";
+    return Number(n).toLocaleString(locale(), {
+      style: "currency",
+      currency: currency || "CAD",
+      maximumFractionDigits: 0
+    });
+  }
+
+  function fmtPerCapita(n, decimals, currency) {
+    if (!hasSourcedAmount(n)) return "—";
+    const d = decimals == null ? 2 : decimals;
+    return Number(n).toLocaleString(locale(), {
+      style: "currency",
+      currency: currency || "CAD",
+      minimumFractionDigits: d,
+      maximumFractionDigits: d
+    });
+  }
+
+  function fmtPct(n) {
+    if (n == null || !isFinite(Number(n))) return "—";
+    return roundTo(n, 1).toLocaleString(locale(), {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1
+    }) + "%";
+  }
+
+  function fmtCount(n) {
+    if (n == null || !isFinite(Number(n))) return "—";
+    return Number(n).toLocaleString(locale());
+  }
+
+  function fmtRatio(n) {
+    if (!hasSourcedAmount(n)) return "—";
+    return Number(n).toLocaleString(locale(), {
+      minimumFractionDigits: Number(n) % 1 === 0 ? 1 : 1,
+      maximumFractionDigits: 1
+    }) + ":1";
+  }
+
+  function sideLabel(city, side) {
+    if (!side) return "";
+    const key = i18nKey("side", side.id);
+    const translated = t(key);
+    if (translated && translated !== key && translated !== "municipal_finances." + key) return translated;
+    return side.label || side.id;
+  }
+
+  function classLabel(city, cls) {
+    if (!cls) return "";
+    const key = i18nKey("class", cls.id);
+    const translated = t(key);
+    if (translated && translated !== key && translated !== "municipal_finances." + key) return translated;
+    return cls.label || cls.id;
+  }
+
+  function cityLabel(city) {
+    if (!city) return "";
+    const key = i18nKey("city", city.id);
+    const translated = t(key);
+    if (translated && translated !== key && translated !== "municipal_finances." + key) return translated;
+    return city.label || city.id;
+  }
+
+  function emptyClassText(cls) {
+    if (cls && cls.id === "advocacy") return t("empty_advocacy");
+    return t("empty_class", { label: classLabel(null, cls) || (cls && cls.label) || "" });
+  }
+
+  function polar(cx, cy, r, deg) {
+    const rad = (deg * Math.PI) / 180;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  }
+
+  function piePath(cx, cy, r, startDeg, sweepDeg) {
+    if (sweepDeg >= 360 - 1e-9) {
+      return `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx} ${cy + r} A ${r} ${r} 0 1 1 ${cx} ${cy - r} Z`;
+    }
+    const endDeg = startDeg + sweepDeg;
+    const s = polar(cx, cy, r, startDeg);
+    const e = polar(cx, cy, r, endDeg);
+    const large = sweepDeg > 180 ? 1 : 0;
+    return `M ${cx} ${cy} L ${s.x} ${s.y} A ${r} ${r} 0 ${large} 1 ${e.x} ${e.y} Z`;
+  }
+
+  function renderPie(city, kind, subtitle) {
+    const slices = pieSlices(city, kind);
+    const amounts = slices.map(s => s.amount);
+    const pcts = slicePercents(amounts);
+    const cx = 120, cy = 120, r = 100;
+    let angle = 0;
+    const paths = slices.map((s, i) => {
+      const sweep = (pcts[i] / 100) * 360;
+      const d = piePath(cx, cy, r, angle, sweep);
+      angle += sweep;
+      return `<path d="${esc(d)}" fill="${esc(s.color)}"></path>`;
+    }).join("");
+    const currency = city.currency || "CAD";
+    const legend = slices.map((s, i) => {
+      const swatchBorder = String(s.color).toLowerCase() === "#ffffff" || String(s.color).toLowerCase() === "#fff"
+        ? " fv-swatch-white" : "";
+      const side = sideOf(city, s.id);
+      const value = kind === "per_person" ? fmtPerCapita(s.amount, 2, currency) : fmtMoney(s.amount, currency);
+      return `<li><span class="fv-swatch${swatchBorder}" style="background:${esc(s.color)}"></span>` +
+        `<span>${esc(sideLabel(city, side))} ${esc(value)} (${esc(fmtPct(pcts[i]))})</span></li>`;
+    }).join("");
+    return `<figure class="fv-pie">
+      <figcaption class="fv-pie-sub">${esc(subtitle)}</figcaption>
+      <svg class="fv-pie-svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${esc(subtitle)}">
+        <circle cx="120" cy="120" r="100.6" fill="none" stroke="#2a2a2a" stroke-width="1.2"></circle>
+        ${paths}
+      </svg>
+      <ul class="fv-legend">${legend}</ul>
+    </figure>`;
+  }
+
+  function renderCharts(city) {
+    const title = t("chart_title", { city: cityLabel(city) });
+    return `<section class="fv-charts" aria-labelledby="mf-chart-title">
+      <h3 id="mf-chart-title" class="fv-chart-title">${esc(title)}</h3>
+      <div class="fv-pies">
+        ${renderPie(city, "total", t("pie_totals"))}
+        ${renderPie(city, "per_person", t("pie_per_capita"))}
+      </div>
+      <p class="fv-chart-footer">${esc(t("pie_footer"))}</p>
+    </section>`;
+  }
+
+  function renderTotals(city) {
+    const currency = city.currency || "CAD";
+    const sides = city.sides || [];
+    const classes = city.classes || [];
+    const head = `<tr>
+      <th>${esc(t("col_group"))}</th>
+      ${classes.map(c => `<th class="num">${esc(classLabel(city, c))}</th>`).join("")}
+      <th class="num">${esc(t("col_total"))}</th>
+      <th class="num">${esc(t("col_excl_religious"))}</th>
+    </tr>`;
+    const rows = sides.map(side => {
+      const tot = sideTotal(city, side.id);
+      const cells = classes.map(cls => {
+        const cell = classCell(city, side.id, cls.id);
+        if (cell.empty) {
+          return `<td class="mf-empty">${esc(emptyClassText(cls))}</td>`;
+        }
+        const count = t("org_count", { n: fmtCount(cell.org_count) });
+        return `<td class="num">${esc(fmtMoney(cell.total, currency))}<div class="fv-row-note">${esc(count)}</div></td>`;
+      }).join("");
+      return `<tr>
+        <th scope="row">${esc(sideLabel(city, side))}</th>
+        ${cells}
+        <td class="num">${esc(fmtMoney(tot && tot.total, currency))}<div class="fv-row-note">${esc(t("org_count", { n: fmtCount(tot && tot.org_count) }))}</div></td>
+        <td class="num">${esc(fmtMoney(tot && tot.total_excl_religious, currency))}</td>
+      </tr>`;
+    }).join("");
+    return `<section class="fv-section" aria-labelledby="mf-totals-h">
+      <h3 class="fv-h" id="mf-totals-h">${esc(t("totals_h"))}</h3>
+      <p class="fv-desc">${esc(t("totals_desc"))}</p>
+      <div class="fv-table-wrap">
+        <table class="fv-table mf-totals-table">
+          <thead>${head}</thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </section>`;
+  }
+
+  function popLinks(pop) {
+    if (!pop) return "—";
+    const hasCount = pop.count != null && isFinite(Number(pop.count));
+    const label = (pop.label || "") + (hasCount ? " (" + fmtCount(pop.count) + ")" : "");
+    const urls = pop.urls || {};
+    const links = Object.keys(urls).map(k =>
+      `<a href="${esc(urls[k])}" target="_blank" rel="noopener">${esc(k)}</a>`
+    ).join("; ");
+    let html = esc(label || "—") + (links ? " — " + links : "");
+    if (pop.context_only) {
+      html = `<div class="mf-context">${esc(t("us_county_context"))}</div>` + html;
+    }
+    return html;
+  }
+
+  function renderPerCapita(city) {
+    const currency = city.currency || "CAD";
+    const sides = city.sides || [];
+    const rows = sides.map(side => {
+      const tot = sideTotal(city, side.id);
+      const pop = (city.populations || []).filter(p => p.side === side.id)[0];
+      const hasPp = hasSourcedAmount(tot && tot.per_person);
+      const hasPpx = hasSourcedAmount(tot && tot.per_person_excl_religious);
+      const hasRatio = hasSourcedAmount(tot && tot.ratio_vs_european_per_person);
+      const na = esc(t("no_per_person"));
+      return `<tr>
+        <th scope="row">${esc(sideLabel(city, side))}</th>
+        <td class="num">${hasPp ? esc(fmtPerCapita(tot.per_person, 2, currency)) : na}</td>
+        <td class="num">${hasPpx ? esc(fmtPerCapita(tot.per_person_excl_religious, 2, currency)) : na}</td>
+        <td class="num">${hasRatio ? esc(fmtRatio(tot.ratio_vs_european_per_person)) : na}</td>
+        <td>${popLinks(pop)}</td>
+      </tr>`;
+    }).join("");
+    let extra = "";
+    const alt = city.jewish_alternates;
+    if (alt && hasSourcedAmount(alt.per_person_by_ethnic_origin_7080)) {
+      extra = `<p class="fv-desc">${esc(t("jewish_ethnic_alt", {
+        value: fmtPerCapita(alt.per_person_by_ethnic_origin_7080, 2, currency)
+      }))}</p>`;
+    }
+    return `<section class="fv-section" aria-labelledby="mf-per-capita-h">
+      <h3 class="fv-h" id="mf-per-capita-h">${esc(t("per_capita_h"))}</h3>
+      <p class="fv-desc">${esc(t("per_capita_desc"))}</p>
+      <div class="fv-table-wrap">
+        <table class="fv-table">
+          <thead>
+            <tr>
+              <th>${esc(t("col_group"))}</th>
+              <th class="num">${esc(t("col_per_capita"))}</th>
+              <th class="num">${esc(t("col_per_capita_excl_religious"))}</th>
+              <th class="num">${esc(t("col_ratio"))}</th>
+              <th>${esc(t("col_population"))}</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      ${extra}
+    </section>`;
+  }
+
+  function sourceLink(item) {
+    if (!item || !item.source_url) return esc(item && item.source_label ? item.source_label : "—");
+    const label = t("source_link");
+    return `<a href="${esc(item.source_url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+  }
+
+  function orgNameCell(item, city) {
+    let name = esc(item.name);
+    if (item.bn) name += `<span class="fv-ein"> ${esc(t("bn_label", { bn: item.bn }))}</span>`;
+    if (item.ein) name += `<span class="fv-ein"> ${esc(t("ein_label", { ein: item.ein }))}</span>`;
+    const notes = [];
+    if (item.description) notes.push(item.description);
+    if (item.class_note) notes.push(item.class_note);
+    if (item.footnote) notes.push(item.footnote);
+    if (item.subgroup) notes.push(item.subgroup);
+    if (notes.length) {
+      name += notes.map(n => `<div class="fv-row-note">${esc(n)}</div>`).join("");
+    }
+    return name;
+  }
+
+  function renderOrgs(city) {
+    const currency = city.currency || "CAD";
+    const sides = city.sides || [];
+    const classes = city.classes || [];
+    const rows = (city.organizations || []).map(item => {
+      const side = sideOf(city, item.side);
+      const cls = classOf(city, item.class);
+      const amount = hasSourcedAmount(item.amount) ? fmtMoney(item.amount, item.currency || currency) : "—";
+      return `<tr>
+        <th scope="row">${orgNameCell(item, city)}</th>
+        <td>${esc(sideLabel(city, side))}</td>
+        <td>${esc(classLabel(city, cls))}</td>
+        <td class="num">${esc(amount)}</td>
+        <td>${esc(item.fiscal_year || "—")}</td>
+        <td>${esc(item.city || "—")}</td>
+        <td>${sourceLink(item)}</td>
+      </tr>`;
+    }).join("");
+    return `<section class="fv-section" aria-labelledby="mf-orgs-h">
+      <h3 class="fv-h" id="mf-orgs-h">${esc(t("orgs_h"))}</h3>
+      <p class="fv-desc">${esc(t("orgs_desc"))}</p>
+      <div class="fv-table-wrap">
+        <table class="fv-table">
+          <thead>
+            <tr>
+              <th>${esc(t("col_organization"))}</th>
+              <th>${esc(t("col_group"))}</th>
+              <th>${esc(t("col_class"))}</th>
+              <th class="num">${esc(t("col_figure"))}</th>
+              <th>${esc(t("col_year"))}</th>
+              <th>${esc(t("col_city"))}</th>
+              <th>${esc(t("col_source"))}</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </section>`;
+  }
+
+  function presenceLine(p) {
+    const bits = [p.name];
+    if (p.presence) bits.push(p.presence);
+    if (p.note) bits.push(p.note);
+    let line = bits.join(" — ");
+    if (p.source && /^https?:/.test(String(p.source))) {
+      return `${esc(line)} — <a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(t("source_link"))}</a>`;
+    }
+    if (p.source) line += " — " + p.source;
+    return esc(line);
+  }
+
+  function countryIs(city, name) {
+    return countryOf(city) === name;
+  }
+
+  function renderCoverage(city) {
+    const currency = city.currency || "CAD";
+    const items = [];
+    if (countryIs(city, "Canada")) {
+      items.push(`<li>${esc(t("caveat_name_matching"))}</li>`);
+      const amt = hasSourcedAmount(city.national_scope_name_amount)
+        ? fmtMoney(city.national_scope_name_amount, currency)
+        : "—";
+      items.push(`<li>${esc(t("caveat_national_bodies", { amount: amt, city: cityLabel(city) }))}</li>`);
+      if (city.classification_method === "manual") {
+        items.push(`<li>${esc(t("caveat_african_calgary"))}</li>`);
+      } else {
+        const afr = sideTotal(city, "african") || {};
+        const only = hasSourcedAmount(afr.african_only) ? fmtMoney(afr.african_only, currency) : "—";
+        const carib = hasSourcedAmount(afr.caribbean_haitian_black) ? fmtMoney(afr.caribbean_haitian_black, currency) : "—";
+        items.push(`<li>${esc(t("caveat_african_caribbean", { african_only: only, caribbean: carib }))}</li>`);
+      }
+      items.push(`<li>${esc(t("caveat_small_denominators"))}</li>`);
+      items.push(`<li>${esc(t("caveat_calgary_not_comparable"))}</li>`);
+    } else if (countryIs(city, "United States")) {
+      items.push(`<li>${esc(t("us_european_denom_note"))}</li>`);
+      items.push(`<li>${esc(t("us_caveat_name_matching"))}</li>`);
+      items.push(`<li>${esc(t("us_caveat_congregations_990"))}</li>`);
+      items.push(`<li>${esc(t("us_caveat_black_undercount"))}</li>`);
+      items.push(`<li>${esc(t("us_caveat_federation_double_count"))}</li>`);
+      items.push(`<li>${esc(t("us_cross_country_note"))}</li>`);
+    } else if (countryIs(city, "United Kingdom") || countryIs(city, "Australia")) {
+      items.push(`<li>${esc(t("intl_method_diff"))}</li>`);
+      items.push(`<li>${esc(t(countryIs(city, "United Kingdom") ? "uk_european_base" : "au_european_base"))}</li>`);
+      items.push(`<li>${esc(t("intl_name_matching"))}</li>`);
+      items.push(`<li>${esc(t("intl_registered_address"))}</li>`);
+      const u = city.unmatched_national_only || {};
+      const currency = u.currency || city.currency;
+      let unmatchedAmt = "—";
+      if (hasSourcedAmount(u.unresolved_revenue)) unmatchedAmt = fmtMoney(u.unresolved_revenue, currency);
+      else if (hasSourcedAmount(u.no_gccsa_revenue)) unmatchedAmt = fmtMoney(u.no_gccsa_revenue, currency);
+      let unmatchedN = "—";
+      if (hasSourcedAmount(u.unresolved_postcode_count)) unmatchedN = fmtCount(u.unresolved_postcode_count);
+      else if (hasSourcedAmount(u.no_gccsa_count)) unmatchedN = fmtCount(u.no_gccsa_count);
+      items.push(`<li>${esc(t("intl_unmatched", { n: unmatchedN, amount: unmatchedAmt }))}</li>`);
+    }
+    if (!items.length) return "";
+    return `<section class="mf-coverage" aria-labelledby="mf-coverage-h">
+      <h3 class="fv-h" id="mf-coverage-h">${esc(t("caveat_coverage_h"))}</h3>
+      <ul class="fv-caveats">${items.join("")}</ul>
+    </section>`;
+  }
+
+  function renderNationalScope(city) {
+    if (!countryIs(city, "Canada")) return "";
+    const currency = city.currency || "CAD";
+    const amt = hasSourcedAmount(city.national_scope_name_amount)
+      ? fmtMoney(city.national_scope_name_amount, currency)
+      : "—";
+    const rows = (city.sides || []).map(side => {
+      const tot = sideTotal(city, side.id);
+      const n = tot && tot.national_scope_name_amount;
+      if (!hasSourcedAmount(n) || Number(n) === 0) return "";
+      return `<tr><th scope="row">${esc(sideLabel(city, side))}</th><td class="num">${esc(fmtMoney(n, currency))}</td></tr>`;
+    }).join("");
+    return `<p class="fv-desc">${esc(t("national_scope_line", { amount: amt, city: cityLabel(city) }))}</p>
+      ${rows ? `<div class="fv-table-wrap"><table class="fv-table"><thead><tr><th>${esc(t("col_group"))}</th><th class="num">${esc(t("col_figure"))}</th></tr></thead><tbody>${rows}</tbody></table></div>` : ""}`;
+  }
+
+  function listedLine(x, city) {
+    const bits = [x.name];
+    if (x.bn) bits.push("BN " + x.bn);
+    if (x.ein) bits.push("EIN " + x.ein);
+    if (x.reason) bits.push(x.reason);
+    if (hasSourcedAmount(x.revenue != null ? x.revenue : x.revenue_local)) {
+      bits.push(fmtMoney(x.revenue != null ? x.revenue : x.revenue_local, city.currency));
+    }
+    if (x.source_url) {
+      return `${esc(bits.join(" — "))} — <a href="${esc(x.source_url)}" target="_blank" rel="noopener">${esc(x.source_label || t("source_link"))}</a>`;
+    }
+    return esc(bits.join(" — "));
+  }
+
+  function renderBarChart(categories, currency) {
+    const max = Math.max(0, ...categories.map(c => Number(c.sum_revenue || 0)));
+    const width = 640, rowH = 36, left = 200, right = 20, top = 8, barH = 18;
+    const plotW = width - left - right;
+    const height = top + categories.length * rowH + 8;
+    const bars = categories.map((c, i) => {
+      const y = top + i * rowH;
+      const val = Number(c.sum_revenue || 0);
+      const w = max > 0 ? (val / max) * plotW : 0;
+      const label = esc(c.label);
+      const amt = esc(fmtMoney(val, currency));
+      const count = esc(t("org_count", { n: fmtCount(c.org_count) }));
+      const bar = w > 0
+        ? `<rect x="${left}" y="${y + 8}" width="${w.toFixed(2)}" height="${barH}" fill="${esc(c.color || "#888")}"></rect>`
+        : "";
+      return `<g>
+        <text x="${left - 8}" y="${y + 21}" text-anchor="end" fill="#f2f2f2" font-size="12">${label}</text>
+        ${bar}
+        <text x="${left + Math.max(w, 0) + 6}" y="${y + 21}" fill="#f2f2f2" font-size="12">${amt} · ${count}</text>
+      </g>`;
+    }).join("");
+    return `<div class="mf-bar-wrap" role="img" aria-label="${esc(t("antiracism_chart_title"))}">
+      <svg class="mf-bar-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" style="background:#000">${bars}</svg>
+    </div>`;
+  }
+
+  function renderAntiracism(city) {
+    const census = city && city.antiracism_census;
+    if (!census) return "";
+    const currency = census.currency || city.currency || "CAD";
+    const cats = census.categories || [];
+    const aw = census.antiwhite_mentions || {};
+    const related = aw.related_discussion || {};
+    const zero = aw.orgs_using_exact_terms;
+    const headline = hasSourcedAmount(zero)
+      ? t("antiracism_headline_antiwhite", { n: fmtCount(zero) })
+      : t("antiracism_headline_antiwhite", { n: "—" });
+    const totals = census.totals || {};
+    const card = (key, block) => {
+      if (!block) return "";
+      const n = hasSourcedAmount(block.org_count) ? fmtCount(block.org_count) : "—";
+      const amt = hasSourcedAmount(block.sum_revenue) ? fmtMoney(block.sum_revenue, currency) : "—";
+      const note = block.note ? `<p class="fv-desc">${esc(block.note)}</p>` : "";
+      return `<div class="mf-total-card">
+        <div class="fv-gap-k">${esc(t(key))}</div>
+        <div class="fv-gap-v">${esc(amt)}</div>
+        <p>${esc(t("org_count", { n: n }))}</p>
+        ${note}
+      </div>`;
+    };
+    const catRows = cats.map(c => {
+      const amt = hasSourcedAmount(c.sum_revenue) ? fmtMoney(c.sum_revenue, currency) : "—";
+      const names = (c.org_names || []).map(n => `<li>${esc(n)}</li>`).join("");
+      return `<tr>
+        <th scope="row">${esc(c.label)}</th>
+        <td class="num">${esc(fmtCount(c.org_count))}</td>
+        <td class="num">${esc(amt)}</td>
+        <td>${names ? `<details class="mf-details"><summary>${esc(t("antiracism_orgs_summary"))}</summary><ul class="mf-name-list">${names}</ul></details>` : "—"}</td>
+      </tr>`;
+    }).join("");
+    const quote = related.quote
+      ? `<blockquote class="mf-quote"><p>${esc(related.quote)}</p>
+          <footer>${esc(related.organisation || "")}${related.url ? ` — <a href="${esc(related.url)}" target="_blank" rel="noopener">${esc(t("source_link"))}</a>` : ""}${related.note ? `<div class="fv-row-note">${esc(related.note)}</div>` : ""}</footer>
+        </blockquote>`
+      : "";
+    const arac = census.city_committee;
+    let aracHtml = "";
+    if (arac) {
+      const bits = [arac.legal_status, arac.financials_note, arac.note].filter(Boolean);
+      const links = [];
+      if (arac.website) links.push(`<a href="${esc(arac.website)}" target="_blank" rel="noopener">${esc(t("source_link"))}</a>`);
+      if (arac.resources_page && arac.resources_page !== arac.website) {
+        links.push(`<a href="${esc(arac.resources_page)}" target="_blank" rel="noopener">${esc(t("antiracism_resources"))}</a>`);
+      }
+      aracHtml = `<h4 class="mf-subh">${esc(t("antiracism_city_arac_h"))}</h4>
+        <p class="fv-desc">${esc(arac.name)}${bits.length ? " — " + esc(bits.join(" — ")) : ""} ${links.join(" ")}</p>`;
+    }
+    const caveats = [
+      t("antiracism_caveat_orgwide"),
+      t("antiracism_caveat_not_found"),
+      t("antiracism_caveat_not_exhaustive"),
+      t("antiracism_caveat_swamped")
+    ].map(s => `<li>${esc(s)}</li>`).join("");
+    return `<section class="fv-section mf-antiracism" aria-labelledby="mf-antiracism-h">
+      <h3 class="fv-h" id="mf-antiracism-h">${esc(t("antiracism_h"))}</h3>
+      <p class="fv-desc">${esc(census.title || t("antiracism_lede"))}</p>
+      <p class="mf-headline">${esc(headline)}</p>
+      ${quote}
+      ${renderBarChart(cats, currency)}
+      <div class="mf-total-cards">
+        ${card("antiracism_total_all", totals.all)}
+        ${card("antiracism_total_excl_settlement", totals.excluding_settlement)}
+        ${card("antiracism_total_tighter", totals.tighter_set)}
+      </div>
+      <div class="fv-table-wrap">
+        <table class="fv-table">
+          <thead>
+            <tr>
+              <th>${esc(t("antiracism_col_category"))}</th>
+              <th class="num">${esc(t("antiracism_col_orgs"))}</th>
+              <th class="num">${esc(t("antiracism_col_revenue"))}</th>
+              <th>${esc(t("col_organization"))}</th>
+            </tr>
+          </thead>
+          <tbody>${catRows}</tbody>
+        </table>
+      </div>
+      ${aracHtml}
+      <h4 class="mf-subh">${esc(t("notes_h"))}</h4>
+      <ul class="fv-caveats">${caveats}</ul>
+    </section>`;
+  }
+
+  function renderNotes(city) {
+    const notes = city.notes || {};
+    const named = city.named_not_calgary_specific || [];
+    const presences = city.advocacy_presences || [];
+    const namedSet = {};
+    named.forEach(n => { namedSet[n] = true; });
+    const namedItems = presences.filter(p => p.calgary_specific === false && namedSet[p.name]);
+    const otherNational = presences.filter(p => p.calgary_specific === false && !namedSet[p.name]);
+
+    const namedList = namedItems.map(p => `<li>${presenceLine(p)}</li>`).join("");
+    const otherList = otherNational.map(p => `<li>${presenceLine(p)}</li>`).join("");
+
+    const npf = city.no_public_financials || {};
+    const npfBlocks = Object.keys(npf.by_side || {}).map(sid => {
+      const side = sideOf(city, sid);
+      const names = npf.by_side[sid] || [];
+      const items = names.map(n => `<li>${esc(n)}</li>`).join("");
+      return `<details class="mf-details"><summary>${esc(sideLabel(city, side))} (${esc(fmtCount(names.length))})</summary><ul class="mf-name-list">${items}</ul></details>`;
+    }).join("");
+
+    const excluded = (city.excluded || []).map(x => `<li>${listedLine(x, city)}</li>`).join("");
+    const separate = (city.separately_listed || []).map(x => {
+      const bits = [x.name];
+      if (x.bn) bits.push("BN " + x.bn);
+      if (hasSourcedAmount(x.revenue_local)) bits.push(fmtMoney(x.revenue_local, city.currency));
+      if (x.fiscal_year) bits.push(x.fiscal_year);
+      if (x.note) bits.push(x.note);
+      return `<li>${esc(bits.join(" — "))}</li>`;
+    }).join("");
+
+    const listedGroups = {};
+    (city.listed_not_totalled || []).forEach(x => {
+      const key = x.reason || t("listed_not_totalled_h");
+      (listedGroups[key] = listedGroups[key] || []).push(x);
+    });
+    const listedHtml = Object.keys(listedGroups).map(reason => {
+      const items = listedGroups[reason];
+      const lis = items.map(x => `<li>${listedLine(x, city)}</li>`).join("");
+      return `<details class="mf-details"><summary>${esc(reason)} (${esc(fmtCount(items.length))})</summary><ul class="mf-name-list">${lis}</ul></details>`;
+    }).join("");
+
+    const hq = (city.excluded_national_hqs || []).map(x => `<li>${listedLine(x, city)}</li>`).join("");
+    const noRev = (city.no_revenue_reported || []).map(x => `<li>${listedLine(x, city)}</li>`).join("");
+
+    const fedNote = notes.federation_advocacy_source_note || notes.federation_advocacy;
+    let extraNotes = "";
+    if (notes.muslim_double_count) extraNotes += `<li>${esc(notes.muslim_double_count)}</li>`;
+    if (notes.ismaili && notes.ismaili.text) extraNotes += `<li>${esc(notes.ismaili.text)}</li>`;
+    if (city.added_for_completeness && city.added_for_completeness_note) {
+      extraNotes += `<li>${esc(city.added_for_completeness_note)}</li>`;
+    }
+
+    const footnote = countryIs(city, "United States")
+      ? (notes.form_990 || t("footnote_990"))
+      : t("footnote_t3010");
+
+    const calgaryNotes = (namedList || otherList || fedNote && city.id === "calgary") ? `
+      ${city.id === "calgary" && fedNote ? `<ul class="fv-caveats"><li>${esc(fedNote)}</li></ul>` : ""}
+      ${namedList ? `<h4 class="mf-subh">${esc(t("not_calgary_h"))}</h4><p class="fv-desc">${esc(t("not_calgary_desc"))}</p><ul class="fv-caveats">${namedList}</ul>` : ""}
+      ${otherList ? `<h4 class="mf-subh">${esc(t("other_national_h"))}</h4><ul class="fv-caveats">${otherList}</ul>` : ""}
+    ` : "";
+
+    return `<section class="fv-section" aria-labelledby="mf-notes-h">
+      <h3 class="fv-h" id="mf-notes-h">${esc(t("notes_h"))}</h3>
+      <ul class="fv-caveats">
+        <li>${esc(footnote)}</li>
+      </ul>
+      ${renderNationalScope(city)}
+      ${calgaryNotes}
+      ${hq ? `<h4 class="mf-subh">${esc(t("excluded_national_hqs_h"))}</h4><p class="fv-desc">${esc(t("excluded_national_hqs_desc"))}</p><ul class="fv-caveats">${hq}</ul>` : ""}
+      ${city.exclusion_categories && city.exclusion_categories.length ? `<h4 class="mf-subh">${esc(t("excluded_categories_h"))}</h4><ul class="fv-caveats">${city.exclusion_categories.map(c => `<li>${esc(c.reason)} (${esc(fmtCount(c.org_count))})</li>`).join("")}</ul>` : ""}
+      ${listedHtml ? `<h4 class="mf-subh">${esc(t("listed_not_totalled_h"))}</h4><p class="fv-desc">${esc(t("listed_not_totalled_desc"))}</p>${listedHtml}` : ""}
+      ${npfBlocks ? `<h4 class="mf-subh">${esc(t("no_public_financials_h"))}</h4><p class="fv-desc">${esc((npf.note || "") + "")}</p>${npfBlocks}` : ""}
+      ${noRev ? `<h4 class="mf-subh">${esc(t("no_revenue_reported_h"))}</h4><ul class="fv-caveats">${noRev}</ul>` : ""}
+      ${separate ? `<h4 class="mf-subh">${esc(t("separately_listed_h"))}</h4><ul class="fv-caveats">${separate}</ul>` : ""}
+      ${excluded ? `<h4 class="mf-subh">${esc(t("excluded_h"))}</h4><ul class="fv-caveats">${excluded}</ul>` : ""}
+      ${extraNotes ? `<h4 class="mf-subh">${esc(t("other_notes_h"))}</h4><ul class="fv-caveats">${extraNotes}</ul>` : ""}
+    </section>`;
+  }
+
+  function renderCityPicker(city) {
+    const countryList = countriesOf(data);
+    const currentCountry = city ? countryOf(city) : (countryList[0] && countryList[0].id) || "";
+    const inCountry = citiesInCountry(data, currentCountry);
+    const countryOpts = countryList.map(c =>
+      `<option value="${esc(c.id)}"${c.id === currentCountry ? " selected" : ""}>${esc(c.label)}</option>`
+    ).join("");
+    const cityOpts = inCountry.map(c =>
+      `<option value="${esc(c.id)}"${city && c.id === city.id ? " selected" : ""}>${esc(cityLabel(c))}</option>`
+    ).join("");
+    return `<div class="mf-pickers">
+      <div class="mf-picker">
+        <label for="mf-country">${esc(t("country_picker"))}</label>
+        <select id="mf-country" aria-label="${esc(t("country_picker_aria"))}">${countryOpts}</select>
+      </div>
+      <div class="mf-picker">
+        <label for="mf-city">${esc(t("city_picker"))}</label>
+        <select id="mf-city" aria-label="${esc(t("city_picker_aria"))}">${cityOpts}</select>
+      </div>
+    </div>`;
+  }
+
+  function render() {
+    if (!data) return;
+    const city = cityFromHash(data, location.hash);
+    if (!city) {
+      view.innerHTML = `<div class="fv-inner"><p class="pending-note">${esc(t("load_error"))}</p></div>`;
+      return;
+    }
+    currentId = city.id;
+    const badge = (data.draft || city.status === "provisional")
+      ? `<span class="badge fv-badge">${esc(t("badge_provisional"))}</span>`
+      : "";
+    const geo = city.geography ? `<p class="mf-geo">${esc(city.geography)}</p>` : "";
+    const source = city.source_dataset
+      ? `<p class="fv-desc">${esc(city.source_dataset.name)}${city.source_dataset.url ? ` — <a href="${esc(city.source_dataset.url)}" target="_blank" rel="noopener">${esc(t("source_link"))}</a>` : ""}</p>`
+      : "";
+    view.innerHTML = `<div class="fv-inner">
+      <div class="ex-head"><h2 id="mf-title">${esc(t("title"))}</h2>${badge}</div>
+      <p class="ex-lede">${esc(t("lede"))}${enOnlyBadge()}</p>
+      ${renderCityPicker(city)}
+      <div class="mf-detail">
+        <div class="ex-head"><h3 class="mf-city-title">${esc(cityLabel(city))}</h3></div>
+        ${geo}
+        ${source}
+        ${city.added_for_completeness && city.added_for_completeness_note ? `<p class="fv-desc">${esc(city.added_for_completeness_note)}</p>` : ""}
+        ${renderCoverage(city)}
+        ${renderCharts(city)}
+        ${renderTotals(city)}
+        ${renderPerCapita(city)}
+        ${renderAntiracism(city)}
+        ${renderOrgs(city)}
+        ${renderNotes(city)}
+      </div>
+    </div>`;
+    bindPickers();
+    if (window.refreshTermTips) window.refreshTermTips();
+  }
+
+  function bindPickers() {
+    const countrySel = document.getElementById("mf-country");
+    const citySel = document.getElementById("mf-city");
+    if (countrySel) {
+      countrySel.addEventListener("change", () => {
+        const list = citiesInCountry(data, countrySel.value);
+        const current = cityFromHash(data, location.hash);
+        const next = (current && countryOf(current) === countrySel.value) ? current : list[0];
+        if (next) go(next.id);
+      });
+    }
+    if (citySel) {
+      citySel.addEventListener("change", () => {
+        if (citySel.value) go(citySel.value);
+      });
+    }
+  }
+
+  function go(cityId) {
+    if (!data) return;
+    const city = byId(cities(data), cityId) || defaultCity(data);
+    const next = hashForCity(data, city);
+    if (location.hash !== next) history.pushState(null, "", next);
+    render();
+  }
+
+  view.addEventListener("click", e => {
+    const btn = e.target.closest("button[data-city]");
+    if (btn) go(btn.getAttribute("data-city"));
+  });
+
+  function onHash() {
+    if (!data) return;
+    if (sectionFromHash(location.hash) !== "municipalities") return;
+    const next = cityFromHash(data, location.hash);
+    if (next && next.id === currentId && view.querySelector(".mf-detail")) return;
+    render();
+  }
+  window.addEventListener("hashchange", onHash);
+  window.addEventListener("popstate", onHash);
+
+  function publishCities() {
+    if (!data || !window.HarmMap || typeof window.HarmMap.setMunicipalCities !== "function") return;
+    window.HarmMap.setMunicipalCities(cityFeatures(data));
+  }
+
+  function load() {
+    if (data) {
+      publishCities();
+      return Promise.resolve(data);
+    }
+    if (loading) return loading;
+    loading = fetch(DATA_URL)
+      .then(r => { if (!r.ok) throw new Error(DATA_URL + ": HTTP " + r.status); return r.json(); })
+      .then(json => { data = json; publishCities(); return data; })
+      .catch(err => {
+        console.error(err);
+        loading = null;
+        throw err;
+      });
+    return loading;
+  }
+
+  window.renderMunicipalFinancesView = function () {
+    const show = () => { if (!view.hidden) render(); };
+    if (data) return show();
+    if (!view.hidden) {
+      view.innerHTML = `<div class="fv-inner"><p class="ex-lede">${esc(t("loading"))}</p></div>`;
+    }
+    load().then(show).catch(() => {
+      if (!view.hidden) {
+        view.innerHTML = `<div class="fv-inner"><p class="pending-note">${esc(t("load_error"))}</p></div>`;
+      }
+    });
+  };
+
+  const ready = window.I18N_READY || Promise.resolve();
+  ready.then(() => {
+    load().catch(() => {});
+    if (view && !view.hidden) window.renderMunicipalFinancesView();
+  });
+})(typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : this);

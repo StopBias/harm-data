@@ -39,12 +39,16 @@ var extra = {
   }])
 };
 assert.strictEqual(api.regionFromHash(extra, "#finances/europe").id, "europe");
-assert.strictEqual(api.hashForRegion(extra, { id: "europe", default_comparison: "main", comparisons: [{ id: "main" }] }), "#finances/europe");
+assert.strictEqual(api.hashForRegion(extra, { id: "europe", default_comparison: "main", comparisons: [{ id: "main" }] }), "#finances/regional/europe");
 assert.strictEqual(api.regionFromHash(extra, "#finances").id, "north-america");
 assert.strictEqual(api.hashForRegion(extra, na), "#finances");
 assert.strictEqual(api.regionFromHash(extra, "#finances/unknown").id, "north-america");
 assert.strictEqual(api.routeFromHash(data, "#finances/north-america/jfna").comparison.id, "jfna");
-assert.strictEqual(api.hashForRoute(data, na, api.byId(na.comparisons, "jfna")), "#finances/north-america/jfna");
+assert.strictEqual(api.hashForRoute(data, na, api.byId(na.comparisons, "jfna")), "#finances/regional/north-america/jfna");
+assert.strictEqual(api.routeFromHash(data, "#finances/regional/north-america/jfna").comparison.id, "jfna");
+assert.strictEqual(api.sectionFromHash("#finances/regional/united-kingdom"), "regional");
+assert.strictEqual(api.sectionFromHash("#finances/municipalities/calgary"), "municipalities");
+assert.strictEqual(api.routeFromHash(data, "#finances/municipalities/calgary").region.id, "north-america");
 assert.strictEqual(api.routeFromHash(data, "#finances").comparison.id, "communal");
 
 // Official Canadian denominator: 0.525 × 36,328,475, not the Wikipedia 19,062,115.
@@ -202,6 +206,19 @@ requiredRegions.forEach(function (spec) {
   assert.strictEqual(region.label, spec.label);
   assert.strictEqual(region.currency, spec.currency);
   assert.ok(region.comparisons && region.comparisons.length >= 1, spec.id + " needs a comparison");
+  if (region.layout === "sides") {
+    assert.ok(region.sides && region.sides.length >= 1, spec.id + " needs sides");
+    var jewishSide = region.sides.filter(function (s) { return s.id === "jewish"; })[0];
+    assert.ok(jewishSide && jewishSide.color.toLowerCase() === "#e01010", spec.id + " Jewish side must be red");
+    if (spec.id === "france" || spec.id === "germany") {
+      assert.strictEqual(region.show_per_person, false, spec.id + " must not show per-person figures");
+      var sideIds = region.sides.map(function (s) { return s.id; });
+      sideIds.forEach(function (sid) {
+        assert.strictEqual(region.totals.by_side[sid].per_person, null, spec.id + " " + sid + " must have no per-person figure");
+      });
+    }
+    return;
+  }
   var communal = api.byId(region.comparisons, region.default_comparison) || region.comparisons[0];
   assert.ok(communal && communal.pies && communal.pies.length >= 2, spec.id + " needs broad and adjusted pies");
   assert.strictEqual(communal.pies[0].slices[0].color, "#ffffff", spec.id + " first slice must be white (ethnic European)");
@@ -264,6 +281,44 @@ requiredRegions.forEach(function (spec) {
 assert.ok(!api.byId(data.regions, "italy"), "Italy was not requested as a region");
 assert.ok(!api.byId(data.regions, "sweden"), "Sweden was not requested as a region");
 
+
+// europe_v2 / australia_v2 published side totals (not recomputed).
+var uk = api.byId(data.regions, "united-kingdom");
+assert.strictEqual(uk.totals.by_side.european.total, 73152922);
+assert.strictEqual(uk.totals.by_side.european.per_person, 1.36);
+assert.strictEqual(uk.totals.by_side.jewish.total, 718610656);
+assert.strictEqual(uk.totals.by_side.jewish.per_person, 2592.8);
+assert.strictEqual(uk.totals.by_side.jewish.ratio_vs_european_per_person, 1906.47);
+assert.strictEqual(uk.totals.by_side.jewish.total_excl_religious, 397690496);
+assert.strictEqual(uk.sensitivities.european_diaspora_only.total, 30353678);
+assert.strictEqual(uk.sensitivities.european_diaspora_only.on_white_minority_denominator.per_person, 96.53);
+assert.strictEqual(uk.sensitivities.japanese_excluding_japan_house.total, 1638529);
+assert.strictEqual(uk.sensitivities.japanese_excluding_japan_house.per_person, 51.07);
+assert.strictEqual(uk.totals.by_side.japanese.total, 11722862);
+assert.strictEqual(uk.totals.by_side.japanese.per_person, 365.39);
+
+var aus = api.byId(data.regions, "australia");
+assert.strictEqual(aus.totals.by_side.european.total, 533772371);
+assert.strictEqual(aus.totals.by_side.european.per_person, 30.84);
+assert.strictEqual(aus.totals.by_side.jewish.total, 887371939);
+assert.strictEqual(aus.totals.by_side.jewish.per_person, 8877.63);
+assert.strictEqual(aus.totals.by_side.jewish.ratio_vs_european_per_person, 287.86);
+assert.strictEqual(aus.totals.by_side.african.per_person, null);
+assert.strictEqual(aus.sensitivities.ratios_vs_continental_European_ancestry_per_person.European_per_person, 127.79);
+assert.strictEqual(aus.sensitivities.excluding_government_revenue.Jewish.non_government_revenue, 650471888);
+assert.strictEqual(aus.sensitivities.excluding_government_revenue.Jewish.ratio_vs_european, 664.04);
+
+var france = api.byId(data.regions, "france");
+assert.strictEqual(france.totals.by_side.jewish.total_local, 79653805);
+assert.strictEqual(france.totals.by_side.jewish.per_person, null);
+assert.strictEqual(france.organizations.length, 2);
+var germany = api.byId(data.regions, "germany");
+assert.strictEqual(germany.totals.by_side.jewish.total_local, 36687229);
+assert.strictEqual(germany.totals.by_side.european.total, null); // mixed DKK + EUR in the source
+assert.strictEqual(germany.totals.by_side.european.total_usd, 105095710);
+assert.strictEqual(germany.totals.by_side.jewish.per_person, null);
+assert.strictEqual(germany.organizations.length, 4);
+
 // Official headline rounded per-person figures (local currency).
 function headlinePc(regionId, groupId, popId, expected, decimals) {
   var region = api.byId(data.regions, regionId);
@@ -273,18 +328,32 @@ function headlinePc(regionId, groupId, popId, expected, decimals) {
   if (got !== expected) flag(regionId + " " + groupId + " headline per capita is " + got + " expected " + expected);
   else console.log("OK headline per capita " + regionId + " " + groupId + " = " + got);
 }
-headlinePc("united-kingdom", "jewish_communal_gross", "ethnic_jewish_uk", 937, 0);
-headlinePc("united-kingdom", "jewish_communal_adjusted", "ethnic_jewish_uk", 767, 0);
-headlinePc("united-kingdom", "european_heritage_gross", "ethnic_european_uk", 0.75, 2);
-headlinePc("united-kingdom", "european_heritage_adjusted", "ethnic_european_uk", 0.20, 2);
-headlinePc("australia", "jewish_communal_gross", "ethnic_jewish_aus", 4772, 0);
-headlinePc("australia", "jewish_communal_adjusted", "ethnic_jewish_aus", 3710, 0);
-headlinePc("australia", "european_heritage_gross", "aus_total_persons", 21.51, 2);
-headlinePc("australia", "european_heritage_adjusted", "aus_total_persons", 19.66, 2);
+// UK and Australia headline figures now come from europe_v2 / australia_v2 side totals (asserted below).
 headlinePc("new-zealand", "jewish_communal_gross", "ethnic_jewish_nz", 737, 0);
 headlinePc("new-zealand", "jewish_communal_adjusted", "ethnic_jewish_nz", 554, 0);
 headlinePc("new-zealand", "european_heritage_gross", "ethnic_european_nz", 2.54, 2);
 headlinePc("new-zealand", "european_heritage_adjusted", "ethnic_european_nz", 0.70, 2);
+
+
+// North America funding gaps are computed from group totals and official denominators.
+var communal = api.byId(na.comparisons, "communal");
+assert.ok(communal && communal.gaps && communal.gaps.length === 2, "communal comparison needs two gap definitions");
+var grossGap = api.computeGap(na, api.byId(communal.gaps, "gross"));
+var adjGap = api.computeGap(na, api.byId(communal.gaps, "adjusted"));
+assert.ok(grossGap && adjGap, "gaps must resolve");
+assert.strictEqual(Math.round(grossGap.jewishTotal), 4453402230);
+assert.strictEqual(Math.round(grossGap.europeanTotal), 806661632);
+assert.strictEqual(api.roundTo(grossGap.jewishPerCapita, 2), 568.38);
+assert.strictEqual(api.roundTo(adjGap.jewishPerCapita, 2), 377.35);
+// Official Canadian denominator (0.525 × 36,328,475), not calc.py's Wikipedia 19,062,115.
+assert.strictEqual(api.roundTo(grossGap.europeanPerCapita, 4), 3.8272);
+assert.strictEqual(api.roundTo(adjGap.europeanPerCapita, 4), 0.2994);
+assert.ok(grossGap.perCapitaRatio > 148 && grossGap.perCapitaRatio < 149, "gross ratio about 148.5, got " + grossGap.perCapitaRatio);
+assert.ok(adjGap.perCapitaRatio > 1259 && adjGap.perCapitaRatio < 1261, "adjusted ratio about 1260, got " + adjGap.perCapitaRatio);
+assert.strictEqual(api.formatRatio(grossGap.perCapitaRatio), 148.5);
+assert.strictEqual(api.formatRatio(adjGap.perCapitaRatio), 1260);
+var financesSrc = fs.readFileSync(path.join(root, "finances.js"), "utf8") + JSON.stringify(communal.gaps);
+assert.ok(financesSrc.indexOf("148:1") === -1 && financesSrc.indexOf("1260") === -1, "ratios must be computed, not typed in");
 
 assert.strictEqual(mismatches.length, 0, "data mismatches:\n" + mismatches.join("\n"));
 console.log("All finances checks passed.");

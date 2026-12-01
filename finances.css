@@ -1,6 +1,12 @@
 /* Finances tab; reuses the site's variables and Media/Demographics patterns. */
-body.finances-active #explorer,
-body.finances-active .layout { display: none !important; }
+body.finances-active #explorer { display: none !important; }
+body.finances-active #crime-map-h,
+body.finances-active #media-map-h { display: none; }
+body.finances-active #finances-map-h {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+}
 
 #finances-view { padding: 22px 18px 40px; }
 .fv-inner { max-width: 1100px; margin: 0 auto; }
@@ -130,4 +136,27 @@ body.finances-active .layout { display: none !important; }
   letter-spacing: 0.02em;
   text-align: left;
   border-top: 0;
+}
+
+.fv-gaps { margin: 0 0 28px; }
+.fv-gap-blocks { display: flex; flex-direction: column; gap: 16px; }
+.fv-gap {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  padding: 16px 18px;
+}
+.fv-gap h4 { margin: 0 0 4px; font-size: 1rem; }
+.fv-gap-def { margin: 0 0 12px; font-size: 0.86rem; line-height: 1.5; color: var(--muted); }
+.fv-gap-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+}
+.fv-gap-k { font-size: 0.78rem; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; text-transform: uppercase; }
+.fv-gap-v { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 2px 0 4px; }
+.fv-gap-pair p { margin: 0; font-size: 0.86rem; line-height: 1.45; color: var(--ink); }
+
+@media (max-width: 768px) {
+  .fv-gap-pair { grid-template-columns: 1fr; }
 }
