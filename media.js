@@ -167,7 +167,7 @@
     if (hash === "#media/racism-concepts" || hash.startsWith("#media/racism-concepts/")) return "racism-concepts";
     if (hash === "#media/news/police-custody" || hash === "#media/police-custody") return "police-custody";
     if (hash === "#media" || hash === "#media/news" || hash === "#media/news/homicide") return "media";
-    if (hash === "#demographics") return "demographics";
+    if (hash === "#demographics" || hash.startsWith("#demographics/")) return "demographics";
     if (hash === "#finances/municipalities" || hash.startsWith("#finances/municipalities/")) return "municipalities";
     if (hash === "#finances" || hash.startsWith("#finances/")) return "finances";
     // #crime/USA/maltreatment and similar deep links stay on Crime. A removed

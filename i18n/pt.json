@@ -830,7 +830,20 @@
     "regional_flag_cac": "Sinalizado para revisão: o índice desta região deve-se a uma queda, e não a um aumento, das pessoas nascidas fora do grupo fundador (de 8,7% em 1990 para 2,9% em 2020). A ONU conta como migrantes as pessoas nascidas noutro ponto da União Soviética antes de 1991, pelo que a partida de colonos da era soviética, na maioria europeus étnicos, aparece como mudança.",
     "tooltip_count_split_eur": "Europeu étnico: {founding}. Não europeu étnico: {other}. Total: {total}.",
     "tooltip_count_split": "População fundadora: {founding}. Outros: {other}. Total: {total}.",
-    "tooltip_latest_counts_missing": "Contagens do ano mais recente ainda não foram obtidas"
+    "tooltip_latest_counts_missing": "Contagens do ano mais recente ainda não foram obtidas",
+    "trend_h": "Parcela de {pool} ao longo do tempo",
+    "trend_projection": "Projeção: extrapolada de censos anteriores, não uma previsão oficial",
+    "trend_2050": "Parcela projetada do grupo fundador em 2050: {share}%.",
+    "trend_2075": "Parcela projetada do grupo fundador em 2075: {share}%.",
+    "trend_year": "Parcela projetada do grupo fundador em {year}: {share}%.",
+    "trend_skip": "Sem projeção: menos de 3 pontos, a linha não é extrapolada.",
+    "trend_fit_recent": "A linha tracejada usa só os valores mais recentes, porque os anteriores têm outra definição.",
+    "source_type_official_census": "oficial",
+    "source_type_official_survey": "inquérito oficial",
+    "source_type_un_estimate": "estimativa UN DESA do stock migratório",
+    "source_type_community_register": "registo comunitário",
+    "source_type_demographer_estimate": "estimativa de um demógrafo",
+    "source_not_recorded": "fonte não registada"
   },
   "finances": {
     "sub_aria": "Secção de finanças",
@@ -948,6 +961,8 @@
     "scale_antiwhite": "Antibranco",
     "scale_antinonwhite": "Antinãobranco",
     "scale_center": "Paridade ou sem dados",
+    "map_per_person_pooled": "Por pessoa, usando os grupos com números oficiais de população",
+    "map_no_per_person": "Sem dados por pessoa",
     "bias_antinonwhite_tip": "Enviesamento antinãobranco: enviesamento contra todas as pessoas que não são de ascendência étnica europeia (por exemplo semíticas, incluindo a comunidade étnica judaica, asiáticas, africanas subsarianas e outros grupos não europeus).",
     "map_hint_title": "Selecione um país",
     "map_hint": "Clique num país colorido para abrir a comparação de financiamento dessa região."

@@ -412,6 +412,8 @@ body.demographics-active .layout { display: none !important; }
 .dv-est-flag { background: #eceeef; color: #3d4a52; }
 .dv-bar-item.is-estimate .dv-bar-n { color: #5c656b; font-weight: 600; }
 
+.dv-trend { margin: 8px 0 10px; }
+.dv-trend-svg { display: block; max-width: 100%; height: auto; background: #fff; }
 .dv-mini {
   width: 100%;
   border-collapse: collapse;

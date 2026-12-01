@@ -838,7 +838,20 @@
     "regional_flag_cac": "Flagga för granskning: den här regionens index drivs av en minskning, inte en ökning, av personer födda utanför den grundande gruppen (från 8,7% år 1990 till 2,9% år 2020). FN räknar personer födda någon annanstans i Sovjetunionen före 1991 som migranter, så avresan av bosättare från sovjettiden, mestadels etniska européer, syns som en förändring.",
     "tooltip_count_split_eur": "Etniska européer: {founding}. Icke etniska européer: {other}. Totalt: {total}.",
     "tooltip_count_split": "Grundande befolkning: {founding}. Övriga: {other}. Totalt: {total}.",
-    "tooltip_latest_counts_missing": "Antal för det senaste året är ännu inte källbelagda"
+    "tooltip_latest_counts_missing": "Antal för det senaste året är ännu inte källbelagda",
+    "trend_h": "{pool}-andel över tid",
+    "trend_projection": "Projektion: extrapolerad från tidigare folkräkningar, inte en officiell prognos",
+    "trend_2050": "Projicerad andel av grundarbefolkningen 2050: {share} %.",
+    "trend_2075": "Projicerad andel av grundarbefolkningen 2075: {share} %.",
+    "trend_year": "Projicerad andel av grundarbefolkningen {year}: {share} %.",
+    "trend_skip": "Ingen projektion: färre än 3 datapunkter, linjen extrapoleras inte.",
+    "trend_fit_recent": "Den streckade linjen använder bara de senaste siffrorna, eftersom tidigare har en annan definition.",
+    "source_type_official_census": "officiell",
+    "source_type_official_survey": "officiell undersökning",
+    "source_type_un_estimate": "UN DESA-skattning av migrantstock",
+    "source_type_community_register": "gemenskapsregister",
+    "source_type_demographer_estimate": "demografisk skattning",
+    "source_not_recorded": "källa inte antecknad"
   },
   "finances": {
     "sub_aria": "Finansavsnitt",
@@ -956,6 +969,8 @@
     "scale_antiwhite": "Antivit",
     "scale_antinonwhite": "Antiickevit",
     "scale_center": "Paritet eller inga data",
+    "map_per_person_pooled": "Per person, utifrån grupper med officiella befolkningsiffror",
+    "map_no_per_person": "Inga uppgifter per person",
     "bias_antinonwhite_tip": "Antiickevit bias: bias mot alla människor som inte är av etniskt europeiskt ursprung (till exempel semitiska, inklusive den etniskt judiska gemenskapen, asiatiska, afrikanska söder om Sahara och andra icke-europeiska grupper).",
     "map_hint_title": "Välj ett land",
     "map_hint": "Klicka på ett färglagt land för att öppna den regionens finansieringsjämförelse."

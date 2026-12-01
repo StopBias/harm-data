@@ -5322,6 +5322,18 @@
     {
       "id": "DEU",
       "iso3": "DEU",
+      "population_proxies": [
+        {
+          "id": "jewish",
+          "label": "Ethnic Jewish",
+          "count": 83430,
+          "year": 2011,
+          "source": "Zensus 2011, Statistisches Bundesamt, Jüdische Gemeinden",
+          "source_type": "official_census",
+          "proxy": true,
+          "note": "Official 2011 census count of Jewish community membership. The Zensus 2022 religion table has no national Jewish count (only Protestant, Catholic, and other/none). Alternatives, not used in the slice: ZWST Mitgliederstatistik 89,197 (end 2024); DellaPergola core estimate 125,000 (AJYB 2024)."
+        }
+      ],
       "m49": "276",
       "name": "Germany",
       "primary_pool": "EUR",

@@ -875,7 +875,20 @@
     "regional_flag_cac": "Segnalato per verifica: l’indice di questa regione è dovuto a un calo, non a un aumento, delle persone nate fuori dal gruppo fondatore (dall’8,7% nel 1990 al 2,9% nel 2020). L’ONU considera migranti chi è nato altrove nell’Unione Sovietica prima del 1991, quindi la partenza dei coloni dell’era sovietica, in gran parte europei etnici, compare come un cambiamento.",
     "tooltip_count_split_eur": "Europeo etnico: {founding}. Non europeo etnico: {other}. Totale: {total}.",
     "tooltip_count_split": "Popolazione fondatrice: {founding}. Altri: {other}. Totale: {total}.",
-    "tooltip_latest_counts_missing": "I conteggi dell’ultimo anno non sono ancora stati reperiti"
+    "tooltip_latest_counts_missing": "I conteggi dell’ultimo anno non sono ancora stati reperiti",
+    "trend_h": "Quota di {pool} nel tempo",
+    "trend_projection": "Proiezione: estrapolata dai censimenti passati, non una previsione ufficiale",
+    "trend_2050": "Quota proiettata della popolazione fondatrice nel 2050: {share}%.",
+    "trend_2075": "Quota proiettata della popolazione fondatrice nel 2075: {share}%.",
+    "trend_year": "Quota proiettata della popolazione fondatrice nel {year}: {share}%.",
+    "trend_skip": "Nessuna proiezione: meno di 3 punti, la linea non viene estrapolata.",
+    "trend_fit_recent": "La linea tratteggiata usa solo i dati più recenti, perché quelli precedenti hanno un’altra definizione.",
+    "source_type_official_census": "ufficiale",
+    "source_type_official_survey": "indagine ufficiale",
+    "source_type_un_estimate": "stima UN DESA dello stock migratorio",
+    "source_type_community_register": "registro comunitario",
+    "source_type_demographer_estimate": "stima di un demografo",
+    "source_not_recorded": "fonte non registrata"
   },
   "finances": {
     "sub_aria": "Sezione finanze",
@@ -993,6 +1006,8 @@
     "scale_antiwhite": "Antibianco",
     "scale_antinonwhite": "Antinonbianco",
     "scale_center": "Parità o nessun dato",
+    "map_per_person_pooled": "Pro capite, usando i gruppi con cifre ufficiali di popolazione",
+    "map_no_per_person": "Nessun dato pro capite",
     "bias_antinonwhite_tip": "Bias antinonbianco: bias contro tutte le persone che non sono di discendenza etnica europea (per esempio semitiche, inclusa la comunità etnica ebraica, asiatiche, africane subsahariane e altri gruppi non europei).",
     "map_hint_title": "Seleziona un paese",
     "map_hint": "Fai clic su un paese colorato per aprire il confronto dei finanziamenti di quella regione."

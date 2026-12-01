@@ -203,9 +203,9 @@
       : "";
     const end = rankedEndpoint(row);
     const shareDigits = end.proxy ? (fmt.shareProxy || fmt.share) : fmt.share;
-    const firstTitle = titleAttr(countTitle(row && row.firstSplit, fmt));
+    const firstTitle = titleAttr([countTitle(row && row.firstSplit, fmt), row && row.firstShareTip].filter(Boolean).join(" — "));
     const latestTitle = titleAttr(
-      countTitle(row && row.latestSplit, fmt) || fmt.missingLatest || ""
+      [countTitle(row && row.latestSplit, fmt) || fmt.missingLatest || "", row && row.latestShareTip].filter(Boolean).join(" — ")
     );
     return `<tr class="dv-rank-row${row && row.selected ? " is-selected" : ""}" data-id="${esc(row && row.id || "")}" tabindex="0">
       <th scope="row" class="dv-rank-name"><span class="dv-rank-swatch" style="background:${color}" aria-hidden="true"></span><span class="dv-rank-label">${name}</span>${small}</th>

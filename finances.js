@@ -408,6 +408,8 @@
       label = (cmp.thermoL > 0) ? (t("scale_antiwhite") || "Antiwhite") : (cmp.thermoL < 0) ? (t("scale_antinonwhite") || "Antinonwhite") : (t("scale_center") || "Parity or no data");
     } else if (cmp && cmp.mapStatus === "currency") {
       label = t("no_cross_currency_ratio") || "No cross-currency ratio is shown.";
+    } else if (cmp && cmp.mapStatus === "no-per-person") {
+      label = t("map_no_per_person") || "No per-person data";
     } else if (cmp && !cmp.thermoApplies && cmp.thermoReason === "no-european") {
       label = t("thermo_note") || "Thermometer applies to comparisons with Ethnic European.";
     }
@@ -415,7 +417,10 @@
       const s = t(k);
       return (s && s !== k) ? s : fb;
     }, locale()) : null;
-    const extra = ratio && !ratio.empty && ratio.sentence ? `<div style="margin-top:4px">${escT(ratio.sentence)}</div>` : "";
+    const basisNote = cmp && cmp.perCapitaBasis === "pooled"
+      ? `<div style="margin-top:4px">${escT(t("map_per_person_pooled") || cmp.perCapitaBasisNote || "Per person, using groups with official population figures")}</div>`
+      : "";
+    const extra = (ratio && !ratio.empty && ratio.sentence ? `<div style="margin-top:4px">${escT(ratio.sentence)}</div>` : "") + basisNote;
     return `<div class="tt-title">${escT(name)}</div><div class="tt-status"><span class="swatch" style="background:${escT(color)}"></span>${escT(region.label || region.id)} — ${escT(label)}</div>${extra}`;
   }
 

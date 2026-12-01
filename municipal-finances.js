@@ -30,19 +30,24 @@
     if (!result) return "no-data";
     if (result.mapStatus === "no-data") return "no-data";
     if (result.mapStatus === "zero") return "zero";
+    if (result.mapStatus === "no-per-person" || result.mapStatus === "currency") return "no-per-person";
+    if (result.thermoApplies && result.thermoL != null && isFinite(Number(result.thermoL))) {
+      const L = Number(result.thermoL);
+      if (L === 0) return "equal";
+      return L > 0 ? "nonEuropeanHigher" : "ethnicEuropeanHigher";
+    }
     const a = result.aGroup, b = result.bGroup;
     if (!a || !b) return "no-data";
-    if (a.currency && b.currency && a.currency !== b.currency) return "no-data";
+    if (a.currency && b.currency && a.currency !== b.currency) return "no-per-person";
     const roles = financeScale && typeof financeScale.assignComparisonRoles === "function"
       ? financeScale.assignComparisonRoles(a, b) : null;
     const euroIsA = roles && roles.europeanRole && String(roles.europeanRole.id) === String(a.id);
     const usePc = a.per_person != null && isFinite(Number(a.per_person))
       && b.per_person != null && isFinite(Number(b.per_person));
-    const eur = euroIsA ? (usePc ? Number(a.per_person) : Number(a.amount))
-      : (usePc ? Number(b.per_person) : Number(b.amount));
-    const other = euroIsA ? (usePc ? Number(b.per_person) : Number(b.amount))
-      : (usePc ? Number(a.per_person) : Number(a.amount));
-    if (!isFinite(eur) || !isFinite(other)) return "no-data";
+    if (!usePc) return "no-per-person";
+    const eur = euroIsA ? Number(a.per_person) : Number(b.per_person);
+    const other = euroIsA ? Number(b.per_person) : Number(a.per_person);
+    if (!isFinite(eur) || !isFinite(other)) return "no-per-person";
     if (eur === other) return "equal";
     return eur > other ? "ethnicEuropeanHigher" : "nonEuropeanHigher";
   }
@@ -52,6 +57,7 @@
     if (kind === "nonEuropeanHigher") return CITY_HIGHER_COLORS.nonEuropeanHigher;
     if (kind === "equal") return CITY_HIGHER_MID;
     if (kind === "zero") return "#5c6b7a";
+    if (kind === "no-per-person") return CITY_HIGHER_NEUTRAL;
     return CITY_HIGHER_NEUTRAL;
   }
 
@@ -61,12 +67,14 @@
     "no-european": "Thermometer applies to comparisons with Ethnic European.",
     zero: "Both 0",
     equal: "Parity",
-    "no-data": "No data"
+    "no-data": "No data",
+    "no-per-person": "No per-person data"
   };
   const CITY_HIGHER_I18N = {
     ethnicEuropeanHigher: "higher_european",
     nonEuropeanHigher: "higher_non_european",
-    "no-european": "higher_no_european"
+    "no-european": "higher_no_european",
+    "no-per-person": "map_no_per_person"
   };
 
   function cityHigherLabel(kind) {
@@ -76,6 +84,8 @@
     if (tr && key) {
       const s = tr("municipal_finances." + key);
       if (s && s !== "municipal_finances." + key && s !== key) return s;
+      const fin = tr("finances." + key);
+      if (fin && fin !== "finances." + key && fin !== key) return fin;
     }
     return fallback;
   }
@@ -219,6 +229,9 @@
       const baseTip = result && Cmp
         ? Cmp.tooltipText(result, c.label || c.id)
         : (c.label || c.id);
+      const pooled = result && result.perCapitaBasis === "pooled"
+        ? (result.perCapitaBasisNote || "Per person, using groups with official population figures")
+        : "";
       return {
         type: "Feature",
         geometry: { type: "Point", coordinates: [Number(c.lon), Number(c.lat)] },
@@ -229,7 +242,7 @@
           compareStatus: result ? result.mapStatus : "",
           compareColor: higherColor,
           compareHigher: kind,
-          compareTooltip: (baseTip ? baseTip + " — " : "") + higherLabel
+          compareTooltip: (baseTip ? baseTip + " — " : "") + higherLabel + (pooled ? " — " + pooled : "")
         }
       };
     });

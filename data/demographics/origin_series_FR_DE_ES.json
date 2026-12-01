@@ -77,6 +77,8 @@
      "non_european_origin_thousands": 6818,
      "non_european_origin_pct": 10.5,
      "ethnic_european_founding_pct": 89.5,
+     "source_table": "INSEE, Immigrés et descendants d’immigrés en France, édition 2023, Figure 1 (origin by region, 2011 and 2021)",
+     "source_type": "official_census",
      "sensitivity_excl_america_oceania": {
       "non_european_pct": 9.78,
       "ethnic_european_founding_pct": 90.22
@@ -104,6 +106,8 @@
      "non_european_origin_thousands": 9153,
      "non_european_origin_pct": 13.53,
      "ethnic_european_founding_pct": 86.47,
+     "source_table": "INSEE, Immigrés et descendants d’immigrés en France, édition 2023, Figure 1 (origin by region, 2011 and 2021)",
+     "source_type": "official_census",
      "sensitivity_excl_america_oceania": {
       "non_european_pct": 12.43,
       "ethnic_european_founding_pct": 87.57

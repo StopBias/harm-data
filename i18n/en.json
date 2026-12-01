@@ -873,7 +873,20 @@
     "regional_flag_cac": "Flagged for review: this region's index is driven by a fall, not a rise, in people born outside the founding group (8.7% in 1990 to 2.9% in 2020). The UN counts people born elsewhere in the Soviet Union before 1991 as migrants, so the departure of Soviet-era settlers, mostly ethnic Europeans, shows up as change.",
     "tooltip_count_split_eur": "Ethnic European: {founding}. Non-Ethnic European: {other}. Total: {total}.",
     "tooltip_count_split": "Founding population: {founding}. Other: {other}. Total: {total}.",
-    "tooltip_latest_counts_missing": "Latest-year counts not yet sourced"
+    "tooltip_latest_counts_missing": "Latest-year counts not yet sourced",
+    "trend_h": "{pool} share over time",
+    "trend_projection": "Projection: extrapolated from past censuses, not an official forecast",
+    "trend_2050": "Projected founding-population share in 2050: {share}%.",
+    "trend_2075": "Projected founding-population share in 2075: {share}%.",
+    "trend_year": "Projected founding-population share in {year}: {share}%.",
+    "trend_skip": "No projection: fewer than 3 data points, so the line is not extrapolated.",
+    "trend_fit_recent": "The dashed line uses only the latest figures, because earlier ones use a different definition.",
+    "source_type_official_census": "official",
+    "source_type_official_survey": "official survey",
+    "source_type_un_estimate": "UN DESA migrant-stock estimate",
+    "source_type_community_register": "community register",
+    "source_type_demographer_estimate": "demographer estimate",
+    "source_not_recorded": "source not recorded"
   },
   "finances": {
     "title": "Finances",
@@ -992,6 +1005,8 @@
     "scale_antiwhite": "Antiwhite",
     "scale_antinonwhite": "Antinonwhite",
     "scale_center": "Parity or no data",
+    "map_per_person_pooled": "Per person, using groups with official population figures",
+    "map_no_per_person": "No per-person data",
     "bias_antinonwhite_tip": "Antinonwhite bias: bias against all people who are not of ethnic European descent (for example Semitic, including the ethnic Jewish community, Asian, Sub-Saharan African and other non-European groups).",
     "map_hint_title": "Select a country",
     "map_hint": "Click a coloured country to open that region's funding comparison."

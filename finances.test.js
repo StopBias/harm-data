@@ -606,6 +606,8 @@ console.log("All finances checks passed.");
     assert.ok(loc.finances.map_h_note, "finances.map_h_note missing in " + lang);
     assert.ok(loc.finances.map_h_city_note, "finances.map_h_city_note missing in " + lang);
     assert.ok(loc.finances.scale_antiwhite && loc.finances.scale_antinonwhite, "thermometer end labels missing in " + lang);
+    assert.ok(loc.finances.map_per_person_pooled, "map_per_person_pooled missing in " + lang);
+    assert.ok(loc.finances.map_no_per_person, "map_no_per_person missing in " + lang);
     ["map_h","map_h_city","map_h_note","map_h_city_note","scale_title"].forEach(function (key) {
       assert.ok(!/anti-white|anti-nonwhite|anti-non-white|anti-Black/i.test(loc.finances[key] || ""), "hyphenated coined term in " + lang + "." + key);
       assert.ok(!/ethnocultural/i.test(loc.finances[key] || ""), "ethnocultural does not belong in " + lang + "." + key);
@@ -637,4 +639,42 @@ console.log("All finances checks passed.");
   var nzCmp = cmp.compareGroups(nz, "jewish", "european");
   assert.ok(nzCmp.thermoApplies && nzCmp.thermoL > 0);
   console.log("OK north-america map colour");
+})();
+
+(function mapColourUsesPerCapita() {
+  var api = require("./finances.js");
+  var cmp = require("./finance-comparator.js");
+  var scale = require("./finance-scale.js");
+  var data = require("./data/finances.json");
+  var spain = api.byId(data.regions, "spain");
+  var spainCmp = cmp.compareGroups(api.regionGroupsForComparator(spain), "jewish", "european");
+  assert.strictEqual(spainCmp.perCapitaBasis, "pooled");
+  assert.ok(spainCmp.aPerPerson == null, "Spain Ethnic Jewish still has no per-person figure");
+  assert.ok(spainCmp.thermoL > 0, "Spain per-capita pool is antiwhite, L=" + spainCmp.thermoL);
+  assert.strictEqual(spainCmp.color, "#0cc0df");
+  assert.ok(/official population figures/.test(spainCmp.perCapitaBasisNote));
+  assert.ok(spainCmp.pooledGroupIds.indexOf("african") !== -1);
+  assert.ok(spainCmp.pooledGroupIds.indexOf("jewish") === -1, "a group without a denominator is not in the pool");
+
+  var na = cmp.compareGroups(api.regionGroupsForComparator(api.byId(data.regions, "north-america")), "jewish", "european");
+  assert.strictEqual(na.perCapitaBasis, "pair");
+  assert.strictEqual(na.mapStatus, "ratio");
+  assert.ok(na.thermoL > 10, "North America per-person lean is unchanged");
+  assert.strictEqual(na.color, "#0cc0df");
+
+  var uk = cmp.compareGroups(api.regionGroupsForComparator(api.byId(data.regions, "united-kingdom")), "jewish", "european");
+  assert.strictEqual(uk.perCapitaBasis, "pair");
+  assert.strictEqual(uk.mapStatus, "ratio");
+  assert.ok(uk.thermoL > 10);
+
+  var bare = cmp.compareGroups([
+    { id: "jewish", label: "Ethnic Jewish", amount: 900000, per_person: null, denominator: null, status: "ok", currency: "EUR" },
+    { id: "european", label: "Ethnic European", amount: 100000, per_person: null, denominator: null, status: "ok", currency: "EUR" }
+  ], "jewish", "european");
+  assert.strictEqual(bare.mapStatus, "no-per-person");
+  assert.strictEqual(bare.thermoApplies, false);
+  assert.strictEqual(bare.color, scale.FINANCE_PENDING_COLOR);
+  assert.ok(bare.aAmount > bare.bAmount, "raw totals stay available as text");
+  assert.notStrictEqual(bare.color, scale.colorForL(scale.leanL(100000, 900000)));
+  console.log("OK map colour uses per-capita, Spain cyan, no-denominator grey");
 })();

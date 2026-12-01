@@ -115,7 +115,9 @@
       year: p.year,
       value: value,
       provisional: /provisional/i.test(String(p.status || "")),
-      frame: p.frame || ""
+      frame: p.frame || "",
+      source: p.source_table || p.source || "",
+      sourceType: p.source_type || ""
     };
   }
 
@@ -290,7 +292,9 @@
     const x = X(p.year);
     const y = Y(p.value);
     const bits = [];
-    const title = p.year + ": " + fmt(p.value) + (p.provisional ? " provisional" : "") + (detached ? " Census 2011 frame, not comparable" : "");
+    const title = p.year + ": " + fmt(p.value) + (p.provisional ? " provisional" : "")
+      + (p.source ? " — " + p.source : " — source not recorded")
+      + (detached ? " Census 2011 frame, not comparable" : "");
     bits.push('<circle data-year="' + esc(p.year) + '" data-connect="' + (detached ? "0" : "1") + '" data-value="' + esc(fmt(p.value)) + '"' +
       (detached ? ' data-label="Census 2011 frame, not comparable"' : "") +
       ' cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (detached ? "5.5" : "4") + '" fill="' + (detached ? "#fff" : color) + '" stroke="' + color + '" stroke-width="2"><title>' + esc(title) + "</title></circle>");

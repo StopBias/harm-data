@@ -839,7 +839,20 @@
     "regional_flag_cac": "Zur Prüfung gekennzeichnet: Der Index dieser Region wird durch einen Rückgang, nicht durch einen Anstieg, der außerhalb der Gründungsgruppe Geborenen bestimmt (8,7 % im Jahr 1990 auf 2,9 % im Jahr 2020). Die UN zählt Personen, die vor 1991 anderswo in der Sowjetunion geboren wurden, als Migranten, sodass der Wegzug sowjetzeitlicher Siedler, überwiegend ethnische Europäer, als Veränderung erscheint.",
     "tooltip_count_split_eur": "Ethnisch europäisch: {founding}. Nicht ethnisch europäisch: {other}. Insgesamt: {total}.",
     "tooltip_count_split": "Gründungsbevölkerung: {founding}. Übrige: {other}. Insgesamt: {total}.",
-    "tooltip_latest_counts_missing": "Zahlen für das jüngste Jahr noch nicht erfasst"
+    "tooltip_latest_counts_missing": "Zahlen für das jüngste Jahr noch nicht erfasst",
+    "trend_h": "Anteil {pool} im Zeitverlauf",
+    "trend_projection": "Projektion: aus früheren Volkszählungen fortgeschrieben, keine amtliche Prognose",
+    "trend_2050": "Fortgeschriebener Anteil der Gründungsbevölkerung 2050: {share} %.",
+    "trend_2075": "Fortgeschriebener Anteil der Gründungsbevölkerung 2075: {share} %.",
+    "trend_year": "Fortgeschriebener Anteil der Gründungsbevölkerung {year}: {share} %.",
+    "trend_skip": "Keine Projektion: weniger als 3 Datenpunkte, die Linie wird nicht fortgeschrieben.",
+    "trend_fit_recent": "Die gestrichelte Linie nutzt nur die jüngsten Werte, weil frühere eine andere Definition verwenden.",
+    "source_type_official_census": "amtlich",
+    "source_type_official_survey": "amtliche Erhebung",
+    "source_type_un_estimate": "Schätzung von UN DESA zum Migrantenbestand",
+    "source_type_community_register": "Gemeinderegister",
+    "source_type_demographer_estimate": "Schätzung von Demografen",
+    "source_not_recorded": "Quelle nicht verzeichnet"
   },
   "finances": {
     "sub_aria": "Finanzenbereich",
@@ -957,6 +970,8 @@
     "scale_antiwhite": "Antiweiß",
     "scale_antinonwhite": "Antinichtweiß",
     "scale_center": "Parität oder keine Daten",
+    "map_per_person_pooled": "Pro Person, anhand der Gruppen mit amtlichen Bevölkerungszahlen",
+    "map_no_per_person": "Keine Pro-Kopf-Daten",
     "bias_antinonwhite_tip": "Antinichtweiße Voreingenommenheit: Voreingenommenheit gegen alle Menschen, die nicht ethnisch europäischer Abstammung sind (zum Beispiel semitische, einschließlich der ethnisch jüdischen Gemeinschaft, asiatische, subsaharisch-afrikanische und andere nicht-europäische Gruppen).",
     "map_hint_title": "Land auswählen",
     "map_hint": "Klicken Sie auf ein eingefärbtes Land, um den Finanzvergleich dieser Region zu öffnen."

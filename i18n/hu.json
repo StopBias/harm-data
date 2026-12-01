@@ -838,7 +838,20 @@
     "regional_flag_cac": "Felülvizsgálatra jelölve: ennek a régiónak az indexét az alapító csoporton kívül születettek arányának csökkenése, nem a növekedése hajtja (1990-ben 8,7%-ról 2020-ra 2,9%-ra). Az ENSZ az 1991 előtti, a Szovjetunió más részén születetteket migránsként számolja, ezért a többségében európai etnikumú, szovjet kori telepesek távozása változásként jelenik meg.",
     "tooltip_count_split_eur": "Európai etnikumú: {founding}. Nem európai etnikumú: {other}. Összesen: {total}.",
     "tooltip_count_split": "Alapító népesség: {founding}. Egyéb: {other}. Összesen: {total}.",
-    "tooltip_latest_counts_missing": "A legutóbbi év létszámai még nincsenek forrásolva"
+    "tooltip_latest_counts_missing": "A legutóbbi év létszámai még nincsenek forrásolva",
+    "trend_h": "{pool} aránya az időben",
+    "trend_projection": "Vetítés: a korábbi népszámlálásokból kivetítve, nem hivatalos előrejelzés",
+    "trend_2050": "Az alapító népesség vetített aránya 2050-ben: {share}%.",
+    "trend_2075": "Az alapító népesség vetített aránya 2075-ben: {share}%.",
+    "trend_year": "Az alapító népesség vetített aránya {year}-ben: {share}%.",
+    "trend_skip": "Nincs vetítés: 3-nál kevesebb adatpont, a vonalat nem vetítjük tovább.",
+    "trend_fit_recent": "A szaggatott vonal csak a legutóbbi adatokat használja, mert a korábbiak más meghatározásúak.",
+    "source_type_official_census": "hivatalos",
+    "source_type_official_survey": "hivatalos felmérés",
+    "source_type_un_estimate": "UN DESA migrációsállomány-becslés",
+    "source_type_community_register": "közösségi nyilvántartás",
+    "source_type_demographer_estimate": "demográfusi becslés",
+    "source_not_recorded": "a forrás nincs feljegyezve"
   },
   "finances": {
     "sub_aria": "Pénzügyi szakasz",
@@ -956,6 +969,8 @@
     "scale_antiwhite": "Fehérellenes",
     "scale_antinonwhite": "Nemfehérellenes",
     "scale_center": "Paritás vagy nincs adat",
+    "map_per_person_pooled": "Fejenként, a hivatalos népességadattal rendelkező csoportok alapján",
+    "map_no_per_person": "Nincs fejenkénti adat",
     "bias_antinonwhite_tip": "Nemfehérellenes elfogultság: elfogultság minden olyan emberrel szemben, aki nem etnikailag európai származású (például sémi, ideértve az etnikai zsidó közösséget, ázsiai, szubszaharai afrikai és más nem európai csoportok).",
     "map_hint_title": "Válasszon országot",
     "map_hint": "Kattintson egy színezett országra a régió finanszírozási összehasonlításának megnyitásához."

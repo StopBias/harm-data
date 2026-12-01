@@ -837,7 +837,20 @@
     "regional_flag_cac": "Marcado para revisión: el índice de esta región se debe a una caída, no a un aumento, de las personas nacidas fuera del grupo fundador (del 8.7% en 1990 al 2.9% en 2020). La ONU cuenta como migrantes a quienes nacieron en otra parte de la Unión Soviética antes de 1991, de modo que la partida de colonos de la era soviética, en su mayoría europeos étnicos, aparece como un cambio.",
     "tooltip_count_split_eur": "Europeo étnico: {founding}. No europeo étnico: {other}. Total: {total}.",
     "tooltip_count_split": "Población fundadora: {founding}. Resto: {other}. Total: {total}.",
-    "tooltip_latest_counts_missing": "Cifras del último año aún no localizadas"
+    "tooltip_latest_counts_missing": "Cifras del último año aún no localizadas",
+    "trend_h": "Proporción de {pool} a lo largo del tiempo",
+    "trend_projection": "Proyección: extrapolada de censos anteriores, no un pronóstico oficial",
+    "trend_2050": "Proporción proyectada del grupo fundador en 2050: {share}%.",
+    "trend_2075": "Proporción proyectada del grupo fundador en 2075: {share}%.",
+    "trend_year": "Proporción proyectada del grupo fundador en {year}: {share}%.",
+    "trend_skip": "Sin proyección: hay menos de 3 puntos, así que la línea no se extrapola.",
+    "trend_fit_recent": "La línea discontinua usa solo las cifras más recientes, porque las anteriores tienen otra definición.",
+    "source_type_official_census": "oficial",
+    "source_type_official_survey": "encuesta oficial",
+    "source_type_un_estimate": "estimación de acervo migratorio de UN DESA",
+    "source_type_community_register": "registro comunitario",
+    "source_type_demographer_estimate": "estimación de un demógrafo",
+    "source_not_recorded": "fuente no registrada"
   },
   "finances": {
     "sub_aria": "Sección de finanzas",
@@ -955,6 +968,8 @@
     "scale_antiwhite": "Antiblanco",
     "scale_antinonwhite": "Antinoblanco",
     "scale_center": "Paridad o sin datos",
+    "map_per_person_pooled": "Por persona, usando los grupos con cifras oficiales de población",
+    "map_no_per_person": "Sin datos por persona",
     "bias_antinonwhite_tip": "Sesgo antinoblanco: sesgo contra todas las personas que no son de ascendencia étnicamente europea (por ejemplo semíticas, incluida la comunidad étnica judía, asiáticas, africanas subsaharianas y otros grupos no europeos).",
     "map_hint_title": "Seleccione un país",
     "map_hint": "Haga clic en un país coloreado para abrir la comparación de financiación de esa región."

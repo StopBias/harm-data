@@ -875,7 +875,20 @@
     "regional_flag_cac": "Oznaczone do przeglądu: wskaźnik tego regionu wynika ze spadku, a nie wzrostu, liczby osób urodzonych poza grupą założycielską (z 8,7% w 1990 r. do 2,9% w 2020 r.). ONZ liczy jako migrantów osoby urodzone gdzie indziej w Związku Radzieckim przed 1991 r., więc wyjazd osadników z epoki sowieckiej, w większości Europejczyków etnicznych, ukazuje się jako zmiana.",
     "tooltip_count_split_eur": "Europejczycy etniczni: {founding}. Pozostali: {other}. Razem: {total}.",
     "tooltip_count_split": "Populacja założycielska: {founding}. Pozostali: {other}. Razem: {total}.",
-    "tooltip_latest_counts_missing": "Liczebności dla najnowszego roku nie zostały jeszcze pozyskane"
+    "tooltip_latest_counts_missing": "Liczebności dla najnowszego roku nie zostały jeszcze pozyskane",
+    "trend_h": "Udział {pool} w czasie",
+    "trend_projection": "Projekcja: ekstrapolacja z dawnych spisów, nie oficjalna prognoza",
+    "trend_2050": "Prognozowany udział populacji założycielskiej w 2050: {share}%.",
+    "trend_2075": "Prognozowany udział populacji założycielskiej w 2075: {share}%.",
+    "trend_year": "Prognozowany udział populacji założycielskiej w {year}: {share}%.",
+    "trend_skip": "Bez projekcji: mniej niż 3 punkty, linia nie jest ekstrapolowana.",
+    "trend_fit_recent": "Linia przerywana używa tylko najnowszych liczb, bo wcześniejsze mają inną definicję.",
+    "source_type_official_census": "oficjalne",
+    "source_type_official_survey": "oficjalne badanie",
+    "source_type_un_estimate": "szacunek zasobu migracyjnego UN DESA",
+    "source_type_community_register": "rejestr wspólnotowy",
+    "source_type_demographer_estimate": "szacunek demografa",
+    "source_not_recorded": "brak zapisanego źródła"
   },
   "finances": {
     "sub_aria": "Sekcja finansów",
@@ -1005,6 +1018,8 @@
     "scale_antiwhite": "Antybiałe",
     "scale_antinonwhite": "Antyniebiałe",
     "scale_center": "Parytet lub brak danych",
+    "map_per_person_pooled": "Na osobę, na podstawie grup z oficjalnymi danymi o populacji",
+    "map_no_per_person": "Brak danych na osobę",
     "bias_antinonwhite_tip": "Nastawienie antyniebiałe: nastawienie przeciw wszystkim osobom, które nie są pochodzenia etnicznie europejskiego (na przykład semickim, w tym etnicznej wspólnocie żydowskiej, azjatyckim, afrykańskim z Afryki Subsaharyjskiej i innym grupom nieeuropejskim).",
     "map_hint_title": "Wybierz kraj",
     "map_hint": "Kliknij pokolorowany kraj, aby otworzyć porównanie finansowania tego regionu."
