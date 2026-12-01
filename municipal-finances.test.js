@@ -216,9 +216,17 @@ assert.ok(mfJs.indexOf("mf-country") !== -1 && mfJs.indexOf("mf-city") !== -1, "
 assert.ok(mfJs.indexOf("No sourced advocacy organizations yet") === -1, "empty-class copy belongs in i18n");
 
 var labels = {
-  en: "Municipalities", de: "Kommunen", es: "Municipios", fr: "Municipalités",
-  it: "Municipalità", pt: "Municípios", ru: "Муниципалитеты", uk: "Муніципалітети",
-  pl: "Gminy", hu: "Önkormányzatok", sv: "Kommuner"
+  en: "Ethnic funding by city",
+  de: "Ethnische Finanzierung nach Stadt",
+  es: "Financiación étnica por ciudad",
+  fr: "Financement ethnique par ville",
+  it: "Finanziamento etnico per città",
+  pt: "Financiamento étnico por cidade",
+  ru: "Этническое финансирование по городам",
+  uk: "Етнічне фінансування за містами",
+  pl: "Finansowanie etniczne według miast",
+  hu: "Etnikai finanszírozás városonként",
+  sv: "Etnisk finansiering per stad"
 };
 var regional = {
   en: "Regional", de: "Regional", es: "Regional", fr: "Régional",
@@ -710,3 +718,45 @@ assert.ok(dublinF && dublinF.properties.compareStatus === "amounts"); // jewish 
 var romaF = api.cityFeatures(data, { a: "jewish", b: "roma" }).features.filter(function (f) { return f.properties.id === "dublin"; })[0];
 assert.ok(romaF && romaF.properties.compareStatus === "no-data");
 assert.ok(romaF.properties.compareColor === cmpApi.COLOR_NODATA);
+
+(function cityHigherColors() {
+  const api = require("./municipal-finances.js");
+  const colors = api.CITY_HIGHER_COLORS;
+  assert.ok(colors && colors.ethnicEuropeanHigher && colors.nonEuropeanHigher, "single mapping constant");
+  assert.strictEqual(colors.ethnicEuropeanHigher, "#009E73");
+  assert.strictEqual(colors.nonEuropeanHigher, "#D55E00");
+  assert.notStrictEqual(colors.ethnicEuropeanHigher, colors.nonEuropeanHigher);
+  // Swap-safety: both keys live on one object.
+  const keys = Object.keys(colors);
+  assert.deepStrictEqual(keys.sort(), ["ethnicEuropeanHigher", "nonEuropeanHigher"].sort());
+
+  const jewHigher = {
+    mapStatus: "ratio",
+    aGroup: { id: "jewish", per_person: 50, amount: 50, status: "ok" },
+    bGroup: { id: "european", per_person: 2, amount: 2, status: "ok" }
+  };
+  assert.strictEqual(api.cityHigherKind(jewHigher), "nonEuropeanHigher");
+  assert.strictEqual(api.cityHigherColor("nonEuropeanHigher"), colors.nonEuropeanHigher);
+  const eurHigher = {
+    mapStatus: "ratio",
+    aGroup: { id: "jewish", per_person: 1, amount: 1, status: "ok" },
+    bGroup: { id: "european", per_person: 8, amount: 8, status: "ok" }
+  };
+  assert.strictEqual(api.cityHigherKind(eurHigher), "ethnicEuropeanHigher");
+  assert.strictEqual(api.cityHigherColor("ethnicEuropeanHigher"), colors.ethnicEuropeanHigher);
+  const noEur = {
+    mapStatus: "ratio",
+    aGroup: { id: "jewish", per_person: 5, amount: 5, status: "ok" },
+    bGroup: { id: "muslim", per_person: 1, amount: 1, status: "ok" }
+  };
+  assert.strictEqual(api.cityHigherKind(noEur), "no-european");
+  assert.notStrictEqual(api.cityHigherColor("no-european"), colors.ethnicEuropeanHigher);
+  assert.notStrictEqual(api.cityHigherColor("no-european"), colors.nonEuropeanHigher);
+  const chip = api.cityHigherChip("ethnicEuropeanHigher");
+  assert.ok(/Ethnic European higher/.test(chip) || /mf-higher-chip/.test(chip), chip);
+  assert.ok(/background:#009E73/.test(chip), "chip pairs colour with label");
+  // City view must not use the Media thermometer colours.
+  assert.ok(colors.ethnicEuropeanHigher !== "#0cc0df" && colors.ethnicEuropeanHigher !== "#a455fe");
+  assert.ok(colors.nonEuropeanHigher !== "#0cc0df" && colors.nonEuropeanHigher !== "#a455fe");
+  console.log("OK city higher colours");
+})();

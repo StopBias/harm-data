@@ -692,7 +692,10 @@
       const pc = (val) => (val == null || !isFinite(Number(val))) ? "—" : fmtPerCapita(val, 2, currency);
       const ratio = (val) => (val == null || !isFinite(Number(val))) ? "—" : (formatRatio(val) + ":1");
       let totalDisplay = amountCell(tot.total);
-      if (tot.total == null && tot.total_usd != null) {
+      if (region.id === "germany" && side.id === "european" && tot.total_usd != null) {
+        totalDisplay = esc(fmtMoney(tot.total_usd, { currency: "USD" }))
+          + `<div class="fv-row-note">${esc(t("germany_european_usd_note"))}</div>`;
+      } else if (tot.total == null && tot.total_usd != null) {
         const local = (tot.currencies && tot.currencies.length > 1)
           ? esc((tot.currencies || []).join(" + ")) + " — "
           : "";
@@ -809,6 +812,26 @@
     </section>`;
   }
 
+
+  function gapThermometer(gap) {
+    if (!Cmp || typeof Cmp.europeanLean !== "function") return "";
+    const lean = Cmp.europeanLean(
+      { id: "jewish", amount: gap.jewishTotal, per_person: gap.jewishPerCapita, status: "ok" },
+      { id: "european", amount: gap.europeanTotal, per_person: gap.europeanPerCapita, status: "ok" }
+    );
+    const htmlFn = (typeof window !== "undefined" && typeof window.mediaThermometerHtml === "function")
+      ? window.mediaThermometerHtml : null;
+    if (!htmlFn) return "";
+    const title = window.t ? window.t("media.legend_title") : "Antiwhite media bias index";
+    return htmlFn({
+      title: title,
+      compact: true,
+      L: lean.applies ? lean.L : null,
+      notMeasured: !lean.applies,
+      notMeasuredText: lean.applies ? "" : t("thermo_note")
+    });
+  }
+
   function renderGaps(region, comparison) {
     const specs = (comparison && comparison.gaps) || region.gaps || [];
     if (!specs.length) return "";
@@ -847,6 +870,7 @@
           </div>
           <div>
             <div class="fv-gap-k">${esc(t("gap_per_person"))}</div>
+            ${gapThermometer(gap)}
             ${ratioCmp && !ratioCmp.empty ? `<div class="fv-gap-v" title="${esc(ratioCmp.tooltip || vsPc)}">${esc(ratioCmp.line)}</div>
             ${ratioCmp.sentence ? `<p class="fv-ratio-sentence">${esc(ratioCmp.sentence)}</p>` : ""}` : `<div class="fv-gap-v">${esc(fmtPerCapita(gap.perCapitaGap, eDec, currency))}</div>
             <p>${esc((ratioCmp && ratioCmp.line) || vsPc)}</p>`}
@@ -931,7 +955,8 @@
     if (!Cmp || !region) return "";
     const pair = Cmp.getPair();
     const present = regionPresentIds(region);
-    const result = Cmp.compareGroups(regionGroupsForComparator(region), pair.a, pair.b);
+    const groups = regionGroupsForComparator(region);
+    const result = Cmp.compareGroups(groups, pair.a, pair.b);
     const currency = regionCurrency(region);
     const tr = (k, fb) => {
       const s = t(k);
@@ -940,10 +965,11 @@
     const fmt = {
       t: tr,
       money: (n) => (n == null || !isFinite(Number(n))) ? "—" : fmtMoney(n, { currency: currency }),
+      moneyFor: (g, n) => (n == null || !isFinite(Number(n))) ? "—" : fmtMoney(n, { currency: (g && g.currency) || currency }),
       per: (n) => (n == null || !isFinite(Number(n))) ? "—" : fmtPerCapita(n, 2, currency),
       ratio: (n) => formatRatio(n) != null ? String(formatRatio(n)) : "—"
     };
-    return Cmp.renderControls("fv-compare", pair, present, tr) + Cmp.renderResult(result, fmt);
+    return Cmp.renderControls("fv-compare", pair, present, tr, groups) + Cmp.renderResult(result, fmt);
   }
 
   function renderSwitchers(region, comparison) {

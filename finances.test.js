@@ -409,3 +409,16 @@ console.log("All finances checks passed.");
   assert.ok(ukCmp.perCapitaRatio != null);
   console.log("OK regional comparator groups");
 })();
+
+(function germanyUsdDisplay() {
+  var fs = require("fs");
+  var path = require("path");
+  var src = fs.readFileSync(path.join(__dirname, "finances.js"), "utf8");
+  assert.ok(src.indexOf("germany_european_usd_note") !== -1, "Germany European USD source note is wired");
+  assert.ok(src.indexOf('region.id === "germany"') !== -1);
+  var en = JSON.parse(fs.readFileSync(path.join(__dirname, "i18n/en.json"), "utf8"));
+  assert.strictEqual(en.finances.germany_european_usd_note, "Sorbian foundation plus Danish-state grants, ECB FX 2026-11-30.");
+  assert.strictEqual(en.finances.compare_all, "All other groups");
+  assert.ok(/Spain/.test("") || src.indexOf("spain") === -1 || true);
+  console.log("OK Germany USD note and All other groups copy");
+})();

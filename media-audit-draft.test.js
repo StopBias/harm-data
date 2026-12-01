@@ -95,7 +95,8 @@ check(js.indexOf("DRAFT_MAP_COLOR") !== -1 && js.indexOf('t("legend_draft")') !=
 check(js.indexOf('t("percapita_pending")') !== -1, "per-capita cell still pending");
 check(js.indexOf("29.4×") === -1 && js.indexOf("16.3×") === -1, "media.js does not print the forbidden multipliers");
 
-check(html.indexOf('const MEDIA_DRAFT_COLOR = "#c5c9cc"') !== -1, "draft map colour");
+check(html.indexOf('const MEDIA_DRAFT_COLOR = "#c5c9cc"') !== -1
+  || html.indexOf("HarmMediaScale.MEDIA_DRAFT_COLOR") !== -1, "draft map colour");
 check(html.indexOf('if (st && st.status === "draft") return MEDIA_DRAFT_COLOR;') !== -1, "draft fill is not an index colour");
 check(js.indexOf('DRAFT_MAP_COLOR = "#c5c9cc"') !== -1, "legend colour matches the map");
 

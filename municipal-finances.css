@@ -117,3 +117,21 @@
 .mf-measure-line { margin: 0 0 6px; font-size: 1rem; line-height: 1.4; }
 .mf-measure-k { font-weight: 700; margin-right: 0.35em; }
 .mf-measure .fv-desc { margin: 8px 0 0; }
+
+/* Who-gets-more encoding: always a swatch plus a text label, never colour alone. */
+.mf-higher-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 10px 6px 0;
+  font-size: 0.8rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.mf-higher-chip .fv-map-swatch { flex: 0 0 auto; }
+.mf-higher-line { margin: 0 0 8px; }
+.fv-table .mf-higher-chip { display: flex; margin: 4px 0 0; white-space: normal; font-weight: 600; }
+
+.fv-comparator select option:disabled,
+.fv-comparator select option.fv-option-nodata { color: #888; }
+.fv-all-note { margin: 8px 0 0; font-size: 0.86rem; line-height: 1.45; color: var(--ink); }

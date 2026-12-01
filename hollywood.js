@@ -334,17 +334,28 @@
     const source = data.source
       ? `<p class="hv-source">${esc(t("source_caption"))}${enOnlyBadge()}</p>`
       : "";
+    const thermo = (typeof window.mediaThermometerHtml === "function")
+      ? window.mediaThermometerHtml({
+          title: window.t ? window.t("media.legend_title") : "Antiwhite media bias index",
+          draft: true,
+          notMeasured: true,
+          notMeasuredText: t("thermometer_not_measured"),
+          noteText: t("thermometer_needed")
+        })
+      : "";
     view.innerHTML = `<div class="hv-inner">
       <header class="hv-head">
         <h2 id="hv-title">${esc(t("title"))}</h2>
         <p class="ex-lede">${esc(t("lede"))}</p>
       </header>
+      ${thermo ? `<div class="hv-legend">${thermo}</div>` : ""}
       ${renderChart()}
       ${findingHtml()}
       ${detailsHtml()}
       ${listHtml()}
       ${source}
     </div>`;
+    if (window.refreshTermTips) window.refreshTermTips();
   }
 
   view.addEventListener("click", e => {

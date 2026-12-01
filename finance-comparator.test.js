@@ -198,7 +198,7 @@ console.log("All finance-comparator checks passed.");
   const tr = (k, fb, vars) => {
     const map = {
       cmp_ratio_line: "{high} vs {low}: {ratio} to 1 per person",
-      cmp_ratio_sentence: "For every dollar spent by the {low} community, the {high} community spends {ratio} dollars.",
+      cmp_ratio_sentence: "For every {ratio} dollars spent by the {high} community, the {low} community spends 1 dollar.",
       cmp_ratio_same: "Pick two different groups to compare.",
       cmp_ratio_no_data: "No funding data recorded yet for {group}.",
       cmp_ratio_equal: "1 to 1"
@@ -222,7 +222,7 @@ console.log("All finance-comparator checks passed.");
   assert.strictEqual(a.line, swapped.line);
   assert.strictEqual(a.sentence, swapped.sentence);
   assert.ok(/Ethnic Jewish vs Ethnic European: 1,260 to 1 per person/.test(a.line), a.line);
-  assert.ok(/For every dollar spent by the Ethnic European community, the Ethnic Jewish community spends 1,260 dollars./.test(a.sentence), a.sentence);
+  assert.ok(/For every 1,260 dollars spent by the Ethnic Jewish community, the Ethnic European community spends 1 dollar./.test(a.sentence), a.sentence);
   assert.strictEqual(a.empty, false);
 
   const same = cmp.formatCompareRatio({
@@ -258,4 +258,104 @@ console.log("All finance-comparator checks passed.");
   assert.strictEqual(presets.filter(g => g.id === "european")[0].label, "Ethnic European");
   assert.strictEqual(presets.filter(g => g.id === "jewish")[0].label, "Ethnic Jewish");
   console.log("OK compare ratio display");
+})();
+
+(function europeanLeanDirection() {
+  const cmp = require("./finance-comparator.js");
+  const scale = require("./media-scale.js");
+  // Jewish higher than European → European receives less → antiwhite cyan (L > 0)
+  const jewishHigher = cmp.compareGroups([
+    { id: "jewish", label: "Ethnic Jewish", amount: 377, per_person: 377, denominator: 1, status: "ok" },
+    { id: "european", label: "Ethnic European", amount: 1, per_person: 0.3, denominator: 1, status: "ok" }
+  ], "jewish", "european");
+  assert.ok(jewishHigher.thermoApplies, "thermo applies when European is a side");
+  assert.ok(jewishHigher.thermoL > 0, "European less → L > 0, " + jewishHigher.thermoL);
+  assert.strictEqual(jewishHigher.color, scale.colorForL(jewishHigher.thermoL));
+  assert.ok(jewishHigher.thermoL >= 2 - 1e-9, "ratio >> 4x saturates at or beyond the cyan end");
+
+  // European higher → antinonwhite purple (L < 0)
+  const eurHigher = cmp.compareGroups([
+    { id: "jewish", label: "Ethnic Jewish", amount: 1, per_person: 1, denominator: 1, status: "ok" },
+    { id: "european", label: "Ethnic European", amount: 100, per_person: 16, denominator: 1, status: "ok" }
+  ], "jewish", "european");
+  assert.ok(eurHigher.thermoL < 0, "European more → L < 0, " + eurHigher.thermoL);
+  assert.strictEqual(eurHigher.color, scale.colorForL(eurHigher.thermoL));
+
+  const equal = cmp.compareGroups([
+    { id: "jewish", label: "Ethnic Jewish", amount: 10, per_person: 2, denominator: 5, status: "ok" },
+    { id: "european", label: "Ethnic European", amount: 20, per_person: 2, denominator: 10, status: "ok" }
+  ], "jewish", "european");
+  assert.strictEqual(equal.thermoL, 0);
+  assert.strictEqual(equal.color, scale.MEDIA_MID);
+
+  const noEur = cmp.compareGroups([
+    { id: "jewish", label: "Ethnic Jewish", amount: 10, per_person: 2, denominator: 5, status: "ok" },
+    { id: "muslim", label: "Muslim", amount: 4, per_person: 1, denominator: 4, status: "ok" }
+  ], "jewish", "muslim");
+  assert.strictEqual(noEur.thermoApplies, false);
+  assert.strictEqual(noEur.color, scale.MEDIA_PENDING_COLOR);
+
+  const clash = cmp.europeanLean(
+    { id: "jewish", amount: 10, per_person: 2, status: "ok", currency: "USD" },
+    { id: "european", amount: 5, per_person: 1, status: "ok", currency: "CAD" }
+  );
+  assert.strictEqual(clash.applies, false);
+  assert.strictEqual(clash.reason, "currency");
+  assert.strictEqual(clash.color, scale.MEDIA_PENDING_COLOR);
+
+  const tr = (k, fb) => ({
+    cmp_ratio_equal: "1 to 1",
+    cmp_ratio_line: "{high} vs {low}: {ratio} to 1 per person",
+    cmp_ratio_sentence: "For every {ratio} dollars spent by the {high} community, the {low} community spends 1 dollar."
+  }[k] || fb || k);
+  const almost = cmp.formatCompareRatio({
+    aGroup: { id: "jewish", label: "Ethnic Jewish" },
+    bGroup: { id: "european", label: "Ethnic European" },
+    aPerPerson: 10.04,
+    bPerPerson: 10
+  }, tr, "en-US", String);
+  assert.strictEqual(almost.line, "1 to 1");
+  assert.strictEqual(almost.sentence, "");
+  console.log("OK european lean direction");
+})();
+
+(function allOtherGroupsAndGermanyCurrency() {
+  const cmp = require("./finance-comparator.js");
+  const data = require("./data/finances.json");
+  const allOpt = cmp.optionsFor(["european", "jewish"]).filter(o => o.id === "all")[0];
+  assert.strictEqual(allOpt.label, "All other groups");
+  assert.strictEqual(cmp.knownLabel("all"), "All other groups");
+
+  const groups = [
+    { id: "european", label: "Ethnic European", amount: 10, per_person: 1, denominator: 10, status: "ok" },
+    { id: "jewish", label: "Ethnic Jewish", amount: 20, per_person: 10, denominator: 2, status: "ok" },
+    { id: "muslim", label: "Muslim", amount: null, per_person: null, denominator: null, status: "no-data" }
+  ];
+  const note = cmp.allGroupNote(groups, "jewish", (k, fb) => ({
+    compare_all_note: "All other groups includes {included}. It omits {omitted}."
+  }[k] || fb));
+  assert.ok(/Ethnic European/.test(note), note);
+  assert.ok(/Ethnic Jewish/.test(note) && /Muslim/.test(note), note);
+  assert.ok(!/, Muslim/.test(note.split("includes")[1].split("omits")[0]), "no-data Muslim is omitted, not included: " + note);
+
+  const html = cmp.renderControls("fv-compare", { a: "jewish", b: "all" }, ["european", "jewish", "muslim"], (k, fb) => fb, groups);
+  assert.ok(/All other groups includes/.test(html), html);
+  assert.ok(/value="muslim"[^>]*disabled/.test(html), "no-data group is disabled");
+
+  const germany = data.regions.find(r => r.id === "germany");
+  const gGroups = cmp.groupsFromEntity(germany);
+  const eur = gGroups.find(g => g.id === "european");
+  const jew = gGroups.find(g => g.id === "jewish");
+  assert.strictEqual(eur.amount, 105095710);
+  assert.strictEqual(eur.currency, "USD");
+  assert.strictEqual(eur.amountIsConverted, true);
+  assert.strictEqual(jew.currency || germany.currency, "EUR");
+  const gCmp = cmp.compareGroups(gGroups, "jewish", "european");
+  assert.strictEqual(gCmp.mapStatus, "currency");
+  assert.strictEqual(gCmp.absoluteGap, null);
+  assert.strictEqual(gCmp.perCapitaRatio, null);
+  assert.ok(/cross-currency/.test(gCmp.perCapitaReason || ""));
+  const rendered = cmp.renderResult(gCmp, { t: (k, fb) => fb, money: String, moneyFor: (g, n) => String(n) });
+  assert.ok(/No cross-currency ratio is shown/.test(rendered), rendered);
+  console.log("OK all other groups and Germany currency");
 })();

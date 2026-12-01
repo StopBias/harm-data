@@ -106,3 +106,28 @@ describe("racism coverage thermometer", function () {
     assert.strictEqual(en.racism_concepts.thermometer_not_measured, "Not yet measured");
   });
 });
+
+describe("bias tooltips and Hollywood thermometer", function () {
+  it("keeps the exact antinonwhite tip and adds the antiwhite tip", function () {
+    var en = JSON.parse(fs.readFileSync(path.join(root, "i18n/en.json"), "utf8"));
+    assert.strictEqual(
+      en.media.bias_antinonwhite_tip,
+      "Antinonwhite bias: bias against all people who are not of ethnic European descent, including the ethnic Jewish community, Sub-Saharan Black people and other non-European groups."
+    );
+    assert.strictEqual(
+      en.media.bias_antiwhite_tip,
+      "Antiwhite bias: bias against people of ethnic European descent."
+    );
+    assert.ok(js.indexOf("media.bias_antiwhite_tip") !== -1);
+    assert.ok(js.indexOf("legend-scale-cyan") !== -1);
+  });
+  it("adds a draft Antiwhite media bias index thermometer on Hollywood", function () {
+    var hw = fs.readFileSync(path.join(root, "hollywood.js"), "utf8");
+    assert.ok(hw.indexOf("mediaThermometerHtml") !== -1);
+    assert.ok(hw.indexOf("thermometer_not_measured") !== -1);
+    assert.ok(hw.indexOf("thermometer_needed") !== -1);
+    var en = JSON.parse(fs.readFileSync(path.join(root, "i18n/en.json"), "utf8"));
+    assert.strictEqual(en.hollywood.thermometer_not_measured, "Not yet measured");
+    assert.ok(en.hollywood.thermometer_needed.length > 20);
+  });
+});

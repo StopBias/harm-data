@@ -639,7 +639,7 @@
       <div class="views-wrap">
         <h3 class="dv-h" id="crime-map-h">How complete is ethnic crime data by country?</h3>
         <h3 class="dv-h" id="media-map-h"><span class="media-map-h-title" id="media-map-h-title">In which countries is antiwhite or antinonwhite bias stronger in media?</span><span class="media-map-h-note" id="media-map-h-note" hidden></span></h3>
-        <h3 class="dv-h" id="finances-map-h">Municipal funding cities</h3>
+        <h3 class="dv-h" id="finances-map-h">Ethnic funding by city</h3>
         <h3 class="dv-h" id="racism-map-h"><span class="racism-map-h-title" id="racism-map-h-title">Antiwhite share of news and opinion pieces</span><span class="racism-map-h-note" id="racism-map-h-note">PROVISIONAL</span></h3>
         <div class="views" id="views" role="group" aria-label="Map view"></div>
       </div>
@@ -751,6 +751,7 @@
   <script src="municipal-finances.js" defer></script>
   <script src="map-controls.js"></script>
   <script src="crime-menu.js"></script>
+  <script src="media-scale.js"></script>
 
   <script>
 
@@ -1399,35 +1400,10 @@
     // ------------------------------------------------------------------
     const isMobile = () => window.matchMedia("(max-width: 768px)").matches;
     const inScope = new Set(IN_SCOPE.concat(Object.keys(tracked)));
-    const MEDIA_PENDING_COLOR = "#e6e8eb";
-    // Neutral fill for a draft index that is not statistically significant. Not on the purple-to-cyan scale.
-    const MEDIA_DRAFT_COLOR = "#c5c9cc";
-    // Log-symmetric purple-to-cyan scale. Antinonwhite end is #a455fe. L = log2(index). Ends at ±4× (L = ±2), matching the legend bar.
-    const MEDIA_SCALE = [
-      [-2, [0xa4, 0x55, 0xfe]],
-      [-4 / 3, [0xc6, 0x8d, 0xfd]],
-      [-2 / 3, [0xe1, 0xc2, 0xfb]],
-      [0, [0xf7, 0xf7, 0xf7]],
-      [2 / 3, [0xa9, 0xe5, 0xef]],
-      [4 / 3, [0x5a, 0xd2, 0xe7]],
-      [2, [0x0c, 0xc0, 0xdf]]
-    ];
-    const rgbHex = c => "#" + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
-    const colorForL = L => {
-      if (L == null || !isFinite(L)) return MEDIA_PENDING_COLOR;
-      if (L <= MEDIA_SCALE[0][0]) return rgbHex(MEDIA_SCALE[0][1]);
-      const last = MEDIA_SCALE[MEDIA_SCALE.length - 1];
-      if (L >= last[0]) return rgbHex(last[1]);
-      for (let i = 1; i < MEDIA_SCALE.length; i++) {
-        if (L <= MEDIA_SCALE[i][0]) {
-          const [L0, c0] = MEDIA_SCALE[i - 1];
-          const [L1, c1] = MEDIA_SCALE[i];
-          const t = (L - L0) / (L1 - L0);
-          return rgbHex(c0.map((v, j) => v + (c1[j] - v) * t));
-        }
-      }
-      return MEDIA_PENDING_COLOR;
-    };
+    // Scale constants live in media-scale.js (HarmMediaScale). Reuse them; do not redefine.
+    const MEDIA_PENDING_COLOR = window.HarmMediaScale.MEDIA_PENDING_COLOR;
+    const MEDIA_DRAFT_COLOR = window.HarmMediaScale.MEDIA_DRAFT_COLOR;
+    const colorForL = window.HarmMediaScale.colorForL;
     const colorFor = iso => {
       if (mapMode === "racism") {
         if (typeof window.racismColorFor === "function") return window.racismColorFor(iso);
@@ -1677,7 +1653,7 @@
               ["==", ["get", "compareStatus"], "no-data"], "#9aa3ad",
               ["==", ["get", "compareStatus"], "zero"], "#5c6b7a",
               ["has", "compareColor"], ["get", "compareColor"],
-              "#0b3a6e"
+              window.HarmMediaScale ? window.HarmMediaScale.MEDIA_PENDING_COLOR : "#e6e8eb"
             ],
             "circle-stroke-width": 2,
             "circle-stroke-color": "#ffffff"

@@ -522,7 +522,8 @@
     "src_audit": "Resumo preliminar da auditoria de homicídios (summary_audit_homicide_draft.json)",
     "audit_generated": "Contagem preliminar calculada {d} por {s}.",
     "audit_shr_note": "Estas contagens da tabela 6 são a base oficial de homicídios. Não são o denominador do índice preliminar, e o desenho (a) não se aplica à auditoria.",
-    "map_h": "Em que países é mais forte o enviesamento mediático antibranco ou antinãobranco?"
+    "map_h": "Em que países é mais forte o enviesamento mediático antibranco ou antinãobranco?",
+    "bias_antiwhite_tip": "Enviesamento antibranco: enviesamento contra as pessoas de ascendência europeia étnica."
   },
   "hollywood": {
     "tab": "Hollywood",
@@ -583,7 +584,9 @@
     "no_matches": "Nenhum título corresponde a esta pesquisa.",
     "list_count": "{n} títulos",
     "pending_badge": "Revisão pendente",
-    "source_caption": "Cifras do resumo de Hollywood v6.1 (20 de novembro de 2026)."
+    "source_caption": "Cifras do resumo de Hollywood v6.1 (20 de novembro de 2026).",
+    "thermometer_not_measured": "Ainda não medido",
+    "thermometer_needed": "Um índice com sinal precisaria de uma contagem comparável de filmes em cada lado da comparação, juntamente com uma linha de base publicada. Esse conjunto de dados ainda não foi reunido."
   },
   "racism_concepts": {
     "title": "Cobertura do racismo",
@@ -832,15 +835,15 @@
   "finances": {
     "sub_aria": "Secção de finanças",
     "sub_regional": "Regional",
-    "sub_municipalities": "Municípios",
-    "map_h": "Cidades com financiamento municipal",
+    "sub_municipalities": "Financiamento étnico por cidade",
+    "map_h": "Financiamento étnico por cidade",
     "gap_h": "Desnível de financiamento",
     "gap_desc": "O desnível absoluto é a diferença entre os totais publicados. O desnível por pessoa divide cada total pelo respetivo denominador populacional e depois subtrai. Os rácios são calculados a partir desses valores por pessoa, não são introduzidos manualmente.",
     "gap_absolute": "Desnível absoluto",
     "gap_per_person": "Desnível por pessoa",
     "gap_vs": "Ethnic Jewish {jewish} face a Ethnic European {european}",
     "gap_ratio": "cerca de {ratio}:1",
-    "lede": "Cifras de financiamento publicadas para a América do Norte, o Reino Unido, a Austrália, a Nova Zelândia, a França e a Alemanha, mais uma vista de Municípios que começa em Calgary. Os totais das organizações comunitárias são a comparação regional principal; a América do Norte também tem uma vista só da JFNA. As listas de regiões, cidades e comparações vêm dos ficheiros de dados.",
+    "lede": "Cifras de financiamento publicadas para a América do Norte, o Reino Unido, a Austrália, a Nova Zelândia, a França e a Alemanha, mais uma vista de Financiamento étnico por cidade que começa em Calgary. Os totais das organizações comunitárias são a comparação regional principal; a América do Norte também tem uma vista só da JFNA. As listas de regiões, cidades e comparações vêm dos ficheiros de dados.",
     "title": "Finances",
     "badge_provisional": "Provisional",
     "regions_label": "Region",
@@ -899,7 +902,7 @@
     "compare_absolute": "Lacuna absoluta",
     "compare_per_person": "Lacuna por pessoa",
     "cmp_ratio_line": "{high} face a {low}: {ratio} para 1 por pessoa",
-    "cmp_ratio_sentence": "Por cada dólar gasto pela comunidade {low}, a comunidade {high} gasta {ratio} dólares.",
+    "cmp_ratio_sentence": "Por cada {ratio} dólares gastos pela comunidade {high}, a comunidade {low} gasta 1 dólar.",
     "cmp_ratio_same": "Escolha dois grupos diferentes para comparar.",
     "cmp_ratio_no_data": "Ainda não há dados de financiamento registados para {group}.",
     "cmp_ratio_equal": "1 para 1",
@@ -909,18 +912,24 @@
     "all_label": "Todos",
     "col_ratio_vs": "Rácio vs {group}",
     "map_legend_nodata": "Sem dados",
-    "map_legend_zero": "Ambos 0"
+    "map_legend_zero": "Ambos 0",
+    "thermo_note": "O termómetro aplica-se às comparações com europeus étnicos.",
+    "compare_all": "Todos os outros grupos",
+    "compare_all_note": "Todos os outros grupos inclui {included}. Omite {omitted}.",
+    "compare_all_note_none": "Todos os outros grupos não têm montantes com fonte para incluir. Omite {omitted}.",
+    "germany_european_usd_note": "Fundação sórbia mais subsídios do Estado dinamarquês, câmbio do BCE de 2026-11-30.",
+    "no_cross_currency_ratio": "Não é mostrada nenhuma razão entre moedas diferentes."
   },
   "municipal_finances": {
-    "title": "Finanças municipais",
-    "lede": "Comparação municipal provisória das receitas publicadas de organizações de beneficência para grupos patrimoniais e culturais e para a defesa étnica ou o lobbying antirracista. As cifras de uma cidade vêm do respetivo ficheiro de origem. As categorias sem organizações documentadas são assinaladas como tal, e não como zero. Os métodos e as regras de exclusão diferem consoante o país e o ficheiro de origem e não podem ser comparados diretamente. Podem acrescentar-se mais cidades a partir do ficheiro de dados sem alterar o esquema.",
+    "title": "Financiamento étnico por cidade",
+    "lede": "Comparação provisória por cidade das receitas publicadas de organizações de beneficência para grupos patrimoniais e culturais e para a defesa étnica ou o lobbying antirracista. As cifras de uma cidade vêm do respetivo ficheiro de origem. As categorias sem organizações documentadas são assinaladas como tal, e não como zero. Os métodos e as regras de exclusão diferem consoante o país e o ficheiro de origem e não podem ser comparados diretamente. Podem acrescentar-se mais cidades a partir do ficheiro de dados sem alterar o esquema.",
     "badge_provisional": "Provisório",
     "country_picker": "País",
     "country_picker_aria": "Selecionar um país",
     "city_picker": "Cidade",
     "city_picker_aria": "Selecionar uma cidade",
-    "loading": "A carregar dados financeiros municipais…",
-    "load_error": "Não foi possível carregar os dados financeiros municipais. Atualize a página.",
+    "loading": "A carregar o financiamento étnico por cidade…",
+    "load_error": "Não foi possível carregar os dados de financiamento étnico por cidade. Atualize a página.",
     "totals_h": "Totais por tipo",
     "totals_desc": "Receitas totais publicadas das organizações de beneficência para cada grupo, repartidas pelas categorias do ficheiro de origem. São totais da linha 4700 do T3010 da CRA, não despesas de lobbying.",
     "col_group": "Grupo",
@@ -1018,7 +1027,7 @@
     "au_european_base": "The European base is summed ancestry responses (multi-response), so European per-person is a lower bound and the ratios versus ethnic European are upper bounds.",
     "intl_name_matching": "A correspondência por nome subconta cada lado.",
     "intl_registered_address": "Um endereço registado não é o local onde o dinheiro é gasto.",
-    "intl_unmatched": "As organizações que não puderam ser atribuídas a esta geografia municipal contam apenas nos totais nacionais ({n} organizações, {amount}).",
+    "intl_unmatched": "As organizações que não puderam ser atribuídas a esta geografia da cidade contam apenas nos totais nacionais ({n} organizações, {amount}).",
     "city_toronto": "Toronto",
     "city_montreal": "Montreal",
     "city_vancouver": "Vancouver",
@@ -1111,6 +1120,9 @@
     "all_label": "Todos",
     "col_ratio_vs": "Rácio vs {group}",
     "map_legend_nodata": "Sem dados",
-    "map_legend_zero": "Ambos 0"
+    "map_legend_zero": "Ambos 0",
+    "higher_european": "Europeus étnicos mais altos",
+    "higher_non_european": "Não europeus mais altos",
+    "higher_no_european": "A cor aplica-se às comparações com europeus étnicos."
   }
 }

@@ -530,7 +530,8 @@
     "src_audit": "Utkast till sammanställning av mordgranskningen (summary_audit_homicide_draft.json)",
     "audit_generated": "Utkastets sammanställning beräknad {d} av {s}.",
     "audit_shr_note": "Dessa tal i tabell 6 är den officiella mordbasen. De är inte nämnaren i utkastets index, och design (a) tillämpas inte på granskningen.",
-    "map_h": "I vilka länder är antivit eller antiickevit bias starkare i medierna?"
+    "map_h": "I vilka länder är antivit eller antiickevit bias starkare i medierna?",
+    "bias_antiwhite_tip": "Antivit bias: bias mot människor av etniskt europeisk härkomst."
   },
   "hollywood": {
     "tab": "Hollywood",
@@ -591,7 +592,9 @@
     "no_matches": "Inga titlar matchar den här sökningen.",
     "list_count": "{n} titlar",
     "pending_badge": "Väntar på granskning",
-    "source_caption": "Siffror från Hollywoodsammanfattningen v6.1 (20 november 2026)."
+    "source_caption": "Siffror från Hollywoodsammanfattningen v6.1 (20 november 2026).",
+    "thermometer_not_measured": "Ännu inte mätt",
+    "thermometer_needed": "Ett signerat index skulle kräva en likvärdig räkning av filmer på båda sidor av jämförelsen, tillsammans med en publicerad baslinje. Den datamängden har inte sammanställts ännu."
   },
   "racism_concepts": {
     "title": "Rasismbevakning",
@@ -840,15 +843,15 @@
   "finances": {
     "sub_aria": "Finansavsnitt",
     "sub_regional": "Regionalt",
-    "sub_municipalities": "Kommuner",
-    "map_h": "Städer med kommunal finansiering",
+    "sub_municipalities": "Etnisk finansiering per stad",
+    "map_h": "Etnisk finansiering per stad",
     "gap_h": "Finansieringsgap",
     "gap_desc": "Det absoluta gapet är skillnaden mellan de publicerade summorna. Gapet per person dividerar varje summa med dess befolkningsnämnare och subtraherar därefter. Kvoter beräknas från de beloppen per person, de skrivs inte in för hand.",
     "gap_absolute": "Absolut gap",
     "gap_per_person": "Gap per person",
     "gap_vs": "Ethnic Jewish {jewish} mot Ethnic European {european}",
     "gap_ratio": "omkring {ratio}:1",
-    "lede": "Publicerade finansieringssiffror för Nordamerika, Storbritannien, Australien, Nya Zeeland, Frankrike och Tyskland, plus en Kommunvy som börjar med Calgary. Summor för gemenskapsorganisationer är den huvudsakliga regionala jämförelsen; Nordamerika har också en enbart-JFNA-vy. Listor över regioner, städer och jämförelser kommer från datafilerna.",
+    "lede": "Publicerade finansieringssiffror för Nordamerika, Storbritannien, Australien, Nya Zeeland, Frankrike och Tyskland, plus en vy för Etnisk finansiering per stad som börjar med Calgary. Summor för gemenskapsorganisationer är den huvudsakliga regionala jämförelsen; Nordamerika har också en enbart-JFNA-vy. Listor över regioner, städer och jämförelser kommer från datafilerna.",
     "title": "Finances",
     "badge_provisional": "Provisional",
     "regions_label": "Region",
@@ -907,7 +910,7 @@
     "compare_absolute": "Absolut gap",
     "compare_per_person": "Gap per person",
     "cmp_ratio_line": "{high} mot {low}: {ratio} till 1 per person",
-    "cmp_ratio_sentence": "För varje dollar som {low}-gemenskapen spenderar spenderar {high}-gemenskapen {ratio} dollar.",
+    "cmp_ratio_sentence": "För varje {ratio} dollar som {high}-gemenskapen spenderar spenderar {low}-gemenskapen 1 dollar.",
     "cmp_ratio_same": "Välj två olika grupper att jämföra.",
     "cmp_ratio_no_data": "Ingen finansieringsdata har ännu registrerats för {group}.",
     "cmp_ratio_equal": "1 till 1",
@@ -917,18 +920,24 @@
     "all_label": "Alla",
     "col_ratio_vs": "Kvot mot {group}",
     "map_legend_nodata": "Ingen data",
-    "map_legend_zero": "Båda 0"
+    "map_legend_zero": "Båda 0",
+    "thermo_note": "Termometern gäller jämförelser med etniska européer.",
+    "compare_all": "Alla övriga grupper",
+    "compare_all_note": "Alla övriga grupper inkluderar {included}. Utelämnar {omitted}.",
+    "compare_all_note_none": "Alla övriga grupper har inga källbelopp att inkludera. Utelämnar {omitted}.",
+    "germany_european_usd_note": "Sorbisk stiftelse plus danska statsbidrag, ECB-växelkurs 2026-11-30.",
+    "no_cross_currency_ratio": "Ingen kvot mellan olika valutor visas."
   },
   "municipal_finances": {
-    "title": "Kommunala finanser",
-    "lede": "Preliminär kommunal jämförelse av publicerade välgörenhetsintäkter för kultur- och arvgrupper och för etnisk opinionsbildning eller antirasistisk lobbying. En stads siffror kommer från dess källfil. Kategorier utan belagda organisationer markeras som sådana, inte som noll. Metoder och undantagsregler skiljer sig åt per land och källfil och kan inte jämföras direkt. Fler städer kan läggas till från datafilen utan att layouten ändras.",
+    "title": "Etnisk finansiering per stad",
+    "lede": "Preliminär jämförelse per stad av publicerade välgörenhetsintäkter för kultur- och arvgrupper och för etnisk opinionsbildning eller antirasistisk lobbying. En stads siffror kommer från dess källfil. Kategorier utan belagda organisationer markeras som sådana, inte som noll. Metoder och undantagsregler skiljer sig åt per land och källfil och kan inte jämföras direkt. Fler städer kan läggas till från datafilen utan att layouten ändras.",
     "badge_provisional": "Preliminär",
     "country_picker": "Land",
     "country_picker_aria": "Välj ett land",
     "city_picker": "Stad",
     "city_picker_aria": "Välj en stad",
-    "loading": "Laddar kommunala finansdata…",
-    "load_error": "De kommunala finansdata kunde inte laddas. Uppdatera sidan.",
+    "loading": "Laddar etnisk finansiering per stad…",
+    "load_error": "Uppgifterna om etnisk finansiering per stad kunde inte laddas. Uppdatera sidan.",
     "totals_h": "Summor efter typ",
     "totals_desc": "Publicerade totala välgörenhetsintäkter för varje grupp, uppdelade efter kategorierna i källfilen. Det är CRA T3010 rad 4700-summor, inte lobbyutgifter.",
     "col_group": "Grupp",
@@ -1026,7 +1035,7 @@
     "au_european_base": "The European base is summed ancestry responses (multi-response), so European per-person is a lower bound and the ratios versus ethnic European are upper bounds.",
     "intl_name_matching": "Namnmatchning underskattar varje sida.",
     "intl_registered_address": "En registrerad adress är inte där pengarna spenderas.",
-    "intl_unmatched": "Organisationer som inte kunde kopplas till denna kommunala geografi räknas bara i de nationella summorna ({n} organisationer, {amount}).",
+    "intl_unmatched": "Organisationer som inte kunde kopplas till denna stadsgeografi räknas bara i de nationella summorna ({n} organisationer, {amount}).",
     "city_toronto": "Toronto",
     "city_montreal": "Montreal",
     "city_vancouver": "Vancouver",
@@ -1119,6 +1128,9 @@
     "all_label": "Alla",
     "col_ratio_vs": "Kvot mot {group}",
     "map_legend_nodata": "Ingen data",
-    "map_legend_zero": "Båda 0"
+    "map_legend_zero": "Båda 0",
+    "higher_european": "Etniska européer högre",
+    "higher_non_european": "Icke-européer högre",
+    "higher_no_european": "Färgen gäller jämförelser med etniska européer."
   }
 }

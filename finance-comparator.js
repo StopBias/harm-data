@@ -40,9 +40,13 @@
   const COLOR_NODATA = "#9aa3ad";
   const COLOR_ZERO = "#5c6b7a";
   const COLOR_ALL = "#5a4e8c";
-  const COLOR_A_HIGH = "#c01010";
-  const COLOR_MID = "#f4f1ea";
-  const COLOR_B_HIGH = "#0b3a6e";
+
+  function mediaScale() {
+    if (typeof require === "function" && typeof document === "undefined") {
+      try { return require("./media-scale.js"); } catch (err) { return null; }
+    }
+    return (typeof globalThis !== "undefined" && globalThis.HarmMediaScale) || null;
+  }
 
   const KNOWN = {};
   NATIVE_GROUPS.concat(EXTRA_GROUPS).forEach(g => { KNOWN[g.id] = g; });
@@ -69,7 +73,7 @@
   }
 
   function knownLabel(id) {
-    if (id === ALL_ID) return "All";
+    if (id === ALL_ID) return "All other groups";
     if (KNOWN[id]) return titleCaseEthnicLabel(KNOWN[id].label);
     return titleCaseEthnicLabel(id);
   }
@@ -124,7 +128,7 @@
     const presets = [
       { id: "european", label: "Ethnic European", preset: true },
       { id: "jewish", label: "Ethnic Jewish", preset: true },
-      { id: ALL_ID, label: "All", preset: true }
+      { id: ALL_ID, label: "All other groups", preset: true }
     ];
     return presets.concat(rest).concat(extras);
   }
@@ -151,9 +155,18 @@
       if (hasAmount(tot.total)) {
         rec.amount = Number(tot.total);
         rec.status = Number(tot.total) === 0 ? "zero" : "ok";
+        rec.currency = tot.currency || entity.currency || null;
+      } else if (hasAmount(tot.total_usd) && Array.isArray(tot.currencies) && tot.currencies.length > 1) {
+        // Converted USD display amount for mixed-currency sides (e.g. Germany European).
+        // Currency is USD, so it will not be ratioed against a local-currency side.
+        rec.amount = Number(tot.total_usd);
+        rec.status = "ok";
+        rec.currency = "USD";
+        rec.amountIsConverted = true;
       } else {
         rec.amount = null;
         rec.status = "no-data";
+        rec.currency = tot.currency || entity.currency || null;
       }
       rec.per_person = hasAmount(tot.per_person) ? Number(tot.per_person) : null;
       rec.denominator = hasDenom(tot.denominator) ? Number(tot.denominator) : null;
@@ -214,7 +227,7 @@
       : (hasAmount(usedAmount) && Number(usedAmount) === 0 && complete ? "zero" : (complete ? "ok" : "ok"));
     return {
       id: ALL_ID,
-      label: "All",
+      label: "All other groups",
       color: COLOR_ALL,
       amount: used.length ? usedAmount : null,
       status: used.length ? status : "no-data",
@@ -244,36 +257,51 @@
     return g;
   }
 
-  function hexToRgb(hex) {
-    const h = String(hex || "").replace("#", "");
-    if (h.length !== 6) return [0, 0, 0];
-    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  function hasEuropeanSide(a, b) {
+    return !!(a && a.id === "european") || !!(b && b.id === "european");
   }
 
-  function rgbToHex(r, g, b) {
-    const c = (n) => ("0" + Math.max(0, Math.min(255, Math.round(n))).toString(16)).slice(-2);
-    return "#" + c(r) + c(g) + c(b);
+  function currenciesClash(a, b) {
+    return !!(a && b && a.currency && b.currency && a.currency !== b.currency);
   }
 
-  function lerpColor(a, b, t) {
-    const A = hexToRgb(a), B = hexToRgb(b);
-    return rgbToHex(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t);
+  // Purple-cyan Media scale for Regional / Compare Groups.
+  // Ethnic European receives less → antiwhite (cyan, L > 0).
+  // Ethnic European receives more → antinonwhite (purple, L < 0).
+  // Uses per-person figures when both exist, otherwise totals.
+  function europeanLean(a, b) {
+    const scale = mediaScale();
+    const pending = (scale && scale.MEDIA_PENDING_COLOR) || "#e6e8eb";
+    if (!a || !b) return { applies: false, color: COLOR_NODATA, L: null, reason: "no-data" };
+    if (!hasEuropeanSide(a, b)) {
+      return { applies: false, color: pending, L: null, reason: "no-european" };
+    }
+    if (currenciesClash(a, b)) {
+      return { applies: false, color: pending, L: null, reason: "currency" };
+    }
+    const aMissing = a.status === "no-data" || !hasAmount(a.amount);
+    const bMissing = b.status === "no-data" || !hasAmount(b.amount);
+    if (aMissing || bMissing) {
+      return { applies: false, color: COLOR_NODATA, L: null, reason: "no-data" };
+    }
+    if (Number(a.amount) === 0 && Number(b.amount) === 0) {
+      return { applies: false, color: COLOR_ZERO, L: 0, reason: "zero" };
+    }
+    const usePc = a.per_person != null && isFinite(Number(a.per_person))
+      && b.per_person != null && isFinite(Number(b.per_person));
+    const eurVal = a.id === "european"
+      ? (usePc ? Number(a.per_person) : Number(a.amount))
+      : (usePc ? Number(b.per_person) : Number(b.amount));
+    const otherVal = a.id === "european"
+      ? (usePc ? Number(b.per_person) : Number(b.amount))
+      : (usePc ? Number(a.per_person) : Number(a.amount));
+    const L = scale && typeof scale.leanL === "function" ? scale.leanL(eurVal, otherVal) : 0;
+    const color = scale && typeof scale.colorForL === "function" ? scale.colorForL(L) : pending;
+    return { applies: true, color: color, L: L, reason: null, europeanValue: eurVal, otherValue: otherVal };
   }
 
-  function colorForRatio(ratio, aAmount, bAmount) {
-    if (ratio != null && isFinite(Number(ratio)) && Number(ratio) > 0) {
-      const log = Math.log(Number(ratio)) / Math.log(2);
-      const t = (Math.max(-3, Math.min(3, log)) + 3) / 6;
-      if (t < 0.5) return lerpColor(COLOR_B_HIGH, COLOR_MID, t * 2);
-      return lerpColor(COLOR_MID, COLOR_A_HIGH, (t - 0.5) * 2);
-    }
-    if (hasAmount(aAmount) && Number(aAmount) > 0 && hasAmount(bAmount) && Number(bAmount) === 0) {
-      return COLOR_A_HIGH;
-    }
-    if (hasAmount(bAmount) && Number(bAmount) > 0 && hasAmount(aAmount) && Number(aAmount) === 0) {
-      return COLOR_B_HIGH;
-    }
-    return COLOR_ZERO;
+  function colorForRatio(a, b) {
+    return europeanLean(a, b).color;
   }
 
   function compareGroups(groups, aId, bId) {
@@ -288,12 +316,14 @@
     const aMissing = a.status === "no-data";
     const bMissing = b.status === "no-data";
 
+    const clash = currenciesClash(a, b);
     let mapStatus;
     if (aMissing || bMissing) mapStatus = "no-data";
     else if (Number(a.amount) === 0 && Number(b.amount) === 0) mapStatus = "zero";
+    else if (clash) mapStatus = "currency";
     else mapStatus = (a.per_person != null && b.per_person != null) ? "ratio" : "amounts";
 
-    const absoluteGap = (!aMissing && !bMissing) ? (Number(a.amount) - Number(b.amount)) : null;
+    const absoluteGap = (!aMissing && !bMissing && !clash) ? (Number(a.amount) - Number(b.amount)) : null;
 
     let perCapitaGap = null;
     let perCapitaRatio = null;
@@ -306,6 +336,8 @@
         : (aMissing
           ? "No data for " + a.label + "."
           : "No data for " + b.label + ".");
+    } else if (clash) {
+      perCapitaReason = "No cross-currency ratio is shown.";
     } else if (a.id === ALL_ID && a.perCapitaReason && aPc == null) {
       perCapitaReason = a.perCapitaReason;
     } else if (b.id === ALL_ID && b.perCapitaReason && bPc == null) {
@@ -321,11 +353,10 @@
       perCapitaRatio = Number(bPc) === 0 ? null : aPc / bPc;
     }
 
+    const lean = europeanLean(a, b);
     const color = mapStatus === "no-data" ? COLOR_NODATA
       : mapStatus === "zero" ? COLOR_ZERO
-      : colorForRatio(perCapitaRatio != null ? perCapitaRatio
-        : (bHas && Number(b.amount) !== 0 ? Number(a.amount) / Number(b.amount) : null),
-        a.amount, b.amount);
+      : lean.color;
 
     return {
       a: pair.a,
@@ -343,12 +374,19 @@
       perCapitaRatio: perCapitaRatio,
       perCapitaReason: perCapitaReason,
       mapStatus: mapStatus,
-      color: color
+      color: color,
+      thermoApplies: lean.applies,
+      thermoL: lean.L,
+      thermoReason: lean.reason
     };
   }
 
   function compareEntity(entity, aId, bId) {
-    return compareGroups(groupsFromEntity(entity), aId, bId);
+    const groups = groupsFromEntity(entity);
+    if (entity && entity.currency) {
+      groups.forEach(g => { if (g && !g.currency) g.currency = entity.currency; });
+    }
+    return compareGroups(groups, aId, bId);
   }
 
   let currentPair = { a: DEFAULT_A, b: DEFAULT_B };
@@ -387,30 +425,57 @@
       .replace(/"/g, "&quot;");
   }
 
-  function optionHtml(presentIds, selectedId, otherId) {
+  function optionHtml(presentIds, selectedId, otherId, noDataIds) {
+    const noData = noDataIds || {};
     return optionsFor(presentIds).map(o => {
-      const disabled = o.id === otherId ? " disabled" : "";
+      const isNoData = o.id !== ALL_ID && !!noData[o.id];
+      const disabled = (o.id === otherId || isNoData) ? " disabled" : "";
       const sel = o.id === selectedId ? " selected" : "";
-      return `<option value="${escapeHtml(o.id)}"${sel}${disabled}>${escapeHtml(o.label)}</option>`;
+      const cls = isNoData ? ' class="fv-option-nodata"' : "";
+      return `<option value="${escapeHtml(o.id)}"${sel}${disabled}${cls}>${escapeHtml(o.label)}</option>`;
     }).join("");
   }
 
-  function renderControls(prefix, pair, presentIds, t) {
+  function allGroupNote(groups, excludeId, tr) {
+    const tfn = typeof tr === "function" ? tr : function (k, fb) { return fb || k; };
+    const all = allGroup(groups, excludeId);
+    const included = (all.parts || []).map(id => knownLabel(id));
+    const omitted = [knownLabel(excludeId)].concat((all.omitted_no_data || []).map(id => knownLabel(id)));
+    const omittedTxt = omitted.filter(Boolean).join(", ");
+    if (!included.length) {
+      let s = tfn("compare_all_note_none", "All other groups has no sourced amounts to include. It omits {omitted}.");
+      return s.split("{omitted}").join(omittedTxt);
+    }
+    let s = tfn("compare_all_note", "All other groups includes {included}. It omits {omitted}.");
+    return s.split("{included}").join(included.join(", ")).split("{omitted}").join(omittedTxt);
+  }
+
+  function renderControls(prefix, pair, presentIds, t, groups) {
     const tr = typeof t === "function" ? t : function (k, fb) { return fb || k; };
     const p = normalizePair(pair && pair.a, pair && pair.b);
+    const noData = {};
+    (groups || []).forEach(g => {
+      if (g && g.id && (g.status === "no-data" || !hasAmount(g.amount))) noData[g.id] = true;
+    });
+    const allSelected = p.a === ALL_ID || p.b === ALL_ID;
+    const excludeId = p.a === ALL_ID ? p.b : p.a;
+    const note = (allSelected && groups && groups.length)
+      ? `<p class="fv-all-note">${escapeHtml(allGroupNote(groups, excludeId, tr))}</p>`
+      : "";
     return `<section class="fv-comparator" data-cmp-prefix="${escapeHtml(prefix)}" aria-label="${escapeHtml(tr("compare_aria", "Compare funding groups"))}">
       <h3 class="fv-h fv-compare-h">${escapeHtml(tr("compare_h", "Compare groups"))}</h3>
       <div class="fv-comparator-row">
         <div class="fv-comparator-pick">
           <label for="${escapeHtml(prefix)}-a">${escapeHtml(tr("compare_a", "Group A"))}</label>
-          <select id="${escapeHtml(prefix)}-a" aria-label="${escapeHtml(tr("compare_a", "Group A"))}">${optionHtml(presentIds, p.a, p.b)}</select>
+          <select id="${escapeHtml(prefix)}-a" aria-label="${escapeHtml(tr("compare_a", "Group A"))}">${optionHtml(presentIds, p.a, p.b, noData)}</select>
         </div>
         <span class="fv-compare-vs">${escapeHtml(tr("compare_vs", "vs"))}</span>
         <div class="fv-comparator-pick">
           <label for="${escapeHtml(prefix)}-b">${escapeHtml(tr("compare_b", "Group B"))}</label>
-          <select id="${escapeHtml(prefix)}-b" aria-label="${escapeHtml(tr("compare_b", "Group B"))}">${optionHtml(presentIds, p.b, p.a)}</select>
+          <select id="${escapeHtml(prefix)}-b" aria-label="${escapeHtml(tr("compare_b", "Group B"))}">${optionHtml(presentIds, p.b, p.a, noData)}</select>
         </div>
       </div>
+      ${note}
       <p class="fv-crosswalk"><span class="fv-crosswalk-k">${escapeHtml(tr("crosswalk_h", "Demographics crosswalk"))}.</span> ${escapeHtml(tr("crosswalk_note", crosswalkNote()))}</p>
     </section>`;
   }
@@ -474,19 +539,23 @@
     const aName = cmp.aGroup.label;
     const bName = cmp.bGroup.label;
     const dollars = aName + " " + per(aPc) + " vs " + bName + " " + per(bPc);
-    if (Number(aPc) === Number(bPc)) {
-      const line = tfn("cmp_ratio_equal", "1 to 1");
-      return { empty: false, line: line, sentence: "", tooltip: dollars, text: line };
-    }
     const aHigh = Number(aPc) > Number(bPc);
     const high = aHigh ? cmp.aGroup : cmp.bGroup;
     const low = aHigh ? cmp.bGroup : cmp.aGroup;
     const highPc = aHigh ? Number(aPc) : Number(bPc);
     const lowPc = aHigh ? Number(bPc) : Number(aPc);
-    const ratioTxt = formatSigRatio(highPc / lowPc, loc);
+    const rawRatio = (Number(aPc) === Number(bPc) || lowPc === 0) ? 1 : (highPc / lowPc);
+    const ratioTxt = formatSigRatio(rawRatio, loc);
+    const roundsToOne = !isFinite(rawRatio) || rawRatio <= 0 ? false
+      : (rawRatio >= 10 ? false : Math.abs(Math.round(rawRatio * 10) / 10 - 1) < 1e-9)
+        || Number(aPc) === Number(bPc);
+    if (roundsToOne) {
+      const line = tfn("cmp_ratio_equal", "1 to 1");
+      return { empty: false, line: line, sentence: "", tooltip: dollars, text: line };
+    }
     let line = tfn("cmp_ratio_line", "{high} vs {low}: {ratio} to 1 per person");
     line = line.replace("{high}", high.label).replace("{low}", low.label).replace("{ratio}", ratioTxt);
-    let sentence = tfn("cmp_ratio_sentence", "For every dollar spent by the {low} community, the {high} community spends {ratio} dollars.");
+    let sentence = tfn("cmp_ratio_sentence", "For every {ratio} dollars spent by the {high} community, the {low} community spends 1 dollar.");
     sentence = sentence.replace("{low}", low.label).replace("{high}", high.label).replace("{ratio}", ratioTxt);
     return { empty: false, line: line, sentence: sentence, tooltip: dollars, text: line, ratioDisplay: ratioTxt, high: high, low: low };
   }
@@ -513,6 +582,29 @@
   }
 
 
+  function renderCompareThermometer(cmp, tr) {
+    const htmlFn = (typeof window !== "undefined" && typeof window.mediaThermometerHtml === "function")
+      ? window.mediaThermometerHtml
+      : null;
+    const title = (typeof window !== "undefined" && window.t)
+      ? window.t("media.legend_title")
+      : "Antiwhite media bias index";
+    const note = (!cmp || !cmp.thermoApplies)
+      ? tr("thermo_note", "Thermometer applies to comparisons with Ethnic European.")
+      : "";
+    if (!htmlFn) {
+      return note ? `<p class="fv-thermo-note">${escapeHtml(note)}</p>` : "";
+    }
+    return htmlFn({
+      title: title,
+      compact: true,
+      draft: false,
+      L: (cmp && cmp.thermoApplies) ? cmp.thermoL : null,
+      notMeasured: !(cmp && cmp.thermoApplies),
+      notMeasuredText: note || undefined
+    });
+  }
+
   function renderResult(cmp, fmt) {
     const tr = (fmt && fmt.t) || function (k, fb) { return fb || k; };
     const money = (fmt && fmt.money) || String;
@@ -532,10 +624,28 @@
     }
     const aName = cmp.aGroup.label;
     const bName = cmp.bGroup.label;
-    const vsLine = aName + " " + money(cmp.aAmount) + " vs " + bName + " " + money(cmp.bAmount);
+    const moneyFor = (fmt && fmt.moneyFor) || function (g, n) { return money(n); };
+    const vsLine = aName + " " + moneyFor(cmp.aGroup, cmp.aAmount) + " vs " + bName + " " + moneyFor(cmp.bGroup, cmp.bAmount);
+    if (cmp.mapStatus === "currency") {
+      return `<div class="fv-compare-result fv-gap">
+        <h4>${escapeHtml(aName)} ${escapeHtml(tr("compare_vs", "vs"))} ${escapeHtml(bName)}</h4>
+        <div class="fv-gap-pair">
+          <div>
+            <div class="fv-gap-k">${escapeHtml(tr("compare_absolute", "Absolute gap"))}</div>
+            <p>${escapeHtml(vsLine)}</p>
+          </div>
+          <div>
+            <div class="fv-gap-k">${escapeHtml(tr("compare_per_person", "Per-person gap"))}</div>
+            <p class="fv-ratio-empty" id="fv-compare-ratio">${escapeHtml(tr("no_cross_currency_ratio", "No cross-currency ratio is shown."))}</p>
+          </div>
+        </div>
+      </div>`;
+    }
     const loc = (fmt && fmt.locale) || undefined;
     const ratioInfo = formatCompareRatio(cmp, tr, loc, per);
     let pcBlock;
+    const scheme = (fmt && fmt.scheme) || "thermometer";
+    const thermoHtml = (scheme === "thermometer") ? renderCompareThermometer(cmp, tr) : (fmt && fmt.higherChip) || "";
     if (ratioInfo && !ratioInfo.empty) {
       const tip = ratioInfo.tooltip ? ` title="${escapeHtml(ratioInfo.tooltip)}"` : "";
       const sentence = ratioInfo.sentence
@@ -543,6 +653,7 @@
         : "";
       pcBlock = `<div>
         <div class="fv-gap-k">${escapeHtml(tr("compare_per_person", "Per-person gap"))}</div>
+        ${thermoHtml}
         <div class="fv-gap-v" id="fv-compare-ratio"${tip}>${escapeHtml(ratioInfo.line)}</div>
         ${sentence}
       </div>`;
@@ -578,7 +689,7 @@
     ALL_ID, DEFAULT_A, DEFAULT_B, NATIVE_GROUPS, EXTRA_GROUPS, PRESET_IDS,
     CROSSWALK, COLOR_NODATA, COLOR_ZERO, COLOR_ALL,
     hasAmount, hasDenom, titleCaseEthnicLabel, normalizeAfricanLabel, knownLabel, normalizePair,
-    formatSigRatio, formatCompareRatio,
+    formatSigRatio, formatCompareRatio, europeanLean, allGroupNote,
     isDefaultPair, crosswalkFor, crosswalkNote, optionsFor, presentIdsFromSides,
     groupsFromEntity, allGroup, resolveGroup, compareGroups, compareEntity,
     colorForRatio, getPair, setPair, onChange, escapeHtml, renderControls, bindControls, tooltipText, renderResult

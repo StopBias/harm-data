@@ -20,30 +20,51 @@
   function antinonwhiteLabel(text) {
     return termDef("media.bias_antinonwhite_tip", esc(text));
   }
+  function antiwhiteLabel(text) {
+    return termDef("media.bias_antiwhite_tip", esc(text));
+  }
   function whiteDefLabel(text) {
     return termDef("media.news_white_definition", esc(text));
   }
   function mediaThermometerHtml(opts) {
     const o = opts || {};
     const minus = antinonwhiteLabel(t("legend_minus"));
-    const plus = esc(t("legend_plus"));
+    const plus = antiwhiteLabel(t("legend_plus"));
     const title = o.title != null ? o.title : t("legend_title");
-    const titleHtml = whiteDefLabel(title);
+    const titleHtml = antiwhiteLabel(title);
     const notMeasured = o.notMeasured
       ? `<div class="legend-note" id="mv-thermo-empty">${esc(o.notMeasuredText || t("pending_hint"))}</div>`
+      : "";
+    const note = o.noteText
+      ? `<p class="legend-note fv-thermo-note">${esc(o.noteText)}</p>`
       : "";
     const draft = o.draft
       ? `<span class="badge mv-badge mv-badge-draft">${esc(t("badge_draft"))}</span>`
       : "";
-    const marker = o.notMeasured ? "" : (o.markerHtml || "");
-    return `<div class="legend-title">${titleHtml} ${draft}</div>
+    let marker = "";
+    if (!o.notMeasured) {
+      if (o.markerHtml) marker = o.markerHtml;
+      else if (o.L != null && isFinite(Number(o.L))) {
+        const scale = window.HarmMediaScale;
+        const pct = scale && typeof scale.markerLeftPercent === "function"
+          ? scale.markerLeftPercent(o.L)
+          : Math.max(0, Math.min(100, ((Number(o.L) + 2) / 4) * 100));
+        if (pct != null) marker = `<span class="legend-scale-marker" style="left:${Number(pct).toFixed(2)}%"></span>`;
+      }
+    }
+    const compact = o.compact ? " fv-thermo" : "";
+    return `<div class="legend-scale-block${compact}">
+       <div class="legend-title">${titleHtml} ${draft}</div>
        <div class="legend-scale"><span class="ex-small">${minus}</span>
-         <span class="legend-scale-bar" aria-hidden="true">${marker}<span class="legend-scale-purple term-def" tabindex="0" role="button" data-tip="media.bias_antinonwhite_tip" title="${esc(t("legend_minus"))}"></span></span>
+         <span class="legend-scale-bar">${marker}<span class="legend-scale-purple term-def" tabindex="0" role="button" data-tip="media.bias_antinonwhite_tip" aria-label="${esc(t("legend_minus"))}"></span><span class="legend-scale-cyan term-def" tabindex="0" role="button" data-tip="media.bias_antiwhite_tip" aria-label="${esc(t("legend_plus"))}"></span></span>
          <span class="ex-small">${plus}</span></div>
        <div class="legend-scale-center"><span class="swatch" style="background:#f7f7f7;box-shadow:inset 0 0 0 1px #d5d8da"></span>${esc(t("legend_center"))}</div>
-       ${notMeasured}`;
+       ${notMeasured}${note}
+       </div>`;
   }
   window.mediaThermometerHtml = mediaThermometerHtml;
+  window.antiwhiteLabel = antiwhiteLabel;
+  window.antinonwhiteLabel = antinonwhiteLabel;
 
     let data = null, loading = null, detailed = [], policeData = null;
   const view = document.getElementById("media-view");
@@ -278,7 +299,7 @@
     };
     group.setAttribute("aria-label", tt("sub_aria", "Finances section"));
     group.querySelector('[data-fin-sub="regional"]').textContent = tt("sub_regional", "Regional");
-    group.querySelector('[data-fin-sub="municipalities"]').textContent = tt("sub_municipalities", "Municipalities");
+    group.querySelector('[data-fin-sub="municipalities"]').textContent = tt("sub_municipalities", "Ethnic funding by city");
     const current = tab == null ? tabFromHash() : tab;
     const sub = current === "municipalities" ? "municipalities" : "regional";
     group.querySelectorAll("button").forEach(b => {
@@ -288,7 +309,7 @@
     const mapH = document.getElementById("finances-map-h");
     if (mapH) {
       const s = window.t ? window.t("finances.map_h") : null;
-      mapH.textContent = (s && s !== "finances.map_h") ? s : "Municipal funding cities";
+      mapH.textContent = (s && s !== "finances.map_h") ? s : "Ethnic funding by city";
       mapH.hidden = current !== "municipalities";
     }
     const views = document.getElementById("views");
@@ -677,7 +698,7 @@
     if (st.status === "draft" && audit()) {
       const a = audit();
       const label = state.label === "antiblack" ? t("index_antinonwhite") : t("index_antiwhite");
-      const labelHtml = state.label === "antiblack" ? antinonwhiteLabel(label) : whiteDefLabel(label);
+      const labelHtml = state.label === "antiblack" ? antinonwhiteLabel(label) : antiwhiteLabel(label);
       const lines = [
         `<div class="tt-title">${display}</div>`,
         `<div class="tt-status"><span class="swatch" style="background:${DRAFT_MAP_COLOR}"></span>${labelHtml}: ${esc(t("tt_draft_index", { label, m: auditMultiplier(), sig: auditSig() }))}</div>`,
@@ -787,7 +808,7 @@
         <h3 class="mv-h mv-audit-head" id="mv-audit-h">${esc(t("audit_h"))}</h3>
         <p class="mv-desc" id="mv-audit-desc">${esc(t("audit_desc", { n: fmt(audit().n_sampled_W) }))}</p>
         <div class="mv-stat" id="mv-index-stat">
-          <div class="mv-stat-label" id="mv-index-label">${state.label === "antiblack" ? antinonwhiteLabel(indexLabel) : whiteDefLabel(indexLabel)}</div>
+          <div class="mv-stat-label" id="mv-index-label">${state.label === "antiblack" ? antinonwhiteLabel(indexLabel) : antiwhiteLabel(indexLabel)}</div>
           <p class="mv-stat-value" id="mv-index-value">${esc(h.text)} <span class="badge mv-badge mv-badge-draft" id="mv-draft-badge">${esc(t("badge_draft"))}</span></p>
           <div class="mv-stat-sub" id="mv-audit-counts">${esc(h.counts)}</div>
           <div class="mv-stat-sub" id="mv-ci95">${esc(t("audit_ci_signed", { interval: h.interval }))}</div>
@@ -812,7 +833,7 @@
       const zeroLine = h.zero ? `<div class="mv-stat-sub">${esc(h.zero)}</div>` : "";
       const ciLine = rec.ci95_low != null ? `<div class="mv-stat-sub" id="mv-ci95">${esc(ciText(rec))}</div>` : "";
       indexBlock = `<div class="mv-stat" id="mv-index-stat">
-        <div class="mv-stat-label" id="mv-index-label">${state.label === "antiblack" ? antinonwhiteLabel(indexLabel) : whiteDefLabel(indexLabel)}</div>
+        <div class="mv-stat-label" id="mv-index-label">${state.label === "antiblack" ? antinonwhiteLabel(indexLabel) : antiwhiteLabel(indexLabel)}</div>
         <p class="mv-stat-value" id="mv-index-value">${esc(h.text)}</p>
         ${zeroLine}
         ${ciLine}
@@ -824,7 +845,7 @@
       </div>`;
     } else {
       indexBlock = `<div class="mv-stat" id="mv-index-stat">
-        <div class="mv-stat-label" id="mv-index-label">${state.label === "antiblack" ? antinonwhiteLabel(indexLabel) : whiteDefLabel(indexLabel)}</div>
+        <div class="mv-stat-label" id="mv-index-label">${state.label === "antiblack" ? antinonwhiteLabel(indexLabel) : antiwhiteLabel(indexLabel)}</div>
         <p class="mv-stat-value" id="mv-index-value">${esc(t("pending"))}</p>
         <p class="mv-stat-hint">${esc(t("pending_hint"))}</p>
         ${eeRow}
