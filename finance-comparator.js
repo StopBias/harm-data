@@ -41,11 +41,11 @@
   const COLOR_ZERO = "#5c6b7a";
   const COLOR_ALL = "#5a4e8c";
 
-  function mediaScale() {
+  function financeScale() {
     if (typeof require === "function" && typeof document === "undefined") {
-      try { return require("./media-scale.js"); } catch (err) { return null; }
+      try { return require("./finance-scale.js"); } catch (err) { return null; }
     }
-    return (typeof globalThis !== "undefined" && globalThis.HarmMediaScale) || null;
+    return (typeof globalThis !== "undefined" && globalThis.HarmFinanceScale) || null;
   }
 
   const KNOWN = {};
@@ -265,13 +265,13 @@
     return !!(a && b && a.currency && b.currency && a.currency !== b.currency);
   }
 
-  // Purple-cyan Media scale for Regional / Compare Groups.
-  // Ethnic European receives less → antiwhite (cyan, L > 0).
-  // Ethnic European receives more → antinonwhite (purple, L < 0).
+  // Finances purple-blue scale (HarmFinanceScale). Opposite purple meaning from Media.
+  // Ethnic European receives less → antiwhite (purple, L > 0).
+  // Ethnic European receives more → antinonwhite (blue, L < 0).
   // Uses per-person figures when both exist, otherwise totals.
   function europeanLean(a, b) {
-    const scale = mediaScale();
-    const pending = (scale && scale.MEDIA_PENDING_COLOR) || "#e6e8eb";
+    const scale = financeScale();
+    const pending = (scale && scale.FINANCE_PENDING_COLOR) || "#e6e8eb";
     if (!a || !b) return { applies: false, color: COLOR_NODATA, L: null, reason: "no-data" };
     if (!hasEuropeanSide(a, b)) {
       return { applies: false, color: pending, L: null, reason: "no-european" };
@@ -587,8 +587,8 @@
       ? window.mediaThermometerHtml
       : null;
     const title = (typeof window !== "undefined" && window.t)
-      ? window.t("media.legend_title")
-      : "Antiwhite media bias index";
+      ? window.t("finances.scale_title")
+      : "Antiwhite bias in ethnocultural funding";
     const note = (!cmp || !cmp.thermoApplies)
       ? tr("thermo_note", "Thermometer applies to comparisons with Ethnic European.")
       : "";
@@ -596,6 +596,7 @@
       return note ? `<p class="fv-thermo-note">${escapeHtml(note)}</p>` : "";
     }
     return htmlFn({
+      scale: "finance",
       title: title,
       compact: true,
       draft: false,

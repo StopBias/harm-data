@@ -10,6 +10,17 @@ body.finances-active #finances-map-h {
 body.municipalities-active #finances-map-h {
   display: block;
 }
+body.finances-active #finances-regional-map-h {
+  display: none;
+  width: max-content;
+  max-width: 100%;
+}
+body.finances-active:not(.municipalities-active) #finances-regional-map-h {
+  display: block;
+}
+body.municipalities-active #finances-regional-map-h { display: none; }
+body.finances-active .legend { max-width: min(420px, calc(100% - 24px)); padding: 10px 12px 8px; }
+body.finances-active .legend-title { margin-bottom: 8px; font-size: 0.8rem; }
 /* Continent buttons belong on Municipalities only, not on Regional. */
 body.finances-active:not(.municipalities-active) #views { display: none; }
 
@@ -232,3 +243,12 @@ body:not(.municipalities-active) #finances-compare-legend { display: none; }
 .fv-comparator select option:disabled,
 .fv-comparator select option.fv-option-nodata { color: #888; }
 .fv-all-note { margin: 8px 0 0; font-size: 0.86rem; line-height: 1.45; color: var(--ink); }
+
+/* Finances bias scale: purple Antiwhite (left) to blue Antinonwhite (right). Not Media cyan. */
+.legend-scale-bar.finance-scale-bar {
+  background: linear-gradient(to right, #8B2FC9, #A85ED9, #D0A8EB, #f7f7f7, #A8C2F5, #6B8FEC, #2563EB);
+}
+.legend-scale-finance-blue {
+  position: absolute; right: 0; top: 0; width: 18%; height: 100%;
+  cursor: help; border-radius: 0 2px 2px 0;
+}

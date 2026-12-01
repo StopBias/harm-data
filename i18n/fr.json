@@ -970,7 +970,14 @@
     "spain_side_jewish": "Juif ethnique",
     "col_group": "Groupe",
     "col_total": "Total",
-    "org_count": "{n} organisations"
+    "org_count": "{n} organisations",
+    "scale_title": "Biais antiblanc dans le financement ethnoculturel",
+    "scale_antiwhite": "Antiblanc",
+    "scale_antinonwhite": "Antinonblanc",
+    "scale_center": "Parité ou aucune donnée",
+    "bias_antinonwhite_tip": "Biais antinonblanc : biais contre toutes les personnes qui ne sont pas d’ascendance ethnique européenne (par exemple sémitiques, y compris la communauté ethnique juive, asiatiques, africaines subsahariennes et d’autres groupes non européens).",
+    "map_hint_title": "Choisir un pays",
+    "map_hint": "Cliquez sur un pays coloré pour ouvrir la comparaison de financement de cette région."
   },
   "municipal_finances": {
     "title": "Financement ethnique par ville",
@@ -1173,8 +1180,8 @@
     "col_ratio_vs": "Ratio vs {group}",
     "map_legend_nodata": "Pas de données",
     "map_legend_zero": "Les deux à 0",
-    "higher_european": "Européens ethniques plus élevés",
-    "higher_non_european": "Non-Européens plus élevés",
+    "higher_european": "Antinonblanc",
+    "higher_non_european": "Antiblanc",
     "higher_no_european": "La couleur s’applique aux comparaisons avec les Européens ethniques."
   }
 }

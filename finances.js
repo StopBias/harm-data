@@ -242,13 +242,32 @@
     return hashForRoute(data, region, defaultComparison(region));
   }
 
+  const REGION_ISOS = {
+    "north-america": ["USA", "CAN"],
+    "united-kingdom": ["GBR"],
+    "australia": ["AUS"],
+    "new-zealand": ["NZL"],
+    "france": ["FRA"],
+    "germany": ["DEU"],
+    "spain": ["ESP"]
+  };
+
+  function regionIdForIso(iso) {
+    const code = String(iso || "").toUpperCase();
+    for (const id of Object.keys(REGION_ISOS)) {
+      if (REGION_ISOS[id].indexOf(code) !== -1) return id;
+    }
+    return null;
+  }
+
   const api = {
     byId, orgMap, groupOrgIds, sumGroup, seriesAmount, resolveAmount, population,
     regionCurrency, amountUsd,
     perCapitaValue, roundTo, slicePercents, defaultRegion, defaultComparison,
     routeFromHash, regionFromHash, hashForRoute, hashForRegion,
     sectionFromHash,
-    tabChrome, computeGap, formatRatio, regionPresentIds, regionGroupsForComparator
+    tabChrome, computeGap, formatRatio, regionPresentIds, regionGroupsForComparator,
+    REGION_ISOS, regionIdForIso
   };
 
   if (typeof module !== "undefined" && module.exports) {
@@ -257,6 +276,133 @@
   root.HarmFinances = api;
 
   if (typeof document === "undefined") return;
+
+  function financeScale() {
+    return (typeof window !== "undefined" && window.HarmFinanceScale) || null;
+  }
+
+  function regionForIso(iso) {
+    if (!data) return null;
+    const id = regionIdForIso(iso);
+    return id ? byId(data.regions, id) : null;
+  }
+
+  function comparisonForRegion(region) {
+    const route = currentRoute();
+    if (route && route.region && region && route.region.id === region.id && route.comparison) return route.comparison;
+    return defaultComparison(region);
+  }
+
+  function leanForRegion(region) {
+    if (!region || !Cmp) return null;
+    // Use regionGroupsForComparator so North America / New Zealand
+    // (group totals, not sides) colour the same way as Compare Groups.
+    const groups = regionGroupsForComparator(region);
+    const pair = Cmp.getPair();
+    return Cmp.compareGroups(groups, pair.a, pair.b);
+  }
+
+  function financesColorFor(iso) {
+    const scale = financeScale();
+    const pending = (scale && scale.FINANCE_PENDING_COLOR) || "#e6e8eb";
+    const region = regionForIso(iso);
+    if (!region) return pending;
+    const cmp = leanForRegion(region);
+    if (!cmp) return pending;
+    return cmp.color || pending;
+  }
+
+  function financesCodedIsos() {
+    const out = [];
+    Object.keys(REGION_ISOS).forEach(id => {
+      REGION_ISOS[id].forEach(iso => out.push(iso));
+    });
+    return out;
+  }
+
+  function financesTooltipHtml(iso, display) {
+    const escT = (v) => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const scale = financeScale();
+    const region = regionForIso(iso);
+    const name = display || iso;
+    if (!region) {
+      return `<div class="tt-title">${escT(name)}</div><div class="tt-status">${escT(t("scale_center") || "Parity or no data")}</div>`;
+    }
+    const cmp = leanForRegion(region);
+    const color = (cmp && cmp.color) || (scale && scale.FINANCE_PENDING_COLOR) || "#e6e8eb";
+    let label = t("scale_center") || "Parity or no data";
+    if (cmp && cmp.thermoApplies) {
+      label = (cmp.thermoL > 0) ? (t("scale_antiwhite") || "Antiwhite") : (cmp.thermoL < 0) ? (t("scale_antinonwhite") || "Antinonwhite") : (t("scale_center") || "Parity or no data");
+    } else if (cmp && cmp.mapStatus === "currency") {
+      label = t("no_cross_currency_ratio") || "No cross-currency ratio is shown.";
+    } else if (cmp && !cmp.thermoApplies && cmp.thermoReason === "no-european") {
+      label = t("thermo_note") || "Thermometer applies to comparisons with Ethnic European.";
+    }
+    const ratio = cmp && Cmp.formatCompareRatio ? Cmp.formatCompareRatio(cmp, (k, fb) => {
+      const s = t(k);
+      return (s && s !== k) ? s : fb;
+    }, locale()) : null;
+    const extra = ratio && !ratio.empty && ratio.sentence ? `<div style="margin-top:4px">${escT(ratio.sentence)}</div>` : "";
+    return `<div class="tt-title">${escT(name)}</div><div class="tt-status"><span class="swatch" style="background:${escT(color)}"></span>${escT(region.label || region.id)} — ${escT(label)}</div>${extra}`;
+  }
+
+  function renderFinancesLegend() {
+    const host = document.getElementById("legend");
+    if (!host) return;
+    const htmlFn = (typeof window.mediaThermometerHtml === "function") ? window.mediaThermometerHtml : null;
+    if (!htmlFn) {
+      host.innerHTML = "";
+      return;
+    }
+    host.innerHTML = htmlFn({
+      scale: "finance",
+      title: t("scale_title") || "Antiwhite bias in ethnocultural funding",
+      compact: false
+    });
+  }
+
+  function renderFinancesCountry(iso, display) {
+    const region = regionForIso(iso);
+    const panel = document.getElementById("panel");
+    const title = document.getElementById("panel-title");
+    const content = document.getElementById("panel-content");
+    if (title) title.textContent = display || iso;
+    if (content) content.innerHTML = financesTooltipHtml(iso, display);
+    if (panel && window.matchMedia && window.matchMedia("(max-width: 768px)").matches) panel.classList.add("open");
+    if (region && data) {
+      const next = hashForRoute(data, region, comparisonForRegion(region));
+      if ((location.hash || "") !== next) {
+        history.pushState(null, "", next);
+        render();
+      }
+    }
+  }
+
+  function clearFinancesCountry() {
+    const panel = document.getElementById("panel");
+    const title = document.getElementById("panel-title");
+    const content = document.getElementById("panel-content");
+    if (title) title.textContent = t("map_hint_title") || "Select a country";
+    if (content) {
+      content.innerHTML = `<p class="hint">${esc(t("map_hint") || "Click a coloured country to open that region's funding comparison.")}</p>`;
+    }
+    if (panel) panel.classList.remove("open");
+  }
+
+  function refreshFinancesMap() {
+    if (typeof window === "undefined" || !window.HarmMap) return;
+    if (typeof window.HarmMap.refreshFill === "function") window.HarmMap.refreshFill();
+    if (window.HarmMap.getMode && window.HarmMap.getMode() === "finances") renderFinancesLegend();
+  }
+
+  window.financesColorFor = financesColorFor;
+  window.financesCodedIsos = financesCodedIsos;
+  window.financesTooltipHtml = financesTooltipHtml;
+  window.renderFinancesLegend = renderFinancesLegend;
+  window.renderFinancesCountry = renderFinancesCountry;
+  window.clearFinancesCountry = clearFinancesCountry;
+  window.refreshFinancesMap = refreshFinancesMap;
+
 
   const t = (key, vars) => (window.t ? window.t("finances." + key, vars) : key);
   const locale = () => (window.currentLocale ? window.currentLocale() : (document.documentElement.lang || "en"));
@@ -822,8 +968,9 @@
     const htmlFn = (typeof window !== "undefined" && typeof window.mediaThermometerHtml === "function")
       ? window.mediaThermometerHtml : null;
     if (!htmlFn) return "";
-    const title = window.t ? window.t("media.legend_title") : "Antiwhite media bias index";
+    const title = window.t ? window.t("finances.scale_title") : "Antiwhite bias in ethnocultural funding";
     return htmlFn({
+      scale: "finance",
       title: title,
       compact: true,
       L: lean.applies ? lean.L : null,
@@ -1049,8 +1196,12 @@
 
   if (Cmp && typeof Cmp.onChange === "function") {
     Cmp.onChange(function () {
-      if (!data || !view || view.hidden) return;
+      if (!data || !view || view.hidden) {
+        if (typeof refreshFinancesMap === "function") refreshFinancesMap();
+        return;
+      }
       render();
+      refreshFinancesMap();
     });
   }
 
@@ -1072,6 +1223,7 @@
   window.renderFinancesView = function () {
     if (data && !view.hidden) render();
     else if (!view.hidden) load();
+    refreshFinancesMap();
   };
 
   const ready = window.I18N_READY || Promise.resolve();

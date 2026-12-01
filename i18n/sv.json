@@ -933,7 +933,14 @@
     "spain_side_jewish": "Etniska judar",
     "col_group": "Grupp",
     "col_total": "Totalt",
-    "org_count": "{n} organisationer"
+    "org_count": "{n} organisationer",
+    "scale_title": "Antivit bias i etnokulturell finansiering",
+    "scale_antiwhite": "Antivit",
+    "scale_antinonwhite": "Antiickevit",
+    "scale_center": "Paritet eller inga data",
+    "bias_antinonwhite_tip": "Antiickevit bias: bias mot alla människor som inte är av etniskt europeiskt ursprung (till exempel semitiska, inklusive den etniskt judiska gemenskapen, asiatiska, afrikanska söder om Sahara och andra icke-europeiska grupper).",
+    "map_hint_title": "Välj ett land",
+    "map_hint": "Klicka på ett färglagt land för att öppna den regionens finansieringsjämförelse."
   },
   "municipal_finances": {
     "title": "Etnisk finansiering per stad",
@@ -1136,8 +1143,8 @@
     "col_ratio_vs": "Kvot mot {group}",
     "map_legend_nodata": "Ingen data",
     "map_legend_zero": "Båda 0",
-    "higher_european": "Etniska européer högre",
-    "higher_non_european": "Icke-européer högre",
+    "higher_european": "Antiickevit",
+    "higher_non_european": "Antivit",
     "higher_no_european": "Färgen gäller jämförelser med etniska européer."
   }
 }

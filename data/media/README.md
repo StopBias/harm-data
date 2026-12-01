@@ -131,4 +131,4 @@ Fox 94 of 95, CNN 27 of 29, WaPo 62 of 65. Under the strict rule set the include
 and 8 incidents. That is fewer than 20 included incidents, so a point-estimate index is not
 published. A zero Black-on-White cell is shown as 0 of N plus the exact one-sided 95% lower bound.
 The keyword frame is not a random sample of interracial incidents. The story frame comes mostly
-from anti-Black framing queries, so it is expected to under-sample Black-on-White stories.
+from antiblack framing queries, so it is expected to under-sample Black-on-White stories.
