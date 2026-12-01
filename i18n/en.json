@@ -282,6 +282,7 @@
   "media": {
     "tab_map": "Crime",
     "tab_media": "Media",
+    "tab_finances": "Finances",
     "tab_hollywood": "Hollywood",
     "tab_demographics": "Demographics",
     "tabs_label": "Site sections",
@@ -762,5 +763,34 @@
     "key_colour_mid": "mid red",
     "key_high": "Very strongly declining",
     "key_colour_bright": "bright red"
+  },
+  "finances": {
+    "title": "Finances",
+    "lede": "Published funding figures, starting with North America. Communal organization totals are the main comparison; a JFNA-only view keeps the earlier campaign pies. The region and comparison lists come from the data file, so more regions will appear here as they are added.",
+    "badge_provisional": "Provisional",
+    "regions_label": "Region",
+    "per_capita_h": "Funding per person",
+    "per_capita_desc": "Each row divides a published total by the population named in the last column. Ethnic Jewish figures use Pew 2020 (United States) plus Statistics Canada 2021 (by religion). Ethnic European figures use the 2020 Census count of US non-Hispanic White alone plus Statistics Canada 2021, 52.5% of 36,328,475 people in private households (25% sample).",
+    "sources_h": "Sources",
+    "sources_desc": "US organization rows are Form 990 revenue from ProPublica Nonprofit Explorer, for the year cited. Canadian rows are charity filings converted at CAD 1 = USD 0.73. Campaign totals in the JFNA-only section are from the Jewish Federations of North America FY25 report.",
+    "caveats_h": "Caveats",
+    "col_organization": "Organization",
+    "col_figure": "Figure",
+    "col_year": "Year",
+    "col_source": "Source",
+    "col_measure": "Measure",
+    "col_per_capita": "Per person",
+    "col_population": "Population",
+    "figure_revenue": "Revenue",
+    "legal_name": "Filed as {name}",
+    "population_year_note": "Census / survey",
+    "loading": "Loading finances data…",
+    "load_error": "The finances data could not be loaded. Please refresh the page.",
+    "comparisons_label": "Comparison",
+    "tag_daf": "Donor-advised fund; excluded from the adjusted total.",
+    "tag_affil": "Affiliate foundation; excluded from the adjusted total.",
+    "tag_ins": "Fraternal insurer; excluded from the adjusted total.",
+    "tag_political": "501(c)(4) political organization; shown separately, not in the pies.",
+    "source_link": "Source {n}"
   }
 }

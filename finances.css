@@ -1,0 +1,133 @@
+/* Finances tab; reuses the site's variables and Media/Demographics patterns. */
+body.finances-active #explorer,
+body.finances-active .layout { display: none !important; }
+
+#finances-view { padding: 22px 18px 40px; }
+.fv-inner { max-width: 1100px; margin: 0 auto; }
+.fv-inner .ex-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
+.fv-inner .ex-head h2 { margin: 0; font-size: 1.35rem; }
+.fv-badge { background: #fdf0d5; color: #8a5a00; text-transform: uppercase; letter-spacing: 0.04em; }
+.fv-inner .ex-lede { font-size: 0.95rem; line-height: 1.5; color: var(--muted); max-width: 860px; margin: 0 0 18px; }
+
+.fv-switcher-wrap { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; margin: 0 0 18px; }
+.fv-switcher {
+  display: flex; gap: 0; background: #fff; border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgba(0,0,0,0.06); overflow: hidden;
+}
+.fv-switcher button {
+  font: inherit; font-size: 0.86rem; color: var(--ink);
+  background: #fff; border: 0; border-right: 1px solid var(--line);
+  padding: 8px 12px; cursor: pointer; white-space: nowrap;
+}
+.fv-switcher button:last-child { border-right: 0; }
+.fv-switcher button:hover { background: #f3f5f6; }
+.fv-switcher button[aria-pressed="true"] { background: var(--brand-dark); color: #fff; }
+.fv-switcher button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.fv-charts {
+  background: #000;
+  color: #fff;
+  padding: 28px 24px 20px;
+  margin: 0 0 28px;
+  border-radius: 4px;
+}
+.fv-chart-title {
+  margin: 0 0 22px;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+.fv-pies {
+  display: flex;
+  gap: 32px 48px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+}
+.fv-pie {
+  margin: 0;
+  flex: 1 1 0;
+  max-width: 420px;
+  min-width: 0;
+  text-align: center;
+}
+.fv-pie-sub {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #fff;
+  text-align: center;
+}
+.fv-pie-svg { display: block; margin: 0 auto 14px; max-width: 100%; height: auto; }
+.fv-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #fff;
+}
+.fv-legend li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+.fv-swatch {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  border: 1px solid rgba(255,255,255,0.35);
+  box-sizing: border-box;
+}
+.fv-swatch-white { border-color: #d0d0d0; }
+.fv-chart-footer {
+  margin: 18px 0 0;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: #9a9a9a;
+  text-align: left;
+}
+
+.fv-section { margin-top: 28px; }
+.fv-h { font-size: 1.05rem; margin: 0 0 4px; }
+.fv-desc { font-size: 0.86rem; line-height: 1.5; color: var(--muted); margin: 0 0 12px; max-width: 860px; }
+.fv-table-wrap { overflow-x: auto; margin: 0 0 8px; border: 2px solid var(--io); border-radius: 4px; }
+.fv-table { border-collapse: collapse; width: 100%; font-size: 0.86rem; background: #fff; }
+.fv-table thead th {
+  background: var(--io); color: #fff; font-weight: 600; font-size: 0.78rem; text-align: left;
+  padding: 8px 10px; vertical-align: bottom; line-height: 1.3;
+}
+.fv-table td, .fv-table tbody th { padding: 8px 10px; border-top: 1px solid var(--line); vertical-align: top; text-align: left; line-height: 1.4; }
+.fv-table tbody th { font-weight: 600; }
+.fv-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fv-table a { color: var(--brand-dark); word-break: break-word; }
+.fv-legal, .fv-ein { display: block; font-weight: 400; font-size: 0.78rem; color: var(--muted); }
+.fv-row-note { font-weight: 400; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+.fv-caveats { margin: 0; padding-left: 18px; max-width: 860px; }
+.fv-caveats li { font-size: 0.86rem; line-height: 1.5; margin: 0 0 8px; color: var(--ink); }
+
+@media (max-width: 768px) {
+  #finances-view { padding: 16px 12px 40px; }
+  .fv-charts { padding: 20px 14px 16px; }
+  .fv-chart-title { font-size: 1rem; }
+  .fv-pies { flex-direction: column; align-items: center; gap: 28px; }
+  .fv-pie { max-width: 100%; width: 100%; }
+}
+
+.fv-table tr.fv-section-row th {
+  background: #e8eef0;
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: left;
+  border-top: 0;
+}

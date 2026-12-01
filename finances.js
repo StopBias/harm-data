@@ -1,0 +1,578 @@
+// Finances tab. Reads data/finances.json.
+// User-facing chrome lives in i18n/*.json under finances.* (tab labels
+// are media.tab_finances, with the other site tabs). Region lists,
+// comparison views, pies, tables and caveats come from the data file so
+// a new region or comparison can be added without changing this file.
+(function (root) {
+  "use strict";
+
+  const DATA_URL = "data/finances.json";
+  const HERITAGE_COLOR = "#ffffff";
+
+  function byId(list, id) {
+    if (!Array.isArray(list)) return null;
+    for (let i = 0; i < list.length; i++) {
+      if (list[i] && list[i].id === id) return list[i];
+    }
+    return null;
+  }
+
+  function orgMap(region) {
+    const map = {};
+    (region.organizations || []).forEach(o => { if (o && o.id) map[o.id] = o; });
+    return map;
+  }
+
+  function groupOrgIds(region, group) {
+    if (!group) return [];
+    if (Array.isArray(group.org_ids) && group.org_ids.length) return group.org_ids.slice();
+    if (group.bucket) {
+      return (region.organizations || [])
+        .filter(o => o && o.bucket === group.bucket)
+        .map(o => o.id);
+    }
+    return [];
+  }
+
+  function sumGroup(region, groupId) {
+    const group = byId(region.groups, groupId);
+    if (!group) return null;
+    const orgs = orgMap(region);
+    const exclude = {};
+    (group.exclude_tags || []).forEach(t => { exclude[t] = true; });
+    let sum = 0;
+    const missing = [];
+    groupOrgIds(region, group).forEach(id => {
+      const o = orgs[id];
+      if (!o || o.amount == null || !isFinite(Number(o.amount))) {
+        missing.push(id);
+        return;
+      }
+      const tags = o.tags || [];
+      if (tags.some(t => exclude[t])) return;
+      sum += Number(o.amount);
+    });
+    (group.subtract_series || []).forEach(sid => {
+      const s = seriesAmount(region, sid);
+      if (!s) missing.push("series:" + sid);
+      else sum -= s.amount;
+    });
+    return { group, sum, missing };
+  }
+
+  function seriesAmount(region, seriesId) {
+    const s = byId(region.series, seriesId);
+    if (!s || s.amount == null || !isFinite(Number(s.amount))) return null;
+    return { series: s, amount: Number(s.amount) };
+  }
+
+  function resolveAmount(region, ref) {
+    if (!ref) return null;
+    if (ref.type === "group") {
+      const g = sumGroup(region, ref.id);
+      if (!g || g.missing.length) return null;
+      return { amount: g.sum, label: g.group.label, source: g };
+    }
+    if (ref.type === "series") {
+      const s = seriesAmount(region, ref.id);
+      if (!s) return null;
+      return { amount: s.amount, label: s.series.name, source: s };
+    }
+    return null;
+  }
+
+  function population(region, id) {
+    const p = byId(region.populations, id);
+    if (!p) return null;
+    if (Array.isArray(p.parts_ids) && p.parts_ids.length && (p.count == null || p.count === "")) {
+      let sum = 0;
+      for (let i = 0; i < p.parts_ids.length; i++) {
+        const part = byId(region.populations, p.parts_ids[i]);
+        if (!part || part.count == null || !isFinite(Number(part.count))) return p;
+        sum += Number(part.count);
+      }
+      return Object.assign({}, p, { count: sum });
+    }
+    return p;
+  }
+
+  function perCapitaValue(amount, popCount) {
+    if (amount == null || popCount == null || !isFinite(Number(amount)) || !isFinite(Number(popCount)) || Number(popCount) === 0) {
+      return null;
+    }
+    return Number(amount) / Number(popCount);
+  }
+
+  function roundTo(n, decimals) {
+    const f = Math.pow(10, decimals);
+    return Math.round(Number(n) * f) / f;
+  }
+
+  function slicePercents(amounts) {
+    const total = amounts.reduce((a, b) => a + b, 0);
+    if (!total) return amounts.map(() => 0);
+    return amounts.map(a => (a / total) * 100);
+  }
+
+  function defaultRegion(data) {
+    const regions = (data && Array.isArray(data.regions)) ? data.regions : [];
+    return byId(regions, data && data.default_region) || regions[0] || null;
+  }
+
+  function defaultComparison(region) {
+    const list = (region && Array.isArray(region.comparisons)) ? region.comparisons : [];
+    return byId(list, region && region.default_comparison) || list[0] || null;
+  }
+
+  function routeFromHash(data, hash) {
+    const raw = String(hash || "").replace(/^#/, "");
+    const parts = raw.split("/").filter(Boolean);
+    const regions = (data && Array.isArray(data.regions)) ? data.regions : [];
+    const region = (parts[0] === "finances" && parts[1] && byId(regions, decodeURIComponent(parts[1]))) || defaultRegion(data);
+    const comparison = (parts[0] === "finances" && parts[2] && region && byId(region.comparisons, decodeURIComponent(parts[2]))) || defaultComparison(region);
+    return { region, comparison };
+  }
+
+  function regionFromHash(data, hash) {
+    return routeFromHash(data, hash).region;
+  }
+
+  function hashForRoute(data, region, comparison) {
+    if (!region || !region.id) return "#finances";
+    const defR = defaultRegion(data);
+    const defC = defaultComparison(region);
+    const isDefR = defR && region.id === defR.id;
+    const isDefC = !comparison || (defC && comparison.id === defC.id);
+    if (isDefR && isDefC) return "#finances";
+    if (isDefC) return "#finances/" + encodeURIComponent(region.id);
+    const base = isDefR ? "#finances/" + encodeURIComponent(region.id) : "#finances/" + encodeURIComponent(region.id);
+    return base + "/" + encodeURIComponent(comparison.id);
+  }
+
+  function hashForRegion(data, region) {
+    return hashForRoute(data, region, defaultComparison(region));
+  }
+
+  const api = {
+    byId, orgMap, groupOrgIds, sumGroup, seriesAmount, resolveAmount, population,
+    perCapitaValue, roundTo, slicePercents, defaultRegion, defaultComparison,
+    routeFromHash, regionFromHash, hashForRoute, hashForRegion
+  };
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+  }
+  root.HarmFinances = api;
+
+  if (typeof document === "undefined") return;
+
+  const t = (key, vars) => (window.t ? window.t("finances." + key, vars) : key);
+  const locale = () => (window.currentLocale ? window.currentLocale() : (document.documentElement.lang || "en"));
+  const esc = v => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const view = document.getElementById("finances-view");
+  if (!view) return;
+
+  let data = null, loading = null, currentKey = null;
+
+  function enOnlyBadge() {
+    const lang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
+    if (lang === "en") return "";
+    const label = window.t ? window.t("shown_in_english") : "Shown in English";
+    return ` <span class="en-only">${esc(label)}</span>`;
+  }
+
+  function fmtMoney(n, opts) {
+    if (n == null || !isFinite(Number(n))) return "—";
+    return Number(n).toLocaleString(locale(), Object.assign({
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0
+    }, opts || {}));
+  }
+
+  function fmtPerCapita(n, decimals) {
+    if (n == null || !isFinite(Number(n))) return "—";
+    const d = decimals == null ? 2 : decimals;
+    return Number(n).toLocaleString(locale(), {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: d,
+      maximumFractionDigits: d
+    });
+  }
+
+  function fmtPct(n) {
+    if (n == null || !isFinite(Number(n))) return "—";
+    return roundTo(n, 1).toLocaleString(locale(), {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1
+    }) + "%";
+  }
+
+  function fmtCount(n, decimals) {
+    if (n == null || !isFinite(Number(n))) return "—";
+    const d = decimals == null ? 0 : decimals;
+    return Number(n).toLocaleString(locale(), {
+      minimumFractionDigits: d,
+      maximumFractionDigits: d
+    });
+  }
+
+  function polar(cx, cy, r, deg) {
+    // 0° is 3 o'clock. In SVG (y down) this traces clockwise, so the
+    // heritage slice starting at 0° sits as a wedge on the right.
+    const rad = (deg * Math.PI) / 180;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  }
+
+  function piePath(cx, cy, r, startDeg, sweepDeg) {
+    if (sweepDeg >= 360 - 1e-9) {
+      return `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx} ${cy + r} A ${r} ${r} 0 1 1 ${cx} ${cy - r} Z`;
+    }
+    const endDeg = startDeg + sweepDeg;
+    const s = polar(cx, cy, r, startDeg);
+    const e = polar(cx, cy, r, endDeg);
+    const large = sweepDeg > 180 ? 1 : 0;
+    return `M ${cx} ${cy} L ${s.x} ${s.y} A ${r} ${r} 0 ${large} 1 ${e.x} ${e.y} Z`;
+  }
+
+  function resolveSlice(region, slice) {
+    const resolved = resolveAmount(region, slice.from);
+    if (!resolved) return null;
+    const label = slice.legend || (resolved.label + (slice.legend_suffix || ""));
+    return {
+      amount: resolved.amount,
+      label,
+      color: slice.color || HERITAGE_COLOR
+    };
+  }
+
+  function renderPie(region, pie) {
+    const slices = (pie.slices || []).map(s => resolveSlice(region, s)).filter(Boolean);
+    const amounts = slices.map(s => s.amount);
+    const pcts = slicePercents(amounts);
+    const style = region.pie_style || {};
+    const start0 = style.heritage_start_deg != null ? Number(style.heritage_start_deg) : 0;
+    const cx = 120, cy = 120, r = 100;
+    let angle = start0;
+    const paths = slices.map((s, i) => {
+      const sweep = (pcts[i] / 100) * 360;
+      const d = piePath(cx, cy, r, angle, sweep);
+      angle += sweep;
+      return `<path d="${esc(d)}" fill="${esc(s.color)}"></path>`;
+    }).join("");
+    const legend = slices.map((s, i) => {
+      const swatchBorder = s.color.toLowerCase() === "#ffffff" || s.color.toLowerCase() === "#fff"
+        ? " fv-swatch-white" : "";
+      return `<li><span class="fv-swatch${swatchBorder}" style="background:${esc(s.color)}"></span>` +
+        `<span>${esc(s.label)} ${esc(fmtMoney(s.amount))} (${esc(fmtPct(pcts[i]))})</span></li>`;
+    }).join("");
+    return `<figure class="fv-pie">
+      <figcaption class="fv-pie-sub">${esc(pie.subtitle || "")}</figcaption>
+      <svg class="fv-pie-svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${esc(pie.subtitle || region.title || "")}">
+        <circle cx="120" cy="120" r="100.6" fill="none" stroke="#2a2a2a" stroke-width="1.2"></circle>
+        ${paths}
+      </svg>
+      <ul class="fv-legend">${legend}</ul>
+    </figure>`;
+  }
+
+  function renderCharts(region, comparison) {
+    const title = (comparison && comparison.title) || region.title || "";
+    const pies = ((comparison && comparison.pies) || region.pies || []).map(p => renderPie(region, p)).join("");
+    const footer = (comparison && comparison.chart_footer) || region.chart_footer;
+    return `<section class="fv-charts" aria-labelledby="fv-chart-title">
+      <h3 id="fv-chart-title" class="fv-chart-title">${esc(title)}</h3>
+      <div class="fv-pies">${pies}</div>
+      ${footer ? `<p class="fv-chart-footer">${esc(footer)}</p>` : ""}
+    </section>`;
+  }
+
+  function popDisplay(pop) {
+    if (!pop) return "—";
+    if (pop.display) return pop.display;
+    return pop.label + " (" + fmtCount(pop.count) + ")";
+  }
+
+  function popLinks(pop) {
+    const urls = (pop && pop.urls && pop.urls.length) ? pop.urls : (pop && pop.url ? [pop.url] : []);
+    if (!urls.length) return esc(popDisplay(pop));
+    const name = esc(popDisplay(pop));
+    const labels = (pop && pop.url_labels) || [];
+    const links = urls.map((u, i) => {
+      const label = labels[i] || t("source_link", { n: String(i + 1) });
+      return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+    }).join("; ");
+    return name + " — " + links;
+  }
+
+  function renderPerCapita(region, comparison) {
+    const rows = ((comparison && comparison.per_capita_rows) || region.per_capita_rows || []).map(row => {
+      const resolved = resolveAmount(region, row.amount_from);
+      const pop = population(region, row.population_id);
+      const raw = resolved && pop ? perCapitaValue(resolved.amount, pop.count) : null;
+      const display = raw == null ? "—" : fmtPerCapita(raw, row.decimals);
+      const popBits = [];
+      if (row.population_note) popBits.push(esc(row.population_note));
+      if (pop) popBits.push(popLinks(pop));
+      return `<tr>
+        <th scope="row">${esc(row.label)}</th>
+        <td class="num">${esc(display)}</td>
+        <td>${popBits.join(" — ")}</td>
+      </tr>`;
+    }).join("");
+    return `<section class="fv-section" aria-labelledby="fv-per-capita-h">
+      <h3 class="fv-h" id="fv-per-capita-h">${esc(t("per_capita_h"))}</h3>
+      <p class="fv-desc">${esc(t("per_capita_desc"))}</p>
+      <div class="fv-table-wrap">
+        <table class="fv-table">
+          <thead>
+            <tr>
+              <th>${esc(t("col_measure"))}</th>
+              <th class="num">${esc(t("col_per_capita"))}</th>
+              <th>${esc(t("col_population"))}</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </section>`;
+  }
+
+  function sourceLink(item) {
+    if (!item || !item.source_url) return esc(item && item.source_label ? item.source_label : "—");
+    const label = item.source_label || item.source_url;
+    return `<a href="${esc(item.source_url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+  }
+
+  function figureCell(item) {
+    if (item.related_figures && item.related_figures.length) {
+      const main = `${esc(t("figure_revenue"))} ${esc(fmtMoney(item.amount))}`;
+      const extra = item.related_figures.map(f => `${esc(f.label)} ${esc(fmtMoney(f.amount))}`).join("; ");
+      return main + "; " + extra;
+    }
+    let main = fmtMoney(item.amount);
+    if (item.currency === "CAD" && item.amount_cad != null) {
+      const cad = Number(item.amount_cad).toLocaleString(locale(), { style: "currency", currency: "CAD", maximumFractionDigits: 0 });
+      main = cad + " (" + fmtMoney(item.amount) + ")";
+    }
+    const note = item.notes ? ` (${esc(item.notes)})` : "";
+    return esc(main) + note;
+  }
+
+  function tagNote(item) {
+    const tags = item.tags || [];
+    const bits = [];
+    if (tags.indexOf("daf") !== -1) bits.push(t("tag_daf"));
+    if (tags.indexOf("affil") !== -1) bits.push(t("tag_affil"));
+    if (tags.indexOf("ins") !== -1) bits.push(t("tag_ins"));
+    if (tags.indexOf("political") !== -1) bits.push(t("tag_political"));
+    if (item.notes) bits.push(item.notes);
+    if (item.note) bits.push(item.note);
+    if (item.source_table_note) bits.push(item.source_table_note);
+    return bits;
+  }
+
+  function nameCell(item) {
+    let name = esc(item.name);
+    if (item.legal_name && item.legal_name !== item.name) {
+      name += `<span class="fv-legal"> ${esc(t("legal_name", { name: item.legal_name }))}</span>`;
+    }
+    if (item.ein) {
+      name += `<span class="fv-ein"> EIN ${esc(item.ein)}</span>`;
+    }
+    const notes = tagNote(item);
+    if (notes.length) {
+      name += notes.map(n => `<div class="fv-row-note">${esc(n)}</div>`).join("");
+    }
+    return name;
+  }
+
+  function itemRow(item) {
+    return `<tr>
+      <th scope="row">${nameCell(item)}</th>
+      <td class="num">${figureCell(item)}</td>
+      <td>${esc(item.year || "—")}</td>
+      <td>${sourceLink(item)}</td>
+    </tr>`;
+  }
+
+  function renderSources(region, comparison) {
+    const sections = region.source_table_sections || [];
+    const orgs = region.organizations || [];
+    const series = (region.series || []).filter(s => s.in_source_table !== false);
+    const groups = region.groups || [];
+    let body = "";
+    sections.forEach(sec => {
+      let rows = [];
+      if (sec.id === "populations") {
+        rows = (region.populations || []).map(p => {
+          const figure = p.display ? esc(p.display) : esc(fmtCount(p.count));
+          let src;
+          if (p.parts && p.parts.length) {
+            src = p.parts.map(part => {
+              const label = esc(part.label) + " (" + esc(fmtCount(part.count)) + ")";
+              return part.url ? `<a href="${esc(part.url)}" target="_blank" rel="noopener">${label}</a>` : label;
+            }).join("; ");
+          } else if (p.parts_ids) {
+            src = p.parts_ids.map(id => {
+              const part = byId(region.populations, id);
+              return part ? popLinks(part) : esc(id);
+            }).join("; ");
+          } else {
+            src = popLinks(p);
+          }
+          return `<tr>
+            <th scope="row">${esc(p.label)}</th>
+            <td class="num">${figure}</td>
+            <td>${esc(t("population_year_note"))}</td>
+            <td>${src}</td>
+          </tr>`;
+        });
+      } else if (sec.id === "jfna_campaign") {
+        rows = series.filter(s => s.bucket === "jfna_campaign").map(itemRow);
+      } else if (sec.id === "identity_advocacy") {
+        const g = byId(groups, "identity_advocacy");
+        const map = orgMap(region);
+        const ids = g ? groupOrgIds(region, g) : [];
+        rows = ids.map(id => map[id]).filter(Boolean).map(itemRow);
+      } else {
+        rows = orgs.filter(o => o.bucket === sec.id && o.in_source_table !== false).map(itemRow);
+      }
+      if (!rows.length) return;
+      body += `<tr class="fv-section-row"><th colspan="4">${esc(sec.label)}</th></tr>` + rows.join("");
+    });
+    return `<section class="fv-section" aria-labelledby="fv-sources-h">
+      <h3 class="fv-h" id="fv-sources-h">${esc(t("sources_h"))}</h3>
+      <p class="fv-desc">${esc(t("sources_desc"))}</p>
+      <div class="fv-table-wrap">
+        <table class="fv-table">
+          <thead>
+            <tr>
+              <th>${esc(t("col_organization"))}</th>
+              <th class="num">${esc(t("col_figure"))}</th>
+              <th>${esc(t("col_year"))}</th>
+              <th>${esc(t("col_source"))}</th>
+            </tr>
+          </thead>
+          <tbody>${body}</tbody>
+        </table>
+      </div>
+    </section>`;
+  }
+
+  function renderCaveats(region) {
+    const items = (region.caveats || []).map(c => `<li>${esc(c)}</li>`).join("");
+    if (!items) return "";
+    return `<section class="fv-section" aria-labelledby="fv-caveats-h">
+      <h3 class="fv-h" id="fv-caveats-h">${esc(t("caveats_h"))}</h3>
+      <ul class="fv-caveats">${items}</ul>
+    </section>`;
+  }
+
+  function switcher(items, currentId, attr, ariaKey) {
+    const list = items || [];
+    const buttons = list.map(r => {
+      const on = r.id === currentId;
+      return `<button type="button" ${attr}="${esc(r.id)}" aria-pressed="${on ? "true" : "false"}">${esc(r.label)}</button>`;
+    }).join("");
+    return `<div class="fv-switcher" role="group" aria-label="${esc(t(ariaKey))}">${buttons}</div>`;
+  }
+
+  function renderSwitchers(region, comparison) {
+    return `<div class="fv-switcher-wrap">
+      ${switcher(data.regions, region.id, "data-region", "regions_label")}
+      ${switcher(region.comparisons, comparison && comparison.id, "data-comparison", "comparisons_label")}
+    </div>`;
+  }
+
+  function currentRoute() {
+    return routeFromHash(data, location.hash);
+  }
+
+  function routeKey(route) {
+    return (route.region && route.region.id) + "::" + (route.comparison && route.comparison.id);
+  }
+
+  function render() {
+    if (!data) return;
+    const route = currentRoute();
+    const region = route.region;
+    const comparison = route.comparison;
+    if (!region) {
+      view.innerHTML = `<div class="fv-inner"><p class="pending-note">${esc(t("load_error"))}</p></div>`;
+      return;
+    }
+    currentKey = routeKey(route);
+    const badge = data.provisional || region.provisional
+      ? `<span class="badge fv-badge">${esc(t("badge_provisional"))}</span>`
+      : "";
+    view.innerHTML = `<div class="fv-inner">
+      <div class="ex-head"><h2 id="fv-title">${esc(t("title"))}</h2>${badge}</div>
+      <p class="ex-lede">${esc(t("lede"))}${enOnlyBadge()}</p>
+      ${renderSwitchers(region, comparison)}
+      ${renderCharts(region, comparison)}
+      ${renderPerCapita(region, comparison)}
+      ${renderSources(region, comparison)}
+      ${renderCaveats(region)}
+    </div>`;
+    if (window.refreshTermTips) window.refreshTermTips();
+  }
+
+  function go(regionId, comparisonId) {
+    if (!data) return;
+    const region = byId(data.regions, regionId) || currentRoute().region;
+    const comparison = (region && byId(region.comparisons, comparisonId)) || defaultComparison(region);
+    const next = hashForRoute(data, region, comparison);
+    if (location.hash !== next) history.pushState(null, "", next);
+    render();
+  }
+
+  view.addEventListener("click", e => {
+    const regionBtn = e.target.closest("button[data-region]");
+    if (regionBtn) {
+      go(regionBtn.getAttribute("data-region"), null);
+      return;
+    }
+    const cmpBtn = e.target.closest("button[data-comparison]");
+    if (cmpBtn) {
+      const route = currentRoute();
+      go(route.region && route.region.id, cmpBtn.getAttribute("data-comparison"));
+    }
+  });
+
+  function onHash() {
+    if (!data) return;
+    if (!/^#finances(?:\/|$)/.test(location.hash || "#")) return;
+    const next = currentRoute();
+    if (routeKey(next) === currentKey) return;
+    render();
+  }
+  window.addEventListener("hashchange", onHash);
+  window.addEventListener("popstate", onHash);
+
+  function load() {
+    if (data) return render();
+    if (loading) return;
+    view.innerHTML = `<div class="fv-inner"><p class="ex-lede">${esc(t("loading"))}</p></div>`;
+    loading = fetch(DATA_URL)
+      .then(r => { if (!r.ok) throw new Error(DATA_URL + ": HTTP " + r.status); return r.json(); })
+      .then(json => { data = json; render(); })
+      .catch(err => {
+        console.error(err);
+        loading = null;
+        view.innerHTML = `<div class="fv-inner"><p class="pending-note">${esc(t("load_error"))}</p></div>`;
+      });
+  }
+
+  window.renderFinancesView = function () {
+    if (data && !view.hidden) render();
+    else if (!view.hidden) load();
+  };
+
+  const ready = window.I18N_READY || Promise.resolve();
+  ready.then(() => {
+    if (view && !view.hidden) load();
+  });
+})(typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : this);

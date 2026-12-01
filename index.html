@@ -358,7 +358,8 @@
     html[data-i18n-pending] #about-link,
     html[data-i18n-pending] #about-view,
     html[data-i18n-pending] #hollywood-view,
-    html[data-i18n-pending] #demographics-view { visibility: hidden; }
+    html[data-i18n-pending] #demographics-view,
+    html[data-i18n-pending] #finances-view { visibility: hidden; }
 
     header { flex-wrap: wrap; }
     header .header-text { flex: 1 1 auto; min-width: 0; }
@@ -686,6 +687,8 @@
   <section id="hollywood-view" aria-labelledby="hv-title" hidden></section>
   <!-- Demographics tab: markup and styles live in demographics.js / demographics.css; strings live in i18n/*.json (demographics.*) -->
   <section id="demographics-view" aria-labelledby="dv-title" hidden></section>
+  <!-- Finances tab: markup and styles live in finances.js / finances.css; data in data/finances.json; strings in i18n/*.json (finances.*) -->
+  <section id="finances-view" aria-labelledby="fv-title" hidden></section>
   <section id="about-view" aria-labelledby="about-title" hidden>
     <div class="about-inner">
       <div class="ex-head">
@@ -713,6 +716,7 @@
   <link rel="stylesheet" href="media.css">
   <link rel="stylesheet" href="hollywood.css">
   <link rel="stylesheet" href="demographics.css">
+  <link rel="stylesheet" href="finances.css">
   <script src="media.js" defer></script>
   <script src="hollywood.js" defer></script>
   <script src="demographics-scale.js" defer></script>
@@ -721,6 +725,7 @@
   <script src="pre1950-baselines.js" defer></script>
   <script src="demographics-rank.js" defer></script>
   <script src="demographics.js" defer></script>
+  <script src="finances.js" defer></script>
   <script src="map-controls.js"></script>
   <script src="crime-menu.js"></script>
 
@@ -1865,7 +1870,7 @@
     }
     function crimeDeepLinkActive() {
       const hash = (location.hash || "").toLowerCase();
-      if (hash.startsWith("#media") || hash.startsWith("#about") || hash.startsWith("#demographics") || hash.startsWith("#hollywood")) return false;
+      if (hash.startsWith("#media") || hash.startsWith("#about") || hash.startsWith("#demographics") || hash.startsWith("#hollywood") || hash.startsWith("#finances")) return false;
       if (hash === "#crime" || hash === "#map" || hash.startsWith("#crime/") || hash.startsWith("#map/") || hash.startsWith("#crime?") || hash.startsWith("#map?")) return true;
       return harmTokensFromLocation().length > 0;
     }
@@ -2624,7 +2629,8 @@
         { name: "explorer", sel: ["#explorer"] },
         { name: "media", sel: ["#media-view"] },
         { name: "hollywood", sel: ["#hollywood-view"] },
-        { name: "demographics", sel: ["#demographics-view"] }
+        { name: "demographics", sel: ["#demographics-view"] },
+        { name: "finances", sel: ["#finances-view"] }
       ];
       const tip = document.getElementById("term-tip");
       const tipText = document.getElementById("term-tip-text");

@@ -1,0 +1,1805 @@
+{
+  "comment": "To add a region (Europe, Australia, New Zealand, etc.), append an object to regions[] with a unique id. The Finances tab builds the region list, comparison views, hash routes (#finances/<id> or #finances/<id>/<comparison>), pies, tables and caveats from this file only; no JavaScript change is required. North America is the only region so far. Organization rows were copied from the Oracle tally worksheet; that worksheet was not edited.",
+  "default_region": "north-america",
+  "provisional": true,
+  "regions": [
+    {
+      "id": "north-america",
+      "label": "North America",
+      "default_comparison": "communal",
+      "adjustments": {
+        "cad_usd": 0.73,
+        "cad_usd_note": "Canadian dollar amounts are converted at CAD 1 = USD 0.73.",
+        "jfna_passthrough": 148000000,
+        "jfna_passthrough_note": "The adjusted Jewish total subtracts $148,000,000 for JFNA pass-throughs, as recorded in the tally worksheet. That exact line item was not independently confirmed on the FY25 Form 990 (total grants paid were $445,142,210)."
+      },
+      "populations": [
+        {
+          "id": "ethnic_jewish_na",
+          "label": "ethnic Jewish people (US + Canada, by religion)",
+          "count": 7835295,
+          "parts": [
+            {
+              "label": "Pew Research Center, 2020, US Jewish population 7.5 million",
+              "count": 7500000,
+              "url": "https://www.pewresearch.org/religion/2021/05/11/the-size-of-the-u-s-jewish-population/"
+            },
+            {
+              "label": "Statistics Canada, 2021, Jewish by religion 335,295",
+              "count": 335295,
+              "url": "https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/sip/details/page.cfm?Dguid=2021A000011124&Lang=E&PoiId=2&TId=12"
+            }
+          ]
+        },
+        {
+          "id": "us_nh_white_alone",
+          "label": "US non-Hispanic White alone, 2020 Census",
+          "count": 191697647,
+          "url": "https://data.census.gov/table/DECENNIALPL2020.P2?g=010XX00US"
+        },
+        {
+          "id": "ca_european_origin",
+          "label": "Canadians reporting any European origin, StatCan 2021 Census",
+          "count": 19072449.375,
+          "formula": {
+            "rate": 0.525,
+            "base": 36328475
+          },
+          "display": "StatCan 2021 Census: 52.5% of 36,328,475 (private households, 25% sample), about 19.07 million",
+          "urls": [
+            "https://www150.statcan.gc.ca/n1/daily-quotidien/221026/dq221026b-eng.htm",
+            "https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/sip/details/page.cfm?Dguid=2021A000011124&Lang=E&PoiId=2&TId=12"
+          ],
+          "url_labels": [
+            "StatCan Daily, 26 October 2022",
+            "Ethnic or cultural origin table (25% sample)"
+          ]
+        },
+        {
+          "id": "ethnic_european_na",
+          "label": "US non-Hispanic White alone plus Canadians reporting any European origin",
+          "count": 210770096.375,
+          "parts_ids": [
+            "us_nh_white_alone",
+            "ca_european_origin"
+          ]
+        }
+      ],
+      "organizations": [
+        {
+          "id": "jewish_communal-131624240",
+          "name": "JFNA (already counted, FY25 990)",
+          "amount": 435156966,
+          "currency": "USD",
+          "year": "FY Jun 2025",
+          "ein": "13-1624240",
+          "ein_raw": 131624240,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/131624240",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [
+            "base"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-237174183",
+          "name": "Jewish Communal Fund (NY)",
+          "amount": 1135661152,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "23-7174183",
+          "ein_raw": 237174183,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/237174183",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [
+            "daf"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-131656634",
+          "name": "American Jewish Joint Distribution Committee",
+          "amount": 412907647,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-1656634",
+          "ein_raw": 131656634,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/131656634",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-131659627",
+          "name": "Jewish National Fund-USA (KKL Inc)",
+          "amount": 224296704,
+          "currency": "USD",
+          "year": "FY Sep 2024",
+          "ein": "13-1659627",
+          "ein_raw": 131659627,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/131659627",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-135564937",
+          "name": "Jewish Board of Family & Children's Services (NY)",
+          "amount": 219550587,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "13-5564937",
+          "ein_raw": 135564937,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/135564937",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-133156445",
+          "name": "Friends of the Israel Defense Forces",
+          "amount": 187538523,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-3156445",
+          "ein_raw": 133156445,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/133156445",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [
+            "israel"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-956111928",
+          "name": "Jewish Community Foundation of Los Angeles",
+          "amount": 168538558,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "95-6111928",
+          "ein_raw": 956111928,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/956111928",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [
+            "daf"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-131818723",
+          "name": "Anti-Defamation League",
+          "amount": 162931957,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "13-1818723",
+          "ein_raw": 131818723,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/131818723",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-131656651",
+          "name": "Hadassah",
+          "amount": 152343895,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-1656651",
+          "ein_raw": 131656651,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/131656651",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-135633307",
+          "name": "HIAS",
+          "amount": 140553388,
+          "currency": "USD",
+          "year": "FY Sep 2024",
+          "ein": "13-5633307",
+          "ein_raw": 135633307,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/135633307",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-131624229",
+          "name": "92NY (YM-YWHA)",
+          "amount": 127593813,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "13-1624229",
+          "ein_raw": 131624229,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/131624229",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-135563393",
+          "name": "American Jewish Committee",
+          "amount": 126680875,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-5563393",
+          "ein_raw": 135563393,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/135563393",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-134092050",
+          "name": "Birthright Israel Foundation",
+          "amount": 74279931,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-4092050",
+          "ein_raw": 134092050,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/134092050",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-521844823",
+          "name": "Hillel International",
+          "amount": 73217039,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "52-1844823",
+          "ein_raw": 521844823,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/521844823",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-951691013",
+          "name": "Jewish Family Service of Los Angeles",
+          "amount": 62741649,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "95-1691013",
+          "ein_raw": 951691013,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/951691013",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-362167758",
+          "name": "JCCs of Chicago",
+          "amount": 49536009,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "36-2167758",
+          "ein_raw": 362167758,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/362167758",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-580566126",
+          "name": "Marcus JCC of Atlanta",
+          "amount": 45654723,
+          "currency": "USD",
+          "year": "FY Aug 2024",
+          "ein": "58-0566126",
+          "ein_raw": 580566126,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/580566126",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-222584370",
+          "name": "American Jewish World Service",
+          "amount": 44917779,
+          "currency": "USD",
+          "year": "FY Apr 2025",
+          "ein": "22-2584370",
+          "ein_raw": 222584370,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/222584370",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-135562256",
+          "name": "JCC of Staten Island",
+          "amount": 38289276,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "13-5562256",
+          "ein_raw": 135562256,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/135562256",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-230053483",
+          "name": "Jewish Agency for Israel - North American Council",
+          "amount": 37251573,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "23-0053483",
+          "ein_raw": 230053483,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/230053483",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-133490745",
+          "name": "JCC in Manhattan",
+          "amount": 35437626,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "13-3490745",
+          "ein_raw": 133490745,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/133490745",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-953964928",
+          "name": "Simon Wiesenthal Center",
+          "amount": 33334427,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "95-3964928",
+          "ein_raw": 953964928,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/953964928",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-42104356",
+          "name": "Jewish Family & Children's Service (Boston)",
+          "amount": 31346583,
+          "currency": "USD",
+          "year": "FY Sep 2024",
+          "ein": "42104356",
+          "ein_raw": 42104356,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/42104356",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-132887439",
+          "name": "ADL Foundation",
+          "amount": 30831937,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "13-2887439",
+          "ein_raw": 132887439,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/132887439",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [
+            "affil"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-380691329",
+          "name": "Jewish Family Service (Detroit)",
+          "amount": 28353190,
+          "currency": "USD",
+          "year": "FY May 2024",
+          "ein": "38-0691329",
+          "ein_raw": 380691329,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/380691329",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-430681477",
+          "name": "JCC St. Louis",
+          "amount": 26082476,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "43-0681477",
+          "ein_raw": 430681477,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/430681477",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-135599486",
+          "name": "JCC Association of North America",
+          "amount": 22074780,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-5599486",
+          "ein_raw": 135599486,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/135599486",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-111976051",
+          "name": "Sid Jacobson JCC",
+          "amount": 19163017,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "11-1976051",
+          "ein_raw": 111976051,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/111976051",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-943227262",
+          "name": "Peninsula JCC",
+          "amount": 18074280,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "94-3227262",
+          "ein_raw": 943227262,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/943227262",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-340714439",
+          "name": "Mandel JCC Cleveland",
+          "amount": 15268339,
+          "currency": "USD",
+          "year": "FY Aug 2024",
+          "ein": "34-0714439",
+          "ein_raw": 340714439,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/340714439",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-231352026",
+          "name": "JFCS Greater Philadelphia",
+          "amount": 14600366,
+          "currency": "USD",
+          "year": "FY Aug 2024",
+          "ein": "23-1352026",
+          "ein_raw": 231352026,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/231352026",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-530179971",
+          "name": "B'nai B'rith International",
+          "amount": 13939863,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "53-0179971",
+          "ein_raw": 530179971,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/530179971",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-874477821",
+          "name": "HIAS Foundation",
+          "amount": 13734066,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "87-4477821",
+          "ein_raw": 874477821,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/874477821",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [
+            "affil"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-135628475",
+          "name": "Zionist Organization of America",
+          "amount": 8584534,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-5628475",
+          "ein_raw": 135628475,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/135628475",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-134022483",
+          "name": "Hadassah Foundation",
+          "amount": 3032477,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-4022483",
+          "ein_raw": 134022483,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/134022483",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_communal-133116652",
+          "name": "Conference of Presidents Fund (501c3)",
+          "amount": 1647267,
+          "currency": "USD",
+          "year": "FY Mar 2025",
+          "ein": "13-3116652",
+          "ein_raw": 133116652,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/133116652",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_communal",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "uja-toronto",
+          "name": "UJA Federation of Greater Toronto (CAD 224,162,094)",
+          "amount_cad": 224162094,
+          "amount": 163638328.62,
+          "currency": "CAD",
+          "fx_cad_usd": 0.73,
+          "year": "FY Jun 2024",
+          "source_url": "https://canadacorporationregistry.ca/charity/119276723rr0001-united-jewish-appeal-of-greater-toronto",
+          "source_label": "Canadian charity filing",
+          "country": "CA",
+          "bucket": "jewish_communal",
+          "tags": [
+            "canada"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "federation-cja-montreal",
+          "name": "Federation CJA Montreal (CAD 74,817,300)",
+          "amount_cad": 74817300,
+          "amount": 54616629.0,
+          "currency": "CAD",
+          "fx_cad_usd": 0.73,
+          "year": "FY Mar 2025",
+          "source_url": "https://charitylookup.ca/charity/federation-cja/",
+          "source_label": "Canadian charity filing",
+          "country": "CA",
+          "bucket": "jewish_communal",
+          "tags": [
+            "canada"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_political-530217164",
+          "name": "AIPAC (501c4, political advocacy)",
+          "amount": 156448717,
+          "currency": "USD",
+          "year": "FY Sep 2024",
+          "ein": "53-0217164",
+          "ein_raw": 530217164,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/530217164",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_political",
+          "tags": [
+            "political"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "jewish_political-132500881",
+          "name": "Conference of Presidents (501c4)",
+          "amount": 539013,
+          "currency": "USD",
+          "year": "FY Mar 2025",
+          "ein": "13-2500881",
+          "ein_raw": 132500881,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/132500881",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "jewish_political",
+          "tags": [
+            "political"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-410547795",
+          "name": "Sons of Norway",
+          "amount": 27538133,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "41-0547795",
+          "ein_raw": 410547795,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/410547795",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-521071723",
+          "name": "National Italian American Foundation",
+          "amount": 6065803,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "52-1071723",
+          "ein_raw": 521071723,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/521071723",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-136219868",
+          "name": "Ukrainian Congress Committee of America",
+          "amount": 1366271,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-6219868",
+          "ein_raw": 136219868,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/136219868",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-231523015",
+          "name": "Order Sons and Daughters of Italy in America",
+          "amount": 1194386,
+          "currency": "USD",
+          "year": "FY Sep 2025",
+          "ein": "23-1523015",
+          "ein_raw": 231523015,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/231523015",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-237063968",
+          "name": "German American National Congress",
+          "amount": 229760,
+          "currency": "USD",
+          "year": "2025",
+          "ein": "23-7063968",
+          "ein_raw": 237063968,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/237063968",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-362083825",
+          "name": "Polish American Congress",
+          "amount": 103224,
+          "currency": "USD",
+          "year": "2025",
+          "ein": "36-2083825",
+          "ein_raw": 362083825,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/362083825",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-250687190",
+          "name": "National Slovak Society",
+          "amount": 325199717,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "25-0687190",
+          "ein_raw": 250687190,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/250687190",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-361150880",
+          "name": "KSKJ Life (American Slovenian Catholic Union)",
+          "amount": 104362157,
+          "currency": "USD",
+          "year": "2023",
+          "ein": "36-1150880",
+          "ein_raw": 361150880,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/361150880",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-340220540",
+          "name": "First Catholic Slovak Ladies Assn",
+          "amount": 70952159,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "34-0220540",
+          "ein_raw": 340220540,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/340220540",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-250856580",
+          "name": "William Penn Association (Hungarian)",
+          "amount": 70565517,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "25-0856580",
+          "ein_raw": 250856580,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/250856580",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-250426430",
+          "name": "Croatian Fraternal Union",
+          "amount": 40141017,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "25-0426430",
+          "ein_raw": 250426430,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/250426430",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-361635425",
+          "name": "Polish Roman Catholic Union of America",
+          "amount": 39474542,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "36-1635425",
+          "ein_raw": 361635425,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/361635425",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-274734593",
+          "name": "Order of AHEPA (Greek)",
+          "amount": 19242112,
+          "currency": "USD",
+          "year": "FY Mar 2024",
+          "ein": "27-4734593",
+          "ein_raw": 274734593,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/274734593",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-221172212",
+          "name": "Ukrainian National Association",
+          "amount": 17395116,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "22-1172212",
+          "ein_raw": 221172212,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/221172212",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-250786950",
+          "name": "Serb National Federation",
+          "amount": 16601694,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "25-0786950",
+          "ein_raw": 250786950,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/250786950",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-360971620",
+          "name": "CSA Fraternal Life (Czech/Slovak)",
+          "amount": 16575080,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "36-0971620",
+          "ein_raw": 360971620,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/360971620",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-221288010",
+          "name": "Slovak Catholic Sokol",
+          "amount": 11045144,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "22-1288010",
+          "ein_raw": 221288010,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/221288010",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-956098250",
+          "name": "Finlandia Foundation National",
+          "amount": 7183210,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "95-6098250",
+          "ein_raw": 956098250,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/956098250",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-136118967",
+          "name": "Columbus Citizens Foundation",
+          "amount": 5463386,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-6118967",
+          "ein_raw": 136118967,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/136118967",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-131628179",
+          "name": "Kosciuszko Foundation (Polish)",
+          "amount": 4983281,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "13-1628179",
+          "ein_raw": 131628179,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/131628179",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-426081638",
+          "name": "Vesterheim Norwegian-American Museum",
+          "amount": 4678035,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "42-6081638",
+          "ein_raw": 426081638,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/426081638",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-250734610",
+          "name": "Polish Falcons of America",
+          "amount": 3701833,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "25-0734610",
+          "ein_raw": 250734610,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/250734610",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [
+            "ins"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-910453305",
+          "name": "Vasa Order of America (Swedish)",
+          "amount": 2002590,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "91-0453305",
+          "ein_raw": 910453305,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/910453305",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-236276526",
+          "name": "Sons of Italy Foundation",
+          "amount": 1720976,
+          "currency": "USD",
+          "year": "FY Sep 2024",
+          "ein": "23-6276526",
+          "ein_raw": 236276526,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/236276526",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-362883292",
+          "name": "Irish American Heritage Center",
+          "amount": 1715885,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "36-2883292",
+          "ein_raw": 362883292,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/362883292",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-236404061",
+          "name": "Ukrainian National Women's League of America",
+          "amount": 1447467,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "23-6404061",
+          "ein_raw": 236404061,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/236404061",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-416038548",
+          "name": "Norwegian-American Historical Association",
+          "amount": 1258204,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "41-6038548",
+          "ein_raw": 416038548,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/416038548",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-363625439",
+          "name": "Lithuanian American Community",
+          "amount": 1005656,
+          "currency": "USD",
+          "year": "2023",
+          "ein": "36-3625439",
+          "ein_raw": 363625439,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/363625439",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-362732238",
+          "name": "Polish American Congress Charitable Foundation",
+          "amount": 871897,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "36-2732238",
+          "ein_raw": 362732238,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/362732238",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-134178050",
+          "name": "Italian American Museum",
+          "amount": 714109,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-4178050",
+          "ein_raw": 134178050,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/134178050",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-237007452",
+          "name": "American Scottish Foundation",
+          "amount": 693506,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "23-7007452",
+          "ein_raw": 237007452,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/237007452",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-232033554",
+          "name": "United German-American Committee of the USA",
+          "amount": 183716,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "23-2033554",
+          "ein_raw": 232033554,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/232033554",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-366085165",
+          "name": "American Hungarian Foundation",
+          "amount": 183773,
+          "currency": "USD",
+          "year": "FY Jun 2024",
+          "ein": "36-6085165",
+          "ein_raw": 366085165,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/366085165",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-135580391",
+          "name": "Lithuanian Alliance of America",
+          "amount": 130911,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-5580391",
+          "ein_raw": 135580391,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/135580391",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "european_heritage-363622302",
+          "name": "Polish National Alliance Educational Fund",
+          "amount": 96855,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "36-3622302",
+          "ein_raw": 363622302,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/363622302",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "european_heritage",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "ucc-charitable-trust",
+          "name": "Ukrainian Canadian Congress Charitable & Educational Trust (CAD ~787K)",
+          "amount_cad": 787000,
+          "amount": 574510.0,
+          "currency": "CAD",
+          "fx_cad_usd": 0.73,
+          "year": "FY Jun 2025",
+          "source_url": "https://charitycompass.ca/charity/119273464RR0001",
+          "source_label": "Canadian charity filing",
+          "country": "CA",
+          "bucket": "european_heritage",
+          "tags": [
+            "canada"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "armenian-135600421",
+          "name": "Armenian General Benevolent Union",
+          "amount": 34559386,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "13-5600421",
+          "ein_raw": 135600421,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/135600421",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "armenian",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "armenian-521614093",
+          "name": "Armenian Assembly of America",
+          "amount": 5746424,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "52-1614093",
+          "ein_raw": 521614093,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/521614093",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "armenian",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "armenian-42219512",
+          "name": "Armenian Relief Society",
+          "amount": 2836339,
+          "currency": "USD",
+          "year": "FY May 2024",
+          "ein": "42219512",
+          "ein_raw": 42219512,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/42219512",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "armenian",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "armenian-42684459",
+          "name": "Armenian Relief Society of Eastern USA",
+          "amount": 1544920,
+          "currency": "USD",
+          "year": "FY May 2025",
+          "ein": "42684459",
+          "ein_raw": 42684459,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/42684459",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "armenian",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "armenian-521492274",
+          "name": "ANCA (501c4, political)",
+          "amount": 1234982,
+          "currency": "USD",
+          "year": "2024",
+          "ein": "52-1492274",
+          "ein_raw": 521492274,
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/521492274",
+          "source_label": "Form 990 via ProPublica",
+          "country": "US",
+          "bucket": "armenian",
+          "tags": [
+            "political"
+          ],
+          "in_source_table": true
+        },
+        {
+          "id": "ncf",
+          "name": "American Renaissance / New Century Foundation",
+          "legal_name": "New Century Foundation",
+          "amount": 642910,
+          "year": "2024",
+          "ein": "61-6212159",
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/616212159",
+          "source_label": "Form 990 via ProPublica",
+          "bucket": "identity_advocacy",
+          "tags": [],
+          "in_source_table": true,
+          "currency": "USD",
+          "country": "US"
+        },
+        {
+          "id": "vdare",
+          "name": "VDARE Foundation",
+          "amount": 435608,
+          "year": "2024",
+          "notes": "Wind-down year",
+          "ein": "22-3691487",
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/223691487",
+          "source_label": "Form 990 via ProPublica",
+          "bucket": "identity_advocacy",
+          "tags": [],
+          "in_source_table": true,
+          "currency": "USD",
+          "country": "US"
+        },
+        {
+          "id": "charles_martel",
+          "name": "Charles Martel Society",
+          "amount": 455547,
+          "year": "2025",
+          "ein": "36-4397594",
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/364397594",
+          "source_label": "Form 990 via ProPublica",
+          "bucket": "identity_advocacy",
+          "tags": [],
+          "in_source_table": true,
+          "currency": "USD",
+          "country": "US"
+        }
+      ],
+      "series": [
+        {
+          "id": "jfna_unrestricted",
+          "name": "Jewish Federations of North America — unrestricted annual campaign",
+          "amount": 1010000000,
+          "year": "FY25",
+          "source_url": "https://www.jewishfederations.org/blog/all/federations-fy25-annual-campaign-soars-154-largest-jump-in-a-decade-521857",
+          "source_label": "JFNA FY25 campaign report",
+          "in_source_table": true,
+          "bucket": "jfna_campaign"
+        },
+        {
+          "id": "jfna_total",
+          "name": "Jewish Federations of North America — total system fundraising",
+          "amount": 2900000000,
+          "year": "FY25",
+          "source_url": "https://www.jewishfederations.org/blog/all/federations-fy25-annual-campaign-soars-154-largest-jump-in-a-decade-521857",
+          "source_label": "JFNA FY25 campaign report",
+          "in_source_table": true,
+          "bucket": "jfna_campaign"
+        },
+        {
+          "id": "jfna_990_revenue",
+          "name": "The Jewish Federations of North America Inc — Form 990 revenue",
+          "amount": 435156966,
+          "year": "FY June 2025",
+          "ein": "13-1624240",
+          "source_url": "https://projects.propublica.org/nonprofits/organizations/131624240",
+          "source_label": "Form 990 via ProPublica",
+          "in_source_table": false,
+          "related_figures": [
+            {
+              "label": "Expenses",
+              "amount": 511075455
+            },
+            {
+              "label": "Assets",
+              "amount": 429773143
+            }
+          ],
+          "note": "FY24 revenue on ProPublica is $702,409,132; this tally uses the FY25 figure of $435,156,966."
+        },
+        {
+          "id": "jfna_passthrough",
+          "name": "JFNA pass-throughs (excluded from adjusted total)",
+          "amount": 148000000,
+          "year": "FY25",
+          "in_source_table": false,
+          "note": "Tally worksheet figure. Not independently confirmed as a single line item on the FY25 Form 990."
+        }
+      ],
+      "groups": [
+        {
+          "id": "jewish_communal_gross",
+          "label": "Jewish communal organizations (38, US and Canada)",
+          "bucket": "jewish_communal",
+          "exclude_tags": [],
+          "expected_sum": 4453402230,
+          "expected_sum_exact": 4453402229.62
+        },
+        {
+          "id": "jewish_communal_adjusted",
+          "label": "Jewish communal organizations, adjusted",
+          "bucket": "jewish_communal",
+          "exclude_tags": [
+            "daf",
+            "affil"
+          ],
+          "subtract_series": [
+            "jfna_passthrough"
+          ],
+          "expected_sum": 2956636517,
+          "expected_sum_exact": 2956636516.62
+        },
+        {
+          "id": "jewish_political",
+          "label": "Jewish political 501(c)(4) groups",
+          "bucket": "jewish_political",
+          "expected_sum": 156987730,
+          "in_pies": false
+        },
+        {
+          "id": "european_heritage_gross",
+          "label": "Ethnic European heritage organizations (36)",
+          "bucket": "european_heritage",
+          "exclude_tags": [],
+          "expected_sum": 806661632,
+          "expected_sum_exact": 806661632.0
+        },
+        {
+          "id": "european_heritage_adjusted",
+          "label": "Ethnic European heritage organizations, excluding fraternal insurers",
+          "bucket": "european_heritage",
+          "exclude_tags": [
+            "ins"
+          ],
+          "expected_sum": 63109523,
+          "expected_sum_exact": 63109523.0
+        },
+        {
+          "id": "armenian",
+          "label": "Armenian organizations",
+          "bucket": "armenian",
+          "expected_sum": 45922051,
+          "in_pies": false
+        },
+        {
+          "id": "heritage_narrow",
+          "label": "Ethnic European heritage groups (5 US groups)",
+          "org_ids": [
+            "european_heritage-521071723",
+            "european_heritage-136219868",
+            "european_heritage-231523015",
+            "european_heritage-237063968",
+            "european_heritage-362083825"
+          ],
+          "expected_sum": 8959444,
+          "in_pies": true
+        },
+        {
+          "id": "heritage_broad",
+          "label": "Ethnic European heritage groups (6 US groups)",
+          "org_ids": [
+            "european_heritage-410547795",
+            "european_heritage-521071723",
+            "european_heritage-136219868",
+            "european_heritage-231523015",
+            "european_heritage-237063968",
+            "european_heritage-362083825"
+          ],
+          "expected_sum": 36497577,
+          "in_pies": true
+        },
+        {
+          "id": "identity_advocacy",
+          "label": "Identity-advocacy groups",
+          "org_ids": [
+            "ncf",
+            "vdare",
+            "charles_martel"
+          ],
+          "expected_sum": 1534065,
+          "in_pies": false,
+          "source_table_note": "Table only in the JFNA-only view; not included in the pies"
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "communal",
+          "label": "Communal organizations",
+          "title": "Comparison of Annual Funding: Ethnic European Heritage Organizations vs Jewish Communal Organizations",
+          "chart_footer": "Sources: Form 990s via ProPublica (US organizations, latest year cited); Canadian charity filings converted at CAD 1 = USD 0.73. Population: Pew Research Center 2020 and Statistics Canada 2021 (ethnic Jewish); 2020 Census non-Hispanic White alone plus Statistics Canada 2021, 52.5% of 36,328,475 people in private households (25% sample) for Canadians reporting any European origin. Slices drawn to true proportion.",
+          "pies": [
+            {
+              "id": "gross",
+              "subtitle": "Gross revenue / All identified organizations",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "european_heritage_gross"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "jewish_communal_gross"
+                  },
+                  "color": "#e01010",
+                  "legend": "Jewish communal organizations (38, US and Canada)"
+                }
+              ]
+            },
+            {
+              "id": "adjusted",
+              "subtitle": "Adjusted / Excludes donor-advised funds, the ADL and HIAS foundations, and JFNA pass-throughs (Jewish); excludes fraternal insurers (heritage)",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "european_heritage_adjusted"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "jewish_communal_adjusted"
+                  },
+                  "color": "#e01010",
+                  "legend": "Jewish communal organizations, adjusted"
+                }
+              ]
+            }
+          ],
+          "per_capita_rows": [
+            {
+              "label": "Jewish communal organizations, gross",
+              "amount_from": {
+                "type": "group",
+                "id": "jewish_communal_gross"
+              },
+              "population_id": "ethnic_jewish_na",
+              "population_note": "per ethnic Jewish person",
+              "decimals": 2,
+              "expected": 568.38
+            },
+            {
+              "label": "Jewish communal organizations, adjusted",
+              "amount_from": {
+                "type": "group",
+                "id": "jewish_communal_adjusted"
+              },
+              "population_id": "ethnic_jewish_na",
+              "population_note": "per ethnic Jewish person",
+              "decimals": 2,
+              "expected": 377.35
+            },
+            {
+              "label": "Ethnic European heritage organizations, gross",
+              "amount_from": {
+                "type": "group",
+                "id": "european_heritage_gross"
+              },
+              "population_id": "ethnic_european_na",
+              "population_note": "per ethnic European person (see population notes)",
+              "decimals": 2,
+              "expected": 3.83
+            },
+            {
+              "label": "Ethnic European heritage organizations, adjusted",
+              "amount_from": {
+                "type": "group",
+                "id": "european_heritage_adjusted"
+              },
+              "population_id": "ethnic_european_na",
+              "population_note": "per ethnic European person (see population notes)",
+              "decimals": 2,
+              "expected": 0.3
+            },
+            {
+              "label": "Jewish political 501(c)(4) groups (AIPAC and Conference of Presidents)",
+              "amount_from": {
+                "type": "group",
+                "id": "jewish_political"
+              },
+              "population_id": "ethnic_jewish_na",
+              "population_note": "per ethnic Jewish person; shown separately, not in the pies. No European equivalent was found.",
+              "decimals": 2,
+              "expected": 20.04
+            }
+          ]
+        },
+        {
+          "id": "jfna",
+          "label": "JFNA only",
+          "title": "Comparison of Annual Funding: Ethnic European Heritage Groups vs Jewish Federations of North America",
+          "chart_footer": "Sources: Form 990s via ProPublica (heritage groups, latest year 2024-25); JFNA FY25 campaign report. Knights of Columbus excluded (Catholic, not ethnic). JFNA figures fund mostly social services and overseas programs, not advocacy alone; Sons of Norway revenue is partly insurance. Slices drawn to true proportion.",
+          "pies": [
+            {
+              "id": "narrow",
+              "subtitle": "Narrow scenario / Heritage groups excl. Sons of Norway vs JFNA unrestricted campaign (FY25)",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "heritage_narrow"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "series",
+                    "id": "jfna_unrestricted"
+                  },
+                  "color": "#e01010",
+                  "legend": "Jewish Federations: unrestricted annual campaign"
+                }
+              ]
+            },
+            {
+              "id": "broad",
+              "subtitle": "Broad scenario / Heritage groups incl. Sons of Norway vs JFNA total fundraising (FY25)",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "heritage_broad"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "series",
+                    "id": "jfna_total"
+                  },
+                  "color": "#e01010",
+                  "legend": "Jewish Federations: total system fundraising"
+                }
+              ]
+            }
+          ],
+          "per_capita_rows": [
+            {
+              "label": "JFNA unrestricted campaign",
+              "amount_from": {
+                "type": "series",
+                "id": "jfna_unrestricted"
+              },
+              "population_id": "ethnic_jewish_na",
+              "population_note": "per ethnic Jewish person",
+              "decimals": 2,
+              "expected": 128.9
+            },
+            {
+              "label": "JFNA total fundraising",
+              "amount_from": {
+                "type": "series",
+                "id": "jfna_total"
+              },
+              "population_id": "ethnic_jewish_na",
+              "population_note": "per ethnic Jewish person",
+              "decimals": 2,
+              "expected": 370.12
+            },
+            {
+              "label": "JFNA Form 990 revenue",
+              "amount_from": {
+                "type": "series",
+                "id": "jfna_990_revenue"
+              },
+              "population_id": "ethnic_jewish_na",
+              "population_note": "per ethnic Jewish person",
+              "decimals": 2,
+              "expected": 55.54
+            },
+            {
+              "label": "Heritage groups, narrow scenario",
+              "amount_from": {
+                "type": "group",
+                "id": "heritage_narrow"
+              },
+              "population_id": "us_nh_white_alone",
+              "population_note": "per US non-Hispanic White alone",
+              "decimals": 3,
+              "expected": 0.047
+            },
+            {
+              "label": "Heritage groups, broad scenario",
+              "amount_from": {
+                "type": "group",
+                "id": "heritage_broad"
+              },
+              "population_id": "us_nh_white_alone",
+              "population_note": "per US non-Hispanic White alone",
+              "decimals": 2,
+              "expected": 0.19
+            },
+            {
+              "label": "Identity-advocacy groups",
+              "amount_from": {
+                "type": "group",
+                "id": "identity_advocacy"
+              },
+              "population_id": "us_nh_white_alone",
+              "population_note": "per US non-Hispanic White alone",
+              "decimals": 3,
+              "expected": 0.008
+            }
+          ]
+        }
+      ],
+      "pie_style": {
+        "background": "#000000",
+        "title_color": "#ffffff",
+        "subtitle_color": "#ffffff",
+        "footer_color": "#9a9a9a",
+        "heritage_start_deg": 0,
+        "heritage_start_note": "0 degrees is 3 o'clock. The first (heritage) slice starts there so the white wedge sits on the right."
+      },
+      "source_table_sections": [
+        {
+          "id": "jewish_communal",
+          "label": "Jewish communal organizations (US and Canada)"
+        },
+        {
+          "id": "european_heritage",
+          "label": "Ethnic European heritage organizations"
+        },
+        {
+          "id": "jewish_political",
+          "label": "Jewish political 501(c)(4) groups (shown separately, not in the pies)"
+        },
+        {
+          "id": "armenian",
+          "label": "Armenian organizations (separate bucket, not in the pies)"
+        },
+        {
+          "id": "jfna_campaign",
+          "label": "JFNA campaign totals (used in the JFNA-only view)"
+        },
+        {
+          "id": "identity_advocacy",
+          "label": "Identity-advocacy groups (JFNA-only view table; not in the pies)"
+        },
+        {
+          "id": "populations",
+          "label": "Population sources"
+        }
+      ],
+      "caveats": [
+        "This view is provisional. Figures are from published Form 990 filings and Canadian charity returns, not a complete census of every heritage or communal organization.",
+        "ProPublica lists JFNA's FY24 revenue at $702.4 million; this tally uses the FY25 figure of $435.2 million.",
+        "Revenue is not the same as spending.",
+        "Jewish social service agencies and Jewish community centers serve the general public, not only ethnic Jewish clients.",
+        "Some UJA Federation of Greater Toronto revenue may be double counted with other organizations in the tally.",
+        "Some organizations have no current filing; the latest available year is used and noted in the source table.",
+        "The heritage list covers only the ethnic organizations found; smaller local ethnic societies may be missing.",
+        "The adjusted Jewish total excludes donor-advised funds, the ADL Foundation, the HIAS Foundation, and $148 million in JFNA pass-throughs (worksheet figure). The adjusted heritage total excludes fraternal insurers, whose revenue is partly insurance.",
+        "Canadian dollar filings are converted at CAD 1 = USD 0.73.",
+        "The Knights of Columbus is excluded because it is Catholic, not an ethnic heritage organization.",
+        "Canadians could report several origins, so the Canadian count includes anyone reporting any European origin, while the US count is non-Hispanic white alone; the definitions are not identical.",
+        "Population denominators are approximate: Pew 2020 US Jewish population (7.5 million) plus Statistics Canada 2021 Jewish by religion (335,295) for ethnic Jewish people; US Census 2020 non-Hispanic White alone (191,697,647) plus Statistics Canada 2021, 52.5% of 36,328,475 people in private households (25% sample), about 19.07 million, for the ethnic European rows.",
+        "Political 501(c)(4) spending is shown separately and is not included in the pies. No European equivalent was found. Armenian organizations are a separate bucket and are also not in the pies."
+      ]
+    }
+  ]
+}

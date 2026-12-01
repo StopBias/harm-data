@@ -62,7 +62,7 @@
   const nav = document.createElement("nav");
   nav.className = "site-tabs";
   nav.setAttribute("aria-label", t("tabs_label"));
-  nav.innerHTML = `<button type="button" data-tab="demographics"></button><button type="button" data-tab="map"></button><button type="button" data-tab="media"></button>`;
+  nav.innerHTML = `<button type="button" data-tab="demographics"></button><button type="button" data-tab="map"></button><button type="button" data-tab="media"></button><button type="button" data-tab="finances"></button>`;
   const header = document.querySelector("header");
   header.insertAdjacentElement("afterend", nav);
   const aboutView = document.getElementById("about-view");
@@ -75,6 +75,7 @@
     nav.querySelector('[data-tab="demographics"]').textContent = t("tab_demographics");
     nav.querySelector('[data-tab="map"]').textContent = t("tab_map");
     nav.querySelector('[data-tab="media"]').textContent = t("tab_media");
+    nav.querySelector('[data-tab="finances"]').textContent = t("tab_finances");
   }
 
   function canonicalHash() {
@@ -89,6 +90,7 @@
     if (hash === "#media/hollywood") return "hollywood";
     if (hash === "#media" || hash === "#media/news") return "media";
     if (hash === "#demographics") return "demographics";
+    if (hash === "#finances" || hash.startsWith("#finances/")) return "finances";
     // #crime/USA/maltreatment and similar deep links stay on Crime. A removed
     // category is then ignored by the explorer, which falls back to its default.
     if (hash === "#crime" || hash === "#map" || hash.startsWith("#crime/") || hash.startsWith("#map/") || hash.startsWith("#crime?") || hash.startsWith("#map?")) return "map";
@@ -99,11 +101,13 @@
 
   const hollywoodView = document.getElementById("hollywood-view");
   const demographicsView = document.getElementById("demographics-view");
+  const financesView = document.getElementById("finances-view");
 
   function hashFor(tab) {
     if (tab === "media") return "#media";
     if (tab === "hollywood") return "#media/hollywood";
     if (tab === "demographics") return "#demographics";
+    if (tab === "finances") return "#finances";
     if (tab === "about") return "#about";
     if (tab === "map") return "#crime";
     return "";
@@ -114,13 +118,15 @@
     const about = tab === "about";
     const hollywood = tab === "hollywood";
     const demographics = tab === "demographics";
+    const finances = tab === "finances";
     const mediaSection = media || hollywood;
-    const standalone = about || demographics;
+    const standalone = about || demographics || finances;
     if (layout) layout.hidden = standalone || hollywood;
     if (explorer) explorer.hidden = mediaSection || standalone;
     view.hidden = !media;
     if (hollywoodView) hollywoodView.hidden = !hollywood;
     if (demographicsView) demographicsView.hidden = !demographics;
+    if (financesView) financesView.hidden = !finances;
     if (aboutView) aboutView.hidden = !about;
     nav.querySelectorAll("button").forEach(b => {
       const on = b.dataset.tab === tab || (b.dataset.tab === "media" && mediaSection);
@@ -135,16 +141,18 @@
     document.body.classList.toggle("about-active", about);
     document.body.classList.toggle("hollywood-active", hollywood);
     document.body.classList.toggle("demographics-active", demographics);
+    document.body.classList.toggle("finances-active", finances);
     const agePicker = document.getElementById("age-picker");
-    if (agePicker) agePicker.hidden = mediaSection || demographics;
+    if (agePicker) agePicker.hidden = mediaSection || demographics || finances;
     if (chrome) chrome.hidden = !mediaSection;
     const modes = document.getElementById("media-modes");
     if (modes) modes.hidden = !media;
     labelSubviews(tab);
-    if (window.HarmMap && !hollywood && !demographics) window.HarmMap.setMode(media ? "media" : "crime");
+    if (window.HarmMap && !hollywood && !demographics && !finances) window.HarmMap.setMode(media ? "media" : "crime");
     if (media) load();
     if (hollywood && typeof window.renderHollywoodView === "function") window.renderHollywoodView();
     if (demographics && typeof window.renderDemographicsView === "function") window.renderDemographicsView();
+    if (finances && typeof window.renderFinancesView === "function") window.renderFinancesView();
     if (!media) window.dispatchEvent(new Event("resize"));
   }
 
