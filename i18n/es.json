@@ -859,12 +859,16 @@
     "pie_share_note": "Los sectores son las proporciones de grupo registradas más recientes, no una estimación aparte.",
     "residual_caveat": "Ethnic European es la población oficial total menos cada grupo no europeo que tiene una cifra de población. Los grupos sin cifra no se restan, así que el recuento de Ethnic European es mayor y la cantidad por persona menor que en un recuento completo.",
     "freshness_policy": "El último punto de la proporción fundadora de un país no es anterior a 2023 cuando hay un censo, registro, encuesta de hogares o la cifra de mediados de 2024 de UN DESA almacenada. Si no está, se conserva el punto almacenado.",
-    "working_estimate_note": "Estimación de trabajo (provisional): origen migratorio del Mikrozensus 2024, con las personas de origen desconocido contadas como no europeas y las personas étnicamente judías (Zensus 2011) restadas. Falta una mejor metodología de tercera generación; la cifra real es probablemente más baja, porque aún no se cuentan los nietos de inmigrantes ni los refugiados en alojamiento colectivo.",
+    "working_estimate_note": "Estimación de trabajo (provisional): origen migratorio del Mikrozensus 2024, con las personas de origen desconocido contadas como no europeas y las personas étnicamente judías (Zensus 2011) restadas. Las personas refugiadas en alojamiento colectivo quedan fuera de la población en hogares privados del Mikrozensus.",
     "working_provisional_badge": "Provisional",
     "working_about": "alrededor del {share} %",
     "headline_decline": "Residual de nacionalidad, de {first}% en 1933 a {latest}%: un descenso de {points} puntos porcentuales.",
     "headline_decline_alt": "Base alternativa étnicamente europea del {alt}% (censo de 1933: se restan {count} personas de religión judía) hasta {latest}%: un descenso de {points} puntos porcentuales.",
-    "headline_decline_range": "El descenso es de unos 13 a 14 puntos según la definición de 1933."
+    "headline_decline_range": "El descenso es de unos 13 a 14 puntos según la definición de 1933.",
+    "method_notes_h": "Notas de método",
+    "method_note_turkey": "Destatis clasifica a Turquía en Europa. StopBias cuenta el origen turco (3.06 millones en 2024 y 3.08 millones en 2025, Mikrozensus) como no europeo.",
+    "method_note_working": "La cifra de trabajo: contar a los 1.79 millones de personas con origen migratorio desconocido («Ohne Angabe» 994,000 más «Unbestimmt» 796,000) como no europeas da 86.13%. Restar además a las personas étnicamente judías (Zensus 2011: 83,430) da 86.03%. Es provisional. El intervalo oficial va de 88.29% (origen migratorio) a 89.41% (Einwanderungsgeschichte). Una estimación por reglas que reparte las personas de origen desconocido según las cuotas de origen declarado es de alrededor del 87.7%; esa estimación es de StopBias, no de Destatis.",
+    "method_note_generation": "La tercera generación ya está contada en su mayor parte: el Mikrozensus cuenta a quien, o cuyo padre o madre, no era alemán al nacer, de modo que entran la mayoría de los nietos de trabajadores invitados nacidos antes de la reforma de la ciudadanía de 2000. Solo quedan fuera las personas cuyos dos padres eran alemanes al nacer, y ninguna fuente oficial las cuenta."
   },
   "finances": {
     "sub_aria": "Sección de finanzas",

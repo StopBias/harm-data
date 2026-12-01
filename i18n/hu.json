@@ -860,12 +860,16 @@
     "pie_share_note": "A szeletek a legutóbb rögzített csoportarányok, nem külön népességbecslés.",
     "residual_caveat": "Az Ethnic European a hivatalos teljes népesség mínusz minden nem európai csoport, amelynek van népességszáma. A számmal nem rendelkező csoportokat nem vonjuk le, ezért az Ethnic European létszám magasabb, a fejenkénti összeg pedig alacsonyabb, mint egy teljes levonásnál.",
     "freshness_policy": "Egy ország alapítói arányának utolsó pontja nem régebbi 2023-nál, ha újabb népszámlálás, nyilvántartás, háztartásfelmérés vagy a UN DESA 2024 közepi száma el van tárolva. Ha nincs, a tárolt pont marad.",
-    "working_estimate_note": "Munkabecslés (előzetes): a 2024-es Mikrozensus migrációs háttere, az ismeretlen származásúakat nem európaiként számolva, az etnikai zsidó népességet (2011-es Zensus) levonva. A harmadik nemzedék jobb módszere még hiányzik; a valódi szám valószínűleg alacsonyabb, mert a bevándorlók unokái és a közös szálláson élő menekültek még nincsenek beleszámolva.",
+    "working_estimate_note": "Munkabecslés (előzetes): a 2024-es Mikrozensus migrációs háttere, az ismeretlen származásúakat nem európaiként számolva, az etnikai zsidó népességet (2011-es Zensus) levonva. A közös szálláson élő menekültek a Mikrozensus magánháztartási népességén kívül vannak.",
     "working_provisional_badge": "Előzetes",
     "working_about": "körülbelül {share}%",
     "headline_decline": "Állampolgársági maradék, 1933-ban {first}%-ról {latest}%-ra: {points} százalékpontos csökkenés.",
     "headline_decline_alt": "Alternatív etnikai európai alap {alt}% (1933-as népszámlálás: {count} izraelita vallású személy levonva) {latest}%-ig: {points} százalékpontos csökkenés.",
-    "headline_decline_range": "A csökkenés körülbelül 13–14 pont az 1933-as meghatározástól függően."
+    "headline_decline_range": "A csökkenés körülbelül 13–14 pont az 1933-as meghatározástól függően.",
+    "method_notes_h": "Módszertani megjegyzések",
+    "method_note_turkey": "A Destatis Törökországot Európához sorolja. A StopBias a török származást (3.06 millió 2024-ben és 3.08 millió 2025-ben, Mikrozensus) nem európaiként számolja.",
+    "method_note_working": "A munkaszám: ha az 1.79 millió ismeretlen származású, migrációs hátterű embert („Ohne Angabe” 994,000 plusz „Unbestimmt” 796,000) nem európaiként számoljuk, 86.13% jön ki. Ha ebből levonjuk az etnikai zsidó népességet (2011-es Zensus: 83,430), 86.03% jön ki. Ez előzetes. A hivatalos tartomány 88.29% (migrációs háttér) és 89.41% (Einwanderungsgeschichte) között van. A megadott származási arányok szerint kiosztott ismeretlenek szabályalapú becslése körülbelül 87.7%; ez a becslés a StopBiastól származik, nem a Destatistól.",
+    "method_note_generation": "A harmadik nemzedék nagyrészt már benne van: a Mikrozensus mindenkit számol, aki maga, vagy akinek a szülője születésekor nem volt német, így a 2000-es állampolgársági reform előtt született vendégmunkások unokáinak többsége beleszámít. Csak azok esnek ki, akiknek mindkét szülője születésekor német volt, és egyetlen hivatalos forrás sem számolja őket."
   },
   "finances": {
     "sub_aria": "Pénzügyi szakasz",

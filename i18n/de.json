@@ -861,12 +861,16 @@
     "pie_share_note": "Die Segmente sind die zuletzt erfassten Gruppenanteile, keine eigene Bevölkerungsschätzung.",
     "residual_caveat": "Ethnic European ist die amtliche Gesamtbevölkerung abzüglich jeder nichteuropäischen Gruppe mit einer Bevölkerungszahl. Gruppen ohne Zahl werden nicht abgezogen, daher ist die Zahl für Ethnic European höher und der Betrag pro Person niedriger als bei einer vollständigen Zählung.",
     "freshness_policy": "Der letzte Anteil der Gründungsbevölkerung eines Landes liegt nicht vor 2023, wenn eine neuere amtliche Volkszählung, ein Register, eine Haushaltserhebung oder die UN-DESA-Zahl für Mitte 2024 gespeichert ist. Fehlt diese Zahl, bleibt der gespeicherte Punkt.",
-    "working_estimate_note": "Arbeitsschätzung (vorläufig): Migrationshintergrund im Mikrozensus 2024, Personen unbekannter Herkunft als nicht europäisch gezählt und ethnisch jüdische Personen (Zensus 2011) abgezogen. Bessere Methodik für die dritte Generation steht aus; der wahre Wert liegt wahrscheinlich niedriger, weil Enkel von Zugewanderten und Geflüchtete in Gemeinschaftsunterkünften noch nicht gezählt sind.",
+    "working_estimate_note": "Arbeitsschätzung (vorläufig): Migrationshintergrund im Mikrozensus 2024, Personen unbekannter Herkunft als nicht europäisch gezählt und ethnisch jüdische Personen (Zensus 2011) abgezogen. Geflüchtete in Gemeinschaftsunterkünften liegen außerhalb der Bevölkerung in Privathaushalten des Mikrozensus.",
     "working_provisional_badge": "Vorläufig",
     "working_about": "etwa {share} %",
     "headline_decline": "Staatsangehörigkeitsrest, 1933 {first} % auf {latest} %: ein Rückgang um {points} Prozentpunkte.",
     "headline_decline_alt": "Alternative ethnisch europäische Basis {alt} % (Volkszählung 1933: {count} Glaubensjuden abgezogen) auf {latest} %: ein Rückgang um {points} Prozentpunkte.",
-    "headline_decline_range": "Der Rückgang beträgt etwa 13 bis 14 Punkte, je nach Definition von 1933."
+    "headline_decline_range": "Der Rückgang beträgt etwa 13 bis 14 Punkte, je nach Definition von 1933.",
+    "method_notes_h": "Hinweise zur Methode",
+    "method_note_turkey": "Destatis ordnet die Türkei Europa zu. StopBias zählt türkische Herkunft (3.06 Millionen 2024 und 3.08 Millionen 2025, Mikrozensus) als nicht europäisch.",
+    "method_note_working": "Die Arbeitszahl: Werden die 1.79 Millionen Menschen mit Migrationshintergrund und unbekannter Herkunft („Ohne Angabe“ 994,000 plus „Unbestimmt“ 796,000) als nicht europäisch gezählt, ergeben sich 86.13 %. Zieht man zusätzlich ethnisch jüdische Menschen ab (Zensus 2011: 83,430), ergeben sich 86.03 %. Das ist vorläufig. Die amtliche Spanne reicht von 88.29 % (Migrationshintergrund) bis 89.41 % (Einwanderungsgeschichte). Eine regelbasierte Schätzung, die die Unbekannten nach den genannten Herkunftsanteilen verteilt, liegt bei etwa 87.7 %; diese Schätzung stammt von StopBias, nicht von Destatis.",
+    "method_note_generation": "Die dritte Generation ist größtenteils schon erfasst: Der Mikrozensus zählt alle, die selbst oder deren Elternteil bei der Geburt nicht deutsch waren, sodass die meisten Enkel von Gastarbeitern enthalten sind, die vor der Staatsangehörigkeitsreform von 2000 geboren wurden. Nur Menschen, deren beide Eltern bei der Geburt deutsch waren, fallen heraus, und keine amtliche Quelle zählt sie."
   },
   "finances": {
     "sub_aria": "Finanzenbereich",

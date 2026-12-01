@@ -897,12 +897,16 @@
     "pie_share_note": "Wycinki to ostatnie zapisane udziały grup, a nie osobne oszacowanie populacji.",
     "residual_caveat": "Ethnic European to oficjalna łączna populacja minus każda grupa nieeuropejska, która ma liczbę ludności. Grup bez liczby nie odejmuje się, więc liczba Ethnic European jest wyższa, a kwota na osobę niższa niż przy pełnym odjęciu.",
     "freshness_policy": "Ostatni punkt udziału populacji założycielskiej nie jest starszy niż 2023, gdy zapisano nowszy spis, rejestr, badanie gospodarstw lub liczbę UN DESA z połowy 2024. W przeciwnym razie zostaje zapisany punkt.",
-    "working_estimate_note": "Szacunek roboczy (wstępny): pochodzenie migracyjne z Mikrozensus 2024, osoby o nieznanym pochodzeniu liczone jako nieeuropejskie, a osoby etnicznie żydowskie (Zensus 2011) odjęte. Lepsza metoda dla trzeciego pokolenia jest w toku; prawdziwa liczba jest prawdopodobnie niższa, bo wnukowie imigrantów i uchodźcy w zakwaterowaniu zbiorowym nie są jeszcze policzeni.",
+    "working_estimate_note": "Szacunek roboczy (wstępny): pochodzenie migracyjne z Mikrozensus 2024, osoby o nieznanym pochodzeniu liczone jako nieeuropejskie, a osoby etnicznie żydowskie (Zensus 2011) odjęte. Uchodźcy w zakwaterowaniu zbiorowym są poza ludnością gospodarstw prywatnych Mikrozensus.",
     "working_provisional_badge": "Wstępnie",
     "working_about": "około {share}%",
     "headline_decline": "Reszta według obywatelstwa, z {first}% w 1933 r. do {latest}%: spadek o {points} punktu procentowego.",
     "headline_decline_alt": "Alternatywna baza etnicznie europejska {alt}% (spis 1933: odjęto {count} osób wyznania mojżeszowego) do {latest}%: spadek o {points} punktu procentowego.",
-    "headline_decline_range": "Spadek wynosi około 13 do 14 punktów zależnie od definicji z 1933 r."
+    "headline_decline_range": "Spadek wynosi około 13 do 14 punktów zależnie od definicji z 1933 r.",
+    "method_notes_h": "Uwagi o metodzie",
+    "method_note_turkey": "Destatis zalicza Turcję do Europy. StopBias liczy pochodzenie tureckie (3.06 miliona w 2024 i 3.08 miliona w 2025, Mikrozensus) jako nieeuropejskie.",
+    "method_note_working": "Liczba robocza: policzenie 1.79 miliona osób z pochodzeniem migracyjnym, ale nieznanym pochodzeniem („Ohne Angabe” 994,000 plus „Unbestimmt” 796,000) jako nieeuropejskich daje 86.13%. Odjęcie dodatkowo osób etnicznie żydowskich (Zensus 2011: 83,430) daje 86.03%. To wynik wstępny. Oficjalny zakres to 88.29% (pochodzenie migracyjne) do 89.41% (Einwanderungsgeschichte). Szacunek według reguły, który rozdziela osoby o nieznanym pochodzeniu według udziałów podanego pochodzenia, wynosi około 87.7%; ten szacunek pochodzi od StopBias, nie od Destatis.",
+    "method_note_generation": "Trzecie pokolenie jest w większości już policzone: Mikrozensus liczy każdego, kto sam albo którego rodzic nie był Niemcem przy urodzeniu, więc obejmuje większość wnuków gastarbeiterów urodzonych przed reformą obywatelstwa z 2000 roku. Odpadają tylko osoby, których oboje rodzice byli Niemcami przy urodzeniu, i żadne oficjalne źródło ich nie liczy."
   },
   "finances": {
     "sub_aria": "Sekcja finansów",

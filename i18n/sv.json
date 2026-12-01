@@ -860,12 +860,16 @@
     "pie_share_note": "Tårtbitarna är de senast registrerade gruppandelarna, inte en separat befolkningsskattning.",
     "residual_caveat": "Ethnic European är den officiella totalbefolkningen minus varje icke-europeisk grupp som har en befolkningssiffra. Grupper utan siffra dras inte av, så Ethnic European-talet blir högre och beloppet per person lägre än vid en fullständig subtraktion.",
     "freshness_policy": "Ingen lands senaste grundarandel är äldre än 2023 när en nyare folkräkning, ett register, en hushållsundersökning eller UN DESA:s siffra för mitten av 2024 finns lagrad. Annars behålls den lagrade punkten.",
-    "working_estimate_note": "Arbetsestimat (preliminärt): migrationsbakgrund i Mikrozensus 2024, personer med okänt ursprung räknade som icke-europeiska och etniska judar (Zensus 2011) fråndragna. En bättre metod för tredje generationen saknas; den verkliga andelen är troligen lägre, eftersom invandrares barnbarn och flyktingar i gemensamt boende ännu inte räknas.",
+    "working_estimate_note": "Arbetsestimat (preliminärt): migrationsbakgrund i Mikrozensus 2024, personer med okänt ursprung räknade som icke-europeiska och etniska judar (Zensus 2011) fråndragna. Flyktingar i gemensamt boende ligger utanför Mikrozensus befolkning i privathushåll.",
     "working_provisional_badge": "Preliminärt",
     "working_about": "omkring {share} %",
     "headline_decline": "Medborgarskapsrest, från {first} % 1933 till {latest} %: en minskning med {points} procentenheter.",
     "headline_decline_alt": "Alternativ etniskt europeisk bas {alt} % (folkräkningen 1933: {count} personer av judisk tro fråndragna) till {latest} %: en minskning med {points} procentenheter.",
-    "headline_decline_range": "Minskningen är omkring 13 till 14 punkter beroende på 1933 års definition."
+    "headline_decline_range": "Minskningen är omkring 13 till 14 punkter beroende på 1933 års definition.",
+    "method_notes_h": "Metodanteckningar",
+    "method_note_turkey": "Destatis för Turkiet till Europa. StopBias räknar turkiskt ursprung (3.06 miljoner 2024 och 3.08 miljoner 2025, Mikrozensus) som icke-europeiskt.",
+    "method_note_working": "Arbetsvärdet: att räkna de 1.79 miljoner med migrationsbakgrund men okänt ursprung (”Ohne Angabe” 994,000 plus ”Unbestimmt” 796,000) som icke-europeiska ger 86.13%. Att dessutom dra bort etniska judar (Zensus 2011: 83,430) ger 86.03%. Det är preliminärt. Det officiella intervallet är 88.29% (migrationsbakgrund) till 89.41% (Einwanderungsgeschichte). En regelbaserad skattning som fördelar de okända efter angivna ursprungsandelar är omkring 87.7%; den skattningen kommer från StopBias, inte från Destatis.",
+    "method_note_generation": "Den tredje generationen är till största delen redan räknad: Mikrozensus räknar var och en som själv, eller vars förälder, inte var tysk vid födseln, så de flesta barnbarn till gästarbetare födda före medborgarskapsreformen 2000 ingår. Bara personer vars båda föräldrar var tyska vid födseln faller bort, och ingen officiell källa räknar dem."
   },
   "finances": {
     "sub_aria": "Finansavsnitt",

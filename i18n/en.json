@@ -895,12 +895,16 @@
     "pie_share_note": "Slices are the latest recorded group shares, not a separate population estimate.",
     "residual_caveat": "Ethnic European is the official total population minus every non-European group that has a population figure. Groups with no figure are not subtracted, so the Ethnic European count is higher, and the per-person amount lower, than a complete count.",
     "freshness_policy": "No country’s latest founding-share point is older than 2023 when a newer official census, population register, household survey, or the UN DESA International Migrant Stock 2024 mid-2024 figure is stored. If that figure is not available, the stored point is kept.",
-    "working_estimate_note": "Working estimate (provisional): Mikrozensus 2024 migration background, with people of unknown origin counted as non-European and Ethnic Jewish people (Zensus 2011) subtracted. Pending better third-generation methodology; the true figure is likely lower, because third-generation descendants of immigrants and refugees in shared housing are not yet counted.",
+    "working_estimate_note": "Working estimate (provisional): Mikrozensus 2024 migration background, with people of unknown origin counted as non-European and Ethnic Jewish people (Zensus 2011) subtracted. Refugees in shared housing are outside the Mikrozensus private-household population.",
     "working_provisional_badge": "Provisional",
     "working_about": "about {share}%",
     "headline_decline": "Nationality residual, 1933 {first}% to {latest}%: a decline of {points} percentage points.",
     "headline_decline_alt": "Alternative Ethnic European baseline {alt}% (census count of {count} people of Jewish religion in 1933 subtracted) to {latest}%: a decline of {points} percentage points.",
-    "headline_decline_range": "The decline is about 13 to 14 points depending on the 1933 definition."
+    "headline_decline_range": "The decline is about 13 to 14 points depending on the 1933 definition.",
+    "method_notes_h": "Method notes",
+    "method_note_turkey": "Destatis files Turkey under Europe. StopBias counts Turkish origin (3.06 million in 2024 and 3.08 million in 2025, Mikrozensus) as non-European.",
+    "method_note_working": "The working figure: counting the 1.79 million people with a migration background but unknown origin (‘Ohne Angabe’ 994,000 plus ‘Unbestimmt’ 796,000) as non-European gives 86.13%. Also subtracting Ethnic Jewish people (Zensus 2011: 83,430) gives 86.03%. This is provisional. The official range is 88.29% (migration background) to 89.41% (Einwanderungsgeschichte). A rule-based estimate allocating the unknowns by stated origin shares is about 87.7%; that estimate comes from StopBias analysis, not Destatis.",
+    "method_note_generation": "The third generation is mostly already counted: the Mikrozensus counts anyone who, or whose parent, was not German at birth, so most grandchildren of guest workers born before the 2000 citizenship reform are included. Only people whose parents were both German at birth drop out, and no official source counts them."
   },
   "finances": {
     "title": "Finances",

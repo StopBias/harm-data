@@ -349,7 +349,32 @@
       "working_pct": 86.03,
       "unknown_origin_thousands": 1790,
       "ethnic_jewish_thousands": 83.43,
-      "displayed_about_pct": 86
+      "displayed_about_pct": 86,
+      "official_range": {
+       "migration_background_pct": 88.29,
+       "einwanderungsgeschichte_pct": 89.41,
+       "rule": "Official 2024 range named in the method note. 88.29% is the stored migration-background founding share, with unknown origin left out of the non-European count. 89.41% is the Einwanderungsgeschichte share. Neither replaces the displayed working figure."
+      },
+      "method_sensitivity": [
+       {
+        "pct": 87.75,
+        "displayed": false,
+        "official": false,
+        "rule": "Rule-based estimate: the 1,790 thousand people with a migration background and unknown origin are allocated by stated origin shares. Stored as 87.75 and described in the note as about 87.7%. StopBias analysis of Mikrozensus table 12211-53, not a Destatis figure."
+       },
+       {
+        "pct": 87.4,
+        "displayed": false,
+        "official": false,
+        "rule": "The published thousands in table 12211-53: count 1,790 × (9,694 / 23,597) of the unknown-origin group as non-European. (82,777 − 9,694 − 735.36) / 82,777 = 87.40%. StopBias analysis, not Destatis."
+       },
+       {
+        "pct": 86.13,
+        "displayed": false,
+        "official": false,
+        "rule": "Count all unknown origin as non-European: Ohne Angabe 994 thousand plus Unbestimmt 796 thousand = 1,790 thousand. (82,777 − 9,694 − 1,790) / 82,777 = 86.13%."
+       }
+      ]
      }
     },
     {

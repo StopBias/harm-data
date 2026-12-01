@@ -919,7 +919,7 @@
       return s && s !== key ? s : "";
     });
     if ((c && (c.iso3 === "DEU" || c.id === "DEU")) && Number(year) === 2024) {
-      return base + " " + t("working_estimate_note");
+      return base + " " + t("working_estimate_note") + " " + germanyMethodNoteText();
     }
     return base;
   }
@@ -1242,7 +1242,19 @@
       `<p>${esc(t("headline_decline", { first: fmt(h.first_share, { minimumFractionDigits: 2, maximumFractionDigits: 2 }), latest: share, points: fmt(h.points, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }))}</p>` +
       `<p>${esc(t("headline_decline_alt", { alt: fmt(h.alternative_share, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), count: fmt(h.jewish_1933, { maximumFractionDigits: 0 }), latest: share, points: fmt(h.alternative_points, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }))}</p>` +
       `<p>${esc(t("headline_decline_range"))}</p>` +
-      `<p class="dv-meta">${esc(t("working_estimate_note"))}</p>`;
+      `<p class="dv-meta">${esc(t("working_estimate_note"))}</p>` +
+      germanyMethodNotesHtml();
+  }
+
+  function germanyMethodNoteText() {
+    return [t("method_note_turkey"), t("method_note_working"), t("method_note_generation")].join(" ");
+  }
+
+  function germanyMethodNotesHtml() {
+    return `<details class="dv-method-notes"><summary>${esc(t("method_notes_h"))}</summary>` +
+      `<p>${esc(t("method_note_turkey"))}</p>` +
+      `<p>${esc(t("method_note_working"))}</p>` +
+      `<p>${esc(t("method_note_generation"))}</p></details>`;
   }
 
   function demoPie(c) {
