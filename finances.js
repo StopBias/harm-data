@@ -41,6 +41,8 @@
     const exclude = {};
     (group.exclude_tags || []).forEach(t => { exclude[t] = true; });
     let sum = 0;
+    let sumUsd = 0;
+    let usdComplete = true;
     const missing = [];
     groupOrgIds(region, group).forEach(id => {
       const o = orgs[id];
@@ -51,13 +53,33 @@
       const tags = o.tags || [];
       if (tags.some(t => exclude[t])) return;
       sum += Number(o.amount);
+      const usd = amountUsd(o, region);
+      if (usd == null) usdComplete = false;
+      else sumUsd += usd;
     });
     (group.subtract_series || []).forEach(sid => {
       const s = seriesAmount(region, sid);
       if (!s) missing.push("series:" + sid);
-      else sum -= s.amount;
+      else {
+        sum -= s.amount;
+        const usd = amountUsd(s.series, region);
+        if (usd == null) usdComplete = false;
+        else sumUsd -= usd;
+      }
     });
-    return { group, sum, missing };
+    return { group, sum, sumUsd: usdComplete ? sumUsd : null, missing };
+  }
+
+  function regionCurrency(region) {
+    return (region && region.currency) || "USD";
+  }
+
+  function amountUsd(item, region) {
+    if (!item) return null;
+    if (item.amount_usd != null && isFinite(Number(item.amount_usd))) return Number(item.amount_usd);
+    const cur = item.currency || regionCurrency(region);
+    if (cur === "USD" && item.amount != null && isFinite(Number(item.amount))) return Number(item.amount);
+    return null;
   }
 
   function seriesAmount(region, seriesId) {
@@ -71,12 +93,12 @@
     if (ref.type === "group") {
       const g = sumGroup(region, ref.id);
       if (!g || g.missing.length) return null;
-      return { amount: g.sum, label: g.group.label, source: g };
+      return { amount: g.sum, amount_usd: g.sumUsd, label: g.group.label, source: g };
     }
     if (ref.type === "series") {
       const s = seriesAmount(region, ref.id);
       if (!s) return null;
-      return { amount: s.amount, label: s.series.name, source: s };
+      return { amount: s.amount, amount_usd: amountUsd(s.series, region), label: s.series.name, source: s };
     }
     return null;
   }
@@ -155,6 +177,7 @@
 
   const api = {
     byId, orgMap, groupOrgIds, sumGroup, seriesAmount, resolveAmount, population,
+    regionCurrency, amountUsd,
     perCapitaValue, roundTo, slicePercents, defaultRegion, defaultComparison,
     routeFromHash, regionFromHash, hashForRoute, hashForRegion
   };
@@ -184,19 +207,20 @@
 
   function fmtMoney(n, opts) {
     if (n == null || !isFinite(Number(n))) return "—";
+    const options = (typeof opts === "string") ? { currency: opts } : (opts || {});
     return Number(n).toLocaleString(locale(), Object.assign({
       style: "currency",
       currency: "USD",
       maximumFractionDigits: 0
-    }, opts || {}));
+    }, options));
   }
 
-  function fmtPerCapita(n, decimals) {
+  function fmtPerCapita(n, decimals, currency) {
     if (n == null || !isFinite(Number(n))) return "—";
     const d = decimals == null ? 2 : decimals;
     return Number(n).toLocaleString(locale(), {
       style: "currency",
-      currency: "USD",
+      currency: currency || "USD",
       minimumFractionDigits: d,
       maximumFractionDigits: d
     });
@@ -266,7 +290,7 @@
       const swatchBorder = s.color.toLowerCase() === "#ffffff" || s.color.toLowerCase() === "#fff"
         ? " fv-swatch-white" : "";
       return `<li><span class="fv-swatch${swatchBorder}" style="background:${esc(s.color)}"></span>` +
-        `<span>${esc(s.label)} ${esc(fmtMoney(s.amount))} (${esc(fmtPct(pcts[i]))})</span></li>`;
+        `<span>${esc(s.label)} ${esc(fmtMoney(s.amount, { currency: regionCurrency(region) }))} (${esc(fmtPct(pcts[i]))})</span></li>`;
     }).join("");
     return `<figure class="fv-pie">
       <figcaption class="fv-pie-sub">${esc(pie.subtitle || "")}</figcaption>
@@ -307,30 +331,45 @@
     return name + " — " + links;
   }
 
+  function descText(region, comparison, field, i18nKey) {
+    if (comparison && comparison[field]) return comparison[field];
+    if (region && region[field]) return region[field];
+    return t(i18nKey);
+  }
+
   function renderPerCapita(region, comparison) {
-    const rows = ((comparison && comparison.per_capita_rows) || region.per_capita_rows || []).map(row => {
+    const rowSrc = (comparison && comparison.per_capita_rows) || region.per_capita_rows || [];
+    if (!rowSrc.length) return "";
+    const currency = regionCurrency(region);
+    const showUsd = currency !== "USD" && rowSrc.some(row => row.show_usd !== false);
+    const rows = rowSrc.map(row => {
       const resolved = resolveAmount(region, row.amount_from);
       const pop = population(region, row.population_id);
       const raw = resolved && pop ? perCapitaValue(resolved.amount, pop.count) : null;
-      const display = raw == null ? "—" : fmtPerCapita(raw, row.decimals);
+      const display = raw == null ? "—" : fmtPerCapita(raw, row.decimals, currency);
+      const usdRaw = (showUsd && resolved && pop && resolved.amount_usd != null)
+        ? perCapitaValue(resolved.amount_usd, pop.count) : null;
+      const usdDisplay = usdRaw == null ? "—" : fmtPerCapita(usdRaw, row.decimals, "USD");
       const popBits = [];
       if (row.population_note) popBits.push(esc(row.population_note));
       if (pop) popBits.push(popLinks(pop));
       return `<tr>
         <th scope="row">${esc(row.label)}</th>
         <td class="num">${esc(display)}</td>
+        ${showUsd ? `<td class="num">${esc(usdDisplay)}</td>` : ""}
         <td>${popBits.join(" — ")}</td>
       </tr>`;
     }).join("");
     return `<section class="fv-section" aria-labelledby="fv-per-capita-h">
       <h3 class="fv-h" id="fv-per-capita-h">${esc(t("per_capita_h"))}</h3>
-      <p class="fv-desc">${esc(t("per_capita_desc"))}</p>
+      <p class="fv-desc">${esc(descText(region, comparison, "per_capita_desc", "per_capita_desc"))}</p>
       <div class="fv-table-wrap">
         <table class="fv-table">
           <thead>
             <tr>
               <th>${esc(t("col_measure"))}</th>
               <th class="num">${esc(t("col_per_capita"))}</th>
+              ${showUsd ? `<th class="num">${esc(t("col_per_capita_usd"))}</th>` : ""}
               <th>${esc(t("col_population"))}</th>
             </tr>
           </thead>
@@ -346,16 +385,24 @@
     return `<a href="${esc(item.source_url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
   }
 
-  function figureCell(item) {
+  function figureCell(item, region) {
+    const cur = item.currency || regionCurrency(region);
+    const money = (n, c) => fmtMoney(n, { currency: c || "USD" });
     if (item.related_figures && item.related_figures.length) {
-      const main = `${esc(t("figure_revenue"))} ${esc(fmtMoney(item.amount))}`;
-      const extra = item.related_figures.map(f => `${esc(f.label)} ${esc(fmtMoney(f.amount))}`).join("; ");
+      const main = `${esc(t("figure_revenue"))} ${esc(money(item.amount, cur))}`;
+      const extra = item.related_figures.map(f => `${esc(f.label)} ${esc(money(f.amount, f.currency || cur))}`).join("; ");
       return main + "; " + extra;
     }
-    let main = fmtMoney(item.amount);
-    if (item.currency === "CAD" && item.amount_cad != null) {
-      const cad = Number(item.amount_cad).toLocaleString(locale(), { style: "currency", currency: "CAD", maximumFractionDigits: 0 });
-      main = cad + " (" + fmtMoney(item.amount) + ")";
+    let main;
+    if (item.native_currency && item.amount_native != null && item.native_currency !== cur) {
+      main = money(item.amount_native, item.native_currency) + " (" + money(item.amount, cur) + ")";
+      if (item.amount_usd != null && cur !== "USD") main += " (" + money(item.amount_usd, "USD") + ")";
+    } else if (item.currency === "CAD" && item.amount_cad != null) {
+      main = money(item.amount_cad, "CAD") + " (" + money(item.amount, "USD") + ")";
+    } else if (item.amount_usd != null && cur !== "USD") {
+      main = money(item.amount, cur) + " (" + money(item.amount_usd, "USD") + ")";
+    } else {
+      main = money(item.amount, cur);
     }
     const note = item.notes ? ` (${esc(item.notes)})` : "";
     return esc(main) + note;
@@ -368,6 +415,8 @@
     if (tags.indexOf("affil") !== -1) bits.push(t("tag_affil"));
     if (tags.indexOf("ins") !== -1) bits.push(t("tag_ins"));
     if (tags.indexOf("political") !== -1) bits.push(t("tag_political"));
+    if (tags.indexOf("excluded") !== -1) bits.push(t("tag_excluded"));
+    if (tags.indexOf("not_adjusted") !== -1) bits.push(t("tag_not_adjusted"));
     if (item.notes) bits.push(item.notes);
     if (item.note) bits.push(item.note);
     if (item.source_table_note) bits.push(item.source_table_note);
@@ -389,10 +438,10 @@
     return name;
   }
 
-  function itemRow(item) {
+  function itemRow(item, region) {
     return `<tr>
       <th scope="row">${nameCell(item)}</th>
-      <td class="num">${figureCell(item)}</td>
+      <td class="num">${figureCell(item, region)}</td>
       <td>${esc(item.year || "—")}</td>
       <td>${sourceLink(item)}</td>
     </tr>`;
@@ -431,21 +480,21 @@
           </tr>`;
         });
       } else if (sec.id === "jfna_campaign") {
-        rows = series.filter(s => s.bucket === "jfna_campaign").map(itemRow);
+        rows = series.filter(s => s.bucket === "jfna_campaign").map(s => itemRow(s, region));
       } else if (sec.id === "identity_advocacy") {
         const g = byId(groups, "identity_advocacy");
         const map = orgMap(region);
         const ids = g ? groupOrgIds(region, g) : [];
-        rows = ids.map(id => map[id]).filter(Boolean).map(itemRow);
+        rows = ids.map(id => map[id]).filter(Boolean).map(o => itemRow(o, region));
       } else {
-        rows = orgs.filter(o => o.bucket === sec.id && o.in_source_table !== false).map(itemRow);
+        rows = orgs.filter(o => o.bucket === sec.id && o.in_source_table !== false).map(o => itemRow(o, region));
       }
       if (!rows.length) return;
       body += `<tr class="fv-section-row"><th colspan="4">${esc(sec.label)}</th></tr>` + rows.join("");
     });
     return `<section class="fv-section" aria-labelledby="fv-sources-h">
       <h3 class="fv-h" id="fv-sources-h">${esc(t("sources_h"))}</h3>
-      <p class="fv-desc">${esc(t("sources_desc"))}</p>
+      <p class="fv-desc">${esc(descText(region, comparison, "sources_desc", "sources_desc"))}</p>
       <div class="fv-table-wrap">
         <table class="fv-table">
           <thead>
@@ -483,7 +532,7 @@
   function renderSwitchers(region, comparison) {
     return `<div class="fv-switcher-wrap">
       ${switcher(data.regions, region.id, "data-region", "regions_label")}
-      ${switcher(region.comparisons, comparison && comparison.id, "data-comparison", "comparisons_label")}
+      ${(region.comparisons || []).length > 1 ? switcher(region.comparisons, comparison && comparison.id, "data-comparison", "comparisons_label") : ""}
     </div>`;
   }
 

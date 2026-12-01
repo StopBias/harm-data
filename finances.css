@@ -9,10 +9,10 @@ body.finances-active .layout { display: none !important; }
 .fv-badge { background: #fdf0d5; color: #8a5a00; text-transform: uppercase; letter-spacing: 0.04em; }
 .fv-inner .ex-lede { font-size: 0.95rem; line-height: 1.5; color: var(--muted); max-width: 860px; margin: 0 0 18px; }
 
-.fv-switcher-wrap { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; margin: 0 0 18px; }
+.fv-switcher-wrap { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; margin: 0 0 18px; max-width: 100%; }
 .fv-switcher {
-  display: flex; gap: 0; background: #fff; border-radius: 4px;
-  box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgba(0,0,0,0.06); overflow: hidden;
+  display: flex; flex-wrap: wrap; gap: 0; background: #fff; border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgba(0,0,0,0.06); overflow: hidden; max-width: 100%;
 }
 .fv-switcher button {
   font: inherit; font-size: 0.86rem; color: var(--ink);

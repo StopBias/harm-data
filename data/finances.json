@@ -1,5 +1,5 @@
 {
-  "comment": "To add a region (Europe, Australia, New Zealand, etc.), append an object to regions[] with a unique id. The Finances tab builds the region list, comparison views, hash routes (#finances/<id> or #finances/<id>/<comparison>), pies, tables and caveats from this file only; no JavaScript change is required. North America is the only region so far. Organization rows were copied from the Oracle tally worksheet; that worksheet was not edited.",
+  "comment": "To add a region, append an object to regions[] with a unique id. The Finances tab builds the region list, comparison views, hash routes (#finances/<id> or #finances/<id>/<comparison>), pies, tables and caveats from this file; currency display and per-capita formatting read each region’s currency field (USD if omitted). Organization rows for North America were copied from the Oracle tally worksheet; rows for the United Kingdom, Australia, New Zealand, France and Germany were copied from the Oracle international worksheet. Those worksheets were not edited. Italy and Sweden appear in that international worksheet but are not regions in this file.",
   "default_region": "north-america",
   "provisional": true,
   "regions": [
@@ -1799,6 +1799,3608 @@
         "Canadians could report several origins, so the Canadian count includes anyone reporting any European origin, while the US count is non-Hispanic white alone; the definitions are not identical.",
         "Population denominators are approximate: Pew 2020 US Jewish population (7.5 million) plus Statistics Canada 2021 Jewish by religion (335,295) for ethnic Jewish people; US Census 2020 non-Hispanic White alone (191,697,647) plus Statistics Canada 2021, 52.5% of 36,328,475 people in private households (25% sample), about 19.07 million, for the ethnic European rows.",
         "Political 501(c)(4) spending is shown separately and is not included in the pies. No European equivalent was found. Armenian organizations are a separate bucket and are also not in the pies."
+      ],
+      "currency": "USD"
+    },
+    {
+      "id": "united-kingdom",
+      "label": "United Kingdom",
+      "currency": "GBP",
+      "default_comparison": "communal",
+      "fx": {
+        "note": "ECB euro foreign-exchange reference rates for 2026-11-30, via api.frankfurter.app",
+        "url": "https://api.frankfurter.app/2026-11-30?from=USD",
+        "usd_per_unit": {
+          "GBP": 1.304819,
+          "AUD": 0.66107,
+          "NZD": 0.5428,
+          "EUR": 1.0894,
+          "DKK": 0.145766
+        }
+      },
+      "populations": [
+        {
+          "id": "uk_jewish_ew",
+          "label": "England and Wales, Census 2021, Jewish by religion or ethnic group",
+          "count": 287360,
+          "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/religion/articles/jewishidentityenglandandwales/census2021",
+          "url_labels": [
+            "ONS, Jewish identity, England and Wales, Census 2021"
+          ]
+        },
+        {
+          "id": "uk_jewish_scotland",
+          "label": "Scotland, Census 2022, Jewish by religion or ethnic group",
+          "count": 7313,
+          "url": "https://www.scotlandscensus.gov.uk/census-blog/further-information-on-the-jewish-and-sikh-populations/",
+          "url_labels": [
+            "National Records of Scotland census blog"
+          ]
+        },
+        {
+          "id": "ethnic_jewish_uk",
+          "label": "ethnic Jewish people (England, Wales and Scotland)",
+          "count": 294673,
+          "parts_ids": [
+            "uk_jewish_ew",
+            "uk_jewish_scotland"
+          ]
+        },
+        {
+          "id": "uk_white_ew",
+          "label": "England and Wales, Census 2021, high-level ‘White’ ethnic group (ONS publishes 48.7 million, rounded)",
+          "count": 48700000,
+          "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/ethnicity/bulletins/ethnicgroupenglandandwales/census2021",
+          "url_labels": [
+            "ONS ethnic group, England and Wales, Census 2021"
+          ]
+        },
+        {
+          "id": "uk_white_scotland",
+          "label": "Scotland, Census 2022, all White groups (ScotPHO summary of NRS census tables)",
+          "count": 5051875,
+          "url": "https://www.scotpho.org.uk/population-groups/ethnic-minorities/data/population-composition/",
+          "url_labels": [
+            "Public Health Scotland (ScotPHO) population composition"
+          ]
+        },
+        {
+          "id": "ethnic_european_uk",
+          "label": "‘White’ population of England, Wales and Scotland (used as the official European-descent proxy)",
+          "count": 53751875,
+          "parts_ids": [
+            "uk_white_ew",
+            "uk_white_scotland"
+          ]
+        }
+      ],
+      "organizations": [
+        {
+          "id": "united-kingdom-jewish-care",
+          "name": "Jewish Care",
+          "amount": 81837000,
+          "currency": "GBP",
+          "amount_usd": 106782448,
+          "year": "FYE 2025-03-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/802559",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Social care; large share from local-authority/NHS care fees"
+        },
+        {
+          "id": "united-kingdom-community-security-trust-cst",
+          "name": "Community Security Trust (CST)",
+          "amount": 34995677,
+          "currency": "GBP",
+          "amount_usd": 45663014,
+          "year": "FYE 2025-12-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1042391",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Security. Separately administers the Home Office Jewish Community Protective Security Grant (GBP 28M in 2025/26; state funding)"
+        },
+        {
+          "id": "united-kingdom-norwood",
+          "name": "Norwood",
+          "amount": 34387000,
+          "currency": "GBP",
+          "amount_usd": 44868800,
+          "year": "FYE 2025-03-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1059050",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Disability/children services; substantial statutory fees"
+        },
+        {
+          "id": "united-kingdom-nightingale-hammerson",
+          "name": "Nightingale Hammerson",
+          "amount": 30806000,
+          "currency": "GBP",
+          "amount_usd": 40196245,
+          "year": "FYE 2025-09-30",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/207316",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Care homes; statutory fees"
+        },
+        {
+          "id": "united-kingdom-jnf-charitable-trust-jnf-uk",
+          "name": "JNF Charitable Trust (JNF UK)",
+          "amount": 21956000,
+          "currency": "GBP",
+          "amount_usd": 28648599,
+          "year": "FYE 2025-12-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/225910",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Israel-directed"
+        },
+        {
+          "id": "united-kingdom-urdd-gobaith-cymru",
+          "name": "Urdd Gobaith Cymru",
+          "amount": 18325446,
+          "currency": "GBP",
+          "amount_usd": 23911385,
+          "year": "FYE 2025-03-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/524481",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "european_heritage",
+          "category": "indigenous/national-language",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Welsh-language youth body; large Welsh Government funding. Classification: national-language/cultural, not diaspora"
+        },
+        {
+          "id": "united-kingdom-world-jewish-relief",
+          "name": "World Jewish Relief",
+          "amount": 15456679,
+          "currency": "GBP",
+          "amount_usd": 20168164,
+          "year": "FYE 2025-06-30",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/290767",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Overseas relief, not domestic communal"
+        },
+        {
+          "id": "united-kingdom-united-jewish-israel-appeal-ujia",
+          "name": "United Jewish Israel Appeal (UJIA)",
+          "amount": 12531000,
+          "currency": "GBP",
+          "amount_usd": 16350683,
+          "year": "FYE 2025-09-30",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1060078",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Israel/overseas-directed programmes"
+        },
+        {
+          "id": "united-kingdom-federation-of-jewish-services-manchester",
+          "name": "Federation of Jewish Services (Manchester)",
+          "amount": 10272386,
+          "currency": "GBP",
+          "amount_usd": 13403601,
+          "year": "FYE 2025-03-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1117126",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Statutory care contracts"
+        },
+        {
+          "id": "united-kingdom-mudiad-meithrin",
+          "name": "Mudiad Meithrin",
+          "amount": 9007000,
+          "currency": "GBP",
+          "amount_usd": 11752502,
+          "year": "FYE 2025-03-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1022320",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "european_heritage",
+          "category": "indigenous/national-language",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Welsh-medium early years; mostly Welsh Government funded"
+        },
+        {
+          "id": "united-kingdom-jewish-blind-physically-handicapped-society",
+          "name": "Jewish Blind & Physically Handicapped Society",
+          "amount": 8059198,
+          "currency": "GBP",
+          "amount_usd": 10515792,
+          "year": "FYE 2025-12-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/259480",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Housing/disability"
+        },
+        {
+          "id": "united-kingdom-chabad-lubavitch-uk",
+          "name": "Chabad Lubavitch UK",
+          "amount": 6494429,
+          "currency": "GBP",
+          "amount_usd": 8474052,
+          "year": "FYE 2025-12-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/227638",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "religious (excluded from totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Religious body"
+        },
+        {
+          "id": "united-kingdom-camp-simcha",
+          "name": "Camp Simcha",
+          "amount": 4441857,
+          "currency": "GBP",
+          "amount_usd": 5795818,
+          "year": "FYE 2025-12-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1180646",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Children's illness support"
+        },
+        {
+          "id": "united-kingdom-jw3-trust",
+          "name": "JW3 Trust",
+          "amount": 4358110,
+          "currency": "GBP",
+          "amount_usd": 5686543,
+          "year": "FYE 2025-12-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1117644",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Community/cultural centre"
+        },
+        {
+          "id": "united-kingdom-london-irish-centre",
+          "name": "London Irish Centre",
+          "amount": 4066837,
+          "currency": "GBP",
+          "amount_usd": 5306485,
+          "year": "FYE 2025-09-30",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1149787",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "european_heritage",
+          "category": "diaspora",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Irish diaspora welfare/culture"
+        },
+        {
+          "id": "united-kingdom-leeds-jewish-welfare-board",
+          "name": "Leeds Jewish Welfare Board",
+          "amount": 3679201,
+          "currency": "GBP",
+          "amount_usd": 4800690,
+          "year": "FYE 2025-03-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1041257",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Statutory care contracts"
+        },
+        {
+          "id": "united-kingdom-jewish-leadership-council",
+          "name": "Jewish Leadership Council",
+          "amount": 2285375,
+          "currency": "GBP",
+          "amount_usd": 2982000,
+          "year": "FYE 2025-12-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1115343",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Representative/advocacy"
+        },
+        {
+          "id": "united-kingdom-jewish-lads-and-girls-brigade",
+          "name": "Jewish Lads' and Girls' Brigade",
+          "amount": 2113583,
+          "currency": "GBP",
+          "amount_usd": 2757843,
+          "year": "FYE 2025-03-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/286950",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Youth"
+        },
+        {
+          "id": "united-kingdom-board-of-deputies-charitable-foundation",
+          "name": "Board of Deputies Charitable Foundation",
+          "amount": 1905899,
+          "currency": "GBP",
+          "amount_usd": 2486853,
+          "year": "FYE 2025-12-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1058107",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Representative body's charity arm"
+        },
+        {
+          "id": "united-kingdom-polish-institute-and-sikorski-museum",
+          "name": "Polish Institute and Sikorski Museum",
+          "amount": 1770856,
+          "currency": "GBP",
+          "amount_usd": 2310646,
+          "year": "FYE 2025-12-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/312168",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "european_heritage",
+          "category": "diaspora",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Polish diaspora heritage"
+        },
+        {
+          "id": "united-kingdom-polish-social-and-cultural-association-posk",
+          "name": "Polish Social and Cultural Association (POSK)",
+          "amount": 1651171,
+          "currency": "GBP",
+          "amount_usd": 2154479,
+          "year": "FYE 2025-12-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/236745",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "european_heritage",
+          "category": "diaspora",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Polish diaspora"
+        },
+        {
+          "id": "united-kingdom-union-of-orthodox-hebrew-congregations",
+          "name": "Union of Orthodox Hebrew Congregations",
+          "amount": 1645303,
+          "currency": "GBP",
+          "amount_usd": 2146822,
+          "year": "FYE 2025-12-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1158987",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "religious (excluded from totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Religious body"
+        },
+        {
+          "id": "united-kingdom-jewish-women-s-aid",
+          "name": "Jewish Women's Aid",
+          "amount": 1487644,
+          "currency": "GBP",
+          "amount_usd": 1941106,
+          "year": "FYE 2025-07-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1047045",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "united-kingdom-f-isean-nan-g-idheal",
+          "name": "Fèisean nan Gàidheal",
+          "amount": 1450744,
+          "currency": "GBP",
+          "amount_usd": 1892958,
+          "year": "FYE 2025-03-31",
+          "source_url": "https://www.oscr.org.uk/about-charities/search-the-register/charity-details?number=SC002040",
+          "source_label": "Source",
+          "country": "UK",
+          "bucket": "european_heritage",
+          "category": "indigenous/national-language",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Gaelic arts tuition; public funding. Classification: national-language/cultural"
+        },
+        {
+          "id": "united-kingdom-b-nai-b-rith-hillel-foundation",
+          "name": "B'nai B'rith Hillel Foundation",
+          "amount": 1371494,
+          "currency": "GBP",
+          "amount_usd": 1789551,
+          "year": "FYE 2025-06-30",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/313503",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Students"
+        },
+        {
+          "id": "united-kingdom-partnership-for-jewish-schools-pajes",
+          "name": "Partnership for Jewish Schools (PaJeS)",
+          "amount": 1312624,
+          "currency": "GBP",
+          "amount_usd": 1712736,
+          "year": "FYE 2025-12-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1168444",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Schools support body (schools themselves excluded)"
+        },
+        {
+          "id": "united-kingdom-irish-cultural-centre-hammersmith",
+          "name": "Irish Cultural Centre Hammersmith",
+          "amount": 1086516,
+          "currency": "GBP",
+          "amount_usd": 1417706,
+          "year": "FYE 2025-03-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1122387",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "european_heritage",
+          "category": "diaspora",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Irish diaspora"
+        },
+        {
+          "id": "united-kingdom-hellenic-community-trust",
+          "name": "Hellenic Community Trust",
+          "amount": 910791,
+          "currency": "GBP",
+          "amount_usd": 1188417,
+          "year": "FYE 2025-12-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1010360",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "european_heritage",
+          "category": "diaspora",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Greek/Greek-Cypriot diaspora"
+        },
+        {
+          "id": "united-kingdom-jewish-museum-london",
+          "name": "Jewish Museum London",
+          "amount": 847721,
+          "currency": "GBP",
+          "amount_usd": 1106122,
+          "year": "FYE 2025-03-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1009819",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Culture/heritage"
+        },
+        {
+          "id": "united-kingdom-gaelic-books-council",
+          "name": "Gaelic Books Council",
+          "amount": 672543,
+          "currency": "GBP",
+          "amount_usd": 877547,
+          "year": "FYE 2026-03-31",
+          "source_url": "https://www.oscr.org.uk/about-charities/search-the-register/charity-details?number=SC025026",
+          "source_label": "Source",
+          "country": "UK",
+          "bucket": "european_heritage",
+          "category": "indigenous/national-language",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Gaelic publishing; public funding. Classification: national-language/cultural"
+        },
+        {
+          "id": "united-kingdom-jewish-care-scotland",
+          "name": "Jewish Care Scotland",
+          "amount": 645338,
+          "currency": "GBP",
+          "amount_usd": 842049,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.oscr.org.uk/about-charities/search-the-register/charity-details?number=SC005267",
+          "source_label": "Source",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "united-kingdom-an-comunn-g-idhealach",
+          "name": "An Comunn Gàidhealach",
+          "amount": 611723,
+          "currency": "GBP",
+          "amount_usd": 798188,
+          "year": "FYE 2025-06-30",
+          "source_url": "https://www.oscr.org.uk/about-charities/search-the-register/charity-details?number=SC001282",
+          "source_label": "Source",
+          "country": "UK",
+          "bucket": "european_heritage",
+          "category": "indigenous/national-language",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Gaelic language/culture (Royal National Mòd). Classification: national-language/cultural"
+        },
+        {
+          "id": "united-kingdom-irish-in-britain",
+          "name": "Irish in Britain",
+          "amount": 553261,
+          "currency": "GBP",
+          "amount_usd": 721905,
+          "year": "FYE 2025-03-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1092268",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "european_heritage",
+          "category": "diaspora",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Irish diaspora"
+        },
+        {
+          "id": "united-kingdom-polish-educational-society",
+          "name": "Polish Educational Society",
+          "amount": 470823,
+          "currency": "GBP",
+          "amount_usd": 614339,
+          "year": "FYE 2025-12-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1159980",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "european_heritage",
+          "category": "diaspora",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Polish Saturday schools"
+        },
+        {
+          "id": "united-kingdom-jewish-volunteering-network",
+          "name": "Jewish Volunteering Network",
+          "amount": 425814,
+          "currency": "GBP",
+          "amount_usd": 555610,
+          "year": "FYE 2025-03-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1130719",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "united-kingdom-manchester-jewish-community-care",
+          "name": "Manchester Jewish Community Care",
+          "amount": 423326,
+          "currency": "GBP",
+          "amount_usd": 552364,
+          "year": "FYE 2025-12-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/257238",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "united-kingdom-kisharon-charitable-trust",
+          "name": "Kisharon Charitable Trust",
+          "amount": 405784,
+          "currency": "GBP",
+          "amount_usd": 529475,
+          "year": "FYE 2025-08-31",
+          "source_url": "https://register-of-charities.charitycommission.gov.uk/charity-search/-/charity-details/1194007",
+          "source_label": "Charity Commission register",
+          "country": "UK",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Disability"
+        }
+      ],
+      "series": [],
+      "groups": [
+        {
+          "id": "jewish_communal_gross",
+          "label": "Jewish communal organizations (23)",
+          "bucket": "jewish_communal",
+          "exclude_tags": [
+            "excluded"
+          ],
+          "expected_sum": 276004710,
+          "expected_sum_exact": 276004710,
+          "expected_sum_usd": 360136106
+        },
+        {
+          "id": "jewish_communal_adjusted",
+          "label": "Jewish communal organizations, adjusted (20)",
+          "bucket": "jewish_communal",
+          "exclude_tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "expected_sum": 226061031,
+          "expected_sum_exact": 226061031,
+          "expected_sum_usd": 294968660
+        },
+        {
+          "id": "european_heritage_gross",
+          "label": "Ethnic European heritage organizations (12)",
+          "bucket": "european_heritage",
+          "exclude_tags": [
+            "excluded"
+          ],
+          "expected_sum": 40577711,
+          "expected_sum_exact": 40577711,
+          "expected_sum_usd": 52946557
+        },
+        {
+          "id": "european_heritage_adjusted",
+          "label": "Ethnic European heritage organizations, adjusted (7)",
+          "bucket": "european_heritage",
+          "exclude_tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "expected_sum": 10510255,
+          "expected_sum_exact": 10510255,
+          "expected_sum_usd": 13713977
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "communal",
+          "label": "Communal organizations",
+          "title": "Comparison of Annual Funding: Ethnic European Heritage Organizations vs Jewish Communal Organizations (United Kingdom)",
+          "chart_footer": "Sources: Charity Commission for England and Wales register, years cited. Population: ONS Census 2021 (England and Wales) and National Records of Scotland Census 2022; Scotland’s ‘White’ count is from the ScotPHO summary of NRS tables. US dollar figures use ECB euro foreign-exchange reference rates for 30 November 2026 (via api.frankfurter.app): GBP 1.304819, AUD 0.66107, NZD 0.5428, EUR 1.0894, DKK 0.145766. Slices drawn to true proportion.",
+          "pies": [
+            {
+              "id": "gross",
+              "subtitle": "Broad / All identified communal and ethnic organizations",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "european_heritage_gross"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "jewish_communal_gross"
+                  },
+                  "color": "#e01010"
+                }
+              ]
+            },
+            {
+              "id": "adjusted",
+              "subtitle": "Adjusted / Excludes Israel/overseas bodies, grant-making foundations that may double count, subsidiaries, and uncertain classifications; UK European adjusted is diaspora bodies only, without Welsh or Gaelic language bodies",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "european_heritage_adjusted"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "jewish_communal_adjusted"
+                  },
+                  "color": "#e01010"
+                }
+              ]
+            }
+          ],
+          "per_capita_rows": [
+            {
+              "label": "Jewish communal organizations, broad",
+              "amount_from": {
+                "type": "group",
+                "id": "jewish_communal_gross"
+              },
+              "population_id": "ethnic_jewish_uk",
+              "population_note": "per ethnic Jewish person",
+              "decimals": 2,
+              "expected": 936.65
+            },
+            {
+              "label": "Jewish communal organizations, adjusted",
+              "amount_from": {
+                "type": "group",
+                "id": "jewish_communal_adjusted"
+              },
+              "population_id": "ethnic_jewish_uk",
+              "population_note": "per ethnic Jewish person",
+              "decimals": 2,
+              "expected": 767.16
+            },
+            {
+              "label": "Ethnic European heritage organizations, broad",
+              "amount_from": {
+                "type": "group",
+                "id": "european_heritage_gross"
+              },
+              "population_id": "ethnic_european_uk",
+              "population_note": "per person in the ‘White’ count (England, Wales and Scotland)",
+              "decimals": 2,
+              "expected": 0.75
+            },
+            {
+              "label": "Ethnic European heritage organizations, adjusted",
+              "amount_from": {
+                "type": "group",
+                "id": "european_heritage_adjusted"
+              },
+              "population_id": "ethnic_european_uk",
+              "population_note": "per person in the ‘White’ count (England, Wales and Scotland)",
+              "decimals": 2,
+              "expected": 0.2
+            }
+          ],
+          "per_capita_desc": "Each row divides a published total in pounds sterling by the official count named in the last column. Ethnic Jewish figures add the ONS 2021 England and Wales count (Jewish by religion or ethnic group) to the National Records of Scotland 2022 count. Ethnic European figures use the official ‘White’ counts for England and Wales (ONS, 48.7 million, rounded) and Scotland (ScotPHO summary of the NRS census). Northern Ireland is not in the denominators because no Northern Ireland bodies are in the tally. US dollar amounts use the ECB rate of 30 November 2026."
+        }
+      ],
+      "pie_style": {
+        "background": "#000000",
+        "title_color": "#ffffff",
+        "subtitle_color": "#ffffff",
+        "footer_color": "#9a9a9a",
+        "heritage_start_deg": 0,
+        "heritage_start_note": "0 degrees is 3 o'clock. The first (heritage) slice starts there so the white wedge sits on the right."
+      },
+      "sources_desc": "Organization rows are total income from the Charity Commission for England and Wales register, for the year cited. US dollar figures use ECB euro foreign-exchange reference rates for 30 November 2026 (via api.frankfurter.app): GBP 1.304819, AUD 0.66107, NZD 0.5428, EUR 1.0894, DKK 0.145766.",
+      "source_table_sections": [
+        {
+          "id": "jewish_communal",
+          "label": "Jewish communal organizations (United Kingdom)"
+        },
+        {
+          "id": "european_heritage",
+          "label": "Ethnic European heritage organizations (United Kingdom)"
+        },
+        {
+          "id": "populations",
+          "label": "Population sources"
+        }
+      ],
+      "caveats": [
+        "These are the largest bodies found, not a full census of either side.",
+        "Most money on both sides is aged care, welfare and schools, much of it government-funded.",
+        "The ethnic European population uses the official ‘White’ category. Scotland’s ‘White’ figure is from the ScotPHO summary of the census, because the NRS headline report gives percentages only.",
+        "‘White’ is the closest official European-descent proxy; it also includes Jewish respondents who ticked White.",
+        "Northern Ireland is excluded (no Northern Ireland bodies are in the tally).",
+        "The adjusted European total is diaspora bodies only; Welsh and Gaelic language bodies stay in the broad total but are taken out of the adjusted total.",
+        "Schools, synagogues and other religious-ethnic bodies are listed in the source table but are not included in the pie totals."
+      ]
+    },
+    {
+      "id": "australia",
+      "label": "Australia",
+      "currency": "AUD",
+      "default_comparison": "communal",
+      "fx": {
+        "note": "ECB euro foreign-exchange reference rates for 2026-11-30, via api.frankfurter.app",
+        "url": "https://api.frankfurter.app/2026-11-30?from=USD",
+        "usd_per_unit": {
+          "GBP": 1.304819,
+          "AUD": 0.66107,
+          "NZD": 0.5428,
+          "EUR": 1.0894,
+          "DKK": 0.145766
+        }
+      },
+      "populations": [
+        {
+          "id": "ethnic_jewish_aus",
+          "label": "Australia, Census 2021, Judaism religious affiliation",
+          "count": 99956,
+          "display": "ABS Census 2021, Judaism 99,956 (national). The worksheet linked a local QuickStats page (area 208021178) that reports this national figure in the Australia column.",
+          "urls": [
+            "https://abs.gov.au/census/find-census-data/quickstats/2021/208021178",
+            "https://abs.gov.au/census/find-census-data/quickstats/2021/AUS"
+          ],
+          "url_labels": [
+            "ABS QuickStats page linked in the worksheet (area 208021178)",
+            "ABS Census 2021 Australia QuickStats (national total persons)"
+          ]
+        },
+        {
+          "id": "aus_total_persons",
+          "label": "Australia, Census 2021, total persons (used as a lower-bound European denominator)",
+          "count": 25422788,
+          "display": "ABS Census 2021 total persons 25,422,788, used as a lower-bound per-resident denominator because the ABS has no official European-ancestry count",
+          "urls": [
+            "https://abs.gov.au/census/find-census-data/quickstats/2021/AUS",
+            "https://www.abs.gov.au/statistics/detailed-methodology-information/information-papers/understanding-and-using-ancestry-data"
+          ],
+          "url_labels": [
+            "ABS Census 2021 Australia QuickStats",
+            "ABS, Understanding and using ancestry data"
+          ]
+        }
+      ],
+      "organizations": [
+        {
+          "id": "australia-sir-moses-montefiore-jewish-home",
+          "name": "Sir Moses Montefiore Jewish Home",
+          "amount": 141915000,
+          "currency": "AUD",
+          "amount_usd": 93815694,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=55390901239 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "aged care/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Government revenue AUD 63,161,000 (45% of revenue); Government revenue 63,161,000 AUD"
+        },
+        {
+          "id": "australia-jewish-care-victoria-inc",
+          "name": "Jewish Care (Victoria) Inc",
+          "amount": 110943468,
+          "currency": "AUD",
+          "amount_usd": 73341355,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=78345431247 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "aged care/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Government revenue AUD 59,511,846 (54% of revenue); Government revenue 59,511,846 AUD"
+        },
+        {
+          "id": "australia-fronditha-care",
+          "name": "Fronditha Care",
+          "amount": 106897205,
+          "currency": "AUD",
+          "amount_usd": 70666494,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=71424124816 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Greek aged care; Government revenue AUD 82,361,147 (77% of revenue); Government revenue 82,361,147 AUD"
+        },
+        {
+          "id": "australia-italian-benevolent-foundation-sa-incorporated",
+          "name": "Italian Benevolent Foundation (Sa) Incorporated",
+          "amount": 60863015,
+          "currency": "AUD",
+          "amount_usd": 40234690,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=52756107562 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Italian aged care (SA); Government revenue AUD 36,485,453 (60% of revenue); Government revenue 36,485,453 AUD"
+        },
+        {
+          "id": "australia-moriah-war-memorial-college-association",
+          "name": "MORIAH WAR MEMORIAL COLLEGE ASSOCIATION",
+          "amount": 56998702,
+          "currency": "AUD",
+          "amount_usd": 37680110,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=98077604961 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "day school (listed separately, not in totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Schools excluded from both sides; Government revenue AUD 9,569,870 (17% of revenue); Government revenue 9,569,870 AUD"
+        },
+        {
+          "id": "australia-united-israel-appeal-refugee-relief-fund-limited",
+          "name": "United Israel Appeal Refugee Relief Fund Limited",
+          "amount": 50889748,
+          "currency": "AUD",
+          "amount_usd": 33641666,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=75071207094 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "Israel/overseas",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "United Israel Appeal; Israel-directed; Government revenue AUD 0 (0% of revenue)"
+        },
+        {
+          "id": "australia-mount-scopus-memorial-college-limited",
+          "name": "Mount Scopus Memorial College Limited",
+          "amount": 47767550,
+          "currency": "AUD",
+          "amount_usd": 31577676,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=58007240146 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "day school (listed separately, not in totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Schools excluded from both sides; Government revenue AUD 8,370,329 (18% of revenue); Government revenue 8,370,329 AUD"
+        },
+        {
+          "id": "australia-co-as-it-community-services-ltd",
+          "name": "CO.AS.IT. COMMUNITY SERVICES LTD.",
+          "amount": 46141196,
+          "currency": "AUD",
+          "amount_usd": 30502542,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=32068267816 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Co.As.It Vic services arm; possible overlap with Co.As.It Vic association; Government revenue AUD 39,600,225 (86% of revenue); Government revenue 39,600,225 AUD"
+        },
+        {
+          "id": "australia-bialik-college-limited",
+          "name": "Bialik College Limited",
+          "amount": 39740574,
+          "currency": "AUD",
+          "amount_usd": 26271286,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=93612235864 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "day school (listed separately, not in totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Schools excluded from both sides; Government revenue AUD 6,631,343 (17% of revenue); Government revenue 6,631,343 AUD"
+        },
+        {
+          "id": "australia-tabulam-and-templer-homes-for-the-aged-inc",
+          "name": "Tabulam And Templer Homes For The Aged Inc.",
+          "amount": 35189177,
+          "currency": "AUD",
+          "amount_usd": 23262496,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=45949886423 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "religious-ethnic (flagged, not in totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Templer Society (German Christian community) aged care; Government revenue AUD 32,292,880 (92% of revenue); Government revenue 32,292,880 AUD"
+        },
+        {
+          "id": "australia-russian-relief-association-of-st-sergius-of-radonezh",
+          "name": "Russian Relief Association Of St Sergius Of Radonezh",
+          "amount": 31927967,
+          "currency": "AUD",
+          "amount_usd": 21106609,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=20071400470 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "religious-ethnic (flagged, not in totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Russian Orthodox aged care; Government revenue AUD 25,305,773 (79% of revenue); Government revenue 25,305,773 AUD"
+        },
+        {
+          "id": "australia-italian-aged-care-incorporated",
+          "name": "Italian Aged Care Incorporated",
+          "amount": 31527149,
+          "currency": "AUD",
+          "amount_usd": 20841640,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=69948908547 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Italian aged care; Government revenue AUD 22,011,377 (70% of revenue); Government revenue 22,011,377 AUD"
+        },
+        {
+          "id": "australia-emanuel-school",
+          "name": "Emanuel School",
+          "amount": 31189085,
+          "currency": "AUD",
+          "amount_usd": 20618156,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=32002521342 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "day school (listed separately, not in totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Schools excluded from both sides; Government revenue AUD 4,360,656 (14% of revenue); Government revenue 4,360,656 AUD"
+        },
+        {
+          "id": "australia-co-as-it-italian-association-of-assistance",
+          "name": "Co As It Italian Association Of Assistance",
+          "amount": 25644833,
+          "currency": "AUD",
+          "amount_usd": 16953020,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=23002288539 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Co.As.It NSW; Government revenue AUD 19,263,305 (75% of revenue); Government revenue 19,263,305 AUD"
+        },
+        {
+          "id": "australia-australian-greek-welfare-society-limited",
+          "name": "Australian Greek Welfare Society Limited",
+          "amount": 25605236,
+          "currency": "AUD",
+          "amount_usd": 16926843,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=82005110305 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Greek welfare (Pronia); Government revenue AUD 5,538,818 (22% of revenue); Government revenue 5,538,818 AUD"
+        },
+        {
+          "id": "australia-greek-orthodox-community-of-st-george-brisbane",
+          "name": "Greek Orthodox Community Of St George Brisbane",
+          "amount": 24321718,
+          "currency": "AUD",
+          "amount_usd": 16078349,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=34586496769 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "religious-ethnic (flagged, not in totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Greek Orthodox community; Government revenue AUD 13,463,847 (55% of revenue); Government revenue 13,463,847 AUD"
+        },
+        {
+          "id": "australia-assisi-centre-limited",
+          "name": "Assisi Centre Limited",
+          "amount": 24265564,
+          "currency": "AUD",
+          "amount_usd": 16041227,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=33929275686 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Italian aged care with Catholic (Franciscan) affiliation; flagged; Government revenue AUD 14,598,129 (60% of revenue); Government revenue 14,598,129 AUD"
+        },
+        {
+          "id": "australia-emmy-monash-aged-care-inc",
+          "name": "Emmy Monash Aged Care Inc",
+          "amount": 23946158,
+          "currency": "AUD",
+          "amount_usd": 15830077,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=64022404782 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Government revenue AUD 13,127,687 (55% of revenue); Government revenue 13,127,687 AUD"
+        },
+        {
+          "id": "australia-co-as-it-italian-assistance-association",
+          "name": "Co.As.It. - Italian Assistance Association",
+          "amount": 23407216,
+          "currency": "AUD",
+          "amount_usd": 15473799,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=85005596485 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Co.As.It Vic association; Government revenue AUD 21,302,199 (91% of revenue); Government revenue 21,302,199 AUD"
+        },
+        {
+          "id": "australia-greek-orthodox-archdiocese-of-australiaconsolidated-trust-greek-welfare-centre-nsw",
+          "name": "Greek Orthodox Archdiocese Of Australiaconsolidated Trust Greek Welfare Centre NSW",
+          "amount": 22648561,
+          "currency": "AUD",
+          "amount_usd": 14972275,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=76359540164 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "religious-ethnic (flagged, not in totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Greek Orthodox Archdiocese welfare; Government revenue AUD 21,107,117 (93% of revenue); Government revenue 21,107,117 AUD"
+        },
+        {
+          "id": "australia-jewish-care",
+          "name": "Jewish Care",
+          "amount": 22557510,
+          "currency": "AUD",
+          "amount_usd": 14912084,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=29000041529 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "JewishCare NSW; registered name Jewish Care; Government revenue AUD 12,815,639 (57% of revenue); Government revenue 12,815,639 AUD"
+        },
+        {
+          "id": "australia-greek-orthodox-community-of-south-australia-incorporated",
+          "name": "Greek Orthodox Community Of South Australia Incorporated",
+          "amount": 21826275,
+          "currency": "AUD",
+          "amount_usd": 14428687,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=91927549135 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "religious-ethnic (flagged, not in totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Greek Orthodox community; Government revenue AUD 16,241,686 (74% of revenue); Government revenue 16,241,686 AUD"
+        },
+        {
+          "id": "australia-wolper-jewish-hospital-acnc-group",
+          "name": "Wolper Jewish Hospital_ACNC Group",
+          "amount": 21521455,
+          "currency": "AUD",
+          "amount_usd": 14227180,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=91111111465 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "health",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Wolper Jewish Hospital group; Government revenue AUD 0 (0% of revenue)"
+        },
+        {
+          "id": "australia-australian-croatian-cardinal-stepinac-association-limited",
+          "name": "Australian-Croatian Cardinal Stepinac Association Limited",
+          "amount": 21447002,
+          "currency": "AUD",
+          "amount_usd": 14177961,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=58136596444 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Croatian aged care named for a Catholic cardinal; religious-ethnic flag; Government revenue AUD 14,957,390 (70% of revenue); Government revenue 14,957,390 AUD"
+        },
+        {
+          "id": "australia-ukrainian-elderly-people-s-home",
+          "name": "Ukrainian Elderly People's Home",
+          "amount": 20808943,
+          "currency": "AUD",
+          "amount_usd": 13756160,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=57006305844 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Ukrainian aged care; Government revenue AUD 15,678,165 (75% of revenue); Government revenue 15,678,165 AUD"
+        },
+        {
+          "id": "australia-the-trustee-for-the-council-for-jewish-education-in-schools",
+          "name": "The Trustee For The Council For Jewish Education In Schools",
+          "amount": 18824425,
+          "currency": "AUD",
+          "amount_usd": 12444255,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=21194706909 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "day school (listed separately, not in totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Schools excluded from both sides; Government revenue AUD 0 (0% of revenue)"
+        },
+        {
+          "id": "australia-masada-college",
+          "name": "Masada College",
+          "amount": 17923412,
+          "currency": "AUD",
+          "amount_usd": 11848623,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=61000544758 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "day school (listed separately, not in totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Schools excluded from both sides; Government revenue AUD 4,153,282 (23% of revenue); Government revenue 4,153,282 AUD"
+        },
+        {
+          "id": "australia-villaggio-italiano-limited",
+          "name": "Villaggio Italiano Limited",
+          "amount": 16505661,
+          "currency": "AUD",
+          "amount_usd": 10911391,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=94008553393 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Italian aged care; Government revenue AUD 9,000,892 (55% of revenue); Government revenue 9,000,892 AUD"
+        },
+        {
+          "id": "australia-macedonian-community-welfare-association-limited",
+          "name": "Macedonian Community Welfare Association Limited",
+          "amount": 15877023,
+          "currency": "AUD",
+          "amount_usd": 10495817,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=32429763569 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Macedonian welfare; Government revenue AUD 1,463,848 (9% of revenue); Government revenue 1,463,848 AUD"
+        },
+        {
+          "id": "australia-serbian-community-welfare-association-of-sa-inc",
+          "name": "Serbian Community Welfare Association Of Sa Inc",
+          "amount": 15369572,
+          "currency": "AUD",
+          "amount_usd": 10160357,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=75521463841 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Serbian welfare (SA); Government revenue AUD 12,792,319 (83% of revenue); Government revenue 12,792,319 AUD"
+        },
+        {
+          "id": "australia-kesser-torah-college-limited",
+          "name": "Kesser Torah College Limited",
+          "amount": 15235122,
+          "currency": "AUD",
+          "amount_usd": 10071476,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=27003164092 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "day school (listed separately, not in totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Schools excluded from both sides; Government revenue AUD 7,882,589 (52% of revenue); Government revenue 7,882,589 AUD"
+        },
+        {
+          "id": "australia-hellenic-community-benevolent-assoc-inc",
+          "name": "Hellenic Community Benevolent Assoc Inc",
+          "amount": 12813550,
+          "currency": "AUD",
+          "amount_usd": 8470649,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=14509059060 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Greek aged care; Government revenue AUD 9,195,459 (72% of revenue); Government revenue 9,195,459 AUD"
+        },
+        {
+          "id": "australia-fremantle-italian-aged-persons-service-inc",
+          "name": "Fremantle Italian Aged Persons Service Inc",
+          "amount": 12432888,
+          "currency": "AUD",
+          "amount_usd": 8219004,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=79879413659 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Italian aged care (WA); Government revenue AUD 9,835,256 (79% of revenue); Government revenue 9,835,256 AUD"
+        },
+        {
+          "id": "australia-mount-sinai-college",
+          "name": "Mount Sinai College",
+          "amount": 12048515,
+          "currency": "AUD",
+          "amount_usd": 7964907,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=41001997404 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "day school (listed separately, not in totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Schools excluded from both sides; Government revenue AUD 3,600,901 (30% of revenue); Government revenue 3,600,901 AUD"
+        },
+        {
+          "id": "australia-german-school-johannes-gutenberg",
+          "name": "German School Johannes Gutenberg",
+          "amount": 11773053,
+          "currency": "AUD",
+          "amount_usd": 7782808,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=63003484204 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "school (listed separately, not in totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "German school; Government revenue AUD 3,539,108 (30% of revenue); Government revenue 3,539,108 AUD"
+        },
+        {
+          "id": "australia-victorian-croatian-aged-care-services-incorporated",
+          "name": "VICTORIAN CROATIAN AGED CARE SERVICES INCORPORATED",
+          "amount": 11667460,
+          "currency": "AUD",
+          "amount_usd": 7713003,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=80495137049 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Croatian aged care (one of two identical AIS lines counted once); Government revenue AUD 8,621,052 (74% of revenue); Government revenue 8,621,052 AUD"
+        },
+        {
+          "id": "australia-montefiore-home-care-pty-ltd",
+          "name": "Montefiore Home Care Pty Ltd",
+          "amount": 10593362,
+          "currency": "AUD",
+          "amount_usd": 7002950,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=49138701961 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "aged care/welfare",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Subsidiary of Montefiore; possible double count; Government revenue AUD 2,578,477 (24% of revenue); Government revenue 2,578,477 AUD"
+        },
+        {
+          "id": "australia-croatian-ukrainian-belarusian-aged-care-association",
+          "name": "Croatian Ukrainian & Belarusian Aged Care Association",
+          "amount": 10302784,
+          "currency": "AUD",
+          "amount_usd": 6810857,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=40077109029 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Croatian/Ukrainian/Belarusian aged care; Government revenue AUD 9,900,193 (96% of revenue); Government revenue 9,900,193 AUD"
+        },
+        {
+          "id": "australia-greek-ladies-philoptochos-society-of-st-george",
+          "name": "Greek Ladies Philoptochos Society Of St George",
+          "amount": 9939507,
+          "currency": "AUD",
+          "amount_usd": 6570706,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=16520964562 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "religious-ethnic (flagged, not in totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Greek Orthodox women's society; Government revenue AUD 6,814,708 (69% of revenue); Government revenue 6,814,708 AUD"
+        },
+        {
+          "id": "australia-council-for-jewish-community-security",
+          "name": "Council For Jewish Community Security",
+          "amount": 9863613,
+          "currency": "AUD",
+          "amount_usd": 6520535,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=74648725842 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "security",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Council for Jewish Community Security (CSG Victoria); Government revenue AUD 40,000 (0% of revenue); Government revenue 40,000 AUD"
+        },
+        {
+          "id": "australia-latvian-friendly-society-acnc-group",
+          "name": "Latvian Friendly Society_ACNC GROUP",
+          "amount": 9100161,
+          "currency": "AUD",
+          "amount_usd": 6015840,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=91111111215 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Latvian aged care group; Government revenue AUD 5,027,205 (55% of revenue); Government revenue 5,027,205 AUD"
+        },
+        {
+          "id": "australia-australian-croatian-community-services-ltd",
+          "name": "Australian Croatian Community Services Ltd",
+          "amount": 8295837,
+          "currency": "AUD",
+          "amount_usd": 5484126,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=64270128675 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Croatian community services; Government revenue AUD 8,295,837 (100% of revenue); Government revenue 8,295,837 AUD"
+        },
+        {
+          "id": "australia-jewish-national-fund-environmental-association-of-australia-inc",
+          "name": "Jewish National Fund Environmental Association Of Australia Inc",
+          "amount": 8052987,
+          "currency": "AUD",
+          "amount_usd": 5323585,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=81220114097 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "Israel/overseas",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "JNF; Israel-directed; Government revenue AUD 0 (0% of revenue)"
+        },
+        {
+          "id": "australia-russian-benevolent-association-for-homes-for-the-aged",
+          "name": "Russian Benevolent Association For Homes For The Aged",
+          "amount": 7597529,
+          "currency": "AUD",
+          "amount_usd": 5022496,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=71212143177 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Russian aged care; Government revenue AUD 5,426,520 (71% of revenue); Government revenue 5,426,520 AUD"
+        },
+        {
+          "id": "australia-sydney-jewish-museum",
+          "name": "Sydney Jewish Museum",
+          "amount": 7433939,
+          "currency": "AUD",
+          "amount_usd": 4914351,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=74023634693 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Government revenue AUD 180,000 (2% of revenue); Government revenue 180,000 AUD"
+        },
+        {
+          "id": "australia-hadassah-charity-limited",
+          "name": "Hadassah Charity Limited",
+          "amount": 7355641,
+          "currency": "AUD",
+          "amount_usd": 4862591,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=63612863064 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "Israel/overseas",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Hadassah; Israel-directed; Government revenue AUD 0 (0% of revenue)"
+        },
+        {
+          "id": "australia-jewish-house",
+          "name": "Jewish House",
+          "amount": 6761954,
+          "currency": "AUD",
+          "amount_usd": 4470122,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=19350397588 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "welfare/crisis accommodation",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Government revenue AUD 2,779,328 (41% of revenue); Government revenue 2,779,328 AUD"
+        },
+        {
+          "id": "australia-russian-ethnic-representative-council-of-victoria-inc",
+          "name": "Russian Ethnic Representative Council Of Victoria Inc",
+          "amount": 6634196,
+          "currency": "AUD",
+          "amount_usd": 4385665,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=91549424794 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Russian ethnic council; Government revenue AUD 5,505,146 (83% of revenue); Government revenue 5,505,146 AUD"
+        },
+        {
+          "id": "australia-the-shalom-institute",
+          "name": "The Shalom Institute",
+          "amount": 5738403,
+          "currency": "AUD",
+          "amount_usd": 3793484,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=75000729064 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "youth/education",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Shalom Institute; Government revenue AUD 0 (0% of revenue)"
+        },
+        {
+          "id": "australia-the-american-jewish-joint-distribution-committee-inc",
+          "name": "The American Jewish Joint Distribution Committee Inc",
+          "amount": 5447688,
+          "currency": "AUD",
+          "amount_usd": 3601301,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=79159967549 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "overseas",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "JDC Australia arm; overseas relief; Government revenue AUD 0 (0% of revenue)"
+        },
+        {
+          "id": "australia-polish-community-council-of-victoria-inc",
+          "name": "Polish Community Council Of Victoria Inc",
+          "amount": 5302713,
+          "currency": "AUD",
+          "amount_usd": 3505462,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=53793599879 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Polish; Government revenue AUD 5,061,097 (95% of revenue); Government revenue 5,061,097 AUD"
+        },
+        {
+          "id": "australia-melbourne-holocaust-museum-inc",
+          "name": "Melbourne Holocaust Museum Inc",
+          "amount": 5170724,
+          "currency": "AUD",
+          "amount_usd": 3418209,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=41654216829 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "culture/education",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Government revenue AUD 1,813,751 (35% of revenue); Government revenue 1,813,751 AUD"
+        },
+        {
+          "id": "australia-the-greek-orthodox-community-of-melbourne-and-victoria",
+          "name": "The Greek Orthodox Community Of Melbourne And Victoria",
+          "amount": 5050701,
+          "currency": "AUD",
+          "amount_usd": 3338865,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=14004258360 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "religious-ethnic (flagged, not in totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Greek Orthodox community; Government revenue AUD 711,700 (14% of revenue); Government revenue 711,700 AUD"
+        },
+        {
+          "id": "australia-the-jewish-national-fund-australia-pty-limited",
+          "name": "The Jewish National Fund (Australia) Pty Limited",
+          "amount": 4930262,
+          "currency": "AUD",
+          "amount_usd": 3259246,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=18614066527 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "Israel/overseas",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "JNF; Israel-directed; Government revenue AUD 0 (0% of revenue)"
+        },
+        {
+          "id": "australia-australia-israel-jewish-affairs-council",
+          "name": "AUSTRALIA/ISRAEL & JEWISH AFFAIRS COUNCIL",
+          "amount": 4346783,
+          "currency": "AUD",
+          "amount_usd": 2873526,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=39631231251 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "advocacy",
+          "tags": [],
+          "in_source_table": true,
+          "note": "AIJAC; Government revenue AUD 0 (0% of revenue)"
+        },
+        {
+          "id": "australia-polish-community-care-services-inc",
+          "name": "Polish Community Care Services Inc",
+          "amount": 4115631,
+          "currency": "AUD",
+          "amount_usd": 2720719,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=47609865652 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Polish; Government revenue AUD 3,595,843 (87% of revenue); Government revenue 3,595,843 AUD"
+        },
+        {
+          "id": "australia-jewish-national-fund-of-australia-ltd",
+          "name": "Jewish National Fund Of Australia Ltd",
+          "amount": 3656503,
+          "currency": "AUD",
+          "amount_usd": 2417203,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=32108796878 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "Israel/overseas",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "JNF; Israel-directed; Government revenue AUD 0 (0% of revenue)"
+        },
+        {
+          "id": "australia-the-trustee-for-the-melbourne-jewish-charity-fund",
+          "name": "The Trustee For The Melbourne Jewish Charity Fund",
+          "amount": 3637913,
+          "currency": "AUD",
+          "amount_usd": 2404914,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=62820385632 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "foundation",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Grant-making fund; possible double count; Government revenue AUD 0 (0% of revenue)"
+        },
+        {
+          "id": "australia-zionist-federation-of-australia-limited",
+          "name": "Zionist Federation Of Australia Limited",
+          "amount": 3608497,
+          "currency": "AUD",
+          "amount_usd": 2385468,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=62090880872 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "Israel/overseas",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Zionist Federation; Government revenue AUD 0 (0% of revenue)"
+        },
+        {
+          "id": "australia-australian-polish-benevolent-assn",
+          "name": "Australian-Polish Benevolent Assn",
+          "amount": 3421188,
+          "currency": "AUD",
+          "amount_usd": 2261643,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=25010570011 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Polish; Government revenue AUD 2,463,076 (72% of revenue); Government revenue 2,463,076 AUD"
+        },
+        {
+          "id": "australia-it-so-wel-italian-social-welfare-organisation-of-wollongong",
+          "name": "It. So. Wel - Italian Social Welfare Organisation of Wollongong",
+          "amount": 3396929,
+          "currency": "AUD",
+          "amount_usd": 2245607,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=37002635207 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Italian welfare; Government revenue AUD 3,208,404 (94% of revenue); Government revenue 3,208,404 AUD"
+        },
+        {
+          "id": "australia-west-australian-association-of-polish-women-inc",
+          "name": "West Australian Association of Polish  Women Inc",
+          "amount": 3202497,
+          "currency": "AUD",
+          "amount_usd": 2117073,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=36970698489 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Polish women's association (WA); Government revenue AUD 3,048,096 (95% of revenue); Government revenue 3,048,096 AUD"
+        },
+        {
+          "id": "australia-italian-home-delivered-meals-and-services-incorporated",
+          "name": "Italian Home Delivered Meals And Services Incorporated",
+          "amount": 2983041,
+          "currency": "AUD",
+          "amount_usd": 1971998,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=76807320659 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Italian; Government revenue AUD 771,416 (26% of revenue); Government revenue 771,416 AUD"
+        },
+        {
+          "id": "australia-dutch-aged-care-western-australia-inc",
+          "name": "Dutch Aged Care (western Australia) Inc",
+          "amount": 2881612,
+          "currency": "AUD",
+          "amount_usd": 1904946,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=24047869917 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Dutch aged care (WA); Government revenue AUD 106,785 (4% of revenue); Government revenue 106,785 AUD"
+        },
+        {
+          "id": "australia-jewish-museum-of-australia",
+          "name": "Jewish Museum Of Australia",
+          "amount": 2521470,
+          "currency": "AUD",
+          "amount_usd": 1666867,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=21005574210 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Government revenue AUD 834,649 (33% of revenue); Government revenue 834,649 AUD"
+        },
+        {
+          "id": "australia-the-trustee-for-jewishcare-foundation-trust",
+          "name": "THE TRUSTEE FOR JEWISHCARE FOUNDATION TRUST",
+          "amount": 2419878,
+          "currency": "AUD",
+          "amount_usd": 1599708,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=85845312459 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "foundation",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Foundation feeding JewishCare; possible double count; Government revenue AUD 0 (0% of revenue)"
+        },
+        {
+          "id": "australia-nafsika-stamoulis-hellenic-museum-limited",
+          "name": "Nafsika Stamoulis Hellenic Museum Limited",
+          "amount": 2363860,
+          "currency": "AUD",
+          "amount_usd": 1562676,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=11129013305 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Greek museum; Government revenue AUD 195,000 (8% of revenue); Government revenue 195,000 AUD"
+        },
+        {
+          "id": "australia-b-nai-b-rith-retirement-villages-limited",
+          "name": "B'nai B'rith Retirement Villages Limited",
+          "amount": 2194325,
+          "currency": "AUD",
+          "amount_usd": 1450602,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=93000971399 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "aged housing",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Government revenue AUD 30,077 (1% of revenue); Government revenue 30,077 AUD"
+        },
+        {
+          "id": "australia-chevra-hatzolah-melbourne-inc",
+          "name": "Chevra Hatzolah Melbourne Inc",
+          "amount": 2131453,
+          "currency": "AUD",
+          "amount_usd": 1409039,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=40115950441 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "emergency medical",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Hatzolah Melbourne; Government revenue AUD 151,430 (7% of revenue); Government revenue 151,430 AUD"
+        },
+        {
+          "id": "australia-new-israel-fund-australia",
+          "name": "New Israel Fund Australia",
+          "amount": 2092743,
+          "currency": "AUD",
+          "amount_usd": 1383449,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=70151140377 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "Israel/overseas",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "New Israel Fund; Government revenue AUD 0 (0% of revenue)"
+        },
+        {
+          "id": "australia-jewish-community-services-inc",
+          "name": "Jewish Community Services Inc",
+          "amount": 1969817,
+          "currency": "AUD",
+          "amount_usd": 1302186,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=29044039946 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Government revenue AUD 581,636 (30% of revenue); Government revenue 581,636 AUD"
+        },
+        {
+          "id": "australia-wizo-australia-pty-limited",
+          "name": "Wizo Australia Pty Limited",
+          "amount": 1959502,
+          "currency": "AUD",
+          "amount_usd": 1295367,
+          "year": "FYE 2024-12-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=55613639008 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "Israel/overseas",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "WIZO; Government revenue AUD 0 (0% of revenue)"
+        },
+        {
+          "id": "australia-jewish-children-s-aid-society-inc",
+          "name": "Jewish Children's Aid Society Inc",
+          "amount": 1853018,
+          "currency": "AUD",
+          "amount_usd": 1224974,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=89407403824 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Government revenue AUD 0 (0% of revenue)"
+        },
+        {
+          "id": "australia-co-ordinating-italian-committee-inc",
+          "name": "Co Ordinating Italian Committee Inc",
+          "amount": 1673511,
+          "currency": "AUD",
+          "amount_usd": 1106307,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=15759632991 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Italian; Government revenue AUD 1,188,835 (71% of revenue); Government revenue 1,188,835 AUD"
+        },
+        {
+          "id": "australia-hellenic-community-of-wa-inc",
+          "name": "HELLENIC COMMUNITY OF WA INC",
+          "amount": 1550363,
+          "currency": "AUD",
+          "amount_usd": 1024898,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=43348779338 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Greek community WA; Government revenue AUD 259,091 (17% of revenue); Government revenue 259,091 AUD"
+        },
+        {
+          "id": "australia-italian-australian-welfare-assn-granite-belt-inc",
+          "name": "Italian Australian Welfare Assn (Granite Belt) Inc",
+          "amount": 1495610,
+          "currency": "AUD",
+          "amount_usd": 988702,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=30913308861 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Italian; Government revenue AUD 1,286,011 (86% of revenue); Government revenue 1,286,011 AUD"
+        },
+        {
+          "id": "australia-australian-jewish-funders-limited",
+          "name": "Australian Jewish Funders Limited",
+          "amount": 1454941,
+          "currency": "AUD",
+          "amount_usd": 961817,
+          "year": "FYE 2024-12-31",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=88125007865 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "jewish_communal",
+          "category": "foundation",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Funders network; possible double count; Government revenue AUD 0 (0% of revenue)"
+        },
+        {
+          "id": "australia-italian-australian-foundation-incorporated",
+          "name": "Italian Australian Foundation Incorporated",
+          "amount": 1147554,
+          "currency": "AUD",
+          "amount_usd": 758613,
+          "year": "FYE 2024-06-30",
+          "source_url": "https://www.acnc.gov.au/charity/charities?search=86710277298 (AIS 2024 data: https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data)",
+          "source_label": "ACNC 2024 Annual Information Statement",
+          "country": "Australia",
+          "bucket": "european_heritage",
+          "category": "ethnic community/aged care",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Italian grant-making foundation; possible double count; Government revenue AUD 0 (0% of revenue)"
+        }
+      ],
+      "series": [],
+      "groups": [
+        {
+          "id": "jewish_communal_gross",
+          "label": "Jewish communal organizations (29)",
+          "bucket": "jewish_communal",
+          "exclude_tags": [
+            "excluded"
+          ],
+          "expected_sum": 476968755,
+          "expected_sum_exact": 476968755,
+          "expected_sum_usd": 315309550
+        },
+        {
+          "id": "jewish_communal_adjusted",
+          "label": "Jewish communal organizations, adjusted (16)",
+          "bucket": "jewish_communal",
+          "exclude_tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "expected_sum": 370869090,
+          "expected_sum_exact": 370869090,
+          "expected_sum_usd": 245170285
+        },
+        {
+          "id": "european_heritage_gross",
+          "label": "Ethnic European heritage organizations (33)",
+          "bucket": "european_heritage",
+          "exclude_tags": [
+            "excluded"
+          ],
+          "expected_sum": 546738529,
+          "expected_sum_exact": 546738529,
+          "expected_sum_usd": 361432225
+        },
+        {
+          "id": "european_heritage_adjusted",
+          "label": "Ethnic European heritage organizations, adjusted (30)",
+          "bucket": "european_heritage",
+          "exclude_tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "expected_sum": 499878409,
+          "expected_sum_exact": 499878409,
+          "expected_sum_usd": 330454424
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "communal",
+          "label": "Communal organizations",
+          "title": "Comparison of Annual Funding: Ethnic European Heritage Organizations vs Jewish Communal Organizations (Australia)",
+          "chart_footer": "Sources: ACNC 2024 Annual Information Statement (total revenue). Population: ABS Census 2021, Judaism 99,956; European rows use the national total of 25,422,788 residents as a lower bound, because the ABS has no official European-ancestry count. US dollar figures use ECB euro foreign-exchange reference rates for 30 November 2026 (via api.frankfurter.app): GBP 1.304819, AUD 0.66107, NZD 0.5428, EUR 1.0894, DKK 0.145766. Slices drawn to true proportion, including where the ethnic European slice is larger.",
+          "pies": [
+            {
+              "id": "gross",
+              "subtitle": "Broad / All identified communal and ethnic organizations",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "european_heritage_gross"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "jewish_communal_gross"
+                  },
+                  "color": "#e01010"
+                }
+              ]
+            },
+            {
+              "id": "adjusted",
+              "subtitle": "Adjusted / Excludes Israel/overseas bodies, grant-making foundations that may double count, subsidiaries, and uncertain classifications",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "european_heritage_adjusted"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "jewish_communal_adjusted"
+                  },
+                  "color": "#e01010"
+                }
+              ]
+            }
+          ],
+          "per_capita_rows": [
+            {
+              "label": "Jewish communal organizations, broad",
+              "amount_from": {
+                "type": "group",
+                "id": "jewish_communal_gross"
+              },
+              "population_id": "ethnic_jewish_aus",
+              "population_note": "per ethnic Jewish person (Judaism, Census 2021)",
+              "decimals": 2,
+              "expected": 4771.79
+            },
+            {
+              "label": "Jewish communal organizations, adjusted",
+              "amount_from": {
+                "type": "group",
+                "id": "jewish_communal_adjusted"
+              },
+              "population_id": "ethnic_jewish_aus",
+              "population_note": "per ethnic Jewish person (Judaism, Census 2021)",
+              "decimals": 2,
+              "expected": 3710.32
+            },
+            {
+              "label": "Ethnic European heritage organizations, broad",
+              "amount_from": {
+                "type": "group",
+                "id": "european_heritage_gross"
+              },
+              "population_id": "aus_total_persons",
+              "population_note": "per resident of Australia (lower bound; see caveats)",
+              "decimals": 2,
+              "expected": 21.51
+            },
+            {
+              "label": "Ethnic European heritage organizations, adjusted",
+              "amount_from": {
+                "type": "group",
+                "id": "european_heritage_adjusted"
+              },
+              "population_id": "aus_total_persons",
+              "population_note": "per resident of Australia (lower bound; see caveats)",
+              "decimals": 2,
+              "expected": 19.66
+            }
+          ],
+          "per_capita_desc": "Each row divides a published total in Australian dollars by the official count named in the last column. Ethnic Jewish figures use the ABS Census 2021 count of Judaism as a religious affiliation (99,956). There is no official European-ancestry count (ABS ancestry is multi-response, and ‘Australian’ is itself an ancestry option), so the European rows divide by the Census 2021 total of 25,422,788 residents and are a lower bound. US dollar amounts use the ECB rate of 30 November 2026."
+        }
+      ],
+      "pie_style": {
+        "background": "#000000",
+        "title_color": "#ffffff",
+        "subtitle_color": "#ffffff",
+        "footer_color": "#9a9a9a",
+        "heritage_start_deg": 0,
+        "heritage_start_note": "0 degrees is 3 o'clock. The first (heritage) slice starts there so the white wedge sits on the right."
+      },
+      "sources_desc": "Organization rows are ‘total revenue’ from the ACNC 2024 Annual Information Statement dataset on data.gov.au, for the year cited (this is not always the same as ‘total gross income’, which can include other income). US dollar figures use ECB euro foreign-exchange reference rates for 30 November 2026 (via api.frankfurter.app): GBP 1.304819, AUD 0.66107, NZD 0.5428, EUR 1.0894, DKK 0.145766.",
+      "source_table_sections": [
+        {
+          "id": "jewish_communal",
+          "label": "Jewish communal organizations (Australia)"
+        },
+        {
+          "id": "european_heritage",
+          "label": "Ethnic European heritage organizations (Australia)"
+        },
+        {
+          "id": "populations",
+          "label": "Population sources"
+        }
+      ],
+      "caveats": [
+        "These are the largest bodies found, not a full census of either side.",
+        "Most money on both sides is aged care, welfare and schools, much of it government-funded.",
+        "The ethnic European per-person figure divides by the total Census 2021 population, because the ABS has no official European-ancestry count (ancestry is multi-response and ‘Australian’ is itself an ancestry option). That per-person figure is therefore a lower bound.",
+        "Australian figures are ACNC ‘total revenue’, not ‘total gross income’. For some charities the two differ by ‘other income’.",
+        "The 99,956 Judaism count is the national ABS Census 2021 figure. The worksheet linked a local QuickStats page (area 208021178) that shows this national figure in the Australia column.",
+        "Schools, synagogues and other religious-ethnic bodies are listed in the source table but are not included in the pie totals."
+      ]
+    },
+    {
+      "id": "new-zealand",
+      "label": "New Zealand",
+      "currency": "NZD",
+      "default_comparison": "communal",
+      "fx": {
+        "note": "ECB euro foreign-exchange reference rates for 2026-11-30, via api.frankfurter.app",
+        "url": "https://api.frankfurter.app/2026-11-30?from=USD",
+        "usd_per_unit": {
+          "GBP": 1.304819,
+          "AUD": 0.66107,
+          "NZD": 0.5428,
+          "EUR": 1.0894,
+          "DKK": 0.145766
+        }
+      },
+      "populations": [
+        {
+          "id": "ethnic_jewish_nz",
+          "label": "New Zealand, Census 2023, Judaism religious affiliation",
+          "count": 5538,
+          "display": "Stats NZ Census 2023, Judaism 5,538. The link is Figure.NZ’s republication of the Stats NZ table ‘Census: Totals by topic for individuals 2023’.",
+          "url": "https://figure.nz/table/hJhkyfoaO5nuZ1VX",
+          "url_labels": [
+            "Figure.NZ copy of the Stats NZ Census 2023 table"
+          ]
+        },
+        {
+          "id": "ethnic_european_nz",
+          "label": "New Zealand, Census 2023, European ethnic group",
+          "count": 3383742,
+          "url": "https://www.stats.govt.nz/infographics/detailed-ethnicity-infographics-from-2023-census/people-of-european-ethnicities-living-in-aotearoa-new-zealand/",
+          "url_labels": [
+            "Stats NZ, people of European ethnicities, Census 2023"
+          ]
+        }
+      ],
+      "organizations": [
+        {
+          "id": "new-zealand-dutch-village-trust",
+          "name": "Dutch Village Trust",
+          "amount": 5953724,
+          "currency": "NZD",
+          "amount_usd": 3231680,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=FBE06D8D-198A-DC11-98A0-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Dutch Village Trust: housing/retirement; ethnic-community status not verified"
+        },
+        {
+          "id": "new-zealand-auckland-hebrew-congregation-board-of-management",
+          "name": "Auckland Hebrew Congregation Board of Management",
+          "amount": 2813513,
+          "currency": "NZD",
+          "amount_usd": 1527174,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=2003FF62-BB49-DD11-84F2-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "religious (excluded from totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Synagogue/congregation"
+        },
+        {
+          "id": "new-zealand-auckland-jewish-aged-home-trust-board",
+          "name": "Auckland Jewish Aged Home Trust Board",
+          "amount": 989788,
+          "currency": "NZD",
+          "amount_usd": 537257,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=9EE1507B-EB89-DC11-98A0-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "aged care",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "new-zealand-the-wellington-jewish-community-centre",
+          "name": "The Wellington Jewish Community Centre",
+          "amount": 918772,
+          "currency": "NZD",
+          "amount_usd": 498709,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=225DEF83-3410-DD11-99CD-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "religious-ethnic",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Wellington Jewish Community Centre; registered under 'religious activities' (Wellington Hebrew Congregation's centre)"
+        },
+        {
+          "id": "new-zealand-the-bernard-goldwater-jewish-educational-trust-board",
+          "name": "The Bernard Goldwater Jewish Educational Trust Board",
+          "amount": 635953,
+          "currency": "NZD",
+          "amount_usd": 345195,
+          "year": "YE 2025-12-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=B4FC0A05-2F54-E011-9D36-00155D741101",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "education trust",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "new-zealand-the-auckland-irish-society-incorporated",
+          "name": "The Auckland Irish Society Incorporated",
+          "amount": 583567,
+          "currency": "NZD",
+          "amount_usd": 316760,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=2DE93EA6-0A41-DD11-84F2-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Irish"
+        },
+        {
+          "id": "new-zealand-the-nz-jewish-community-security-group-charitable-trust",
+          "name": "The NZ Jewish Community Security Group Charitable Trust",
+          "amount": 562920,
+          "currency": "NZD",
+          "amount_usd": 305553,
+          "year": "YE 2025-06-30",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=86181198-9BE5-EA11-9981-00155D6B7730",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "security",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "new-zealand-holocaust-centre-of-new-zealand-incorporated",
+          "name": "Holocaust Centre Of New Zealand Incorporated",
+          "amount": 532902,
+          "currency": "NZD",
+          "amount_usd": 289259,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=EE49A5E1-18E8-E111-815F-00155D0D1916",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "culture/education",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "new-zealand-chabad-new-zealand-hebrew-charitable-trust",
+          "name": "Chabad New Zealand Hebrew Charitable Trust",
+          "amount": 502389,
+          "currency": "NZD",
+          "amount_usd": 272697,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=5D4CEB8A-BF73-E411-AEF0-00155D0D1916",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "religious (excluded from totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Synagogue/congregation"
+        },
+        {
+          "id": "new-zealand-canterbury-caledonian-society-incorporated",
+          "name": "Canterbury Caledonian Society Incorporated",
+          "amount": 419144,
+          "currency": "NZD",
+          "amount_usd": 227511,
+          "year": "YE 2025-12-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=4FB97A31-194E-DD11-84F2-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Scottish"
+        },
+        {
+          "id": "new-zealand-wellington-progressive-jewish-congregation-incorporated",
+          "name": "Wellington Progressive Jewish Congregation Incorporated",
+          "amount": 405760,
+          "currency": "NZD",
+          "amount_usd": 220246,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=C5C5105E-D486-DE11-9604-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "religious (excluded from totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Synagogue/congregation"
+        },
+        {
+          "id": "new-zealand-the-progressive-jewish-congregation-of-auckland-trust-board",
+          "name": "The Progressive Jewish Congregation Of Auckland Trust Board",
+          "amount": 336974,
+          "currency": "NZD",
+          "amount_usd": 182909,
+          "year": "YE 2025-12-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=B2E8F00A-208A-DC11-98A0-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "religious (excluded from totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Synagogue/congregation"
+        },
+        {
+          "id": "new-zealand-greek-orthodox-community-of-wellington-inc",
+          "name": "Greek Orthodox Community of Wellington Inc",
+          "amount": 298466,
+          "currency": "NZD",
+          "amount_usd": 162007,
+          "year": "YE 2025-06-30",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=A5EA0194-0B8A-DC11-98A0-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "religious-ethnic (flagged, not in totals)",
+          "tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Greek Orthodox community"
+        },
+        {
+          "id": "new-zealand-the-new-zealand-academy-of-highland-and-national-dancing-incorporated",
+          "name": "The New Zealand Academy of Highland and National Dancing (Incorporated)",
+          "amount": 281239,
+          "currency": "NZD",
+          "amount_usd": 152656,
+          "year": "YE 2026-06-30",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=BCB96D1A-1F8A-DC11-98A0-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Highland dancing teaching body; cultural-practice not ethnic-community"
+        },
+        {
+          "id": "new-zealand-wellington-jewish-care-of-the-aged-society",
+          "name": "Wellington Jewish Care of the Aged Society",
+          "amount": 244931,
+          "currency": "NZD",
+          "amount_usd": 132948,
+          "year": "YE 2025-06-30",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=6709238C-3C1E-DD11-99CD-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "aged care",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "new-zealand-the-polish-association-in-new-zealand-incorporated",
+          "name": "The Polish Association in New Zealand (Incorporated)",
+          "amount": 224171,
+          "currency": "NZD",
+          "amount_usd": 121680,
+          "year": "YE 2025-06-30",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=34C3B509-1E8A-DC11-98A0-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Polish"
+        },
+        {
+          "id": "new-zealand-christchurch-irish-society-incorporated",
+          "name": "Christchurch Irish Society Incorporated",
+          "amount": 159645,
+          "currency": "NZD",
+          "amount_usd": 86655,
+          "year": "YE 2026-02-28",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=AFD77718-3E78-EC11-BB0E-0022480FFCD1",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Irish"
+        },
+        {
+          "id": "new-zealand-the-waipu-caledonian-society-incorporated",
+          "name": "The Waipu Caledonian Society Incorporated",
+          "amount": 142383,
+          "currency": "NZD",
+          "amount_usd": 77285,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=65A544FB-44F0-EC11-BB14-0022480FFCD1",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Scottish"
+        },
+        {
+          "id": "new-zealand-the-dutch-school-auckland",
+          "name": "The Dutch School Auckland",
+          "amount": 132843,
+          "currency": "NZD",
+          "amount_usd": 72107,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=840A0B72-657D-E311-8F2F-00155D0D1916",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Dutch language school"
+        },
+        {
+          "id": "new-zealand-netherlands-society-christchurch-incorporated",
+          "name": "Netherlands Society Christchurch Incorporated",
+          "amount": 98330,
+          "currency": "NZD",
+          "amount_usd": 53374,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=74BE4526-A445-DD11-84F2-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Dutch"
+        },
+        {
+          "id": "new-zealand-waipu-caledonian-charitable-trust",
+          "name": "Waipu Caledonian Charitable Trust",
+          "amount": 86702,
+          "currency": "NZD",
+          "amount_usd": 47062,
+          "year": "YE 2025-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=F684B2C4-B089-E111-ADC3-00155D741101",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Scottish"
+        },
+        {
+          "id": "new-zealand-auckland-zionist-society-erman-trust",
+          "name": "Auckland Zionist Society Erman Trust",
+          "amount": 77068,
+          "currency": "NZD",
+          "amount_usd": 41832,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=ECC49B48-5747-DD11-84F2-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "Israel/overseas",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Zionist"
+        },
+        {
+          "id": "new-zealand-holocaust-and-antisemitism-foundation-aotearoa-new-zealand",
+          "name": "Holocaust and Antisemitism Foundation, Aotearoa New Zealand",
+          "amount": 74643,
+          "currency": "NZD",
+          "amount_usd": 40516,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=A35E3236-DFB4-E111-9CDB-00155D741101",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "education",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "new-zealand-north-otago-scottish-society-incorporated",
+          "name": "North Otago Scottish Society Incorporated",
+          "amount": 62418,
+          "currency": "NZD",
+          "amount_usd": 33880,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=92AB4CE9-C932-DD11-8F7F-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Scottish"
+        },
+        {
+          "id": "new-zealand-polish-heritage-trust-board-of-new-zealand",
+          "name": "Polish Heritage Trust Board of New Zealand",
+          "amount": 62236,
+          "currency": "NZD",
+          "amount_usd": 33782,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=84FD72D0-021C-DD11-99CD-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Polish"
+        },
+        {
+          "id": "new-zealand-auckland-polish-association-incorporated",
+          "name": "Auckland Polish Association Incorporated",
+          "amount": 58460,
+          "currency": "NZD",
+          "amount_usd": 31732,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=2C626994-30C1-DF11-BB8D-00155D741101",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Polish"
+        },
+        {
+          "id": "new-zealand-manawatu-scottish-society-of-new-zealand-incorporated",
+          "name": "Manawatu Scottish Society Of New Zealand Incorporated",
+          "amount": 58007,
+          "currency": "NZD",
+          "amount_usd": 31486,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=98B9E13F-0F8A-DC11-98A0-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Scottish"
+        },
+        {
+          "id": "new-zealand-ukrainian-association-of-new-zealand-southern-regions-incorporated",
+          "name": "Ukrainian Association of New Zealand (Southern Regions) Incorporated",
+          "amount": 52031,
+          "currency": "NZD",
+          "amount_usd": 28242,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=E06DF264-0485-EF11-BB39-000D3ACC4199",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Ukrainian"
+        },
+        {
+          "id": "new-zealand-netherlands-society-rotorua-incorporated",
+          "name": "Netherlands Society (Rotorua) Incorporated",
+          "amount": 51163,
+          "currency": "NZD",
+          "amount_usd": 27771,
+          "year": "YE 2026-06-30",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=BA3B2C79-4C31-DD11-8F7F-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Dutch"
+        },
+        {
+          "id": "new-zealand-new-zealand-netherlands-society-oranje-auckland-incorporated",
+          "name": "New Zealand Netherlands Society \"Oranje\" Auckland Incorporated",
+          "amount": 50665,
+          "currency": "NZD",
+          "amount_usd": 27501,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=8B9883AE-5A42-DD11-84F2-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Dutch"
+        },
+        {
+          "id": "new-zealand-the-auckland-hungarian-club-incorporated",
+          "name": "The Auckland Hungarian Club Incorporated",
+          "amount": 47021,
+          "currency": "NZD",
+          "amount_usd": 25523,
+          "year": "YE 2025-12-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=4F958679-CA25-DD11-BBF9-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Hungarian"
+        },
+        {
+          "id": "new-zealand-znanie-russian-language-and-culture-group-charitable-trust",
+          "name": "Znanie Russian Language and Culture Group Charitable Trust",
+          "amount": 40847,
+          "currency": "NZD",
+          "amount_usd": 22172,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=F5C89F89-6FC5-DC11-8026-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Russian language"
+        },
+        {
+          "id": "new-zealand-magyar-millennium-park-hungarian-garden-trust",
+          "name": "Magyar Millennium Park (Hungarian Garden) Trust",
+          "amount": 35187,
+          "currency": "NZD",
+          "amount_usd": 19099,
+          "year": "YE 2026-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=4ED9517D-F689-DC11-98A0-0015C5F3DA29",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "european_heritage",
+          "category": "ethnic community/culture",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Hungarian"
+        },
+        {
+          "id": "new-zealand-new-zealand-jewish-council-incorporated",
+          "name": "New Zealand Jewish Council Incorporated",
+          "amount": 24882,
+          "currency": "NZD",
+          "amount_usd": 13506,
+          "year": "YE 2026-06-30",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=B08C4369-DEC7-EB11-B43A-00155D6B7730",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "representative",
+          "tags": [],
+          "in_source_table": true
+        },
+        {
+          "id": "new-zealand-zionist-federation-of-new-zealand-incorporated",
+          "name": "ZIONIST FEDERATION OF NEW ZEALAND INCORPORATED",
+          "amount": 19491,
+          "currency": "NZD",
+          "amount_usd": 10580,
+          "year": "YE 2024-03-31",
+          "source_url": "https://www.register.charities.govt.nz/CharitiesRegister/ViewCharity?accountId=3FBBAE21-C56A-ED11-BB1A-0022480FFCD1",
+          "source_label": "Charities Services register",
+          "country": "New Zealand",
+          "bucket": "jewish_communal",
+          "category": "Israel/overseas",
+          "tags": [
+            "not_adjusted"
+          ],
+          "in_source_table": true,
+          "note": "Zionist; latest return 2024"
+        }
+      ],
+      "series": [],
+      "groups": [
+        {
+          "id": "jewish_communal_gross",
+          "label": "Jewish communal organizations (10)",
+          "bucket": "jewish_communal",
+          "exclude_tags": [
+            "excluded"
+          ],
+          "expected_sum": 4081350,
+          "expected_sum_exact": 4081350,
+          "expected_sum_usd": 2215355
+        },
+        {
+          "id": "jewish_communal_adjusted",
+          "label": "Jewish communal organizations, adjusted (7)",
+          "bucket": "jewish_communal",
+          "exclude_tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "expected_sum": 3066019,
+          "expected_sum_exact": 3066019,
+          "expected_sum_usd": 1664234
+        },
+        {
+          "id": "european_heritage_gross",
+          "label": "Ethnic European heritage organizations (20)",
+          "bucket": "european_heritage",
+          "exclude_tags": [
+            "excluded"
+          ],
+          "expected_sum": 8599783,
+          "expected_sum_exact": 8599783,
+          "expected_sum_usd": 4667958
+        },
+        {
+          "id": "european_heritage_adjusted",
+          "label": "Ethnic European heritage organizations, adjusted (18)",
+          "bucket": "european_heritage",
+          "exclude_tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "expected_sum": 2364820,
+          "expected_sum_exact": 2364820,
+          "expected_sum_usd": 1283622
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "communal",
+          "label": "Communal organizations",
+          "title": "Comparison of Annual Funding: Ethnic European Heritage Organizations vs Jewish Communal Organizations (New Zealand)",
+          "chart_footer": "Sources: Charities Services register, years cited. Population: Stats NZ Census 2023, European ethnic group; Judaism via Figure.NZ’s republication of the Stats NZ totals-by-topic table. US dollar figures use ECB euro foreign-exchange reference rates for 30 November 2026 (via api.frankfurter.app): GBP 1.304819, AUD 0.66107, NZD 0.5428, EUR 1.0894, DKK 0.145766. Slices drawn to true proportion.",
+          "pies": [
+            {
+              "id": "gross",
+              "subtitle": "Broad / All identified communal and ethnic organizations",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "european_heritage_gross"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "jewish_communal_gross"
+                  },
+                  "color": "#e01010"
+                }
+              ]
+            },
+            {
+              "id": "adjusted",
+              "subtitle": "Adjusted / Excludes Israel/overseas bodies, grant-making foundations that may double count, subsidiaries, and uncertain classifications",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "european_heritage_adjusted"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "jewish_communal_adjusted"
+                  },
+                  "color": "#e01010"
+                }
+              ]
+            }
+          ],
+          "per_capita_rows": [
+            {
+              "label": "Jewish communal organizations, broad",
+              "amount_from": {
+                "type": "group",
+                "id": "jewish_communal_gross"
+              },
+              "population_id": "ethnic_jewish_nz",
+              "population_note": "per ethnic Jewish person (Judaism, Census 2023)",
+              "decimals": 2,
+              "expected": 736.97
+            },
+            {
+              "label": "Jewish communal organizations, adjusted",
+              "amount_from": {
+                "type": "group",
+                "id": "jewish_communal_adjusted"
+              },
+              "population_id": "ethnic_jewish_nz",
+              "population_note": "per ethnic Jewish person (Judaism, Census 2023)",
+              "decimals": 2,
+              "expected": 553.63
+            },
+            {
+              "label": "Ethnic European heritage organizations, broad",
+              "amount_from": {
+                "type": "group",
+                "id": "european_heritage_gross"
+              },
+              "population_id": "ethnic_european_nz",
+              "population_note": "per person in the European ethnic group (Census 2023)",
+              "decimals": 2,
+              "expected": 2.54
+            },
+            {
+              "label": "Ethnic European heritage organizations, adjusted",
+              "amount_from": {
+                "type": "group",
+                "id": "european_heritage_adjusted"
+              },
+              "population_id": "ethnic_european_nz",
+              "population_note": "per person in the European ethnic group (Census 2023)",
+              "decimals": 2,
+              "expected": 0.7
+            }
+          ],
+          "per_capita_desc": "Each row divides a published total in New Zealand dollars by the official count named in the last column. Ethnic Jewish figures use the Census 2023 Judaism count (5,538), linked through Figure.NZ’s copy of the Stats NZ table. Ethnic European figures use the Stats NZ Census 2023 European ethnic group (3,383,742). US dollar amounts use the ECB rate of 30 November 2026."
+        }
+      ],
+      "pie_style": {
+        "background": "#000000",
+        "title_color": "#ffffff",
+        "subtitle_color": "#ffffff",
+        "footer_color": "#9a9a9a",
+        "heritage_start_deg": 0,
+        "heritage_start_note": "0 degrees is 3 o'clock. The first (heritage) slice starts there so the white wedge sits on the right."
+      },
+      "sources_desc": "Organization rows are total income from the Charities Services register, for the year cited. US dollar figures use ECB euro foreign-exchange reference rates for 30 November 2026 (via api.frankfurter.app): GBP 1.304819, AUD 0.66107, NZD 0.5428, EUR 1.0894, DKK 0.145766.",
+      "source_table_sections": [
+        {
+          "id": "jewish_communal",
+          "label": "Jewish communal organizations (New Zealand)"
+        },
+        {
+          "id": "european_heritage",
+          "label": "Ethnic European heritage organizations (New Zealand)"
+        },
+        {
+          "id": "populations",
+          "label": "Population sources"
+        }
+      ],
+      "caveats": [
+        "These are the largest bodies found, not a full census of either side.",
+        "Most money on both sides is aged care, welfare and schools, much of it government-funded.",
+        "The ethnic Jewish population link is Figure.NZ’s copy of the Stats NZ Census 2023 table (Judaism, 5,538).",
+        "Schools, synagogues and other religious-ethnic bodies are listed in the source table but are not included in the pie totals."
+      ]
+    },
+    {
+      "id": "france",
+      "label": "France",
+      "currency": "EUR",
+      "default_comparison": "communal",
+      "fx": {
+        "note": "ECB euro foreign-exchange reference rates for 2026-11-30, via api.frankfurter.app",
+        "url": "https://api.frankfurter.app/2026-11-30?from=USD",
+        "usd_per_unit": {
+          "GBP": 1.304819,
+          "AUD": 0.66107,
+          "NZD": 0.5428,
+          "EUR": 1.0894,
+          "DKK": 0.145766
+        }
+      },
+      "populations": [],
+      "organizations": [
+        {
+          "id": "france-uvre-de-secours-aux-enfants-ose",
+          "name": "Œuvre de Secours aux Enfants (OSE)",
+          "amount": 54507805,
+          "currency": "EUR",
+          "amount_usd": 59380803,
+          "year": "2025",
+          "source_url": "https://www.ose-france.org/wp-content/uploads/2026/07/2.2.OSE-LEssentiel-2025.pdf",
+          "source_label": "OSE, L’Essentiel 2025",
+          "country": "France",
+          "bucket": "jewish_communal",
+          "category": "welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Mostly state-funded: in 2024, EUR 39.9M of EUR 49.5M was public subsidies (https://www.ose-france.org/wp-content/uploads/2025/09/3.-LESSENTIEL-2024-VF_compr.pdf); services open to all"
+        },
+        {
+          "id": "france-fonds-social-juif-unifi-fsju-appel-unifi-juif-de-france",
+          "name": "Fonds Social Juif Unifié (FSJU / Appel unifié juif de France)",
+          "amount": 25146000,
+          "currency": "EUR",
+          "amount_usd": 27394052,
+          "year": "2025",
+          "source_url": "https://www.fsju.org/wp-content/uploads/2026/07/RAPPORT-D-ACTIVITE-VC-2025-WEB.pdf",
+          "source_label": "FSJU 2025 activity report",
+          "country": "France",
+          "bucket": "jewish_communal",
+          "category": "communal/welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Total resources (CROD 2025); public funding EUR 882K"
+        }
+      ],
+      "series": [],
+      "groups": [
+        {
+          "id": "jewish_communal_gross",
+          "label": "Jewish communal organizations (2)",
+          "bucket": "jewish_communal",
+          "exclude_tags": [
+            "excluded"
+          ],
+          "expected_sum": 79653805,
+          "expected_sum_exact": 79653805,
+          "expected_sum_usd": 86774855
+        },
+        {
+          "id": "jewish_communal_adjusted",
+          "label": "Jewish communal organizations, adjusted (2)",
+          "bucket": "jewish_communal",
+          "exclude_tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "expected_sum": 79653805,
+          "expected_sum_exact": 79653805,
+          "expected_sum_usd": 86774855
+        },
+        {
+          "id": "european_heritage_gross",
+          "label": "Ethnic European heritage organizations (0)",
+          "bucket": "european_heritage",
+          "exclude_tags": [
+            "excluded"
+          ],
+          "expected_sum": 0,
+          "expected_sum_exact": 0,
+          "expected_sum_usd": 0
+        },
+        {
+          "id": "european_heritage_adjusted",
+          "label": "Ethnic European heritage organizations, adjusted (0)",
+          "bucket": "european_heritage",
+          "exclude_tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "expected_sum": 0,
+          "expected_sum_exact": 0,
+          "expected_sum_usd": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "communal",
+          "label": "Communal organizations",
+          "title": "Comparison of Annual Funding: Ethnic European Heritage Organizations vs Jewish Communal Organizations (France)",
+          "chart_footer": "Sources: OSE, L’Essentiel 2025; FSJU 2025 activity report. No official population counts are available, so pies show amounts only. This tally found no ethnic European organizations in France. US dollar figures use ECB euro foreign-exchange reference rates for 30 November 2026 (via api.frankfurter.app): GBP 1.304819, AUD 0.66107, NZD 0.5428, EUR 1.0894, DKK 0.145766. Slices drawn to true proportion.",
+          "pies": [
+            {
+              "id": "gross",
+              "subtitle": "Broad / All identified communal and ethnic organizations",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "european_heritage_gross"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "jewish_communal_gross"
+                  },
+                  "color": "#e01010"
+                }
+              ]
+            },
+            {
+              "id": "adjusted",
+              "subtitle": "Adjusted / Excludes Israel/overseas bodies, grant-making foundations that may double count, subsidiaries, and uncertain classifications",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "european_heritage_adjusted"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "jewish_communal_adjusted"
+                  },
+                  "color": "#e01010"
+                }
+              ]
+            }
+          ],
+          "per_capita_rows": []
+        }
+      ],
+      "pie_style": {
+        "background": "#000000",
+        "title_color": "#ffffff",
+        "subtitle_color": "#ffffff",
+        "footer_color": "#9a9a9a",
+        "heritage_start_deg": 0,
+        "heritage_start_note": "0 degrees is 3 o'clock. The first (heritage) slice starts there so the white wedge sits on the right."
+      },
+      "sources_desc": "Organization rows are from the published 2025 activity reports cited in the table (OSE, L’Essentiel 2025, and the FSJU 2025 activity report). No official religious or ethnic population counts are published for France, so there is no per-person table. US dollar figures use ECB euro foreign-exchange reference rates for 30 November 2026 (via api.frankfurter.app): GBP 1.304819, AUD 0.66107, NZD 0.5428, EUR 1.0894, DKK 0.145766.",
+      "source_table_sections": [
+        {
+          "id": "jewish_communal",
+          "label": "Jewish communal organizations (France)"
+        },
+        {
+          "id": "european_heritage",
+          "label": "Ethnic European heritage organizations (France)"
+        }
+      ],
+      "caveats": [
+        "These are the largest bodies found, not a full census of either side.",
+        "Most money on both sides is aged care, welfare and schools, much of it government-funded.",
+        "France does not publish official religious or ethnic statistics, so there is no per-person table and no official denominator is used.",
+        "This tally includes two ethnic Jewish organizations and no ethnic European organizations.",
+        "OSE’s accounts table lists total products of €54,507,805 for 2025; a narrative line in the same PDF once states €54,507,806."
+      ]
+    },
+    {
+      "id": "germany",
+      "label": "Germany",
+      "currency": "EUR",
+      "default_comparison": "communal",
+      "fx": {
+        "note": "ECB euro foreign-exchange reference rates for 2026-11-30, via api.frankfurter.app",
+        "url": "https://api.frankfurter.app/2026-11-30?from=USD",
+        "usd_per_unit": {
+          "GBP": 1.304819,
+          "AUD": 0.66107,
+          "NZD": 0.5428,
+          "EUR": 1.0894,
+          "DKK": 0.145766
+        }
+      },
+      "populations": [],
+      "organizations": [
+        {
+          "id": "germany-danish-minority-in-south-schleswig-danish-state-operating-grants",
+          "name": "Danish minority in South Schleswig (Danish-state operating grants)",
+          "amount": 72555186.34110521,
+          "currency": "EUR",
+          "amount_usd": 79041620,
+          "year": "2025",
+          "source_url": "https://kum.dk/kulturomraader/kultursamarbejde-og-aftaler/sydslesvigudvalget/tilskudsordning",
+          "source_label": "Danish Ministry of Culture, Sydslesvigudvalget grants",
+          "country": "Germany",
+          "bucket": "european_heritage",
+          "category": "national minority (kin-state funded)",
+          "tags": [],
+          "in_source_table": true,
+          "amount_native": 542249228,
+          "native_currency": "DKK",
+          "note": "Danish-state operating grants to Dansk Skoleforening (DKK 396.9M), SSF, Flensborg Avis, youth, library etc.; includes DKK 4.6M Grænseforeningen (Denmark) and DKK 0.2M FUEN. Mostly a school system. Kin-state (Danish government) money, not charity giving; Measure: Danish-state operating grants"
+        },
+        {
+          "id": "germany-stiftung-f-r-das-sorbische-volk-sorbian-wendish-minority",
+          "name": "Stiftung für das sorbische Volk (Sorbian/Wendish minority)",
+          "amount": 23916000,
+          "currency": "EUR",
+          "amount_usd": 26054090,
+          "year": "2025",
+          "source_url": "https://zalozba.de/fileadmin/user_upload/Dokumente/Haushaltsplaene/03_HHSatzung_2025.pdf",
+          "source_label": "Stiftung für das sorbische Volk, 2025 budget statute",
+          "country": "Germany",
+          "bucket": "european_heritage",
+          "category": "indigenous national minority",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Entirely state-funded (Bund EUR 11.958M, Saxony 7.972M, Brandenburg 3.986M). Total 2025 budget incl. structural-change funds and reserves: EUR 35,336,100. Funds the Domowina and Sorbian institutions; Measure: annual state funding"
+        },
+        {
+          "id": "germany-zentralrat-der-juden-in-deutschland-federal-treaty-payment",
+          "name": "Zentralrat der Juden in Deutschland (federal treaty payment)",
+          "amount": 22000000,
+          "currency": "EUR",
+          "amount_usd": 23966800,
+          "year": "2023 onward (annual)",
+          "source_url": "https://www.gesetze-im-internet.de/zjdvtr/art_2.html",
+          "source_label": "Federal treaty with the Zentralrat (Art. 2 ZJDVtr)",
+          "country": "Germany",
+          "bucket": "jewish_communal",
+          "category": "representative",
+          "tags": [],
+          "in_source_table": true,
+          "note": "State funding under the 2003 state treaty as amended 2023; this is the federal payment only, not total revenue; Measure: annual federal state payment"
+        },
+        {
+          "id": "germany-zentralwohlfahrtsstelle-der-juden-in-deutschland-zwst",
+          "name": "Zentralwohlfahrtsstelle der Juden in Deutschland (ZWST)",
+          "amount": 14687229,
+          "currency": "EUR",
+          "amount_usd": 16000267,
+          "year": "2024",
+          "source_url": "https://zwst.org/sites/default/files/2026-01/zahlen-jahresbericht-2024.pdf",
+          "source_label": "ZWST 2024 annual report",
+          "country": "Germany",
+          "bucket": "jewish_communal",
+          "category": "welfare",
+          "tags": [],
+          "in_source_table": true,
+          "note": "Includes EUR 1.3M from the Zentralrat (double count if summed with the treaty payment) and EUR 5.64M federal + EUR 1.14M Länder grants. Adjusted total nets out the EUR 1.3M"
+        }
+      ],
+      "series": [],
+      "groups": [
+        {
+          "id": "jewish_communal_gross",
+          "label": "Jewish communal organizations (2)",
+          "bucket": "jewish_communal",
+          "exclude_tags": [
+            "excluded"
+          ],
+          "expected_sum": 36687229,
+          "expected_sum_exact": 36687229,
+          "expected_sum_usd": 39967067
+        },
+        {
+          "id": "jewish_communal_adjusted",
+          "label": "Jewish communal organizations, adjusted (2)",
+          "bucket": "jewish_communal",
+          "exclude_tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "expected_sum": 36687229,
+          "expected_sum_exact": 36687229,
+          "expected_sum_usd": 39967067
+        },
+        {
+          "id": "european_heritage_gross",
+          "label": "Ethnic European heritage organizations (2)",
+          "bucket": "european_heritage",
+          "exclude_tags": [
+            "excluded"
+          ],
+          "expected_sum": 96471186,
+          "expected_sum_exact": 96471186.34110521,
+          "expected_sum_usd": 105095710
+        },
+        {
+          "id": "european_heritage_adjusted",
+          "label": "Ethnic European heritage organizations, adjusted (2)",
+          "bucket": "european_heritage",
+          "exclude_tags": [
+            "excluded",
+            "not_adjusted"
+          ],
+          "expected_sum": 96471186,
+          "expected_sum_exact": 96471186.34110521,
+          "expected_sum_usd": 105095710
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "communal",
+          "label": "Communal organizations",
+          "title": "Comparison of Annual Funding: Ethnic European Heritage Organizations vs Jewish Communal Organizations (Germany)",
+          "chart_footer": "Sources: Danish Ministry of Culture Sydslesvigudvalget grants 2025; Stiftung für das sorbische Volk 2025 budget statute; federal treaty with the Zentralrat (Art. 2), payment from 2023; ZWST 2024 annual report. Danish-kroner grants are converted to euros at the ECB rate of 30 November 2026 for the pies. No official population counts are available, so pies show amounts only. Slices drawn to true proportion.",
+          "pies": [
+            {
+              "id": "gross",
+              "subtitle": "Broad / All identified communal and ethnic organizations",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "european_heritage_gross"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "jewish_communal_gross"
+                  },
+                  "color": "#e01010"
+                }
+              ]
+            },
+            {
+              "id": "adjusted",
+              "subtitle": "Adjusted / Excludes Israel/overseas bodies, grant-making foundations that may double count, subsidiaries, and uncertain classifications",
+              "slices": [
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "european_heritage_adjusted"
+                  },
+                  "color": "#ffffff"
+                },
+                {
+                  "from": {
+                    "type": "group",
+                    "id": "jewish_communal_adjusted"
+                  },
+                  "color": "#e01010"
+                }
+              ]
+            }
+          ],
+          "per_capita_rows": []
+        }
+      ],
+      "pie_style": {
+        "background": "#000000",
+        "title_color": "#ffffff",
+        "subtitle_color": "#ffffff",
+        "footer_color": "#9a9a9a",
+        "heritage_start_deg": 0,
+        "heritage_start_note": "0 degrees is 3 o'clock. The first (heritage) slice starts there so the white wedge sits on the right."
+      },
+      "sources_desc": "Organization rows are from the cited official sources: the 2025 Danish Ministry of Culture Sydslesvigudvalget operating grants (in Danish kroner, converted to euros for the pies), the Stiftung für das sorbische Volk 2025 budget statute (core public grants), the federal treaty payment to the Zentralrat der Juden in Deutschland, and the ZWST 2024 annual report. Germany does not publish official ethnic or Jewish population counts, so there is no per-person table. US dollar figures use ECB euro foreign-exchange reference rates for 30 November 2026 (via api.frankfurter.app): GBP 1.304819, AUD 0.66107, NZD 0.5428, EUR 1.0894, DKK 0.145766.",
+      "source_table_sections": [
+        {
+          "id": "jewish_communal",
+          "label": "Jewish communal organizations (Germany)"
+        },
+        {
+          "id": "european_heritage",
+          "label": "Ethnic European heritage organizations (Germany)"
+        }
+      ],
+      "caveats": [
+        "These are the largest bodies found, not a full census of either side.",
+        "Most money on both sides is aged care, welfare and schools, much of it government-funded.",
+        "Germany does not record ethnicity, and the Destatis Census 2022 does not count Jews, so there is no per-person table and no official denominator is used.",
+        "The Danish minority figure is 2025 kin-state operating grants (driftsstøtte) of DKK 542,249,228, not charity giving. It is converted to euros for the pies.",
+        "The Sorbian figure is the core public grants total of €23,916,000 in the 2025 budget statute, not the full budget of €35,336,100 (which also includes Strukturwandel, digitalization and reserve items).",
+        "The Zentralrat figure is the annual federal treaty payment of €22,000,000 from 2023 onward, not the Zentralrat’s total revenue."
       ]
     }
   ]

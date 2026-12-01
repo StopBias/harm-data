@@ -188,5 +188,103 @@ Object.keys(labels).forEach(function (lang) {
 });
 assert.ok(JSON.parse(fs.readFileSync(path.join(root, "i18n/en.json"), "utf8")).finances.title);
 
+
+var requiredRegions = [
+  { id: "united-kingdom", label: "United Kingdom", currency: "GBP" },
+  { id: "australia", label: "Australia", currency: "AUD" },
+  { id: "new-zealand", label: "New Zealand", currency: "NZD" },
+  { id: "france", label: "France", currency: "EUR" },
+  { id: "germany", label: "Germany", currency: "EUR" }
+];
+requiredRegions.forEach(function (spec) {
+  var region = api.byId(data.regions, spec.id);
+  assert.ok(region, spec.id + " region missing");
+  assert.strictEqual(region.label, spec.label);
+  assert.strictEqual(region.currency, spec.currency);
+  assert.ok(region.comparisons && region.comparisons.length >= 1, spec.id + " needs a comparison");
+  var communal = api.byId(region.comparisons, region.default_comparison) || region.comparisons[0];
+  assert.ok(communal && communal.pies && communal.pies.length >= 2, spec.id + " needs broad and adjusted pies");
+  assert.strictEqual(communal.pies[0].slices[0].color, "#ffffff", spec.id + " first slice must be white (ethnic European)");
+  assert.strictEqual(communal.pies[1].slices[1].color, "#e01010", spec.id + " Jewish slice must be red");
+
+  (region.groups || []).forEach(function (g) {
+    var result = api.sumGroup(region, g.id);
+    assert.ok(result, spec.id + " group " + g.id + " did not resolve");
+    assert.deepStrictEqual(result.missing, [], spec.id + " group " + g.id + " missing: " + result.missing.join(", "));
+    if (g.expected_sum_exact != null && Math.abs(result.sum - g.expected_sum_exact) > 1e-6) {
+      flag(spec.id + " group " + g.id + " sums to " + result.sum + " but expected_sum_exact is " + g.expected_sum_exact);
+    } else if (g.expected_sum != null && Math.round(result.sum) !== g.expected_sum) {
+      flag(spec.id + " group " + g.id + " rounds to " + Math.round(result.sum) + " but expected_sum is " + g.expected_sum);
+    } else {
+      console.log("OK " + spec.id + " " + g.id + " sum " + result.sum);
+    }
+  });
+
+  (communal.pies || []).forEach(function (pie) {
+    var amounts = (pie.slices || []).map(function (s) {
+      var r = api.resolveAmount(region, s.from);
+      assert.ok(r, spec.id + " pie slice did not resolve in " + pie.id);
+      return r.amount;
+    });
+    var pcts = api.slicePercents(amounts).map(function (p) { return api.roundTo(p, 1); });
+    console.log("OK pie " + spec.id + "/" + pie.id + " -> " + pcts.join(" / "));
+    if (spec.id === "australia" && pie.id === "gross") {
+      if (!(amounts[0] > amounts[1])) {
+        flag("Australia gross European amount should be larger than the Jewish amount (true proportion)");
+      }
+      if (pcts[0] <= 50) {
+        flag("Australia gross European slice should be over 50%, got " + pcts[0]);
+      }
+    }
+  });
+
+  if (spec.id === "france" || spec.id === "germany") {
+    assert.ok(!communal.per_capita_rows || communal.per_capita_rows.length === 0,
+      spec.id + " must not have a per-capita table (no official counts)");
+  } else {
+    assert.ok(communal.per_capita_rows && communal.per_capita_rows.length >= 4, spec.id + " needs per-capita rows");
+    communal.per_capita_rows.forEach(function (row) {
+      var resolved = api.resolveAmount(region, row.amount_from);
+      var pop = api.population(region, row.population_id);
+      assert.ok(resolved, spec.id + " per-capita row did not resolve: " + row.label);
+      assert.ok(pop, spec.id + " missing population " + row.population_id);
+      var raw = api.perCapitaValue(resolved.amount, pop.count);
+      var rounded = api.roundTo(raw, row.decimals);
+      if (row.expected != null && rounded !== row.expected) {
+        flag(spec.id + " / " + row.label + " per capita is " + rounded + " (raw " + raw + ") but expected " + row.expected);
+      } else {
+        console.log("OK per capita [" + spec.id + "] " + row.label + " = " + rounded);
+      }
+    });
+  }
+
+  assert.strictEqual(api.regionFromHash(data, "#finances/" + spec.id).id, spec.id);
+});
+
+assert.ok(!api.byId(data.regions, "italy"), "Italy was not requested as a region");
+assert.ok(!api.byId(data.regions, "sweden"), "Sweden was not requested as a region");
+
+// Official headline rounded per-person figures (local currency).
+function headlinePc(regionId, groupId, popId, expected, decimals) {
+  var region = api.byId(data.regions, regionId);
+  var sum = api.sumGroup(region, groupId).sum;
+  var pop = api.population(region, popId).count;
+  var got = api.roundTo(sum / pop, decimals);
+  if (got !== expected) flag(regionId + " " + groupId + " headline per capita is " + got + " expected " + expected);
+  else console.log("OK headline per capita " + regionId + " " + groupId + " = " + got);
+}
+headlinePc("united-kingdom", "jewish_communal_gross", "ethnic_jewish_uk", 937, 0);
+headlinePc("united-kingdom", "jewish_communal_adjusted", "ethnic_jewish_uk", 767, 0);
+headlinePc("united-kingdom", "european_heritage_gross", "ethnic_european_uk", 0.75, 2);
+headlinePc("united-kingdom", "european_heritage_adjusted", "ethnic_european_uk", 0.20, 2);
+headlinePc("australia", "jewish_communal_gross", "ethnic_jewish_aus", 4772, 0);
+headlinePc("australia", "jewish_communal_adjusted", "ethnic_jewish_aus", 3710, 0);
+headlinePc("australia", "european_heritage_gross", "aus_total_persons", 21.51, 2);
+headlinePc("australia", "european_heritage_adjusted", "aus_total_persons", 19.66, 2);
+headlinePc("new-zealand", "jewish_communal_gross", "ethnic_jewish_nz", 737, 0);
+headlinePc("new-zealand", "jewish_communal_adjusted", "ethnic_jewish_nz", 554, 0);
+headlinePc("new-zealand", "european_heritage_gross", "ethnic_european_nz", 2.54, 2);
+headlinePc("new-zealand", "european_heritage_adjusted", "ethnic_european_nz", 0.70, 2);
+
 assert.strictEqual(mismatches.length, 0, "data mismatches:\n" + mismatches.join("\n"));
 console.log("All finances checks passed.");

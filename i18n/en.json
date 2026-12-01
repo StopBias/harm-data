@@ -766,7 +766,7 @@
   },
   "finances": {
     "title": "Finances",
-    "lede": "Published funding figures, starting with North America. Communal organization totals are the main comparison; a JFNA-only view keeps the earlier campaign pies. The region and comparison lists come from the data file, so more regions will appear here as they are added.",
+    "lede": "Published funding figures for North America, the United Kingdom, Australia, New Zealand, France and Germany. Communal organization totals are the main comparison; North America also has a JFNA-only view. The region and comparison lists come from the data file.",
     "badge_provisional": "Provisional",
     "regions_label": "Region",
     "per_capita_h": "Funding per person",
@@ -791,6 +791,9 @@
     "tag_affil": "Affiliate foundation; excluded from the adjusted total.",
     "tag_ins": "Fraternal insurer; excluded from the adjusted total.",
     "tag_political": "501(c)(4) political organization; shown separately, not in the pies.",
-    "source_link": "Source {n}"
+    "source_link": "Source {n}",
+    "col_per_capita_usd": "Per person (USD)",
+    "tag_excluded": "Listed separately; not included in the pie totals (school, synagogue/church, or religious-ethnic body).",
+    "tag_not_adjusted": "Excluded from the adjusted total (Israel/overseas, a grant-making foundation that may double count, a subsidiary, or an uncertain classification)."
   }
 }
