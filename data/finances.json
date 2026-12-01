@@ -1336,14 +1336,14 @@
                     "type": "group",
                     "id": "european_heritage_gross"
                   },
-                  "color": "#0CC0DF"
+                  "color": "#FFFFFF"
                 },
                 {
                   "from": {
                     "type": "group",
                     "id": "jewish_communal_gross"
                   },
-                  "color": "#A455FE",
+                  "color": "#BCAD9F",
                   "legend": "Ethnic Jewish heritage organizations (38, US and Canada)"
                 }
               ]
@@ -1357,14 +1357,14 @@
                     "type": "group",
                     "id": "european_heritage_adjusted"
                   },
-                  "color": "#0CC0DF"
+                  "color": "#FFFFFF"
                 },
                 {
                   "from": {
                     "type": "group",
                     "id": "jewish_communal_adjusted"
                   },
-                  "color": "#A455FE",
+                  "color": "#BCAD9F",
                   "legend": "Ethnic Jewish heritage organizations, adjusted"
                 }
               ]
@@ -1479,14 +1479,14 @@
                     "type": "group",
                     "id": "heritage_narrow"
                   },
-                  "color": "#0CC0DF"
+                  "color": "#FFFFFF"
                 },
                 {
                   "from": {
                     "type": "series",
                     "id": "jfna_unrestricted"
                   },
-                  "color": "#A455FE",
+                  "color": "#BCAD9F",
                   "legend": "Jewish Federations: unrestricted annual campaign"
                 }
               ]
@@ -1500,14 +1500,14 @@
                     "type": "group",
                     "id": "heritage_broad"
                   },
-                  "color": "#0CC0DF"
+                  "color": "#FFFFFF"
                 },
                 {
                   "from": {
                     "type": "series",
                     "id": "jfna_total"
                   },
-                  "color": "#A455FE",
+                  "color": "#BCAD9F",
                   "legend": "Jewish Federations: total system fundraising"
                 }
               ]
@@ -1983,43 +1983,43 @@
         {
           "id": "european",
           "label": "Ethnic European",
-          "color": "#0CC0DF",
+          "color": "#FFFFFF",
           "source_side": "European"
         },
         {
           "id": "jewish",
           "label": "Ethnic Jewish",
-          "color": "#A455FE",
+          "color": "#BCAD9F",
           "source_side": "Jewish"
         },
         {
           "id": "african",
           "label": "African/Black",
-          "color": "#C68DFD",
+          "color": "#A99785",
           "source_side": "African"
         },
         {
           "id": "chinese",
           "label": "Chinese",
-          "color": "#8A3FE0",
+          "color": "#927C67",
           "source_side": "Chinese"
         },
         {
           "id": "japanese",
           "label": "Japanese",
-          "color": "#E1C2FB",
+          "color": "#CFC3B8",
           "source_side": "Japanese"
         },
         {
           "id": "south-asian-hindu-sikh",
           "label": "South Asian / Hindu / Sikh",
-          "color": "#9A4EF0",
+          "color": "#DDD4CB",
           "source_side": "South Asian (Hindu/Sikh)"
         },
         {
           "id": "muslim",
           "label": "Muslim",
-          "color": "#B57AFC",
+          "color": "#7D6A57",
           "source_side": "Muslim"
         }
       ],
@@ -2351,43 +2351,43 @@
         {
           "id": "european",
           "label": "Ethnic European",
-          "color": "#0CC0DF",
+          "color": "#FFFFFF",
           "source_side": "European"
         },
         {
           "id": "jewish",
           "label": "Ethnic Jewish",
-          "color": "#A455FE",
+          "color": "#BCAD9F",
           "source_side": "Jewish"
         },
         {
           "id": "african",
           "label": "African/Black",
-          "color": "#C68DFD",
+          "color": "#A99785",
           "source_side": "African"
         },
         {
           "id": "chinese",
           "label": "Chinese",
-          "color": "#8A3FE0",
+          "color": "#927C67",
           "source_side": "Chinese"
         },
         {
           "id": "japanese",
           "label": "Japanese",
-          "color": "#E1C2FB",
+          "color": "#CFC3B8",
           "source_side": "Japanese"
         },
         {
           "id": "south-asian-hindu-sikh",
           "label": "South Asian / Hindu / Sikh",
-          "color": "#9A4EF0",
+          "color": "#DDD4CB",
           "source_side": "South Asian (Hindu/Sikh)"
         },
         {
           "id": "muslim",
           "label": "Muslim",
-          "color": "#B57AFC",
+          "color": "#7D6A57",
           "source_side": "Muslim"
         }
       ],
@@ -3385,14 +3385,14 @@
                     "type": "group",
                     "id": "european_heritage_gross"
                   },
-                  "color": "#0CC0DF"
+                  "color": "#FFFFFF"
                 },
                 {
                   "from": {
                     "type": "group",
                     "id": "jewish_communal_gross"
                   },
-                  "color": "#A455FE"
+                  "color": "#BCAD9F"
                 }
               ]
             },
@@ -3405,14 +3405,14 @@
                     "type": "group",
                     "id": "european_heritage_adjusted"
                   },
-                  "color": "#0CC0DF"
+                  "color": "#FFFFFF"
                 },
                 {
                   "from": {
                     "type": "group",
                     "id": "jewish_communal_adjusted"
                   },
-                  "color": "#A455FE"
+                  "color": "#BCAD9F"
                 }
               ]
             }
@@ -3589,7 +3589,7 @@
         {
           "id": "jewish",
           "label": "Ethnic Jewish",
-          "color": "#A455FE",
+          "color": "#BCAD9F",
           "source_side": "Jewish"
         }
       ],
@@ -3764,13 +3764,13 @@
         {
           "id": "european",
           "label": "Ethnic European",
-          "color": "#0CC0DF",
+          "color": "#FFFFFF",
           "source_side": "European"
         },
         {
           "id": "jewish",
           "label": "Ethnic Jewish",
-          "color": "#A455FE",
+          "color": "#BCAD9F",
           "source_side": "Jewish"
         }
       ],
@@ -5839,43 +5839,43 @@
         {
           "id": "european",
           "label": "Ethnic European",
-          "color": "#0CC0DF",
+          "color": "#FFFFFF",
           "source_side": "European"
         },
         {
           "id": "jewish",
           "label": "Ethnic Jewish",
-          "color": "#A455FE",
+          "color": "#BCAD9F",
           "source_side": "Jewish"
         },
         {
           "id": "african",
           "label": "African/Black",
-          "color": "#C68DFD",
+          "color": "#A99785",
           "source_side": "African"
         },
         {
           "id": "chinese",
           "label": "Chinese",
-          "color": "#8A3FE0",
+          "color": "#927C67",
           "source_side": "Chinese"
         },
         {
           "id": "japanese",
           "label": "Japanese",
-          "color": "#E1C2FB",
+          "color": "#CFC3B8",
           "source_side": "Japanese"
         },
         {
           "id": "south-asian-hindu-sikh",
           "label": "South Asian / Hindu / Sikh",
-          "color": "#9A4EF0",
+          "color": "#DDD4CB",
           "source_side": "South Asian"
         },
         {
           "id": "muslim",
           "label": "Muslim",
-          "color": "#B57AFC",
+          "color": "#7D6A57",
           "source_side": "Muslim"
         }
       ],

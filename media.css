@@ -179,6 +179,7 @@ body.media-active .legend-title { margin-bottom: 8px; font-size: 0.8rem; }
   cursor: help;
   border-bottom: 1px dotted currentColor;
 }
+.term-def:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .legend-scale-bar .term-def { border-bottom: 0; }
 
 .legend-scale-cyan {

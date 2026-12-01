@@ -98,7 +98,7 @@ body.finances-active:not(.municipalities-active) #views { display: none; }
   border: 1px solid rgba(255,255,255,0.35);
   box-sizing: border-box;
 }
-.fv-swatch-white { border-color: #d0d0d0; }
+.fv-swatch-white { border-color: #2a2a2a; }
 .fv-chart-footer {
   margin: 18px 0 0;
   font-size: 0.72rem;

@@ -32,13 +32,15 @@
     if (result.mapStatus === "zero") return "zero";
     const a = result.aGroup, b = result.bGroup;
     if (!a || !b) return "no-data";
-    if (a.id !== "european" && b.id !== "european") return "no-european";
     if (a.currency && b.currency && a.currency !== b.currency) return "no-data";
+    const roles = financeScale && typeof financeScale.assignComparisonRoles === "function"
+      ? financeScale.assignComparisonRoles(a, b) : null;
+    const euroIsA = roles && roles.europeanRole && String(roles.europeanRole.id) === String(a.id);
     const usePc = a.per_person != null && isFinite(Number(a.per_person))
       && b.per_person != null && isFinite(Number(b.per_person));
-    const eur = a.id === "european" ? (usePc ? Number(a.per_person) : Number(a.amount))
+    const eur = euroIsA ? (usePc ? Number(a.per_person) : Number(a.amount))
       : (usePc ? Number(b.per_person) : Number(b.amount));
-    const other = a.id === "european" ? (usePc ? Number(b.per_person) : Number(b.amount))
+    const other = euroIsA ? (usePc ? Number(b.per_person) : Number(b.amount))
       : (usePc ? Number(a.per_person) : Number(a.amount));
     if (!isFinite(eur) || !isFinite(other)) return "no-data";
     if (eur === other) return "equal";
@@ -256,6 +258,10 @@
         label: (Cmp ? Cmp.normalizeAfricanLabel(side.id, side.label) : side.label)
       });
     });
+    if (slices.length === 2 && financeScale && typeof financeScale.assignComparisonRoles === "function") {
+      const roles = financeScale.assignComparisonRoles(slices[0], slices[1]);
+      slices.forEach(s => { s.color = financeScale.roleColorFor(s, roles); });
+    }
     return slices;
   }
 
@@ -816,8 +822,10 @@
       const label = esc(c.label);
       const amt = esc(fmtMoney(val, currency));
       const count = esc(t("org_count", { n: fmtCount(c.org_count) }));
+      const fill = c.color || "#888";
+      const whiteBar = /^#fff(?:fff)?$/i.test(String(fill).trim());
       const bar = w > 0
-        ? `<rect x="${left}" y="${y + 8}" width="${w.toFixed(2)}" height="${barH}" fill="${esc(c.color || "#888")}"></rect>`
+        ? `<rect x="${left}" y="${y + 8}" width="${w.toFixed(2)}" height="${barH}" fill="${esc(fill)}"${whiteBar ? ' stroke="#2a2a2a" stroke-width="1"' : ""}></rect>`
         : "";
       return `<g>
         <text x="${left - 8}" y="${y + 21}" text-anchor="end" fill="#f2f2f2" font-size="12">${label}</text>

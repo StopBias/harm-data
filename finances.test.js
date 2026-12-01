@@ -242,7 +242,7 @@ requiredRegions.forEach(function (spec) {
   if (region.layout === "sides") {
     assert.ok(region.sides && region.sides.length >= 1, spec.id + " needs sides");
     var jewishSide = region.sides.filter(function (s) { return s.id === "jewish"; })[0];
-    assert.ok(jewishSide && jewishSide.color.toLowerCase() === "#a455fe", spec.id + " Jewish side must be the Media purple");
+    assert.ok(jewishSide && jewishSide.color.toLowerCase() === "#bcad9f", spec.id + " Jewish side must be taupe");
     if (spec.id === "france" || spec.id === "germany") {
       assert.strictEqual(region.show_per_person, false, spec.id + " must not show per-person figures");
       var sideIds = region.sides.map(function (s) { return s.id; });
@@ -254,8 +254,8 @@ requiredRegions.forEach(function (spec) {
   }
   var communal = api.byId(region.comparisons, region.default_comparison) || region.comparisons[0];
   assert.ok(communal && communal.pies && communal.pies.length >= 2, spec.id + " needs broad and adjusted pies");
-  assert.strictEqual(communal.pies[0].slices[0].color, "#0CC0DF", spec.id + " first slice must be logo cyan (ethnic European)");
-  assert.strictEqual(communal.pies[1].slices[1].color, "#A455FE", spec.id + " Jewish slice must be the Media purple");
+  assert.strictEqual(communal.pies[0].slices[0].color, "#FFFFFF", spec.id + " first slice must be white (ethnic European)");
+  assert.strictEqual(communal.pies[1].slices[1].color, "#BCAD9F", spec.id + " Jewish slice must be taupe");
 
   (region.groups || []).forEach(function (g) {
     var result = api.sumGroup(region, g.id);
@@ -562,7 +562,13 @@ console.log("All finances checks passed.");
     assert.ok(loc.finances.map_h_city_note, "finances.map_h_city_note missing in " + lang);
     ["map_h","map_h_city","map_h_city_note","scale_title"].forEach(function (key) {
       assert.ok(!/anti-white|anti-nonwhite|anti-non-white|anti-Black/i.test(loc.finances[key] || ""), "hyphenated coined term in " + lang + "." + key);
+      assert.ok(!/ethnocultural/i.test(loc.finances[key] || ""), "ethnocultural does not belong in " + lang + "." + key);
     });
+    assert.ok(loc.finances.preservation_tip, "preservation_tip missing in " + lang);
+    assert.strictEqual(loc.finances.preservation_tip.length > 0, true);
+    assert.ok(loc.finances.ethnocultural_preservation, "ethnocultural_preservation missing in " + lang);
+    assert.ok(/\{preservation\}/.test(loc.finances.cmp_ratio_line || ""), "cmp_ratio_line preservation placeholder missing in " + lang);
+    assert.ok(/\{preservation\}/.test(loc.finances.cmp_ratio_sentence || ""), "cmp_ratio_sentence preservation placeholder missing in " + lang);
   });
   var html = require("fs").readFileSync(require("path").join(__dirname, "index.html"), "utf8");
   assert.ok(html.indexOf('id="finances-map-h-title"') !== -1 && html.indexOf('id="finances-map-h-note"') !== -1, "finances map heading must have title and note spans");

@@ -48,11 +48,11 @@ assert.ok(calgary.sides.length === 7, "seven sides");
 assert.deepStrictEqual(calgary.sides.map(function (s) { return s.id; }), [
   "european", "jewish", "african", "chinese", "japanese", "south-asian-hindu-sikh", "muslim"
 ]);
-assert.strictEqual(api.byId(calgary.sides, "european").color.toLowerCase(), "#0cc0df");
-assert.strictEqual(api.byId(calgary.sides, "jewish").color.toLowerCase(), "#a455fe");
+assert.strictEqual(api.byId(calgary.sides, "european").color.toLowerCase(), "#ffffff");
+assert.strictEqual(api.byId(calgary.sides, "jewish").color.toLowerCase(), "#bcad9f");
 ["african", "chinese", "japanese", "south-asian-hindu-sikh", "muslim"].forEach(function (id) {
   var c = api.byId(calgary.sides, id).color.toLowerCase();
-  assert.ok(c && c !== "#0cc0df" && c !== "#a455fe", id + " needs a distinct purple shade");
+  assert.ok(c && c !== "#ffffff" && c !== "#bcad9f" && c !== "#0cc0df" && c !== "#a455fe", id + " needs a distinct taupe shade");
 });
 assert.ok(calgary.classes.length >= 3);
 assert.ok(api.byId(calgary.classes, "heritage-cultural"));
@@ -753,7 +753,13 @@ assert.ok(romaF.properties.compareColor === api.cityHigherColor("no-european") |
     aGroup: { id: "jewish", per_person: 5, amount: 5, status: "ok" },
     bGroup: { id: "muslim", per_person: 1, amount: 1, status: "ok" }
   };
-  assert.strictEqual(api.cityHigherKind(noEur), "no-european");
+  assert.strictEqual(api.cityHigherKind(noEur), "ethnicEuropeanHigher");
+  const noEurSwapped = {
+    mapStatus: "ratio",
+    aGroup: noEur.bGroup,
+    bGroup: noEur.aGroup
+  };
+  assert.strictEqual(api.cityHigherKind(noEurSwapped), api.cityHigherKind(noEur));
   assert.notStrictEqual(api.cityHigherColor("no-european"), colors.ethnicEuropeanHigher);
   assert.notStrictEqual(api.cityHigherColor("no-european"), colors.nonEuropeanHigher);
   const chip = api.cityHigherChip("ethnicEuropeanHigher");

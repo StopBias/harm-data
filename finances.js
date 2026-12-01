@@ -15,6 +15,15 @@
     return fallback || (Scale && Scale.FINANCE_ANTIWHITE) || "#0cc0df";
   }
 
+  function applyPairRoleColors(slices) {
+    if (!slices || slices.length !== 2 || !Scale || typeof Scale.assignComparisonRoles !== "function") return slices;
+    const roles = Scale.assignComparisonRoles(slices[0], slices[1]);
+    slices.forEach(s => {
+      s.color = Scale.roleColorFor(s, roles);
+    });
+    return slices;
+  }
+
   function byId(list, id) {
     if (!Array.isArray(list)) return null;
     for (let i = 0; i < list.length; i++) {
@@ -336,7 +345,15 @@
     const cmp = leanForRegion(region);
     const color = (cmp && cmp.color) || (scale && scale.FINANCE_PENDING_COLOR) || "#e6e8eb";
     let label = t("scale_center") || "Parity or no data";
-    if (cmp && cmp.thermoApplies) {
+    if (cmp && cmp.thermoApplies && cmp.roles && cmp.roles.namedEnds && Scale && typeof Scale.thermometerEndLabels === "function") {
+      const ends = Scale.thermometerEndLabels(cmp.roles, (k, fb, vars) => {
+        let s = t(k);
+        if (!s || s === k) s = fb;
+        if (vars) Object.keys(vars).forEach(key => { s = s.split("{" + key + "}").join(vars[key]); });
+        return s;
+      });
+      label = (cmp.thermoL > 0) ? ends.plus : (cmp.thermoL < 0) ? ends.minus : (t("scale_center") || "Parity or no data");
+    } else if (cmp && cmp.thermoApplies) {
       label = (cmp.thermoL > 0) ? (t("scale_antiwhite") || "Antiwhite") : (cmp.thermoL < 0) ? (t("scale_antinonwhite") || "Antinonwhite") : (t("scale_center") || "Parity or no data");
     } else if (cmp && cmp.mapStatus === "currency") {
       label = t("no_cross_currency_ratio") || "No cross-currency ratio is shown.";
@@ -494,7 +511,7 @@
   }
 
   function renderPie(region, pie) {
-    const slices = (pie.slices || []).map(s => resolveSlice(region, s)).filter(Boolean);
+    const slices = applyPairRoleColors((pie.slices || []).map(s => resolveSlice(region, s)).filter(Boolean));
     const amounts = slices.map(s => s.amount);
     const pcts = slicePercents(amounts);
     const style = region.pie_style || {};
@@ -774,7 +791,7 @@
       if (amount == null || !isFinite(Number(amount)) || Number(amount) <= 0) return;
       slices.push({ id: side.id, amount: Number(amount), color: groupColor(side.id, side.color), label: side.label });
     });
-    return slices;
+    return applyPairRoleColors(slices);
   }
 
   function renderSidePie(region, kind, subtitle) {

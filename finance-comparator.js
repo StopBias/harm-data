@@ -258,6 +258,10 @@
   }
 
   function hasEuropeanSide(a, b) {
+    const scale = financeScale();
+    if (scale && typeof scale.isEuropeanGroupId === "function") {
+      return scale.isEuropeanGroupId(a && a.id) || scale.isEuropeanGroupId(b && b.id);
+    }
     return !!(a && a.id === "european") || !!(b && b.id === "european");
   }
 
@@ -272,32 +276,33 @@
   function europeanLean(a, b) {
     const scale = financeScale();
     const pending = (scale && scale.FINANCE_PENDING_COLOR) || "#e6e8eb";
-    if (!a || !b) return { applies: false, color: COLOR_NODATA, L: null, reason: "no-data" };
-    if (!hasEuropeanSide(a, b)) {
-      return { applies: false, color: pending, L: null, reason: "no-european" };
-    }
+    if (!a || !b) return { applies: false, color: COLOR_NODATA, L: null, reason: "no-data", roles: null };
+    const roles = scale && typeof scale.assignComparisonRoles === "function"
+      ? scale.assignComparisonRoles(a, b)
+      : null;
     if (currenciesClash(a, b)) {
-      return { applies: false, color: pending, L: null, reason: "currency" };
+      return { applies: false, color: pending, L: null, reason: "currency", roles: roles };
     }
     const aMissing = a.status === "no-data" || !hasAmount(a.amount);
     const bMissing = b.status === "no-data" || !hasAmount(b.amount);
     if (aMissing || bMissing) {
-      return { applies: false, color: COLOR_NODATA, L: null, reason: "no-data" };
+      return { applies: false, color: COLOR_NODATA, L: null, reason: "no-data", roles: roles };
     }
     if (Number(a.amount) === 0 && Number(b.amount) === 0) {
-      return { applies: false, color: COLOR_ZERO, L: 0, reason: "zero" };
+      return { applies: false, color: COLOR_ZERO, L: 0, reason: "zero", roles: roles };
     }
     const usePc = a.per_person != null && isFinite(Number(a.per_person))
       && b.per_person != null && isFinite(Number(b.per_person));
-    const eurVal = a.id === "european"
+    const euroIsA = roles && roles.europeanRole && String(roles.europeanRole.id) === String(a.id);
+    const eurVal = euroIsA
       ? (usePc ? Number(a.per_person) : Number(a.amount))
       : (usePc ? Number(b.per_person) : Number(b.amount));
-    const otherVal = a.id === "european"
+    const otherVal = euroIsA
       ? (usePc ? Number(b.per_person) : Number(b.amount))
       : (usePc ? Number(a.per_person) : Number(a.amount));
     const L = scale && typeof scale.leanL === "function" ? scale.leanL(eurVal, otherVal) : 0;
     const color = scale && typeof scale.colorForL === "function" ? scale.colorForL(L) : pending;
-    return { applies: true, color: color, L: L, reason: null, europeanValue: eurVal, otherValue: otherVal };
+    return { applies: true, color: color, L: L, reason: null, europeanValue: eurVal, otherValue: otherVal, roles: roles };
   }
 
   function colorForRatio(a, b) {
@@ -357,6 +362,10 @@
     const color = mapStatus === "no-data" ? COLOR_NODATA
       : mapStatus === "zero" ? COLOR_ZERO
       : lean.color;
+    const roles = lean.roles || (financeScale() && financeScale().assignComparisonRoles
+      ? financeScale().assignComparisonRoles(a, b) : null);
+    const swatch = (group) => (financeScale() && financeScale().roleColorFor)
+      ? financeScale().roleColorFor(group, roles) : (group && group.color);
 
     return {
       a: pair.a,
@@ -375,6 +384,9 @@
       perCapitaReason: perCapitaReason,
       mapStatus: mapStatus,
       color: color,
+      roles: roles,
+      aSwatch: swatch(a),
+      bSwatch: swatch(b),
       thermoApplies: lean.applies,
       thermoL: lean.L,
       thermoReason: lean.reason
@@ -493,6 +505,84 @@
   }
 
 
+  const EN_CURRENCY = {
+    USD: { one: "dollar", other: "dollars" },
+    EUR: { one: "euro", other: "euros" },
+    GBP: { one: "pound", other: "pounds" },
+    CAD: { one: "Canadian dollar", other: "Canadian dollars" },
+    AUD: { one: "Australian dollar", other: "Australian dollars" },
+    NZD: { one: "New Zealand dollar", other: "New Zealand dollars" }
+  };
+
+  function pluralCategory(n, loc) {
+    const lang = String(loc || "en").toLowerCase().slice(0, 2);
+    const value = Math.abs(Number(n));
+    if (!isFinite(value)) return "other";
+    const i = Math.floor(value + 1e-9);
+    const mod10 = i % 10;
+    const mod100 = i % 100;
+    if (lang === "ru" || lang === "uk") {
+      if (mod10 === 1 && mod100 !== 11) return "one";
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "few";
+      return "many";
+    }
+    if (lang === "pl") {
+      if (i === 1) return "one";
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "few";
+      return "many";
+    }
+    if (lang === "fr") return (i === 0 || i === 1) ? "one" : "other";
+    return i === 1 ? "one" : "other";
+  }
+
+  function roundedRatio(rawRatio) {
+    const n = Number(rawRatio);
+    if (!isFinite(n) || n <= 0) return n;
+    if (n >= 10) {
+      const exp = Math.floor(Math.log10(n));
+      const factor = Math.pow(10, exp - 2);
+      return Math.round(n / factor) * factor;
+    }
+    return Math.round(n * 10) / 10;
+  }
+
+  function currencyUnit(code, n, loc, tfn) {
+    const c = String(code || "USD").toUpperCase();
+    const cat = pluralCategory(n, loc);
+    const en = EN_CURRENCY[c] || { one: c, other: c };
+    const fb = en[cat] || en.other || c;
+    const key = "currency_" + c.toLowerCase() + "_" + cat;
+    let s = tfn(key, fb);
+    if (!s || s === key) {
+      const otherKey = "currency_" + c.toLowerCase() + "_other";
+      s = tfn(otherKey, en.other || c);
+      if (!s || s === otherKey) s = fb;
+    }
+    return s;
+  }
+
+  function comparisonCurrency(cmp) {
+    const a = cmp && cmp.aGroup && cmp.aGroup.currency;
+    const b = cmp && cmp.bGroup && cmp.bGroup.currency;
+    return String(a || b || "USD").toUpperCase();
+  }
+
+  function fillTpl(template, vars) {
+    let s = template;
+    Object.keys(vars || {}).forEach(k => {
+      s = s.split("{" + k + "}").join(vars[k] == null ? "" : String(vars[k]));
+    });
+    return s;
+  }
+
+  function renderRatioHtml(text, term) {
+    const phrase = term || "";
+    if (!phrase || String(text).indexOf(phrase) === -1) return escapeHtml(text);
+    const parts = String(text).split(phrase);
+    const tip = `<span class="term-def" tabindex="0" role="button" data-tip="finances.preservation_tip">${escapeHtml(phrase)}</span>`;
+    return parts.map(escapeHtml).join(tip);
+  }
+
   function formatSigRatio(value, loc) {
     const n = Number(value);
     if (!isFinite(n) || n <= 0) return null;
@@ -553,11 +643,31 @@
       const line = tfn("cmp_ratio_equal", "1 to 1");
       return { empty: false, line: line, sentence: "", tooltip: dollars, text: line };
     }
-    let line = tfn("cmp_ratio_line", "{high} vs {low}: {ratio} to 1 per person");
-    line = line.replace("{high}", high.label).replace("{low}", low.label).replace("{ratio}", ratioTxt);
-    let sentence = tfn("cmp_ratio_sentence", "For every {ratio} dollars spent by the {high} community, the {low} community spends 1 dollar.");
-    sentence = sentence.replace("{low}", low.label).replace("{high}", high.label).replace("{ratio}", ratioTxt);
-    return { empty: false, line: line, sentence: sentence, tooltip: dollars, text: line, ratioDisplay: ratioTxt, high: high, low: low };
+    const shown = roundedRatio(rawRatio);
+    const code = comparisonCurrency(cmp);
+    const units = currencyUnit(code, shown, loc, tfn);
+    const unit = currencyUnit(code, 1, loc, tfn);
+    const preservation = tfn("ethnocultural_preservation", "ethnocultural preservation");
+    const vars = {
+      high: high.label,
+      low: low.label,
+      ratio: ratioTxt,
+      units: units,
+      unit: unit,
+      preservation: preservation
+    };
+    const line = fillTpl(
+      tfn("cmp_ratio_line", "{high} vs {low}: {ratio} {units} to 1 {unit} per person spent on {preservation}"),
+      vars
+    );
+    const sentence = fillTpl(
+      tfn("cmp_ratio_sentence", "For every {ratio} {units} spent by the {high} community on {preservation}, the {low} community spends 1 {unit}."),
+      vars
+    );
+    return {
+      empty: false, line: line, sentence: sentence, tooltip: dollars, text: line,
+      ratioDisplay: ratioTxt, high: high, low: low, preservation: preservation
+    };
   }
 
   function tooltipText(cmp, name, moneyFmt, perFmt) {
@@ -595,6 +705,10 @@
     if (!htmlFn) {
       return note ? `<p class="fv-thermo-note">${escapeHtml(note)}</p>` : "";
     }
+    const scale = financeScale();
+    const ends = (cmp && cmp.roles && scale && typeof scale.thermometerEndLabels === "function")
+      ? scale.thermometerEndLabels(cmp.roles, (k, fb, vars) => fillTpl(tr(k, fb), vars))
+      : { namedEnds: false };
     return htmlFn({
       scale: "finance",
       title: title,
@@ -602,7 +716,10 @@
       draft: false,
       L: (cmp && cmp.thermoApplies) ? cmp.thermoL : null,
       notMeasured: !(cmp && cmp.thermoApplies),
-      notMeasuredText: note || undefined
+      notMeasuredText: note || undefined,
+      plainEnds: !!ends.namedEnds,
+      minusLabel: ends.minus || undefined,
+      plusLabel: ends.plus || undefined
     });
   }
 
@@ -650,12 +767,12 @@
     if (ratioInfo && !ratioInfo.empty) {
       const tip = ratioInfo.tooltip ? ` title="${escapeHtml(ratioInfo.tooltip)}"` : "";
       const sentence = ratioInfo.sentence
-        ? `<p class="fv-ratio-sentence">${escapeHtml(ratioInfo.sentence)}</p>`
+        ? `<p class="fv-ratio-sentence">${renderRatioHtml(ratioInfo.sentence, ratioInfo.preservation)}</p>`
         : "";
       pcBlock = `<div>
         <div class="fv-gap-k">${escapeHtml(tr("compare_per_person", "Per-person gap"))}</div>
         ${thermoHtml}
-        <div class="fv-gap-v" id="fv-compare-ratio"${tip}>${escapeHtml(ratioInfo.line)}</div>
+        <div class="fv-gap-v" id="fv-compare-ratio"${tip}>${renderRatioHtml(ratioInfo.line, ratioInfo.preservation)}</div>
         ${sentence}
       </div>`;
     } else if (ratioInfo && ratioInfo.empty) {
@@ -690,7 +807,7 @@
     ALL_ID, DEFAULT_A, DEFAULT_B, NATIVE_GROUPS, EXTRA_GROUPS, PRESET_IDS,
     CROSSWALK, COLOR_NODATA, COLOR_ZERO, COLOR_ALL,
     hasAmount, hasDenom, titleCaseEthnicLabel, normalizeAfricanLabel, knownLabel, normalizePair,
-    formatSigRatio, formatCompareRatio, europeanLean, allGroupNote,
+    formatSigRatio, formatCompareRatio, renderRatioHtml, pluralCategory, currencyUnit, europeanLean, allGroupNote,
     isDefaultPair, crosswalkFor, crosswalkNote, optionsFor, presentIdsFromSides,
     groupsFromEntity, allGroup, resolveGroup, compareGroups, compareEntity,
     colorForRatio, getPair, setPair, onChange, escapeHtml, renderControls, bindControls, tooltipText, renderResult
