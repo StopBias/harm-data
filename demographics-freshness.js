@@ -26,16 +26,33 @@
 
   function latestOf(country, resolved) {
     if (resolved && resolved.use && finite(resolved.latest_year) != null) {
+      const iso = (country && (country.iso3 || country.id)) || "";
+      if (resolved.latest_source === "un_proxy") {
+        return {
+          year: Number(resolved.latest_year),
+          value: Number(resolved.latest_share),
+          source: (country && country.un_source) || "UN DESA International Migrant Stock",
+          type: "un_estimate",
+          generations: "foreign-born"
+        };
+      }
+      if (resolved.latest_source === "origin_series") {
+        const generations = iso === "FRA" || iso === "DEU" ? "two generations"
+          : (iso === "ESP" ? "first generation" : "as published in the origin series");
+        return {
+          year: Number(resolved.latest_year),
+          value: Number(resolved.latest_share),
+          source: "Origin series (official statistical office)",
+          type: "origin_series",
+          generations: generations
+        };
+      }
       return {
         year: Number(resolved.latest_year),
         value: Number(resolved.latest_share),
-        source: resolved.latest_source === "un_proxy"
-          ? (country.un_source || "UN DESA International Migrant Stock")
-          : (resolved.latest_source === "origin_series"
-            ? "Origin series (official statistical office)"
-            : (country.census && country.census.source) || resolved.latest_source || ""),
+        source: (country && country.census && country.census.source) || resolved.latest_source || "",
         type: resolved.latest_source || "census",
-        generations: resolved.latest_source === "origin_series" ? "as published in the origin series" : "census or register"
+        generations: "census or register"
       };
     }
     const ce = country && country.census;

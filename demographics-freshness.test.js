@@ -32,7 +32,10 @@ demo.countries.forEach(c => {
 assert.ok(notUpdated.length > 0);
 assert.ok(current.some(r => r.iso === "DEU" && r.latest.year === 2024));
 assert.ok(notUpdated.some(r => r.iso === "ITA"));
-assert.ok(notUpdated.some(r => r.iso === "FRA"));
+assert.ok(notUpdated.some(r => r.iso === "FRA" && r.latest.generations === "two generations"));
+assert.ok(notUpdated.some(r => r.iso === "ITA" && r.latest.generations === "foreign-born" && r.latest.type === "un_estimate"));
+assert.ok(current.some(r => r.iso === "DEU" && r.latest.generations === "two generations"));
+assert.ok(current.some(r => r.iso === "ESP" && r.latest.generations === "first generation"));
 assert.ok(notUpdated.some(r => r.iso === "GBR"));
 assert.ok(notUpdated.some(r => r.iso === "CAN"));
 
