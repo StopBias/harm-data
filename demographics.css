@@ -23,7 +23,7 @@ body.demographics-active .layout { display: none !important; }
 }
 .dv-switcher button:last-child { border-right: 0; }
 .dv-switcher button:hover { background: #f3f5f6; }
-.dv-switcher button[aria-pressed="true"] { background: var(--brand-dark); color: #fff; }
+.dv-switcher button[aria-pressed="true"] { background: var(--accent); color: var(--ink); }
 .dv-switcher button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .dv-banner {

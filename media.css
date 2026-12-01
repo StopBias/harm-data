@@ -24,7 +24,7 @@
   padding: 6px 12px; cursor: pointer;
 }
 .media-modes button + button { border-left: 1px solid var(--line); }
-.media-modes button[aria-pressed="true"] { background: var(--io); color: #fff; font-weight: 600; }
+.media-modes button[aria-pressed="true"] { background: var(--accent); color: var(--ink); font-weight: 600; }
 .media-modes button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 body.media-active #explorer { display: none !important; }
@@ -108,7 +108,7 @@ body.media-table .layout { display: none !important; }
   font: inherit; font-size: 0.8rem; background: #fff; border: 0; padding: 6px 12px; cursor: pointer; color: var(--ink);
 }
 .mv-rules button + button { border-left: 1px solid var(--line); }
-.mv-rules button[aria-pressed="true"] { background: var(--io); color: #fff; font-weight: 600; }
+.mv-rules button[aria-pressed="true"] { background: var(--accent); color: var(--ink); font-weight: 600; }
 .mv-explain { margin: 18px 0 0; max-width: 860px; }
 .mv-explain h3, .mv-sources h3 { font-size: 0.85rem; margin: 0 0 6px; font-weight: 600; }
 .mv-explain p { font-size: 0.88rem; line-height: 1.55; margin: 0; }

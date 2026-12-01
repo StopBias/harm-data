@@ -33,7 +33,7 @@ body.finances-active:not(.municipalities-active) #views { display: none; }
 }
 .fv-switcher button:last-child { border-right: 0; }
 .fv-switcher button:hover { background: #f3f5f6; }
-.fv-switcher button[aria-pressed="true"] { background: var(--brand-dark); color: #fff; }
+.fv-switcher button[aria-pressed="true"] { background: var(--accent); color: var(--ink); }
 .fv-switcher button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .fv-charts {
