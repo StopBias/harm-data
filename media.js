@@ -346,7 +346,7 @@
         const ns = window.t ? window.t("finances.map_h_city_note") : null;
         noteEl.textContent = (ns && ns !== "finances.map_h_city_note")
           ? ns
-          : "Blue cities give ethnic European groups less funding than non-European groups, for their share of the population. Purple cities give ethnic European groups more. Grey means about equal.";
+          : "Cyan cities give ethnic European groups less funding than non-European groups, for their share of the population. Purple cities give ethnic European groups more. Grey means about equal.";
         noteEl.hidden = !city;
       }
       mapH.hidden = current !== "finances" && current !== "municipalities";

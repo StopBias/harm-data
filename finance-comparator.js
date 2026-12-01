@@ -265,8 +265,8 @@
     return !!(a && b && a.currency && b.currency && a.currency !== b.currency);
   }
 
-  // Finances purple-blue scale (HarmFinanceScale). Matches Media: purple antinonwhite, blue antiwhite.
-  // Ethnic European receives less → antiwhite (blue, L > 0).
+  // Finances scale (HarmFinanceScale) uses Media's colours: purple antinonwhite, cyan antiwhite.
+  // Ethnic European receives less → antiwhite (cyan, L > 0).
   // Ethnic European receives more → antinonwhite (purple, L < 0).
   // Uses per-person figures when both exist, otherwise totals.
   function europeanLean(a, b) {

@@ -12,7 +12,7 @@
 
   function groupColor(id, fallback) {
     if (Scale && typeof Scale.colorForGroup === "function") return Scale.colorForGroup(id);
-    return fallback || (Scale && Scale.FINANCE_ANTIWHITE) || "#2563EB";
+    return fallback || (Scale && Scale.FINANCE_ANTIWHITE) || "#0cc0df";
   }
 
   function byId(list, id) {

@@ -48,11 +48,11 @@ assert.ok(calgary.sides.length === 7, "seven sides");
 assert.deepStrictEqual(calgary.sides.map(function (s) { return s.id; }), [
   "european", "jewish", "african", "chinese", "japanese", "south-asian-hindu-sikh", "muslim"
 ]);
-assert.strictEqual(api.byId(calgary.sides, "european").color.toLowerCase(), "#2563eb");
-assert.strictEqual(api.byId(calgary.sides, "jewish").color.toLowerCase(), "#8b2fc9");
+assert.strictEqual(api.byId(calgary.sides, "european").color.toLowerCase(), "#0cc0df");
+assert.strictEqual(api.byId(calgary.sides, "jewish").color.toLowerCase(), "#a455fe");
 ["african", "chinese", "japanese", "south-asian-hindu-sikh", "muslim"].forEach(function (id) {
   var c = api.byId(calgary.sides, id).color.toLowerCase();
-  assert.ok(c && c.toLowerCase() !== "#2563eb" && c.toLowerCase() !== "#8b2fc9", id + " needs a distinct purple shade");
+  assert.ok(c && c !== "#0cc0df" && c !== "#a455fe", id + " needs a distinct purple shade");
 });
 assert.ok(calgary.classes.length >= 3);
 assert.ok(api.byId(calgary.classes, "heritage-cultural"));
@@ -759,8 +759,8 @@ assert.ok(romaF.properties.compareColor === api.cityHigherColor("no-european") |
   const chip = api.cityHigherChip("ethnicEuropeanHigher");
   assert.ok(/Antinonwhite/.test(chip) && /mf-higher-chip/.test(chip), chip);
   assert.ok(new RegExp("background:" + scale.FINANCE_ANTINONWHITE, "i").test(chip), "chip pairs colour with label: " + chip);
-  // City view must not use the Media thermometer colours.
-  assert.ok(colors.ethnicEuropeanHigher !== "#0cc0df" && colors.ethnicEuropeanHigher !== "#a455fe");
-  assert.ok(colors.nonEuropeanHigher !== "#0cc0df" && colors.nonEuropeanHigher !== "#a455fe");
+  const media = require("./media-scale.js");
+  assert.strictEqual(colors.ethnicEuropeanHigher, media.MEDIA_ANTINONWHITE);
+  assert.strictEqual(colors.nonEuropeanHigher, media.MEDIA_ANTIWHITE);
   console.log("OK city higher colours");
 })();

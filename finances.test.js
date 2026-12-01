@@ -242,7 +242,7 @@ requiredRegions.forEach(function (spec) {
   if (region.layout === "sides") {
     assert.ok(region.sides && region.sides.length >= 1, spec.id + " needs sides");
     var jewishSide = region.sides.filter(function (s) { return s.id === "jewish"; })[0];
-    assert.ok(jewishSide && jewishSide.color.toLowerCase() === "#8b2fc9", spec.id + " Jewish side must be scale purple");
+    assert.ok(jewishSide && jewishSide.color.toLowerCase() === "#a455fe", spec.id + " Jewish side must be the Media purple");
     if (spec.id === "france" || spec.id === "germany") {
       assert.strictEqual(region.show_per_person, false, spec.id + " must not show per-person figures");
       var sideIds = region.sides.map(function (s) { return s.id; });
@@ -254,8 +254,8 @@ requiredRegions.forEach(function (spec) {
   }
   var communal = api.byId(region.comparisons, region.default_comparison) || region.comparisons[0];
   assert.ok(communal && communal.pies && communal.pies.length >= 2, spec.id + " needs broad and adjusted pies");
-  assert.strictEqual(communal.pies[0].slices[0].color, "#2563EB", spec.id + " first slice must be scale blue (ethnic European)");
-  assert.strictEqual(communal.pies[1].slices[1].color, "#8B2FC9", spec.id + " Jewish slice must be scale purple");
+  assert.strictEqual(communal.pies[0].slices[0].color, "#0CC0DF", spec.id + " first slice must be logo cyan (ethnic European)");
+  assert.strictEqual(communal.pies[1].slices[1].color, "#A455FE", spec.id + " Jewish slice must be the Media purple");
 
   (region.groups || []).forEach(function (g) {
     var result = api.sumGroup(region, g.id);
@@ -543,7 +543,7 @@ console.log("All finances checks passed.");
   assert.strictEqual(en.finances.scale_title, "Antiwhite funding bias index");
   assert.strictEqual(en.finances.map_h, "Is there an antiwhite or an antinonwhite bias in ethnic funding by country?");
   assert.strictEqual(en.finances.map_h_city, "Is there an antiwhite or an antinonwhite bias in ethnic funding by city?");
-  assert.ok(/Blue cities give ethnic European groups less/.test(en.finances.map_h_city_note));
+  assert.ok(/Cyan cities give ethnic European groups less/.test(en.finances.map_h_city_note));
   assert.ok(/Purple cities give ethnic European groups more/.test(en.finances.map_h_city_note));
   assert.strictEqual(en.media.bias_antiwhite_tip, "Antiwhite bias: bias against people of ethnic European descent.");
   assert.ok(/Semitic/.test(en.finances.bias_antinonwhite_tip));
@@ -580,7 +580,7 @@ console.log("All finances checks passed.");
   var res = cmp.compareGroups(g, "jewish", "european");
   assert.ok(res.thermoApplies && res.thermoL > 0);
   assert.strictEqual(res.color, scale.colorForL(res.thermoL));
-  assert.strictEqual(scale.colorForL(2), "#2563eb");
+  assert.strictEqual(scale.colorForL(2), "#0cc0df");
   var nz = api.regionGroupsForComparator(api.byId(data.regions, "new-zealand"));
   var nzCmp = cmp.compareGroups(nz, "jewish", "european");
   assert.ok(nzCmp.thermoApplies && nzCmp.thermoL > 0);
