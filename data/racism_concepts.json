@@ -1,0 +1,110 @@
+{
+  "version": "0.1.0-draft",
+  "draft": true,
+  "finding_published": false,
+  "default_country": "CAN",
+  "period": {
+    "start": "2021-01",
+    "end": "2026-11"
+  },
+  "themes": [
+    {
+      "id": "antiwhite",
+      "color": "#ffffff"
+    },
+    {
+      "id": "anti_ethnic_jewish",
+      "color": "#e01010"
+    },
+    {
+      "id": "anti_black",
+      "color": "#5b9bd5"
+    },
+    {
+      "id": "anti_asian",
+      "color": "#f0b429"
+    },
+    {
+      "id": "other",
+      "color": "#9aa0a6"
+    }
+  ],
+  "example_groups": [
+    {
+      "id": "ethnic_european",
+      "color": "#ffffff"
+    },
+    {
+      "id": "ethnic_jewish",
+      "color": "#e01010"
+    },
+    {
+      "id": "black",
+      "color": "#5b9bd5"
+    },
+    {
+      "id": "asian",
+      "color": "#f0b429"
+    },
+    {
+      "id": "other",
+      "color": "#9aa0a6"
+    }
+  ],
+  "countries": [
+    {
+      "id": "CAN",
+      "label": "Canada",
+      "status": "in_progress",
+      "period": {
+        "start": "2021-01",
+        "end": "2026-11"
+      }
+    },
+    {
+      "id": "USA",
+      "label": "United States",
+      "status": "pending"
+    },
+    {
+      "id": "AUS",
+      "label": "Australia",
+      "status": "pending"
+    },
+    {
+      "id": "NZL",
+      "label": "New Zealand",
+      "status": "pending"
+    },
+    {
+      "id": "GBR",
+      "label": "United Kingdom",
+      "status": "pending"
+    },
+    {
+      "id": "ESP",
+      "label": "Spain",
+      "status": "pending"
+    },
+    {
+      "id": "FRA",
+      "label": "France",
+      "status": "pending"
+    },
+    {
+      "id": "DEU",
+      "label": "Germany",
+      "status": "pending"
+    },
+    {
+      "id": "ITA",
+      "label": "Italy",
+      "status": "pending"
+    },
+    {
+      "id": "eastern-europe",
+      "label": "Eastern Europe",
+      "status": "pending"
+    }
+  ]
+}

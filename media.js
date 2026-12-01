@@ -88,6 +88,7 @@
   function tabFromHash() {
     const hash = canonicalHash();
     if (hash === "#media/hollywood") return "hollywood";
+    if (hash === "#media/racism-concepts" || hash.startsWith("#media/racism-concepts/")) return "racism-concepts";
     if (hash === "#media" || hash === "#media/news") return "media";
     if (hash === "#demographics") return "demographics";
     if (hash === "#finances" || hash.startsWith("#finances/")) return "finances";
@@ -100,12 +101,14 @@
   }
 
   const hollywoodView = document.getElementById("hollywood-view");
+  const racismConceptsView = document.getElementById("racism-concepts-view");
   const demographicsView = document.getElementById("demographics-view");
   const financesView = document.getElementById("finances-view");
 
   function hashFor(tab) {
     if (tab === "media") return "#media";
     if (tab === "hollywood") return "#media/hollywood";
+    if (tab === "racism-concepts") return "#media/racism-concepts";
     if (tab === "demographics") return "#demographics";
     if (tab === "finances") return "#finances";
     if (tab === "about") return "#about";
@@ -117,14 +120,16 @@
     const media = tab === "media";
     const about = tab === "about";
     const hollywood = tab === "hollywood";
+    const racism = tab === "racism-concepts";
     const demographics = tab === "demographics";
     const finances = tab === "finances";
-    const mediaSection = media || hollywood;
+    const mediaSection = media || hollywood || racism;
     const standalone = about || demographics || finances;
-    if (layout) layout.hidden = standalone || hollywood;
+    if (layout) layout.hidden = standalone || hollywood || racism;
     if (explorer) explorer.hidden = mediaSection || standalone;
     view.hidden = !media;
     if (hollywoodView) hollywoodView.hidden = !hollywood;
+    if (racismConceptsView) racismConceptsView.hidden = !racism;
     if (demographicsView) demographicsView.hidden = !demographics;
     if (financesView) financesView.hidden = !finances;
     if (aboutView) aboutView.hidden = !about;
@@ -140,6 +145,7 @@
     document.body.classList.toggle("media-table", media && state.mode === "table");
     document.body.classList.toggle("about-active", about);
     document.body.classList.toggle("hollywood-active", hollywood);
+    document.body.classList.toggle("racism-concepts-active", racism);
     document.body.classList.toggle("demographics-active", demographics);
     document.body.classList.toggle("finances-active", finances);
     const agePicker = document.getElementById("age-picker");
@@ -148,9 +154,10 @@
     const modes = document.getElementById("media-modes");
     if (modes) modes.hidden = !media;
     labelSubviews(tab);
-    if (window.HarmMap && !hollywood && !demographics && !finances) window.HarmMap.setMode(media ? "media" : "crime");
+    if (window.HarmMap && !hollywood && !racism && !demographics && !finances) window.HarmMap.setMode(media ? "media" : "crime");
     if (media) load();
     if (hollywood && typeof window.renderHollywoodView === "function") window.renderHollywoodView();
+    if (racism && typeof window.renderRacismConceptsView === "function") window.renderRacismConceptsView();
     if (demographics && typeof window.renderDemographicsView === "function") window.renderDemographicsView();
     if (finances && typeof window.renderFinancesView === "function") window.renderFinancesView();
     if (!media) window.dispatchEvent(new Event("resize"));
@@ -183,6 +190,7 @@
   chrome.innerHTML = `<div class="media-modes" role="group" aria-label="" id="media-subviews">
     <button type="button" data-sub="news"></button>
     <button type="button" data-sub="hollywood"></button>
+    <button type="button" data-sub="racism-concepts"></button>
   </div>
   <div class="media-modes" role="group" aria-label="" id="media-modes">
     <button type="button" data-mode="map"></button>
@@ -196,9 +204,11 @@
     group.setAttribute("aria-label", t("sub_aria"));
     group.querySelector('[data-sub="news"]').textContent = t("sub_news");
     group.querySelector('[data-sub="hollywood"]').textContent = t("tab_hollywood");
+    group.querySelector('[data-sub="racism-concepts"]').textContent = t("tab_racism_concepts");
     const current = tab == null ? tabFromHash() : tab;
+    const sub = current === "hollywood" ? "hollywood" : current === "racism-concepts" ? "racism-concepts" : "news";
     group.querySelectorAll("button").forEach(b => {
-      b.setAttribute("aria-pressed", String((b.dataset.sub === "hollywood") === (current === "hollywood")));
+      b.setAttribute("aria-pressed", String(b.dataset.sub === sub));
     });
   }
 
@@ -214,7 +224,7 @@
   chrome.addEventListener("click", e => {
     const sub = e.target.closest("button[data-sub]");
     if (sub) {
-      go(sub.dataset.sub === "hollywood" ? "hollywood" : "media");
+      go(sub.dataset.sub === "hollywood" ? "hollywood" : sub.dataset.sub === "racism-concepts" ? "racism-concepts" : "media");
       return;
     }
     const b = e.target.closest("button[data-mode]");
