@@ -888,7 +888,7 @@
     "gap_per_person": "Luka na osobę",
     "gap_vs": "Ethnic Jewish {jewish} wobec Ethnic European {european}",
     "gap_ratio": "ok. {ratio}:1",
-    "lede": "Opublikowane dane o finansowaniu dla Ameryki Północnej, Zjednoczonego Królestwa, Australii, Nowej Zelandii, Francji i Niemiec oraz widok Finansowanie etniczne według miast, który zaczyna się od Calgary. Sumy organizacji wspólnotowych to główne porównanie regionalne; Ameryka Północna ma też widok tylko JFNA. Listy regionów, miast i porównań pochodzą z plików danych.",
+    "lede": "Opublikowane dane o finansowaniu dla Ameryki Północnej, Zjednoczonego Królestwa, Australii, Nowej Zelandii, Francji, Niemiec i Hiszpanii oraz widok Finansowanie etniczne według miast, który zaczyna się od Calgary. Sumy organizacji wspólnotowych to główne porównanie regionalne; Ameryka Północna ma też widok tylko JFNA. Listy regionów, miast i porównań pochodzą z plików danych.",
     "title": "Finances",
     "badge_provisional": "Provisional",
     "regions_label": "Region",
@@ -963,7 +963,14 @@
     "compare_all_note": "Wszystkie pozostałe grupy obejmują {included}. Pomija {omitted}.",
     "compare_all_note_none": "Wszystkie pozostałe grupy nie mają udokumentowanych kwot. Pomija {omitted}.",
     "germany_european_usd_note": "Fundacja łużycka plus duńskie dotacje państwowe, kurs EBC z 2026-11-30.",
-    "no_cross_currency_ratio": "Nie pokazujemy stosunku dla różnych walut."
+    "no_cross_currency_ratio": "Nie pokazujemy stosunku dla różnych walut.",
+    "region_spain": "Hiszpania",
+    "spain_measure": "Dotacje publiczne w 2025 r., nie całkowity dochód; nieporównywalne z innymi regionami",
+    "spain_side_european": "Etniczni Europejczycy",
+    "spain_side_jewish": "Etniczni Żydzi",
+    "col_group": "Grupa",
+    "col_total": "Suma",
+    "org_count": "{n} organizacji"
   },
   "municipal_finances": {
     "title": "Finansowanie etniczne według miast",

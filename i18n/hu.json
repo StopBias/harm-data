@@ -851,7 +851,7 @@
     "gap_per_person": "Fejenkénti rés",
     "gap_vs": "Ethnic Jewish {jewish} vs Ethnic European {european}",
     "gap_ratio": "kb. {ratio}:1",
-    "lede": "Közzétett finanszírozási adatok Észak-Amerikára, az Egyesült Királyságra, Ausztráliára, Új-Zélandra, Franciaországra és Németországra, plusz egy Etnikai finanszírozás városonként nézet, amely Calgaryval kezdődik. A közösségi szervezetek összesenjei a fő regionális összevetés; Észak-Amerikának JFNA-only nézete is van. A régió-, város- és összevetéslisták az adatfájlokból származnak.",
+    "lede": "Közzétett finanszírozási adatok Észak-Amerikára, az Egyesült Királyságra, Ausztráliára, Új-Zélandra, Franciaországra, Németországra és Spanyolországra, plusz egy Etnikai finanszírozás városonként nézet, amely Calgaryval kezdődik. A közösségi szervezetek összesenjei a fő regionális összevetés; Észak-Amerikának JFNA-only nézete is van. A régió-, város- és összevetéslisták az adatfájlokból származnak.",
     "title": "Finances",
     "badge_provisional": "Provisional",
     "regions_label": "Region",
@@ -926,7 +926,14 @@
     "compare_all_note": "Az összes többi csoport tartalmazza: {included}. Kihagyja: {omitted}.",
     "compare_all_note_none": "Az összes többi csoportnak nincs forrással ellátott összege. Kihagyja: {omitted}.",
     "germany_european_usd_note": "Szorb alapítvány plusz dán állami támogatások, EKB-árfolyam 2026-11-30.",
-    "no_cross_currency_ratio": "Különböző pénznemek között nem jelenítünk meg arányt."
+    "no_cross_currency_ratio": "Különböző pénznemek között nem jelenítünk meg arányt.",
+    "region_spain": "Spanyolország",
+    "spain_measure": "2025. évi állami támogatások, nem a teljes jövedelem; más régiókkal nem hasonlítható össze",
+    "spain_side_european": "Etnikai európai",
+    "spain_side_jewish": "Etnikai zsidó",
+    "col_group": "Csoport",
+    "col_total": "Összesen",
+    "org_count": "{n} szervezet"
   },
   "municipal_finances": {
     "title": "Etnikai finanszírozás városonként",

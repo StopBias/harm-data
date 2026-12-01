@@ -888,7 +888,7 @@
     "gap_per_person": "Divario pro capite",
     "gap_vs": "Ethnic Jewish {jewish} rispetto a Ethnic European {european}",
     "gap_ratio": "circa {ratio}:1",
-    "lede": "Cifre di finanziamento pubblicate per il Nord America, il Regno Unito, l'Australia, la Nuova Zelanda, la Francia e la Germania, più una vista Finanziamento etnico per città che inizia da Calgary. I totali delle organizzazioni comunitarie sono il confronto regionale principale; il Nord America ha anche una vista solo JFNA. Gli elenchi di regioni, città e confronti provengono dai file di dati.",
+    "lede": "Cifre di finanziamento pubblicate per il Nord America, il Regno Unito, l'Australia, la Nuova Zelanda, la Francia, la Germania e la Spagna, più una vista Finanziamento etnico per città che inizia da Calgary. I totali delle organizzazioni comunitarie sono il confronto regionale principale; il Nord America ha anche una vista solo JFNA. Gli elenchi di regioni, città e confronti provengono dai file di dati.",
     "title": "Finances",
     "badge_provisional": "Provisional",
     "regions_label": "Region",
@@ -963,7 +963,14 @@
     "compare_all_note": "Tutti gli altri gruppi include {included}. Omette {omitted}.",
     "compare_all_note_none": "Tutti gli altri gruppi non hanno importi con fonte da includere. Omette {omitted}.",
     "germany_european_usd_note": "Fondazione soraba più contributi dello Stato danese, tasso BCE del 2026-11-30.",
-    "no_cross_currency_ratio": "Non viene mostrato alcun rapporto tra valute diverse."
+    "no_cross_currency_ratio": "Non viene mostrato alcun rapporto tra valute diverse.",
+    "region_spain": "Spagna",
+    "spain_measure": "Sovvenzioni pubbliche 2025, non il reddito totale; non confrontabile con altre regioni",
+    "spain_side_european": "Europeo etnico",
+    "spain_side_jewish": "Ebreo etnico",
+    "col_group": "Gruppo",
+    "col_total": "Total",
+    "org_count": "{n} organizzazioni"
   },
   "municipal_finances": {
     "title": "Finanziamento etnico per città",

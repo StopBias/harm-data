@@ -852,7 +852,7 @@
     "gap_per_person": "Pro-Kopf-Lücke",
     "gap_vs": "Ethnic Jewish {jewish} gegenüber Ethnic European {european}",
     "gap_ratio": "etwa {ratio}:1",
-    "lede": "Veröffentlichte Finanzierungszahlen für Nordamerika, das Vereinigte Königreich, Australien, Neuseeland, Frankreich und Deutschland sowie eine Ansicht „Ethnische Finanzierung nach Stadt“, die mit Calgary beginnt. Die Summen kommunaler Organisationen sind der wichtigste regionale Vergleich; Nordamerika hat zusätzlich eine nur-JFNA-Ansicht. Regionen, Städte und Vergleiche stammen aus den Datendateien.",
+    "lede": "Veröffentlichte Finanzierungszahlen für Nordamerika, das Vereinigte Königreich, Australien, Neuseeland, Frankreich, Deutschland und Spanien sowie eine Ansicht „Ethnische Finanzierung nach Stadt“, die mit Calgary beginnt. Die Summen kommunaler Organisationen sind der wichtigste regionale Vergleich; Nordamerika hat zusätzlich eine nur-JFNA-Ansicht. Regionen, Städte und Vergleiche stammen aus den Datendateien.",
     "pie_totals": "Summen",
     "pie_excl_religious": "Ohne religiöse",
     "col_excl_religious": "Ohne religiöse",
@@ -927,7 +927,14 @@
     "compare_all_note": "Alle anderen Gruppen umfasst {included}. Ausgelassen werden {omitted}.",
     "compare_all_note_none": "Alle anderen Gruppen haben keine belegten Beträge. Ausgelassen werden {omitted}.",
     "germany_european_usd_note": "Sorbische Stiftung plus dänische Staatszuschüsse, EZB-Wechselkurs 2026-11-30.",
-    "no_cross_currency_ratio": "Es wird kein Verhältnis über verschiedene Währungen angezeigt."
+    "no_cross_currency_ratio": "Es wird kein Verhältnis über verschiedene Währungen angezeigt.",
+    "region_spain": "Spanien",
+    "spain_measure": "Öffentliche Zuschüsse 2025, nicht das Gesamteinkommen; nicht mit anderen Regionen vergleichbar",
+    "spain_side_european": "Ethnische Europäer",
+    "spain_side_jewish": "Ethnische Juden",
+    "col_group": "Gruppe",
+    "col_total": "Summe",
+    "org_count": "{n} Organisationen"
   },
   "municipal_finances": {
     "title": "Ethnische Finanzierung nach Stadt",

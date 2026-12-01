@@ -888,7 +888,7 @@
     "gap_per_person": "Écart par personne",
     "gap_vs": "Ethnic Jewish {jewish} contre Ethnic European {european}",
     "gap_ratio": "environ {ratio}:1",
-    "lede": "Chiffres de financement publiés pour l'Amérique du Nord, le Royaume-Uni, l'Australie, la Nouvelle-Zélande, la France et l'Allemagne, ainsi qu'une vue Financement ethnique par ville qui commence par Calgary. Les totaux des organisations communautaires sont la comparaison régionale principale ; l'Amérique du Nord a aussi une vue JFNA seulement. Les listes de régions, de villes et de comparaisons proviennent des fichiers de données.",
+    "lede": "Chiffres de financement publiés pour l'Amérique du Nord, le Royaume-Uni, l'Australie, la Nouvelle-Zélande, la France, l'Allemagne et l'Espagne, ainsi qu'une vue Financement ethnique par ville qui commence par Calgary. Les totaux des organisations communautaires sont la comparaison régionale principale ; l'Amérique du Nord a aussi une vue JFNA seulement. Les listes de régions, de villes et de comparaisons proviennent des fichiers de données.",
     "title": "Finances",
     "badge_provisional": "Provisional",
     "regions_label": "Region",
@@ -963,7 +963,14 @@
     "compare_all_note": "Tous les autres groupes inclut {included}. Il omet {omitted}.",
     "compare_all_note_none": "Tous les autres groupes n’ont aucun montant sourcé à inclure. Il omet {omitted}.",
     "germany_european_usd_note": "Fondation sorabe plus subventions de l’État danois, taux de change BCE du 2026-11-30.",
-    "no_cross_currency_ratio": "Aucun ratio entre devises différentes n’est affiché."
+    "no_cross_currency_ratio": "Aucun ratio entre devises différentes n’est affiché.",
+    "region_spain": "Espagne",
+    "spain_measure": "Subventions publiques 2025, pas le revenu total ; non comparable aux autres régions",
+    "spain_side_european": "Européen ethnique",
+    "spain_side_jewish": "Juif ethnique",
+    "col_group": "Groupe",
+    "col_total": "Total",
+    "org_count": "{n} organisations"
   },
   "municipal_finances": {
     "title": "Financement ethnique par ville",

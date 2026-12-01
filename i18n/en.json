@@ -877,7 +877,7 @@
   },
   "finances": {
     "title": "Finances",
-    "lede": "Published funding figures for North America, the United Kingdom, Australia, New Zealand, France and Germany, plus an Ethnic funding by city view that starts with Calgary. Communal organization totals are the main regional comparison; North America also has a JFNA-only view. The region, city and comparison lists come from the data files.",
+    "lede": "Published funding figures for North America, the United Kingdom, Australia, New Zealand, France, Germany and Spain, plus an Ethnic funding by city view that starts with Calgary. Communal organization totals are the main regional comparison; North America also has a JFNA-only view. The region, city and comparison lists come from the data files.",
     "badge_provisional": "Provisional",
     "regions_label": "Region",
     "per_capita_h": "Funding per person",
@@ -961,7 +961,15 @@
     "compare_all_note": "All other groups includes {included}. It omits {omitted}.",
     "compare_all_note_none": "All other groups has no sourced amounts to include. It omits {omitted}.",
     "germany_european_usd_note": "Sorbian foundation plus Danish-state grants, ECB FX 2026-11-30.",
-    "no_cross_currency_ratio": "No cross-currency ratio is shown."
+    "no_cross_currency_ratio": "No cross-currency ratio is shown.",
+    "region_spain": "Spain",
+    "spain_measure": "Public subsidies 2025, not total income; not comparable with other regions",
+    "spain_side_european": "Ethnic European",
+    "spain_side_jewish": "Ethnic Jewish",
+    "geo_southern_europe": "Southern Europe",
+    "col_group": "Group",
+    "col_total": "Total",
+    "org_count": "{n} organizations"
   },
   "municipal_finances": {
     "title": "Ethnic funding by city",

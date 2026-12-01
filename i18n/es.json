@@ -850,7 +850,7 @@
     "gap_per_person": "Brecha por persona",
     "gap_vs": "Ethnic Jewish {jewish} frente a Ethnic European {european}",
     "gap_ratio": "unas {ratio}:1",
-    "lede": "Cifras de financiación publicadas para América del Norte, el Reino Unido, Australia, Nueva Zelanda, Francia y Alemania, más una vista de Financiación étnica por ciudad que empieza por Calgary. Los totales de las organizaciones comunitarias son la comparación regional principal; América del Norte también tiene una vista solo de JFNA. Las listas de regiones, ciudades y comparaciones proceden de los archivos de datos.",
+    "lede": "Cifras de financiación publicadas para América del Norte, el Reino Unido, Australia, Nueva Zelanda, Francia, Alemania y España, más una vista de Financiación étnica por ciudad que empieza por Calgary. Los totales de las organizaciones comunitarias son la comparación regional principal; América del Norte también tiene una vista solo de JFNA. Las listas de regiones, ciudades y comparaciones proceden de los archivos de datos.",
     "title": "Finances",
     "badge_provisional": "Provisional",
     "regions_label": "Region",
@@ -925,7 +925,14 @@
     "compare_all_note": "Todos los demás grupos incluye {included}. Omite {omitted}.",
     "compare_all_note_none": "Todos los demás grupos no tienen importes con fuente. Omite {omitted}.",
     "germany_european_usd_note": "Fundación sorbia más subvenciones del Estado danés, tipo de cambio del BCE del 2026-11-30.",
-    "no_cross_currency_ratio": "No se muestra ninguna ratio entre monedas distintas."
+    "no_cross_currency_ratio": "No se muestra ninguna ratio entre monedas distintas.",
+    "region_spain": "España",
+    "spain_measure": "Subvenciones públicas de 2025, no la renta total; no comparable con otras regiones",
+    "spain_side_european": "Europeo étnico",
+    "spain_side_jewish": "Judío étnico",
+    "col_group": "Grupo",
+    "col_total": "Total",
+    "org_count": "{n} organizaciones"
   },
   "municipal_finances": {
     "title": "Financiación étnica por ciudad",

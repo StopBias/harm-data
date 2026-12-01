@@ -851,7 +851,7 @@
     "gap_per_person": "Gap per person",
     "gap_vs": "Ethnic Jewish {jewish} mot Ethnic European {european}",
     "gap_ratio": "omkring {ratio}:1",
-    "lede": "Publicerade finansieringssiffror för Nordamerika, Storbritannien, Australien, Nya Zeeland, Frankrike och Tyskland, plus en vy för Etnisk finansiering per stad som börjar med Calgary. Summor för gemenskapsorganisationer är den huvudsakliga regionala jämförelsen; Nordamerika har också en enbart-JFNA-vy. Listor över regioner, städer och jämförelser kommer från datafilerna.",
+    "lede": "Publicerade finansieringssiffror för Nordamerika, Storbritannien, Australien, Nya Zeeland, Frankrike, Tyskland och Spanien, plus en vy för Etnisk finansiering per stad som börjar med Calgary. Summor för gemenskapsorganisationer är den huvudsakliga regionala jämförelsen; Nordamerika har också en enbart-JFNA-vy. Listor över regioner, städer och jämförelser kommer från datafilerna.",
     "title": "Finances",
     "badge_provisional": "Provisional",
     "regions_label": "Region",
@@ -926,7 +926,14 @@
     "compare_all_note": "Alla övriga grupper inkluderar {included}. Utelämnar {omitted}.",
     "compare_all_note_none": "Alla övriga grupper har inga källbelopp att inkludera. Utelämnar {omitted}.",
     "germany_european_usd_note": "Sorbisk stiftelse plus danska statsbidrag, ECB-växelkurs 2026-11-30.",
-    "no_cross_currency_ratio": "Ingen kvot mellan olika valutor visas."
+    "no_cross_currency_ratio": "Ingen kvot mellan olika valutor visas.",
+    "region_spain": "Spanien",
+    "spain_measure": "Offentliga bidrag 2025, inte total inkomst; inte jämförbart med andra regioner",
+    "spain_side_european": "Etniska européer",
+    "spain_side_jewish": "Etniska judar",
+    "col_group": "Grupp",
+    "col_total": "Totalt",
+    "org_count": "{n} organisationer"
   },
   "municipal_finances": {
     "title": "Etnisk finansiering per stad",
