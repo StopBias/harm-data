@@ -21,6 +21,15 @@
       "ethnic_european_count": 65207383,
       "total": 65219324,
       "founding_share_pct": 99.98,
+      "alternative_ethnic_european_1933": {
+        "definition": "Ethnic European: nationality residual minus people of the Jewish religion",
+        "jewish_by_religion": 499682,
+        "official": true,
+        "share_pct": 99.2,
+        "share_unrounded_pct": 99.21553464736924,
+        "source": "Statistisches Jahrbuch für das Deutsche Reich 1937, table 12: Deutsches Reich ohne Saarland, Glaubensjuden 499,682 at the 16 June 1933 census (Statistik des Deutschen Reichs, Band 451).",
+        "url": "https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514401303_1937/pdf/514401303_0069.pdf"
+      },
       "counts": {
         "total": 65219324,
         "ethnic_european": 65207383,

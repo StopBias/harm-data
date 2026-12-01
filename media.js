@@ -8,8 +8,9 @@
   // Same neutral grey as MEDIA_DRAFT_COLOR in index.html. Not an index colour.
   const DRAFT_MAP_COLOR = "#c5c9cc";
   const locale = () => (window.currentLocale ? window.currentLocale() : (document.documentElement.lang || "en"));
+  const grouped = (n, opts) => window.HarmNumberFormat.formatNumber(n, locale(), opts);
   const esc = v => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const fmt = n => (n == null ? "—" : Number(n).toLocaleString(locale()));
+  const fmt = n => (n == null ? "—" : grouped(n));
   const REPO_BLOB = "https://github.com/StopBias/harm-data/blob/main/data/media/";
   const MINUS = "\u2212";
 
@@ -117,7 +118,7 @@
 
   function fmtCiMult(value, { flip } = {}) {
     if (value == null || !isFinite(value)) return null;
-    const display = Number(value).toLocaleString(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const display = grouped(value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     if (value > 1) return t("multiplier", { sign: flip ? MINUS : "+", value: display });
     if (Math.abs(value - 1) < 1e-9) return t("multiplier", { sign: "", value: display });
     return t("multiplier", { sign: "", value: display });
@@ -166,7 +167,7 @@
     if (hash === "#media/racism-concepts" || hash.startsWith("#media/racism-concepts/")) return "racism-concepts";
     if (hash === "#media/news/police-custody" || hash === "#media/police-custody") return "police-custody";
     if (hash === "#media" || hash === "#media/news" || hash === "#media/news/homicide") return "media";
-    if (hash === "#demographics") return "demographics";
+    if (hash === "#demographics" || hash.startsWith("#demographics/")) return "demographics";
     if (hash === "#finances/municipalities" || hash.startsWith("#finances/municipalities/")) return "municipalities";
     if (hash === "#finances" || hash.startsWith("#finances/")) return "finances";
     // #crime/USA/maltreatment and similar deep links stay on Crime. A removed
@@ -338,18 +339,20 @@
       const city = current === "municipalities";
       const qKey = city ? "finances.map_h_city" : "finances.map_h";
       const qFb = city
-        ? "Is there an antiwhite or an antinonwhite bias in ethnic organization funding by city?"
-        : "Is there an antiwhite or an antinonwhite bias in ethnic organization funding by country?";
+        ? "Is there an antiwhite bias in ethnic organization funding by city?"
+        : "Is there an antiwhite bias in ethnic organization funding by country?";
       const s = window.t ? window.t(qKey) : null;
       const titleEl = mapH.querySelector(".finances-map-h-title") || mapH;
       titleEl.textContent = (s && s !== qKey) ? s : qFb;
       const noteEl = document.getElementById("finances-map-h-note");
       if (noteEl) {
-        const ns = window.t ? window.t("finances.map_h_city_note") : null;
-        noteEl.textContent = (ns && ns !== "finances.map_h_city_note")
-          ? ns
-          : "Cyan cities give ethnic European groups less funding than non-European groups, for their share of the population. Purple cities give ethnic European groups more. Grey means about equal.";
-        noteEl.hidden = !city;
+        const noteKey = city ? "finances.map_h_city_note" : "finances.map_h_note";
+        const noteFb = city
+          ? "In the map below, cyan cities show an antiwhite bias: ethnic European groups get less funding than non-European groups for their share of the population. Purple cities show no antiwhite bias: ethnic European groups get more. Grey means about equal."
+          : "In the map below, cyan countries show an antiwhite bias: ethnic European groups get less funding than non-European groups for their share of the population. Purple countries show no antiwhite bias: ethnic European groups get more. Grey means about equal.";
+        const ns = window.t ? window.t(noteKey) : null;
+        noteEl.textContent = (ns && ns !== noteKey) ? ns : noteFb;
+        noteEl.hidden = false;
       }
       mapH.hidden = current !== "finances" && current !== "municipalities";
     }
@@ -445,8 +448,8 @@
     if (value == null || !isFinite(value)) return null;
     const display = (v) => {
       const n = Number(v);
-      if (n >= 1) return n.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-      return n.toLocaleString(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (n >= 1) return grouped(n, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      return grouped(n, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     };
     if (Math.abs(value - 1) < 1e-9) return t("multiplier", { sign: "", value: display(1) });
     if (asBound) {
@@ -462,8 +465,8 @@
   function formatP(p) {
     if (p == null || !isFinite(Number(p))) return "";
     const n = Number(p);
-    if (n > 0 && n < 0.001) return n.toLocaleString(locale(), { maximumSignificantDigits: 2 });
-    return n.toLocaleString(locale(), { maximumSignificantDigits: 3 });
+    if (n > 0 && n < 0.001) return grouped(n, { maximumSignificantDigits: 2 });
+    return grouped(n, { maximumSignificantDigits: 3 });
   }
 
   function significanceText(rec) {
@@ -479,7 +482,7 @@
   }
 
   function locFixed(value, digits) {
-    return Number(value).toLocaleString(locale(), { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    return grouped(value, { minimumFractionDigits: digits, maximumFractionDigits: digits });
   }
 
   function auditMultiplier() {
@@ -1006,7 +1009,7 @@
     const cell = (r, victimKey) => {
       if (!r) return "—";
       if (r.count != null) return `${fmt(r.count)}<span class="mv-why">${esc(t("se", { se: fmt(r.se) }))}</span>`;
-      if (r.pct != null) return `<span class="mv-null">${esc(t("pct_only", { p: Number(r.pct).toLocaleString(locale()), v: t(victimKey) }))}</span>`;
+      if (r.pct != null) return `<span class="mv-null">${esc(t("pct_only", { p: grouped(r.pct), v: t(victimKey) }))}</span>`;
       return `<span class="mv-null">${esc(t("not_published"))}</span>`;
     };
     const years = Object.keys(byYear).map(Number).sort();
@@ -1084,7 +1087,7 @@
   function eeBaselineHtml() {
     const b = (usa() || {}).euro_baseline;
     if (!b) return "";
-    const ratio = b.ratio == null ? "—" : Number(b.ratio).toLocaleString(locale(), { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+    const ratio = b.ratio == null ? "—" : grouped(b.ratio, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
     const unit = t("ee_baseline_unit");
     return `<h3 class="mv-h ex-kicker mv-section" id="mv-ee-baseline-h">${esc(t("ee_baseline_h"))}</h3>
       <p class="mv-desc">${esc(t("ee_baseline_desc"))}</p>
@@ -1488,13 +1491,13 @@
 
 
   function pct1(value) {
-    return (Number(value) * 100).toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+    return grouped(Number(value) * 100, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
   }
   function pct0(value) {
-    return (Number(value) * 100).toLocaleString(locale(), { maximumFractionDigits: 0 }) + "%";
+    return grouped(Number(value) * 100, { maximumFractionDigits: 0 }) + "%";
   }
   function num1(value) {
-    return Number(value).toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    return grouped(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   }
 
   function policeCardsHtml() {

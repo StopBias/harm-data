@@ -30,19 +30,24 @@
     if (!result) return "no-data";
     if (result.mapStatus === "no-data") return "no-data";
     if (result.mapStatus === "zero") return "zero";
+    if (result.mapStatus === "no-per-person" || result.mapStatus === "currency") return "no-per-person";
+    if (result.thermoApplies && result.thermoL != null && isFinite(Number(result.thermoL))) {
+      const L = Number(result.thermoL);
+      if (L === 0) return "equal";
+      return L > 0 ? "nonEuropeanHigher" : "ethnicEuropeanHigher";
+    }
     const a = result.aGroup, b = result.bGroup;
     if (!a || !b) return "no-data";
-    if (a.currency && b.currency && a.currency !== b.currency) return "no-data";
+    if (a.currency && b.currency && a.currency !== b.currency) return "no-per-person";
     const roles = financeScale && typeof financeScale.assignComparisonRoles === "function"
       ? financeScale.assignComparisonRoles(a, b) : null;
     const euroIsA = roles && roles.europeanRole && String(roles.europeanRole.id) === String(a.id);
     const usePc = a.per_person != null && isFinite(Number(a.per_person))
       && b.per_person != null && isFinite(Number(b.per_person));
-    const eur = euroIsA ? (usePc ? Number(a.per_person) : Number(a.amount))
-      : (usePc ? Number(b.per_person) : Number(b.amount));
-    const other = euroIsA ? (usePc ? Number(b.per_person) : Number(b.amount))
-      : (usePc ? Number(a.per_person) : Number(a.amount));
-    if (!isFinite(eur) || !isFinite(other)) return "no-data";
+    if (!usePc) return "no-per-person";
+    const eur = euroIsA ? Number(a.per_person) : Number(b.per_person);
+    const other = euroIsA ? Number(b.per_person) : Number(a.per_person);
+    if (!isFinite(eur) || !isFinite(other)) return "no-per-person";
     if (eur === other) return "equal";
     return eur > other ? "ethnicEuropeanHigher" : "nonEuropeanHigher";
   }
@@ -52,6 +57,7 @@
     if (kind === "nonEuropeanHigher") return CITY_HIGHER_COLORS.nonEuropeanHigher;
     if (kind === "equal") return CITY_HIGHER_MID;
     if (kind === "zero") return "#5c6b7a";
+    if (kind === "no-per-person") return CITY_HIGHER_NEUTRAL;
     return CITY_HIGHER_NEUTRAL;
   }
 
@@ -61,12 +67,14 @@
     "no-european": "Thermometer applies to comparisons with Ethnic European.",
     zero: "Both 0",
     equal: "Parity",
-    "no-data": "No data"
+    "no-data": "No data",
+    "no-per-person": "No per-person data"
   };
   const CITY_HIGHER_I18N = {
     ethnicEuropeanHigher: "higher_european",
     nonEuropeanHigher: "higher_non_european",
-    "no-european": "higher_no_european"
+    "no-european": "higher_no_european",
+    "no-per-person": "map_no_per_person"
   };
 
   function cityHigherLabel(kind) {
@@ -76,6 +84,8 @@
     if (tr && key) {
       const s = tr("municipal_finances." + key);
       if (s && s !== "municipal_finances." + key && s !== key) return s;
+      const fin = tr("finances." + key);
+      if (fin && fin !== "finances." + key && fin !== key) return fin;
     }
     return fallback;
   }
@@ -219,6 +229,9 @@
       const baseTip = result && Cmp
         ? Cmp.tooltipText(result, c.label || c.id)
         : (c.label || c.id);
+      const pooled = result && result.perCapitaBasis === "pooled"
+        ? (result.perCapitaBasisNote || "Per person, using groups with official population figures")
+        : "";
       return {
         type: "Feature",
         geometry: { type: "Point", coordinates: [Number(c.lon), Number(c.lat)] },
@@ -229,7 +242,7 @@
           compareStatus: result ? result.mapStatus : "",
           compareColor: higherColor,
           compareHigher: kind,
-          compareTooltip: (baseTip ? baseTip + " — " : "") + higherLabel
+          compareTooltip: (baseTip ? baseTip + " — " : "") + higherLabel + (pooled ? " — " + pooled : "")
         }
       };
     });
@@ -297,6 +310,7 @@
 
   const t = (key, vars) => (window.t ? window.t("municipal_finances." + key, vars) : key);
   const locale = () => (window.currentLocale ? window.currentLocale() : (document.documentElement.lang || "en"));
+  const grouped = (n, opts) => window.HarmNumberFormat.formatNumber(n, locale(), opts);
   const esc = v => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const hideInsurer = x => Cmp && Cmp.isFraternalInsurerRecord && Cmp.isFraternalInsurerRecord(x);
   const scrub = text => (Cmp && Cmp.scrubFraternalText) ? Cmp.scrubFraternalText(text) : text;
@@ -315,7 +329,7 @@
 
   function fmtMoney(n, currency) {
     if (!hasSourcedAmount(n)) return "—";
-    return Number(n).toLocaleString(locale(), {
+    return grouped(n, {
       style: "currency",
       currency: currency || "CAD",
       maximumFractionDigits: 0
@@ -325,7 +339,7 @@
   function fmtPerCapita(n, decimals, currency) {
     if (!hasSourcedAmount(n)) return "—";
     const d = decimals == null ? 2 : decimals;
-    return Number(n).toLocaleString(locale(), {
+    return grouped(n, {
       style: "currency",
       currency: currency || "CAD",
       minimumFractionDigits: d,
@@ -335,7 +349,7 @@
 
   function fmtPct(n) {
     if (n == null || !isFinite(Number(n))) return "—";
-    return roundTo(n, 1).toLocaleString(locale(), {
+    return grouped(roundTo(n, 1), {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1
     }) + "%";
@@ -343,12 +357,12 @@
 
   function fmtCount(n) {
     if (n == null || !isFinite(Number(n))) return "—";
-    return Number(n).toLocaleString(locale());
+    return grouped(n, { maximumFractionDigits: 0 });
   }
 
   function fmtRatio(n) {
     if (!hasSourcedAmount(n)) return "—";
-    return Number(n).toLocaleString(locale(), {
+    return grouped(n, {
       minimumFractionDigits: Number(n) % 1 === 0 ? 1 : 2,
       maximumFractionDigits: 2
     }) + ":1";
@@ -715,7 +729,12 @@
         const bits = [];
         if (sup.note) bits.push(sup.note);
         if (sup.hindu_sikh_bodies_per_hindu_resident_EUR != null) {
-          bits.push("hindu_sikh_bodies_per_hindu_resident_EUR: " + String(sup.hindu_sikh_bodies_per_hindu_resident_EUR));
+          const raw = String(sup.hindu_sikh_bodies_per_hindu_resident_EUR);
+          const digits = raw.indexOf(".") === -1 ? 0 : raw.length - raw.indexOf(".") - 1;
+          bits.push("hindu_sikh_bodies_per_hindu_resident_EUR: " + grouped(sup.hindu_sikh_bodies_per_hindu_resident_EUR, {
+            minimumFractionDigits: digits,
+            maximumFractionDigits: digits
+          }));
         }
         if (bits.length) items.push(`<li>${esc(bits.join(" "))}</li>`);
       }
@@ -1100,9 +1119,10 @@
       ratio: (n) => {
         if (n == null || !isFinite(Number(n))) return "—";
         const v = Number(n);
-        if (v >= 200) return String(Math.round(v));
-        return String(Math.round(v * 10) / 10);
-      }
+        if (v >= 200) return grouped(Math.round(v), { maximumFractionDigits: 0 });
+        return grouped(Math.round(v * 10) / 10, { minimumFractionDigits: 0, maximumFractionDigits: 1 });
+      },
+      locale: locale()
     };
     fmt.scheme = "thermometer";
     return Cmp.renderControls("mf-compare", pair, present, tr, groups) + Cmp.renderResult(result, fmt);

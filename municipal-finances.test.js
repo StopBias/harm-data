@@ -717,7 +717,8 @@ assert.strictEqual(feats.features.length, 46);
 var lisbonF = feats.features.filter(function (f) { return f.properties.id === "lisbon"; })[0];
 var dublinF = feats.features.filter(function (f) { return f.properties.id === "dublin"; })[0];
 assert.ok(lisbonF && lisbonF.properties.compareStatus === "zero");
-assert.ok(dublinF && dublinF.properties.compareStatus === "amounts"); // jewish vs european default; jewish has no denom
+assert.ok(dublinF && dublinF.properties.compareStatus === "pooled"); // jewish has no denom; colour uses groups that do
+assert.ok(/official population figures/.test(dublinF.properties.compareTooltip));
 var romaF = api.cityFeatures(data, { a: "jewish", b: "roma" }).features.filter(function (f) { return f.properties.id === "dublin"; })[0];
 assert.ok(romaF && romaF.properties.compareStatus === "no-data");
 assert.ok(romaF.properties.compareColor === api.cityHigherColor("no-european") || romaF.properties.compareColor === cmpApi.COLOR_NODATA, romaF.properties.compareColor);

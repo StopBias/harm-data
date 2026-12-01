@@ -104,7 +104,8 @@ assert.strictEqual(dubJAll.bAmount, dubExpectedAmt);
 assert.ok(dubJAll.bPerPerson == null);
 assert.ok(dubJAll.perCapitaRatio == null);
 assert.ok(/denominat/.test(dubJAll.perCapitaReason));
-assert.strictEqual(dubJAll.mapStatus, "amounts");
+assert.strictEqual(dubJAll.mapStatus, "pooled");
+assert.ok(/official population figures/.test(dubJAll.perCapitaBasisNote));
 
 // Dublin jewish vs european: jewish has no denominator, so no ratio
 const dubJE = cmp.compareEntity(dublin, "jewish", "european");
@@ -114,7 +115,9 @@ assert.ok(dubJE.aPerPerson == null);
 assert.strictEqual(dubJE.bPerPerson, 27.029);
 assert.ok(dubJE.perCapitaRatio == null);
 assert.ok(/both groups have Oracle denominators/.test(dubJE.perCapitaReason));
-assert.strictEqual(dubJE.mapStatus, "amounts");
+assert.strictEqual(dubJE.mapStatus, "pooled");
+assert.ok(dubJE.thermoL > 0, "Dublin pool is antiwhite, not the raw-total colour");
+assert.strictEqual(dubJE.color, require("./finance-scale.js").colorForL(dubJE.thermoL));
 
 // Dublin european vs african: both have denominators (Oracle per-person)
 const dubEA = cmp.compareEntity(dublin, "african", "european");
@@ -137,7 +140,8 @@ assert.ok(dubGroups.some(g => g.id === "irish-traveller"));
 const dubTrav = cmp.compareEntity(dublin, "irish-traveller", "european");
 assert.strictEqual(dubTrav.aAmount, 8910724);
 assert.ok(dubTrav.aPerPerson == null);
-assert.strictEqual(dubTrav.mapStatus, "amounts");
+assert.strictEqual(dubTrav.mapStatus, "pooled");
+assert.strictEqual(dubTrav.aPerPerson, null);
 
 // --- Lisbon: Oracle true zeros, not no-data ---
 const lisbon = city("lisbon");
@@ -161,8 +165,9 @@ const paris = city("paris");
 const parJap = cmp.compareEntity(paris, "jewish", "japanese");
 assert.strictEqual(parJap.bAmount, 0);
 assert.strictEqual(parJap.bGroup.status, "zero");
-assert.strictEqual(parJap.mapStatus, "amounts");
-assert.ok(parJap.color !== cmp.COLOR_NODATA);
+assert.strictEqual(parJap.mapStatus, "no-per-person");
+assert.strictEqual(parJap.color, require("./finance-scale.js").FINANCE_PENDING_COLOR);
+assert.strictEqual(parJap.thermoApplies, false);
 assert.strictEqual(parJap.aAmount, paris.totals.by_side.jewish.total);
 
 // Roma and Armenian extras present in Paris

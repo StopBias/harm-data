@@ -5,6 +5,7 @@
 
   const t = (key, vars) => (window.t ? window.t("hollywood." + key, vars) : key);
   const locale = () => (window.currentLocale ? window.currentLocale() : (document.documentElement.lang || "en"));
+  const grouped = (n, opts) => window.HarmNumberFormat.formatNumber(n, locale(), opts);
   const esc = v => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const SUBJECTS = ["a", "e", "holocaust", "armenian", "holodomor"];
 
@@ -30,7 +31,7 @@
 
   function fmt(n, opts) {
     if (n == null || n === "") return "—";
-    return Number(n).toLocaleString(locale(), opts);
+    return grouped(n, opts);
   }
 
   function subjectLabel(id) {

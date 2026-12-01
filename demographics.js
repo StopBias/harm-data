@@ -8,6 +8,7 @@
 
   const t = (key, vars) => (window.t ? window.t("demographics." + key, vars) : key);
   const locale = () => (window.currentLocale ? window.currentLocale() : (document.documentElement.lang || "en"));
+  const grouped = (n, opts) => window.HarmNumberFormat.formatNumber(n, locale(), opts);
   const esc = v => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   const COUNTRIES_URL = "data/countries-ne50m.geojson";
@@ -47,12 +48,12 @@
 
   function fmt(n, opts) {
     if (n == null || n === "") return "—";
-    return Number(n).toLocaleString(locale(), opts);
+    return grouped(n, opts);
   }
 
   function fmtScore(n) {
     if (n == null || n === "") return "—";
-    return Number(n).toLocaleString(locale(), {
+    return grouped(n, {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1,
       signDisplay: "exceptZero"
@@ -192,13 +193,41 @@
   }
 
   // UN proxy: founding share in a year is 100 minus the cross-pool foreign-born share.
+  const UN_2024_LABEL = "UN DESA estimate, mid-2024, foreign-born (first generation)";
+
+  function unLatest(c) {
+    if (!c) return null;
+    if (c.cross_pool_fb_pct_2024 != null && c.cross_pool_fb_pct_2024 !== "") {
+      return { year: 2024, pct: Number(c.cross_pool_fb_pct_2024) };
+    }
+    if (c.cross_pool_fb_pct_2020 != null && c.cross_pool_fb_pct_2020 !== "") {
+      return { year: 2020, pct: Number(c.cross_pool_fb_pct_2020) };
+    }
+    return null;
+  }
+
+  function unPointSource(c, year) {
+    if (Number(year) === 2024) return UN_2024_LABEL;
+    return (c && c.un_source) || "";
+  }
+
+  function preLatestSource(c, pre) {
+    if (!pre) return "";
+    if (pre.latest_source === "istat_citizenship") {
+      const row = c && c.istat_citizenship_2025;
+      return (row && row.source) || "";
+    }
+    if (pre.latest_source === "un_proxy") return unPointSource(c, pre.latest_year);
+    return latestOriginSource(c, pre.latest_year);
+  }
+
   function proxyChange(c) {
     if (!c || !window.ShareScale) return null;
     if (c.cross_pool_fb_pct_1990 == null || c.cross_pool_fb_pct_1990 === "") return null;
-    if (c.cross_pool_fb_pct_2020 == null || c.cross_pool_fb_pct_2020 === "") return null;
+    const latest = unLatest(c);
+    if (!latest) return null;
     const first = 100 - Number(c.cross_pool_fb_pct_1990);
-    const latest = 100 - Number(c.cross_pool_fb_pct_2020);
-    return window.ShareScale.relativeChange(latest, first, 2);
+    return window.ShareScale.relativeChange(100 - latest.pct, first, 2);
   }
 
   // Default map baseline. Not a toggle, and not the 1960–79 file.
@@ -257,7 +286,7 @@
   function fmtSigned(n, digits) {
     if (n == null || n === "" || !Number.isFinite(Number(n))) return "—";
     const v = Number(n) === 0 ? 0 : Number(n);
-    return v.toLocaleString(locale(), {
+    return grouped(v, {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
       signDisplay: "exceptZero"
@@ -364,6 +393,7 @@
         <div class="dv-banner" id="dv-banner" hidden></div>
         <p class="dv-desc" id="dv-lede"></p>
         <p class="dv-prov-note" id="dv-prov-note"></p>
+        <p class="dv-prov-note" id="dv-freshness-note"></p>
       </div>
       <section class="dv-section dv-records" aria-labelledby="dv-records-h">
         <h3 class="dv-h" id="dv-records-h"></h3>
@@ -420,6 +450,7 @@
     set("#dv-title", t("title"));
     set("#dv-lede", t("lede"));
     set("#dv-prov-note", t("provisional_note"));
+    set("#dv-freshness-note", t("freshness_policy"));
     set("#dv-records-h", t("records_h"));
     set("#dv-records-p1", t("records_p1"));
     set("#dv-records-p2", t("records_p2"));
@@ -884,7 +915,7 @@
       });
       return `<strong>${esc(name)}</strong><br>
         <span class="swatch" style="background:${esc(colorForCountry(c, true))}"></span>
-        ${esc(label)}`;
+        ${esc(label)}<br>${esc(foundingTip(c, pre.latest_share, pre.latest_year, preLatestSource(c, pre), pre.latest_source === "un_proxy" ? "un_estimate" : (pre.latest_source === "istat_citizenship" ? "population_register" : "")))}`;
     }
     const proxy = isProxyRow(c);
     const badge = proxy
@@ -893,9 +924,41 @@
     const label = proxy
       ? t("tooltip_proxy", { score: fmtChange(shown, true) })
       : t("tooltip_census", { score: fmtChange(shown, false) });
+    const share = c.census ? c.census.latest_share_in_founding_pool : null;
+    const year = c.census ? c.census.latest_year : null;
+    const source = (c.census && c.census.source) || c.un_source || "";
     return `<strong>${esc(name)}</strong><br>
       <span class="swatch" style="background:${esc(colorForCountry(c, true))}"></span>
-      ${esc(label)}${badge}`;
+      ${esc(label)}${badge}<br>${esc(foundingTip(c, share, year, source, proxy ? "un_estimate" : ""))}`;
+  }
+
+  function foundingTip(c, share, year, source, sourceType) {
+    const Tip = (typeof window !== "undefined" && window.HarmSourceTip) || null;
+    if (!Tip) return source || "";
+    const figure = share == null ? "" : fmt(share, { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + "%";
+      const base = Tip.describe({
+      figure: figure,
+      year: year == null ? "" : fmtYear(year),
+      source: source || "",
+      sourceType: sourceType || ""
+    }, type => {
+      const key = "source_type_" + type;
+      const s = t(key);
+      return s && s !== key ? s : "";
+    });
+    if ((c && (c.iso3 === "DEU" || c.id === "DEU")) && Number(year) === 2024) {
+      return base + " " + t("working_estimate_note") + " " + germanyMethodNoteText();
+    }
+    return base;
+  }
+
+  function latestOriginSource(c, year) {
+    if (!originData || !originData.countries || !c) return "";
+    const block = originData.countries[c.iso3] || originData.countries[c.id];
+    const series = block && block.series;
+    if (!series) return "";
+    const pt = series.filter(p => Number(p.year) === Number(year))[0];
+    return (pt && (pt.source_table || pt.source)) || "";
   }
 
   function bindMapEvents() {
@@ -920,7 +983,7 @@
       if (!f) return;
       const c = byId[f.properties.iso_a3];
       if (!c) return;
-      selectCountry(c.id, { scrollBar: true });
+      selectCountry(c.id);
     });
   }
 
@@ -939,10 +1002,86 @@
     if (c && c.iso3) setFeatureFlag(c.iso3, "selected", true);
     renderSelected();
     highlightBar();
-    if (opts && opts.scrollBar) {
-      const row = view.querySelector(".dv-rank-row.is-selected");
-      if (row) row.scrollIntoView({ block: "nearest" });
+    const Nav = (typeof window !== "undefined" && window.HarmDemographicsNav) || null;
+    const iso = (c && (c.iso3 || c.id)) || id;
+    if (Nav && !(opts && opts.fromHash)) {
+      const hash = Nav.hashFor(iso);
+      if (location.hash !== hash) history.pushState(null, "", hash);
     }
+    const panel = view.querySelector("#dv-selected");
+    if (panel && !panel.hidden && Nav) {
+      const heading = panel.querySelector("h3");
+      if (heading) {
+        heading.id = "dv-selected-h";
+        heading.tabIndex = -1;
+      }
+      let sticky = 0;
+      document.querySelectorAll("header, .site-tabs").forEach(node => {
+        const style = window.getComputedStyle(node);
+        if (style.position === "sticky" || style.position === "fixed") sticky += node.getBoundingClientRect().height;
+      });
+      const plan = Nav.scrollPlan({
+        panelTop: panel.getBoundingClientRect().top,
+        scrollY: window.scrollY || window.pageYOffset || 0,
+        sticky: sticky
+      });
+      window.scrollTo({ top: plan.top, behavior: (opts && opts.instant) ? "auto" : plan.behavior });
+      if (heading) heading.focus({ preventScroll: true });
+    }
+  }
+
+  function trendExtras(c) {
+    const extra = [];
+    const row = pre1950ByIso[c.iso3] || pre1950ByIso[c.id];
+    if (row && row.founding_share_pct != null && row.baseline_year != null) {
+      const src = row.sources && row.sources[0] ? (row.sources[0].title || row.sources[0].publisher || "") : "";
+      extra.push({
+        year: Number(row.baseline_year),
+        share: Number(row.founding_share_pct),
+        source: src,
+        definition: "pre1950",
+        type: "pre1950"
+      });
+    }
+    const block = originData && originData.countries && (originData.countries[c.iso3] || originData.countries[c.id]);
+    (block && block.series || []).forEach(p => {
+      if (p.ethnic_european_founding_pct == null) return;
+      const oldFrame = /2011/.test(String(p.frame || "")) && !/2022/.test(String(p.frame || ""));
+      extra.push({
+        year: Number(p.year),
+        share: (p.working_estimate && p.working_estimate.working_pct != null)
+          ? Number(p.working_estimate.working_pct)
+          : Number(p.ethnic_european_founding_pct),
+        unadjusted: Number(p.ethnic_european_founding_pct),
+        source: p.source_table || "",
+        definition: oldFrame ? "origin-2011" : "origin",
+        type: "origin",
+        provisional: /provisional/i.test(String(p.status || ""))
+      });
+    });
+    return extra;
+  }
+
+  function trendBlock(c) {
+    const Trend = (typeof window !== "undefined" && window.HarmDemographicsTrend) || null;
+    if (!Trend || !c) return "";
+    const model = Trend.buildTrend(c, trendExtras(c));
+    if (!model.points.length) return "";
+    const fmtShareN = n => fmt(n, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const pool = poolLabel((c.census && c.census.founding_pool) || c.primary_pool);
+    const svg = Trend.chartSvg(model, fmtShareN);
+    const bits = [`<p class="dv-meta">${esc(t("trend_h", { pool: pool }))}</p>`, svg];
+    if (model.projection && model.projection.points.length) {
+      bits.push(`<p class="dv-meta">${esc(t("trend_projection"))}</p>`);
+      if (model.recentOnly) bits.push(`<p class="dv-meta">${esc(t("trend_fit_recent"))}</p>`);
+      model.projection.points.forEach(p => {
+        const key = p.year === 2050 ? "trend_2050" : (p.year === 2075 ? "trend_2075" : "trend_year");
+        bits.push(`<p class="dv-meta">${esc(t(key, { year: fmtYear(p.year), share: fmtShareN(p.share) }))}</p>`);
+      });
+    } else if (model.skipReason === "too_few_points") {
+      bits.push(`<p class="dv-meta">${esc(t("trend_skip"))}</p>`);
+    }
+    return `<div class="dv-trend">${bits.join("")}</div>`;
   }
 
   function checkpointTable(c) {
@@ -957,7 +1096,11 @@
       const row = rows[y] || {};
       const yearLab = y === "latest" ? (c.census.latest_year != null ? fmtYear(c.census.latest_year) : "latest") : y;
       const share = pool && row[pool] != null ? fmtScore(row[pool]).replace(/^\+/, "") : "—";
-      return `<tr><th scope="row">${esc(yearLab)}</th><td>${esc(share)}</td></tr>`;
+      const tip = foundingTip(c, row[pool], yearLab, (row && row.source) || c.census.source || "", "");
+      const cell = tip
+        ? `<span class="term-def" tabindex="0" role="button" data-tip="${esc(tip)}" title="${esc(tip)}" aria-describedby="term-tip">${esc(share)}</span>`
+        : esc(share);
+      return `<tr><th scope="row">${esc(yearLab)}</th><td>${cell}</td></tr>`;
     }).join("");
     return `<table class="dv-mini"><caption>${esc(t("checkpoints_h"))}${enOnlyBadge()}</caption>
       <thead><tr><th>${esc(t("checkpoints_year"))}</th><th>${esc(t("checkpoints_share"))}</th></tr></thead>
@@ -978,7 +1121,11 @@
       const pills = [];
       if (data && data.provisional) pills.push(`<span class="dv-pill dv-pill-prov">${esc(t("provisional_badge"))}</span>`);
       el.hidden = false;
-      el.innerHTML = `<h3>${esc(countryName(c))}</h3><p>${pills.join(" ")}</p><p>${esc(notScored.popupText(c))}${enOnlyBadge()}</p>`;
+      el.innerHTML = `<h3>${esc(countryName(c))}</h3>` +
+        `<section data-sec="snapshot"><p>${pills.join(" ")}</p><p class="dv-missing">${esc(t("section_na"))}</p></section>` +
+        `<section data-sec="trend"><p class="dv-missing">${esc(t("section_na"))}</p></section>` +
+        `<section data-sec="pie"><p class="dv-missing">${esc(t("section_na"))}</p></section>` +
+        `<section data-sec="explanation"><p>${esc(notScored.popupText(c))}${enOnlyBadge()}</p></section>`;
       return;
     }
     const pills = [];
@@ -1070,6 +1217,7 @@
       lines.push(`<p class="dv-meta">${esc(indicator)}${enOnlyBadge()}</p>`);
     }
     lines.push(`<p class="dv-meta">${esc(t("selected_pool", { pool: poolLabel((ce && ce.founding_pool) || c.primary_pool) }))}</p>`);
+    lines.push(trendBlock(c));
     if (ce && ce.source) {
       lines.push(`<p class="dv-meta">${esc(t("selected_source", { source: ce.source }))}${enOnlyBadge()}</p>`);
     } else if (c.un_source) {
@@ -1080,8 +1228,108 @@
     } else if (c.mapping_note) {
       lines.push(`<p class="dv-meta">${esc(c.mapping_note)}${enOnlyBadge()}</p>`);
     }
+    const snap = snapshotBlock(c, pills);
+    const trend = trendBlock(c) || `<p class="dv-missing">${esc(t("section_na"))}</p>`;
+    const pie = demoPie(c) || `<p class="dv-missing">${esc(t("section_na"))}</p>`;
+    const explanation = lines.join("") + proxyList(c) + (ce ? checkpointTable(c) : "") + originBlock(c);
     el.hidden = false;
-    el.innerHTML = `<h3>${esc(countryName(c))}</h3><p>${pills.join(" ")}</p>${lines.join("")}${ce ? checkpointTable(c) : ""}${originBlock(c)}`;
+    el.innerHTML = `<h3>${esc(countryName(c))}</h3>` +
+      `<section data-sec="snapshot">${snap}</section>` +
+      `<section data-sec="trend">${trend}</section>` +
+      `<section data-sec="pie">${pie}</section>` +
+      `<section data-sec="explanation">${explanation}</section>`;
+  }
+
+  function snapshotBlock(c, pills) {
+    const Trend = window.HarmDemographicsTrend;
+    const model = Trend ? Trend.buildTrend(c, trendExtras(c)) : null;
+    const points = model && model.points || [];
+    if (!points.length) return `<p>${pills.join(" ")}</p><p class="dv-missing">${esc(t("section_na"))}</p>`;
+    const earliest = points[0];
+    const solid = points.filter(p => !p.provisional);
+    const latest = solid.length ? solid[solid.length - 1] : points[points.length - 1];
+    const numbers = Trend.snapshotNumbers(earliest, latest);
+    const pool = poolLabel((c.census && c.census.founding_pool) || c.primary_pool);
+    const arrow = numbers.direction === "down" ? "↓" : (numbers.direction === "up" ? "↑" : "→");
+    const pointsTxt = fmt(numbers.points, { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "exceptZero" });
+    const relTxt = numbers.relative == null ? "—" : fmt(numbers.relative, { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "exceptZero" });
+    const source = latest.source || earliest.source || "";
+    const germany = (c.iso3 === "DEU" || c.id === "DEU") ? germanyHeadlineHtml() : "";
+    return `<p>${pills.join(" ")}</p>${germany}` +
+      `<p>${esc(t("snapshot_latest", { pool: pool, share: fmt(latest.share, { minimumFractionDigits: 1, maximumFractionDigits: 2 }), year: fmtYear(latest.year) }))}</p>` +
+      `<p class="dv-meta">${esc(t("snapshot_change", { arrow: arrow, points: pointsTxt, rel: relTxt, year: fmtYear(earliest.year) }))}</p>` +
+      (source ? `<p class="dv-meta">${esc(t("snapshot_source", { source: source }))}</p>` : "");
+  }
+
+  function germanyHeadlineHtml() {
+    const G = window.GermanyWorkingEstimate;
+    if (!G) return "";
+    const h = G.headline();
+    const share = fmt(h.latest_share, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return `<p><span class="dv-pill dv-pill-prov" data-badge="working-estimate">${esc(t("working_provisional_badge"))}</span> ${esc(t("working_about", { share: String(Math.round(h.latest_share)) }))} (${esc(share)}%)</p>` +
+      `<p>${esc(t("headline_decline", { first: fmt(h.first_share, { minimumFractionDigits: 2, maximumFractionDigits: 2 }), latest: share, points: fmt(h.points, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }))}</p>` +
+      `<p>${esc(t("headline_decline_alt", { alt: fmt(h.alternative_share, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), count: fmt(h.jewish_1933, { maximumFractionDigits: 0 }), latest: share, points: fmt(h.alternative_points, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }))}</p>` +
+      `<p>${esc(t("headline_decline_range"))}</p>` +
+      `<p class="dv-meta">${esc(t("working_estimate_note"))}</p>` +
+      germanyMethodNotesHtml();
+  }
+
+  function germanyMethodNoteText() {
+    return [t("method_note_turkey"), t("method_note_working"), t("method_note_generation")].join(" ");
+  }
+
+  function germanyMethodNotesHtml() {
+    return `<details class="dv-method-notes"><summary>${esc(t("method_notes_h"))}</summary>` +
+      `<p>${esc(t("method_note_turkey"))}</p>` +
+      `<p>${esc(t("method_note_working"))}</p>` +
+      `<p>${esc(t("method_note_generation"))}</p></details>`;
+  }
+
+  function demoPie(c) {
+    const Pie = window.HarmPopulationPie;
+    const Fin = window.HarmFinances;
+    if (Fin && typeof Fin.regionIdForIso === "function" && typeof Fin.populationSlices === "function" && window.HarmFinancesData) {
+      const regionId = Fin.regionIdForIso(c.iso3);
+      const region = regionId && (window.HarmFinancesData.regions || []).filter(r => r.id === regionId)[0];
+      if (region) {
+        const model = Fin.populationSlices(region);
+        if (model && Pie) {
+          return Pie.render({
+            title: t("pie_h"),
+            explainer: t("residual_caveat"),
+            slices: model.slices,
+            omitted: model.omitted,
+            empty: t("section_na")
+          }, n => fmt(n, { maximumFractionDigits: 0 }));
+        }
+      }
+    }
+    const ce = c.census;
+    const rows = ce && ce.rows;
+    const year = ce && ce.latest_year;
+    const row = rows && (rows[String(year)] || rows.latest);
+    if (!row || !Pie) return proxyList(c);
+    const slices = Object.keys(row).filter(k => row[k] != null && isFinite(Number(row[k]))).map(k => ({
+      id: k === (ce.founding_pool) ? "european" : k.toLowerCase(),
+      label: k === ce.founding_pool ? poolLabel(k) : k,
+      count: Number(row[k]),
+      source: ce.source || "",
+      badge: k === ce.founding_pool ? "" : ""
+    }));
+    return Pie.render({ title: t("pie_h"), explainer: t("pie_share_note"), slices: slices, empty: t("section_na") }, n => fmt(n, { maximumFractionDigits: 1 }));
+  }
+
+  function proxyList(c) {
+    const rows = c && c.population_proxies;
+    if (!rows || !rows.length) return "";
+    const items = rows.map(p => {
+      const figure = fmt(p.count, { maximumFractionDigits: 0 });
+      const tip = foundingTip(c, null, p.year, p.source || "", p.source_type || "");
+      const sentence = tip.replace(/^ · /, figure + " · ");
+      const text = sentence.indexOf(figure) === 0 ? sentence : (figure + (tip ? " · " + tip : ""));
+      return `<li><span class="term-def" tabindex="0" role="button" data-tip="${esc(text)}" title="${esc(text)}" aria-describedby="term-tip">${esc(p.label)} ${esc(figure)}</span></li>`;
+    }).join("");
+    return `<ul class="dv-proxy-list">${items}</ul>`;
   }
 
   function share2(n) {
@@ -1146,7 +1394,7 @@
   }
 
   function fmtSigned2(n) {
-    return Number(n).toLocaleString(locale(), {
+    return grouped(n, {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
       signDisplay: "exceptZero"
@@ -1308,6 +1556,8 @@
         ? Pre1950.originCountSplit(c.iso3 || c.id, originData, pre.latest_year)
         : null;
       return Object.assign(base, {
+        firstShareTip: foundingTip(c, pre.first_share, pre.first_year, (row.sources && row.sources[0] && (row.sources[0].title || row.sources[0].publisher)) || "", ""),
+        latestShareTip: foundingTip(c, pre.latest_share, pre.latest_year, pre.latest_source === "un_proxy" ? (c.un_source || "") : latestOriginSource(c, pre.latest_year), pre.latest_source === "un_proxy" ? "un_estimate" : ""),
         pre: pre,
         preCount: row.ethnic_european_count,
         latestCount: latestSplit ? latestSplit.founding : null,
@@ -1330,18 +1580,23 @@
           latest_count: latestSplit ? latestSplit.founding : null,
           change: censusFoundingChange(c)
         },
+        firstShareTip: foundingTip(c, ce.first_share_in_founding_pool, ce.first_year, ce.source || "", ""),
+        latestShareTip: foundingTip(c, ce.latest_share_in_founding_pool, ce.latest_year, ce.source || "", ""),
         firstSplit: firstSplit,
         latestSplit: latestSplit
       });
     }
     const change = proxyChange(c);
-    if (change != null) {
+    const latestUn = unLatest(c);
+    if (change != null && latestUn) {
       return Object.assign(base, {
         proxy: {
           firstShare: 100 - Number(c.cross_pool_fb_pct_1990),
-          latestShare: 100 - Number(c.cross_pool_fb_pct_2020),
+          latestShare: 100 - latestUn.pct,
           change: change
-        }
+        },
+        firstShareTip: foundingTip(c, 100 - Number(c.cross_pool_fb_pct_1990), 1990, c.un_source || "", "un_estimate"),
+        latestShareTip: foundingTip(c, 100 - latestUn.pct, latestUn.year, unPointSource(c, latestUn.year), "un_estimate")
       });
     }
     return base;
@@ -1585,6 +1840,7 @@
         ingestSupplements(origin);
         ingestPre1950(pre1950);
         safeRender();
+        applyHashSelection();
       })
       .catch(err => {
         console.error(err);
@@ -1683,6 +1939,19 @@
       } catch (e) {}
     } else scheduleMap();
   });
+
+  function applyHashSelection() {
+    const Nav = window.HarmDemographicsNav;
+    if (!Nav || !data) return;
+    const iso = Nav.isoFromHash(location.hash);
+    if (!iso) return;
+    const c = byId[iso] || byId[String(iso).toUpperCase()];
+    if (!c || state.selected === c.id) return;
+    selectCountry(c.id, { fromHash: true });
+  }
+
+  window.addEventListener("hashchange", applyHashSelection);
+  window.addEventListener("popstate", applyHashSelection);
 
   window.renderDemographicsView = function () {
     if (view.hidden) return;

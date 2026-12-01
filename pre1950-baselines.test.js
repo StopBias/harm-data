@@ -46,13 +46,13 @@ const expectedBefore = {
 };
 
 const expectedAfter = {
-  DEU: { change: -11.7, band: "Strongly declining", first_year: 1933, latest_year: 2024, first: 99.98, latest: 88.29 },
+  DEU: { change: -14, band: "Strongly declining", first_year: 1933, latest_year: 2024, first: 99.98, latest: 86.03 },
   FRA: { change: -13.1, band: "Strongly declining", first_year: 1931, latest_year: 2021, first: 99.54, latest: 86.47 },
   ESP: { change: -15.3, band: "Very strongly declining", first_year: 1930, latest_year: 2026, first: 99.94, latest: 84.63 },
   GBR: { change: -17.5, band: "Very strongly declining", first_year: 1931, latest_year: 2021, first: 98.98, latest: 81.7 },
   IRL: { change: -12.2, band: "Strongly declining", first_year: 1936, latest_year: 2022, first: 99.49, latest: 87.4 },
   NZL: { change: -28.1, band: "Very strongly declining", first_year: 1936, latest_year: 2023, first: 94.33, latest: 67.8 },
-  ITA: { change: -4.5, band: "Declining", first_year: 1936, latest_year: 2020, first: 99.98, latest: 95.467 }
+  ITA: { change: -5, band: "Declining", first_year: 1936, latest_year: 2025, first: 99.98, latest: 94.986 }
 };
 
 const before = {};
@@ -88,13 +88,13 @@ assert.strictEqual(before.AUS.change, -11.81);
 assert.strictEqual(before.AUS.band, "Strongly declining");
 
 assert.strictEqual(after.ITA.use, true);
-assert.strictEqual(after.ITA.latest_source, "un_proxy");
-assert.strictEqual(after.ITA.change, -4.5);
+assert.strictEqual(after.ITA.latest_source, "istat_citizenship");
+assert.strictEqual(after.ITA.change, -5);
 assert.strictEqual(bandName[after.ITA.band_id], "Declining");
 assert.strictEqual(before.ITA.change, -3.91);
 assert.strictEqual(before.ITA.band, "Declining");
 assert.strictEqual(before.ITA.latest_year, 2020);
-assert.strictEqual(before.ITA.latest, after.ITA.latest_share);
+assert.strictEqual(after.ITA.latest_share, 94.986);
 
 // Existing scores of other countries are not this module's job; a USA check
 // just confirms we do not invent a pre-1950 row for them.

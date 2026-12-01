@@ -12,9 +12,10 @@
   const DEFAULT_BAND = "0-17";
   const t = (key, vars) => (window.t ? window.t("age." + key, vars) : key);
   const locale = () => (window.currentLocale ? window.currentLocale() : (document.documentElement.lang || "en"));
+  const grouped = (n, opts) => window.HarmNumberFormat.formatNumber(n, locale(), opts);
   const esc = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const fmtN = n => Number(n).toLocaleString(locale(), { maximumFractionDigits: 0 });
-  const fmt1 = n => Number(n).toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const fmtN = n => grouped(n, { maximumFractionDigits: 0 });
+  const fmt1 = n => grouped(n, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const isEn = () => (document.documentElement.lang || "en").slice(0, 2).toLowerCase() === "en";
   const enOnly = () => (isEn() ? "" : ` <span class="en-only">${esc(window.t ? window.t("shown_in_english") : "Shown in English")}</span>`);
 

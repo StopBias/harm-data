@@ -144,10 +144,16 @@
 
   // Shares and the relative percent change are stored as percents
   // (85.3, not 0.853). Do not multiply by 100.
+  function grouped(n, loc, opts) {
+    const api = (typeof globalThis !== "undefined" && globalThis.HarmNumberFormat)
+      || (typeof require === "function" ? require("./number-format.js") : null);
+    return api.formatNumber(n, loc || "en-US", opts);
+  }
+
   function formatSharePct(n, loc) {
     const v = Number(n);
     if (!Number.isFinite(v)) return String(n);
-    return v.toLocaleString(loc || "en-US", {
+    return grouped(v, loc, {
       minimumFractionDigits: 0,
       maximumFractionDigits: 2
     }) + "%";
@@ -158,7 +164,7 @@
     if (!Number.isFinite(raw)) return String(n);
     const v = raw === 0 ? 0 : raw;
     const d = digits == null ? 1 : digits;
-    return v.toLocaleString(loc || "en-US", {
+    return grouped(v, loc, {
       minimumFractionDigits: d,
       maximumFractionDigits: d,
       signDisplay: "exceptZero"
@@ -197,9 +203,9 @@
       : "";
     const end = rankedEndpoint(row);
     const shareDigits = end.proxy ? (fmt.shareProxy || fmt.share) : fmt.share;
-    const firstTitle = titleAttr(countTitle(row && row.firstSplit, fmt));
+    const firstTitle = titleAttr([countTitle(row && row.firstSplit, fmt), row && row.firstShareTip].filter(Boolean).join(" — "));
     const latestTitle = titleAttr(
-      countTitle(row && row.latestSplit, fmt) || fmt.missingLatest || ""
+      [countTitle(row && row.latestSplit, fmt) || fmt.missingLatest || "", row && row.latestShareTip].filter(Boolean).join(" — ")
     );
     return `<tr class="dv-rank-row${row && row.selected ? " is-selected" : ""}" data-id="${esc(row && row.id || "")}" tabindex="0">
       <th scope="row" class="dv-rank-name"><span class="dv-rank-swatch" style="background:${color}" aria-hidden="true"></span><span class="dv-rank-label">${name}</span>${small}</th>

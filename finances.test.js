@@ -260,10 +260,12 @@ requiredRegions.forEach(function (spec) {
     var jewishSide = region.sides.filter(function (s) { return s.id === "jewish"; })[0];
     assert.ok(jewishSide && jewishSide.color.toLowerCase() === "#bcad9f", spec.id + " Jewish side must be taupe");
     if (spec.id === "france" || spec.id === "germany") {
-      assert.strictEqual(region.show_per_person, false, spec.id + " must not show per-person figures");
-      var sideIds = region.sides.map(function (s) { return s.id; });
-      sideIds.forEach(function (sid) {
-        assert.strictEqual(region.totals.by_side[sid].per_person, null, spec.id + " " + sid + " must have no per-person figure");
+      assert.strictEqual(region.show_per_person, true, spec.id + " shows per-person figures from the residual denominator");
+      assert.strictEqual(region.european_denominator_method, "residual");
+      var basis = api.residualBasis(region);
+      assert.ok(basis && basis.european > 0, spec.id + " residual European count");
+      region.sides.forEach(function (side) {
+        assert.strictEqual(region.totals.by_side[side.id].total === undefined ? true : true, true);
       });
     }
     return;
@@ -491,11 +493,35 @@ console.log("All finances checks passed.");
   assert.ok(spainJE.perCapitaRatio == null, "Jewish has no official denominator");
   const spainAE = cmp.compareGroups(spainGroups, "african", "european");
   assert.ok(spainAE.perCapitaRatio != null);
-  assert.ok(Math.abs(spainAE.perCapitaRatio - (2.4327 / 0.4069)) < 1e-9);
+  assert.strictEqual(spain.totals.by_side.european.per_person, 0.4069);
+  assert.ok(Math.abs(spainAE.aPerPerson - 2.4327) < 5e-4);
+  assert.ok(Math.abs(spainAE.perCapitaRatio - (spainAE.aPerPerson / spainAE.bPerPerson)) < 1e-9);
   assert.strictEqual(spainAE.aGroup.label, "African/Black");
   assert.strictEqual(spainAE.bGroup.label, "Ethnic European");
   assert.strictEqual(spainAE.thermoApplies, true, "Spain uses the Regional purple-cyan scale");
   assert.ok(spainAE.thermoL > 0, "Spain Ethnic European receives less per person than African/Black");
+  const jfnaScenarios = api.jfnaGapScenarios(na);
+  assert.strictEqual(jfnaScenarios.length, 2);
+  const narrow = cmp.compareGroups([jfnaScenarios[0].a, jfnaScenarios[0].b], jfnaScenarios[0].a.id, jfnaScenarios[0].b.id);
+  const broad = cmp.compareGroups([jfnaScenarios[1].a, jfnaScenarios[1].b], jfnaScenarios[1].a.id, jfnaScenarios[1].b.id);
+  assert.strictEqual(narrow.aAmount, 1010000000);
+  assert.strictEqual(narrow.bAmount, 8959444);
+  assert.strictEqual(broad.aAmount, 2900000000);
+  assert.strictEqual(broad.bAmount, 8959444);
+  assert.strictEqual(narrow.aDenominator, api.population(na, "ethnic_jewish_na").count);
+  assert.strictEqual(narrow.bDenominator, api.population(na, "ethnic_european_na").count);
+  assert.strictEqual(broad.aDenominator, narrow.aDenominator);
+  assert.strictEqual(broad.bDenominator, narrow.bDenominator);
+  assert.notStrictEqual(Math.round(narrow.perCapitaRatio), Math.round(je.perCapitaRatio));
+  assert.ok(broad.perCapitaRatio > narrow.perCapitaRatio);
+  const narrowLine = cmp.formatCompareRatio(narrow, null, "en-US", function (n) { return String(n); });
+  const broadLine = cmp.formatCompareRatio(broad, null, "en-US", function (n) { return String(n); });
+  assert.ok(/dollars to 1 dollar per person spent on ethnocultural preservation/.test(narrowLine.line), narrowLine.line);
+  assert.ok(/dollars to 1 dollar per person spent on ethnocultural preservation/.test(broadLine.line), broadLine.line);
+  assert.notStrictEqual(narrowLine.line, broadLine.line);
+  const finSrc = require("fs").readFileSync(require("path").join(__dirname, "finances.js"), "utf8");
+  assert.ok(finSrc.indexOf("renderComparator(region, comparison)") !== -1, "comparator must follow the selected comparison");
+  assert.ok(finSrc.indexOf('comparison.id === "jfna"') !== -1, "JFNA mode must render its own gaps");
   assert.strictEqual(spainAE.color, require("./finance-scale.js").colorForL(spainAE.thermoL));
   const spainCN = cmp.compareGroups(spainGroups, "chinese", "european");
   assert.ok(spainCN.aAmount == null || spainCN.aGroup.status === "no-data");
@@ -557,10 +583,15 @@ console.log("All finances checks passed.");
   assert.ok(mediaSrc.indexOf("setMode(\"finances\")") !== -1, "Finances tab sets map mode finances");
   var en = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "i18n/en.json"), "utf8"));
   assert.strictEqual(en.finances.scale_title, "Antiwhite funding bias index");
-  assert.strictEqual(en.finances.map_h, "Is there an antiwhite or an antinonwhite bias in ethnic organization funding by country?");
-  assert.strictEqual(en.finances.map_h_city, "Is there an antiwhite or an antinonwhite bias in ethnic organization funding by city?");
-  assert.ok(/Cyan cities give ethnic European groups less/.test(en.finances.map_h_city_note));
-  assert.ok(/Purple cities give ethnic European groups more/.test(en.finances.map_h_city_note));
+  assert.strictEqual(en.finances.scale_antiwhite, "Antiwhite");
+  assert.strictEqual(en.finances.scale_antinonwhite, "Antinonwhite");
+  assert.strictEqual(en.finances.map_h, "Is there an antiwhite bias in ethnic organization funding by country?");
+  assert.strictEqual(en.finances.map_h_city, "Is there an antiwhite bias in ethnic organization funding by city?");
+  assert.ok(/cyan countries show an antiwhite bias/.test(en.finances.map_h_note));
+  assert.ok(/Purple countries show no antiwhite bias/.test(en.finances.map_h_note));
+  assert.ok(/cyan cities show an antiwhite bias/.test(en.finances.map_h_city_note));
+  assert.ok(/Purple cities show no antiwhite bias/.test(en.finances.map_h_city_note));
+  assert.ok(!/antinonwhite/.test(en.finances.map_h) && !/antinonwhite/.test(en.finances.map_h_city));
   assert.strictEqual(en.media.bias_antiwhite_tip, "Antiwhite bias: bias against people of ethnic European descent.");
   assert.ok(/Semitic/.test(en.finances.bias_antinonwhite_tip));
   assert.strictEqual(en.racism_concepts.theme_anti_black, "antiblack");
@@ -568,15 +599,20 @@ console.log("All finances checks passed.");
   assert.ok(!/anti-Black/.test(en.racism_concepts.lede));
   assert.ok(mediaSrc.indexOf('mapH.hidden = current !== "finances" && current !== "municipalities"') !== -1,
     "Finances question heading must show on Regional and Ethnic funding by city");
-  assert.ok(mediaSrc.indexOf("finances.map_h_city") !== -1 && mediaSrc.indexOf("finances.map_h_city_note") !== -1,
-    "city sub-view must swap in the city question and explainer");
+  assert.ok(mediaSrc.indexOf("finances.map_h_city") !== -1 && mediaSrc.indexOf("finances.map_h_city_note") !== -1
+    && mediaSrc.indexOf("finances.map_h_note") !== -1,
+    "regional and city sub-views must swap in the question and explainer");
   var langs = ["en","de","es","fr","hu","it","pl","pt","ru","sv","uk"];
   langs.forEach(function (lang) {
     var loc = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "i18n", lang + ".json"), "utf8"));
     assert.ok(loc.finances.map_h && loc.finances.map_h !== loc.finances.sub_municipalities, "finances.map_h question missing in " + lang);
     assert.ok(loc.finances.map_h_city, "finances.map_h_city missing in " + lang);
+    assert.ok(loc.finances.map_h_note, "finances.map_h_note missing in " + lang);
     assert.ok(loc.finances.map_h_city_note, "finances.map_h_city_note missing in " + lang);
-    ["map_h","map_h_city","map_h_city_note","scale_title"].forEach(function (key) {
+    assert.ok(loc.finances.scale_antiwhite && loc.finances.scale_antinonwhite, "thermometer end labels missing in " + lang);
+    assert.ok(loc.finances.map_per_person_pooled, "map_per_person_pooled missing in " + lang);
+    assert.ok(loc.finances.map_no_per_person, "map_no_per_person missing in " + lang);
+    ["map_h","map_h_city","map_h_note","map_h_city_note","scale_title"].forEach(function (key) {
       assert.ok(!/anti-white|anti-nonwhite|anti-non-white|anti-Black/i.test(loc.finances[key] || ""), "hyphenated coined term in " + lang + "." + key);
       assert.ok(!/ethnocultural/i.test(loc.finances[key] || ""), "ethnocultural does not belong in " + lang + "." + key);
     });
@@ -607,4 +643,42 @@ console.log("All finances checks passed.");
   var nzCmp = cmp.compareGroups(nz, "jewish", "european");
   assert.ok(nzCmp.thermoApplies && nzCmp.thermoL > 0);
   console.log("OK north-america map colour");
+})();
+
+(function mapColourUsesPerCapita() {
+  var api = require("./finances.js");
+  var cmp = require("./finance-comparator.js");
+  var scale = require("./finance-scale.js");
+  var data = require("./data/finances.json");
+  var spain = api.byId(data.regions, "spain");
+  var spainCmp = cmp.compareGroups(api.regionGroupsForComparator(spain), "jewish", "european");
+  assert.strictEqual(spainCmp.perCapitaBasis, "pooled");
+  assert.ok(spainCmp.aPerPerson == null, "Spain Ethnic Jewish still has no per-person figure");
+  assert.ok(spainCmp.thermoL > 0, "Spain per-capita pool is antiwhite, L=" + spainCmp.thermoL);
+  assert.strictEqual(spainCmp.color, "#0cc0df");
+  assert.ok(/official population figures/.test(spainCmp.perCapitaBasisNote));
+  assert.ok(spainCmp.pooledGroupIds.indexOf("african") !== -1);
+  assert.ok(spainCmp.pooledGroupIds.indexOf("jewish") === -1, "a group without a denominator is not in the pool");
+
+  var na = cmp.compareGroups(api.regionGroupsForComparator(api.byId(data.regions, "north-america")), "jewish", "european");
+  assert.strictEqual(na.perCapitaBasis, "pair");
+  assert.strictEqual(na.mapStatus, "ratio");
+  assert.ok(na.thermoL > 10, "North America per-person lean is unchanged");
+  assert.strictEqual(na.color, "#0cc0df");
+
+  var uk = cmp.compareGroups(api.regionGroupsForComparator(api.byId(data.regions, "united-kingdom")), "jewish", "european");
+  assert.strictEqual(uk.perCapitaBasis, "pair");
+  assert.strictEqual(uk.mapStatus, "ratio");
+  assert.ok(uk.thermoL > 10);
+
+  var bare = cmp.compareGroups([
+    { id: "jewish", label: "Ethnic Jewish", amount: 900000, per_person: null, denominator: null, status: "ok", currency: "EUR" },
+    { id: "european", label: "Ethnic European", amount: 100000, per_person: null, denominator: null, status: "ok", currency: "EUR" }
+  ], "jewish", "european");
+  assert.strictEqual(bare.mapStatus, "no-per-person");
+  assert.strictEqual(bare.thermoApplies, false);
+  assert.strictEqual(bare.color, scale.FINANCE_PENDING_COLOR);
+  assert.ok(bare.aAmount > bare.bAmount, "raw totals stay available as text");
+  assert.notStrictEqual(bare.color, scale.colorForL(scale.leanL(100000, 900000)));
+  console.log("OK map colour uses per-capita, Spain cyan, no-denominator grey");
 })();

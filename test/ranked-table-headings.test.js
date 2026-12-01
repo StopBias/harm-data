@@ -194,8 +194,8 @@ nonDecreasing(proxyIds.map(id => countries.find(c => c.id === id)));
 });
 const italy = displayValue(countries.find(row => row.id === "ITA"));
 assert.strictEqual(italy.pre.first_year, 1936);
-assert.strictEqual(italy.pre.latest_year, 2020);
-assert.strictEqual(italy.value, -4.5);
+assert.strictEqual(italy.pre.latest_year, 2025);
+assert.strictEqual(italy.value, -5);
 const australia = pre1950.resolve(preBy.AUS, countries.find(row => row.id === "AUS"), origin, scale);
 assert.strictEqual(australia.use, false);
 
@@ -363,7 +363,7 @@ assert.strictEqual(rank.formatChangePct(-10.07, "en-US", 2), "-10.07%");
 
 const deuMarkup = rowMarkup("DEU");
 assert.ok(deuMarkup.includes("%"));
-assert.ok(deuMarkup.includes("88.29%") || /88\.29%/.test(deuMarkup));
+assert.ok(deuMarkup.includes("86.03%") || /86\.03%/.test(deuMarkup));
 assert.ok(deuMarkup.includes("title="));
 assert.ok(!deuMarkup.includes(">" + String(preBy.DEU.ethnic_european_count) + "<"));
 
