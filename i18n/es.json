@@ -932,7 +932,14 @@
     "spain_side_jewish": "Judío étnico",
     "col_group": "Grupo",
     "col_total": "Total",
-    "org_count": "{n} organizaciones"
+    "org_count": "{n} organizaciones",
+    "scale_title": "Sesgo antiblanco en la financiación etnocultural",
+    "scale_antiwhite": "Antiblanco",
+    "scale_antinonwhite": "Antinoblanco",
+    "scale_center": "Paridad o sin datos",
+    "bias_antinonwhite_tip": "Sesgo antinoblanco: sesgo contra todas las personas que no son de ascendencia étnicamente europea (por ejemplo semíticas, incluida la comunidad étnica judía, asiáticas, africanas subsaharianas y otros grupos no europeos).",
+    "map_hint_title": "Seleccione un país",
+    "map_hint": "Haga clic en un país coloreado para abrir la comparación de financiación de esa región."
   },
   "municipal_finances": {
     "title": "Financiación étnica por ciudad",
@@ -1135,8 +1142,8 @@
     "col_ratio_vs": "Ratio frente a {group}",
     "map_legend_nodata": "Sin datos",
     "map_legend_zero": "Ambos 0",
-    "higher_european": "Europeos étnicos más altos",
-    "higher_non_european": "No europeos más altos",
+    "higher_european": "Antinoblanco",
+    "higher_non_european": "Antiblanco",
     "higher_no_european": "El color se aplica a las comparaciones con europeos étnicos."
   }
 }

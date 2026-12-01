@@ -252,13 +252,13 @@ Theme pies use `count / n`. Example bars use `count / examples_n`.
 
 Pie colours stay white for antiwhite / ethnic European and red
 (`#e01010`) for anti-ethnic-Jewish / ethnic Jewish, matching the
-Finances tab. Blue, gold and grey are for anti-Black, anti-Asian and
+Finances tab. Blue, gold and grey are for antiblack, anti-Asian and
 other.
 
 ## What the view compares
 
 1. **News coverage** — how often news stories frame racism as antiwhite
-   versus anti-ethnic-Jewish (antisemitic), anti-Black, anti-Asian, or
+   versus anti-ethnic-Jewish (antisemitic), antiblack, anti-Asian, or
    another form. One primary theme per story.
 2. **Opinion coverage** — the same theme split, for opinion pieces only.
 3. **Opinion examples** — of opinion pieces, the share whose examples of

@@ -592,7 +592,7 @@
   },
   "racism_concepts": {
     "title": "Racism coverage",
-    "lede": "How often news coverage and opinion pieces frame racism as antiwhite, compared with other forms (anti-ethnic-Jewish, anti-Black, anti-Asian, and others). For opinion pieces, a second panel shows the share whose examples of racism include discrimination against ethnic Europeans, ethnic Jews, Black people, Asian people, and others.",
+    "lede": "How often news coverage and opinion pieces frame racism as antiwhite, compared with other forms (anti-ethnic-Jewish, antiblack, anti-Asian, and others). For opinion pieces, a second panel shows the share whose examples of racism include discrimination against ethnic Europeans, ethnic Jews, Black people, Asian people, and others.",
     "badge_draft": "Draft",
     "thermometer_title": "Antiwhite media bias index",
     "thermometer_not_measured": "Not yet measured",
@@ -611,7 +611,7 @@
     "opinion_examples_desc": "Share of opinion pieces whose examples of racism include discrimination against each group. A piece can name more than one group, so the shares can add up to more than 100%.",
     "theme_antiwhite": "antiwhite",
     "theme_anti_ethnic_jewish": "anti-ethnic-Jewish",
-    "theme_anti_black": "anti-Black",
+    "theme_anti_black": "antiblack",
     "theme_anti_asian": "anti-Asian",
     "theme_other": "Other",
     "example_ethnic_european": "Ethnic Europeans",
@@ -969,7 +969,14 @@
     "geo_southern_europe": "Southern Europe",
     "col_group": "Group",
     "col_total": "Total",
-    "org_count": "{n} organizations"
+    "org_count": "{n} organizations",
+    "scale_title": "Antiwhite bias in ethnocultural funding",
+    "scale_antiwhite": "Antiwhite",
+    "scale_antinonwhite": "Antinonwhite",
+    "scale_center": "Parity or no data",
+    "bias_antinonwhite_tip": "Antinonwhite bias: bias against all people who are not of ethnic European descent (for example Semitic, including the ethnic Jewish community, Asian, Sub-Saharan African and other non-European groups).",
+    "map_hint_title": "Select a country",
+    "map_hint": "Click a coloured country to open that region's funding comparison."
   },
   "municipal_finances": {
     "title": "Ethnic funding by city",
@@ -1172,8 +1179,8 @@
     "col_ratio_vs": "Ratio vs {group}",
     "map_legend_nodata": "No data",
     "map_legend_zero": "Both 0",
-    "higher_european": "Ethnic European higher",
-    "higher_non_european": "Non-European higher",
+    "higher_european": "Antinonwhite",
+    "higher_non_european": "Antiwhite",
     "higher_no_european": "Colour applies to comparisons with Ethnic European."
   }
 }

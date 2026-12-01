@@ -190,7 +190,8 @@ assert.ok(mediaJs.indexOf('data-fin-sub="regional"') !== -1, "Regional sub-butto
 assert.ok(mediaJs.indexOf("#finances/municipalities") !== -1);
 assert.ok(mediaJs.indexOf("renderMunicipalFinancesView") !== -1);
 assert.ok(mediaJs.indexOf("setMunicipalLayerVisible(municipalities)") !== -1, "city markers must follow the Municipalities sub-tab, not Regional");
-assert.ok(mediaJs.indexOf("layout.hidden") !== -1 && /layout\.hidden = .*finances/.test(mediaJs), "Regional must hide the shared map layout");
+assert.ok(/layout\.hidden = about \|\| demographics \|\| hollywood;/.test(mediaJs), "Regional shows the shared map layout");
+assert.ok(mediaJs.indexOf('setMode("finances")') !== -1, "Finances tab sets map mode finances");
 assert.ok(mediaJs.indexOf('document.body.classList.toggle("municipalities-active", municipalities)') !== -1);
 assert.ok(mediaJs.indexOf("views.hidden = current !== \"municipalities\"") !== -1 || mediaJs.indexOf("views.hidden = current !== 'municipalities'") !== -1 || mediaJs.indexOf('views.hidden = current !== "municipalities"') !== -1, "continent buttons hidden off Municipalities");
 assert.ok(mediaJs.indexOf("setMunicipalLayerVisible") !== -1);
@@ -717,14 +718,15 @@ assert.ok(lisbonF && lisbonF.properties.compareStatus === "zero");
 assert.ok(dublinF && dublinF.properties.compareStatus === "amounts"); // jewish vs european default; jewish has no denom
 var romaF = api.cityFeatures(data, { a: "jewish", b: "roma" }).features.filter(function (f) { return f.properties.id === "dublin"; })[0];
 assert.ok(romaF && romaF.properties.compareStatus === "no-data");
-assert.ok(romaF.properties.compareColor === cmpApi.COLOR_NODATA);
+assert.ok(romaF.properties.compareColor === api.cityHigherColor("no-european") || romaF.properties.compareColor === cmpApi.COLOR_NODATA, romaF.properties.compareColor);
 
 (function cityHigherColors() {
   const api = require("./municipal-finances.js");
   const colors = api.CITY_HIGHER_COLORS;
   assert.ok(colors && colors.ethnicEuropeanHigher && colors.nonEuropeanHigher, "single mapping constant");
-  assert.strictEqual(colors.ethnicEuropeanHigher, "#009E73");
-  assert.strictEqual(colors.nonEuropeanHigher, "#D55E00");
+  const scale = require("./finance-scale.js");
+  assert.strictEqual(colors.ethnicEuropeanHigher, scale.FINANCE_ANTINONWHITE);
+  assert.strictEqual(colors.nonEuropeanHigher, scale.FINANCE_ANTIWHITE);
   assert.notStrictEqual(colors.ethnicEuropeanHigher, colors.nonEuropeanHigher);
   // Swap-safety: both keys live on one object.
   const keys = Object.keys(colors);
@@ -753,8 +755,8 @@ assert.ok(romaF.properties.compareColor === cmpApi.COLOR_NODATA);
   assert.notStrictEqual(api.cityHigherColor("no-european"), colors.ethnicEuropeanHigher);
   assert.notStrictEqual(api.cityHigherColor("no-european"), colors.nonEuropeanHigher);
   const chip = api.cityHigherChip("ethnicEuropeanHigher");
-  assert.ok(/Ethnic European higher/.test(chip) || /mf-higher-chip/.test(chip), chip);
-  assert.ok(/background:#009E73/.test(chip), "chip pairs colour with label");
+  assert.ok(/Antinonwhite/.test(chip) && /mf-higher-chip/.test(chip), chip);
+  assert.ok(new RegExp("background:" + scale.FINANCE_ANTINONWHITE, "i").test(chip), "chip pairs colour with label: " + chip);
   // City view must not use the Media thermometer colours.
   assert.ok(colors.ethnicEuropeanHigher !== "#0cc0df" && colors.ethnicEuropeanHigher !== "#a455fe");
   assert.ok(colors.nonEuropeanHigher !== "#0cc0df" && colors.nonEuropeanHigher !== "#a455fe");

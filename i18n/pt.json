@@ -925,7 +925,14 @@
     "spain_side_jewish": "Judeu étnico",
     "col_group": "Grupo",
     "col_total": "Total",
-    "org_count": "{n} organizações"
+    "org_count": "{n} organizações",
+    "scale_title": "Enviesamento antibranco no financiamento etnocultural",
+    "scale_antiwhite": "Antibranco",
+    "scale_antinonwhite": "Antinãobranco",
+    "scale_center": "Paridade ou sem dados",
+    "bias_antinonwhite_tip": "Enviesamento antinãobranco: enviesamento contra todas as pessoas que não são de ascendência étnica europeia (por exemplo semíticas, incluindo a comunidade étnica judaica, asiáticas, africanas subsarianas e outros grupos não europeus).",
+    "map_hint_title": "Selecione um país",
+    "map_hint": "Clique num país colorido para abrir a comparação de financiamento dessa região."
   },
   "municipal_finances": {
     "title": "Financiamento étnico por cidade",
@@ -1128,8 +1135,8 @@
     "col_ratio_vs": "Rácio vs {group}",
     "map_legend_nodata": "Sem dados",
     "map_legend_zero": "Ambos 0",
-    "higher_european": "Europeus étnicos mais altos",
-    "higher_non_european": "Não europeus mais altos",
+    "higher_european": "Antinãobranco",
+    "higher_non_european": "Antibranco",
     "higher_no_european": "A cor aplica-se às comparações com europeus étnicos."
   }
 }

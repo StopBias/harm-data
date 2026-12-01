@@ -28,9 +28,18 @@
   }
   function mediaThermometerHtml(opts) {
     const o = opts || {};
-    const minus = antinonwhiteLabel(t("legend_minus"));
-    const plus = antiwhiteLabel(t("legend_plus"));
-    const title = o.title != null ? o.title : t("legend_title");
+    const finance = o.scale === "finance";
+    const ft = (key, fb) => {
+      const s = window.t ? window.t("finances." + key) : null;
+      return (s && s !== "finances." + key) ? s : (fb || key);
+    };
+    const minus = finance
+      ? antiwhiteLabel(o.minusLabel != null ? o.minusLabel : ft("scale_antiwhite", "Antiwhite"))
+      : antinonwhiteLabel(t("legend_minus"));
+    const plus = finance
+      ? termDef("finances.bias_antinonwhite_tip", esc(o.plusLabel != null ? o.plusLabel : ft("scale_antinonwhite", "Antinonwhite")))
+      : antiwhiteLabel(t("legend_plus"));
+    const title = o.title != null ? o.title : (finance ? ft("scale_title", "Antiwhite bias in ethnocultural funding") : t("legend_title"));
     const titleHtml = antiwhiteLabel(title);
     const notMeasured = o.notMeasured
       ? `<div class="legend-note" id="mv-thermo-empty">${esc(o.notMeasuredText || t("pending_hint"))}</div>`
@@ -45,7 +54,7 @@
     if (!o.notMeasured) {
       if (o.markerHtml) marker = o.markerHtml;
       else if (o.L != null && isFinite(Number(o.L))) {
-        const scale = window.HarmMediaScale;
+        const scale = finance ? window.HarmFinanceScale : window.HarmMediaScale;
         const pct = scale && typeof scale.markerLeftPercent === "function"
           ? scale.markerLeftPercent(o.L)
           : Math.max(0, Math.min(100, ((Number(o.L) + 2) / 4) * 100));
@@ -53,12 +62,23 @@
       }
     }
     const compact = o.compact ? " fv-thermo" : "";
+    const leftTip = finance ? "media.bias_antiwhite_tip" : "media.bias_antinonwhite_tip";
+    const rightTip = finance ? "finances.bias_antinonwhite_tip" : "media.bias_antiwhite_tip";
+    const leftAria = finance ? (o.minusLabel != null ? o.minusLabel : ft("scale_antiwhite", "Antiwhite")) : t("legend_minus");
+    const rightAria = finance ? (o.plusLabel != null ? o.plusLabel : ft("scale_antinonwhite", "Antinonwhite")) : t("legend_plus");
+    const rightClass = finance ? "legend-scale-finance-blue" : "legend-scale-cyan";
+    const barClass = finance ? "legend-scale-bar finance-scale-bar" : "legend-scale-bar";
+    const barStyle = finance && window.HarmFinanceScale && typeof window.HarmFinanceScale.barCssGradient === "function"
+      ? ` style="background:${window.HarmFinanceScale.barCssGradient()}"`
+      : "";
+    const midLabel = finance ? ft("scale_center", "Parity or no data") : t("legend_center");
+    const midColor = finance && window.HarmFinanceScale ? window.HarmFinanceScale.FINANCE_MID : "#f7f7f7";
     return `<div class="legend-scale-block${compact}">
        <div class="legend-title">${titleHtml} ${draft}</div>
        <div class="legend-scale"><span class="ex-small">${minus}</span>
-         <span class="legend-scale-bar">${marker}<span class="legend-scale-purple term-def" tabindex="0" role="button" data-tip="media.bias_antinonwhite_tip" aria-label="${esc(t("legend_minus"))}"></span><span class="legend-scale-cyan term-def" tabindex="0" role="button" data-tip="media.bias_antiwhite_tip" aria-label="${esc(t("legend_plus"))}"></span></span>
+         <span class="${barClass}"${barStyle}>${marker}<span class="legend-scale-purple term-def" tabindex="0" role="button" data-tip="${esc(leftTip)}" aria-label="${esc(leftAria)}"></span><span class="${rightClass} term-def" tabindex="0" role="button" data-tip="${esc(rightTip)}" aria-label="${esc(rightAria)}"></span></span>
          <span class="ex-small">${plus}</span></div>
-       <div class="legend-scale-center"><span class="swatch" style="background:#f7f7f7;box-shadow:inset 0 0 0 1px #d5d8da"></span>${esc(t("legend_center"))}</div>
+       <div class="legend-scale-center"><span class="swatch" style="background:${esc(midColor)};box-shadow:inset 0 0 0 1px #d5d8da"></span>${esc(midLabel)}</div>
        ${notMeasured}${note}
        </div>`;
   }
@@ -189,7 +209,9 @@
     const standalone = about || demographics || financesSection;
     // The shared world map (heading, continent buttons, city markers) is
     // Municipalities-only. Regional hides it and shows the gap view instead.
-    if (layout) layout.hidden = about || demographics || hollywood || finances;
+    // Shared world map is shown on Crime, Media, Racism, and both Finances sub-views.
+    // Demographics and Hollywood keep their own standalone layouts.
+    if (layout) layout.hidden = about || demographics || hollywood;
     if (explorer) explorer.hidden = mediaSection || standalone;
     view.hidden = !newsSection;
     if (hollywoodView) hollywoodView.hidden = !hollywood;
@@ -227,6 +249,9 @@
     if (window.HarmMap && !hollywood && !demographics && !financesSection) {
       window.HarmMap.setMode(racism ? "racism" : (newsSection ? "media" : "crime"));
     }
+    if (financesSection && window.HarmMap && typeof window.HarmMap.setMode === "function") {
+      window.HarmMap.setMode("finances");
+    }
     if (newsSection) load();
     if (hollywood && typeof window.renderHollywoodView === "function") window.renderHollywoodView();
     if (racism && typeof window.renderRacismConceptsView === "function") window.renderRacismConceptsView();
@@ -236,7 +261,7 @@
     if (window.HarmMap && typeof window.HarmMap.setMunicipalLayerVisible === "function") {
       window.HarmMap.setMunicipalLayerVisible(municipalities);
     }
-    if (municipalities && window.HarmMap && typeof window.HarmMap.resize === "function") {
+    if (financesSection && window.HarmMap && typeof window.HarmMap.resize === "function") {
       window.HarmMap.resize();
     }
     if (!media) window.dispatchEvent(new Event("resize"));
@@ -311,6 +336,13 @@
       const s = window.t ? window.t("finances.map_h") : null;
       mapH.textContent = (s && s !== "finances.map_h") ? s : "Ethnic funding by city";
       mapH.hidden = current !== "municipalities";
+    }
+    const regionalH = document.getElementById("finances-regional-map-h");
+    if (regionalH) {
+      const s = window.t ? window.t("finances.scale_title") : null;
+      const title = regionalH.querySelector(".finances-regional-map-h-title") || regionalH;
+      title.textContent = (s && s !== "finances.scale_title") ? s : "Antiwhite bias in ethnocultural funding";
+      regionalH.hidden = current !== "finances";
     }
     const views = document.getElementById("views");
     if (views) views.hidden = current !== "municipalities";

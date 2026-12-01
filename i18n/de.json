@@ -934,7 +934,14 @@
     "spain_side_jewish": "Ethnische Juden",
     "col_group": "Gruppe",
     "col_total": "Summe",
-    "org_count": "{n} Organisationen"
+    "org_count": "{n} Organisationen",
+    "scale_title": "Antiweiße Voreingenommenheit in der ethnokulturellen Finanzierung",
+    "scale_antiwhite": "Antiweiß",
+    "scale_antinonwhite": "Antinichtweiß",
+    "scale_center": "Parität oder keine Daten",
+    "bias_antinonwhite_tip": "Antinichtweiße Voreingenommenheit: Voreingenommenheit gegen alle Menschen, die nicht ethnisch europäischer Abstammung sind (zum Beispiel semitische, einschließlich der ethnisch jüdischen Gemeinschaft, asiatische, subsaharisch-afrikanische und andere nicht-europäische Gruppen).",
+    "map_hint_title": "Land auswählen",
+    "map_hint": "Klicken Sie auf ein eingefärbtes Land, um den Finanzvergleich dieser Region zu öffnen."
   },
   "municipal_finances": {
     "title": "Ethnische Finanzierung nach Stadt",
@@ -1137,8 +1144,8 @@
     "col_ratio_vs": "Verhältnis zu {group}",
     "map_legend_nodata": "Keine Daten",
     "map_legend_zero": "Beide 0",
-    "higher_european": "Ethnische Europäer höher",
-    "higher_non_european": "Nichteuropäer höher",
+    "higher_european": "Antinichtweiß",
+    "higher_non_european": "Antiweiß",
     "higher_no_european": "Die Farbe gilt für Vergleiche mit ethnischen Europäern."
   }
 }

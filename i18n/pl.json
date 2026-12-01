@@ -970,7 +970,14 @@
     "spain_side_jewish": "Etniczni Żydzi",
     "col_group": "Grupa",
     "col_total": "Suma",
-    "org_count": "{n} organizacji"
+    "org_count": "{n} organizacji",
+    "scale_title": "Antybiałe nastawienie w finansowaniu etnokulturowym",
+    "scale_antiwhite": "Antybiałe",
+    "scale_antinonwhite": "Antyniebiałe",
+    "scale_center": "Parytet lub brak danych",
+    "bias_antinonwhite_tip": "Nastawienie antyniebiałe: nastawienie przeciw wszystkim osobom, które nie są pochodzenia etnicznie europejskiego (na przykład semickim, w tym etnicznej wspólnocie żydowskiej, azjatyckim, afrykańskim z Afryki Subsaharyjskiej i innym grupom nieeuropejskim).",
+    "map_hint_title": "Wybierz kraj",
+    "map_hint": "Kliknij pokolorowany kraj, aby otworzyć porównanie finansowania tego regionu."
   },
   "municipal_finances": {
     "title": "Finansowanie etniczne według miast",
@@ -1173,8 +1180,8 @@
     "col_ratio_vs": "Stosunek do {group}",
     "map_legend_nodata": "Brak danych",
     "map_legend_zero": "Obie 0",
-    "higher_european": "Etniczni Europejczycy wyżej",
-    "higher_non_european": "Nie-Europejczycy wyżej",
+    "higher_european": "Antyniebiałe",
+    "higher_non_european": "Antybiałe",
     "higher_no_european": "Kolor dotyczy porównań z etnicznymi Europejczykami."
   }
 }

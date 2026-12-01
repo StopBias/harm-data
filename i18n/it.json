@@ -970,7 +970,14 @@
     "spain_side_jewish": "Ebreo etnico",
     "col_group": "Gruppo",
     "col_total": "Total",
-    "org_count": "{n} organizzazioni"
+    "org_count": "{n} organizzazioni",
+    "scale_title": "Bias antibianco nel finanziamento etnoculturale",
+    "scale_antiwhite": "Antibianco",
+    "scale_antinonwhite": "Antinonbianco",
+    "scale_center": "Parità o nessun dato",
+    "bias_antinonwhite_tip": "Bias antinonbianco: bias contro tutte le persone che non sono di discendenza etnica europea (per esempio semitiche, inclusa la comunità etnica ebraica, asiatiche, africane subsahariane e altri gruppi non europei).",
+    "map_hint_title": "Seleziona un paese",
+    "map_hint": "Fai clic su un paese colorato per aprire il confronto dei finanziamenti di quella regione."
   },
   "municipal_finances": {
     "title": "Finanziamento etnico per città",
@@ -1173,8 +1180,8 @@
     "col_ratio_vs": "Rapporto vs {group}",
     "map_legend_nodata": "Nessun dato",
     "map_legend_zero": "Entrambi 0",
-    "higher_european": "Europei etnici più alti",
-    "higher_non_european": "Non europei più alti",
+    "higher_european": "Antinonbianco",
+    "higher_non_european": "Antibianco",
     "higher_no_european": "Il colore si applica ai confronti con gli europei etnici."
   }
 }

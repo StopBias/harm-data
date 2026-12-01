@@ -11,12 +11,16 @@
   const DATA_URL = "data/municipal_finances.json";
   const HASH_BASE = "#finances/municipalities";
 
-  // Who-gets-more colours for the Ethnic funding by city view only.
-  // Not the Media purple-cyan thermometer (that stays on Regional / Compare Groups).
-  // Colour-blind-safe Okabe-Ito pair (bluish green / vermillion).
-  // One-line swap: exchange the two hex values below to reverse the provisional assignment.
-  const CITY_HIGHER_COLORS = { ethnicEuropeanHigher: "#009E73", nonEuropeanHigher: "#D55E00" };
-  const CITY_HIGHER_NEUTRAL = "#9aa3ad";
+  // Who-gets-more colours come from the one Finances scale (HarmFinanceScale).
+  // Antiwhite purple = Ethnic European funded less; Antinonwhite blue = funded more.
+  // Not the Media purple-cyan scale (opposite purple meaning; Media cyan is not used).
+  const financeScale = root.HarmFinanceScale || (typeof require !== "undefined" ? require("./finance-scale.js") : null);
+  const CITY_HIGHER_COLORS = {
+    ethnicEuropeanHigher: (financeScale && financeScale.FINANCE_ANTINONWHITE) || "#2563EB",
+    nonEuropeanHigher: (financeScale && financeScale.FINANCE_ANTIWHITE) || "#8B2FC9"
+  };
+  const CITY_HIGHER_NEUTRAL = (financeScale && financeScale.FINANCE_PENDING_COLOR) || "#e6e8eb";
+  const CITY_HIGHER_MID = (financeScale && financeScale.FINANCE_MID) || "#f7f7f7";
 
   function cityHigherKind(result) {
     if (!result) return "no-data";
@@ -40,16 +44,17 @@
   function cityHigherColor(kind) {
     if (kind === "ethnicEuropeanHigher") return CITY_HIGHER_COLORS.ethnicEuropeanHigher;
     if (kind === "nonEuropeanHigher") return CITY_HIGHER_COLORS.nonEuropeanHigher;
+    if (kind === "equal") return CITY_HIGHER_MID;
     if (kind === "zero") return "#5c6b7a";
     return CITY_HIGHER_NEUTRAL;
   }
 
   const CITY_HIGHER_LABELS = {
-    ethnicEuropeanHigher: "Ethnic European higher",
-    nonEuropeanHigher: "Non-European higher",
-    "no-european": "Colour applies to comparisons with Ethnic European.",
+    ethnicEuropeanHigher: "Antinonwhite",
+    nonEuropeanHigher: "Antiwhite",
+    "no-european": "Thermometer applies to comparisons with Ethnic European.",
     zero: "Both 0",
-    equal: "1 to 1",
+    equal: "Parity",
     "no-data": "No data"
   };
   const CITY_HIGHER_I18N = {
@@ -1084,9 +1089,7 @@
         return String(Math.round(v * 10) / 10);
       }
     };
-    const kind = cityHigherKind(result);
-    fmt.scheme = "city";
-    fmt.higherChip = `<div class="mf-higher-line">${cityHigherChip(kind)}</div>`;
+    fmt.scheme = "thermometer";
     return Cmp.renderControls("mf-compare", pair, present, tr, groups) + Cmp.renderResult(result, fmt);
   }
 
@@ -1112,11 +1115,18 @@
     const aLabel = Cmp.knownLabel(pair.a);
     const bLabel = Cmp.knownLabel(pair.b);
     el.hidden = false;
-    el.innerHTML = `<div class="fv-map-legend" aria-label="Ethnic funding by city colours">
+    const htmlFn = (typeof window !== "undefined" && typeof window.mediaThermometerHtml === "function")
+      ? window.mediaThermometerHtml : null;
+    const title = (typeof window !== "undefined" && window.t)
+      ? window.t("finances.scale_title")
+      : "Antiwhite bias in ethnocultural funding";
+    el.innerHTML = htmlFn
+      ? htmlFn({ scale: "finance", title: title, compact: true })
+      : `<div class="fv-map-legend" aria-label="${cityHigherEscape(title)}">
       ${cityHigherChip("no-data")}
-      ${cityHigherChip("zero")}
-      ${cityHigherChip("ethnicEuropeanHigher")}
+      ${cityHigherChip("equal")}
       ${cityHigherChip("nonEuropeanHigher")}
+      ${cityHigherChip("ethnicEuropeanHigher")}
     </div>`;
   }
 

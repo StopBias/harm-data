@@ -933,7 +933,14 @@
     "spain_side_jewish": "Etnikai zsidó",
     "col_group": "Csoport",
     "col_total": "Összesen",
-    "org_count": "{n} szervezet"
+    "org_count": "{n} szervezet",
+    "scale_title": "Fehérellenes elfogultság az etnokulturális finanszírozásban",
+    "scale_antiwhite": "Fehérellenes",
+    "scale_antinonwhite": "Nemfehérellenes",
+    "scale_center": "Paritás vagy nincs adat",
+    "bias_antinonwhite_tip": "Nemfehérellenes elfogultság: elfogultság minden olyan emberrel szemben, aki nem etnikailag európai származású (például sémi, ideértve az etnikai zsidó közösséget, ázsiai, szubszaharai afrikai és más nem európai csoportok).",
+    "map_hint_title": "Válasszon országot",
+    "map_hint": "Kattintson egy színezett országra a régió finanszírozási összehasonlításának megnyitásához."
   },
   "municipal_finances": {
     "title": "Etnikai finanszírozás városonként",
@@ -1136,8 +1143,8 @@
     "col_ratio_vs": "Arány {group} csoporthoz",
     "map_legend_nodata": "Nincs adat",
     "map_legend_zero": "Mindkettő 0",
-    "higher_european": "Etnikai európaiak magasabb",
-    "higher_non_european": "Nem európaiak magasabb",
+    "higher_european": "Nemfehérellenes",
+    "higher_non_european": "Fehérellenes",
     "higher_no_european": "A szín az etnikai európaiakkal való összevetésekre vonatkozik."
   }
 }
