@@ -11,18 +11,17 @@
   const DATA_URL = "data/municipal_finances.json";
   const HASH_BASE = "#finances/municipalities";
 
-  // Who-gets-more colours come from the one Finances scale (HarmFinanceScale).
-  // Blue / Antiwhite = Ethnic European funded less; purple / Antinonwhite = funded more.
-  // Matches the Media scale direction (blue stands in for Media cyan).
+  // Who-gets-more colours come from the Finances scale, which uses Media's stops.
+  // Cyan / Antiwhite = Ethnic European funded less; purple / Antinonwhite = funded more.
   const financeScale = root.HarmFinanceScale || (typeof require !== "undefined" ? require("./finance-scale.js") : null);
   const CITY_HIGHER_COLORS = {
-    ethnicEuropeanHigher: (financeScale && financeScale.FINANCE_ANTINONWHITE) || "#8B2FC9",
-    nonEuropeanHigher: (financeScale && financeScale.FINANCE_ANTIWHITE) || "#2563EB"
+    ethnicEuropeanHigher: (financeScale && financeScale.FINANCE_ANTINONWHITE) || "#a455fe",
+    nonEuropeanHigher: (financeScale && financeScale.FINANCE_ANTIWHITE) || "#0cc0df"
   };
 
   function groupColor(id, fallback) {
     if (financeScale && typeof financeScale.colorForGroup === "function") return financeScale.colorForGroup(id);
-    return fallback || (financeScale && financeScale.FINANCE_ANTINONWHITE) || "#8B2FC9";
+    return fallback || (financeScale && financeScale.FINANCE_ANTINONWHITE) || "#a455fe";
   }
   const CITY_HIGHER_NEUTRAL = (financeScale && financeScale.FINANCE_PENDING_COLOR) || "#e6e8eb";
   const CITY_HIGHER_MID = (financeScale && financeScale.FINANCE_MID) || "#f7f7f7";

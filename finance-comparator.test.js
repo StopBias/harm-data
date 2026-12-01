@@ -271,8 +271,8 @@ console.log("All finance-comparator checks passed.");
   assert.ok(jewishHigher.thermoApplies, "thermo applies when European is a side");
   assert.ok(jewishHigher.thermoL > 0, "European less → L > 0, " + jewishHigher.thermoL);
   assert.strictEqual(jewishHigher.color, scale.colorForL(jewishHigher.thermoL));
-  assert.ok(jewishHigher.thermoL >= 2 - 1e-9, "ratio >> 4x saturates at or beyond the blue antiwhite end");
-  assert.strictEqual(scale.colorForL(2), "#2563eb");
+  assert.ok(jewishHigher.thermoL >= 2 - 1e-9, "ratio >> 4x saturates at or beyond the cyan antiwhite end");
+  assert.strictEqual(scale.colorForL(2), "#0cc0df");
 
   // European higher → antinonwhite purple (L < 0)
   const eurHigher = cmp.compareGroups([

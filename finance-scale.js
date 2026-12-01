@@ -1,49 +1,29 @@
-// Shared log-symmetric purple-to-blue Finances bias scale.
+// Finances bias scale. Same stops as the Media scale (media-scale.js):
+// purple #a455fe = Antinonwhite = Ethnic European funded more (L < 0),
+// cyan #0cc0df = Antiwhite = Ethnic European funded less (L > 0).
 // Title: "Antiwhite funding bias index".
-// Matches the Media tab's direction: purple = Antinonwhite, blue = Antiwhite
-// (blue stands in for Media cyan). Mid grey = parity (1:1). Pending grey = no data.
-// Purple (#8B2FC9) = Antinonwhite = Ethnic European funded more (L < 0).
-// Blue (#2563EB) = Antiwhite = Ethnic European funded less (L > 0).
 // L = log2(other / european). Ends saturate at ±4× (L = ±2).
-// Do not reuse Media cyan. Do not define a second copy of these constants elsewhere.
+// Parity grey and the no-data grey stay as they were.
+// Group swatches are separate: Ethnic European uses the cyan end;
+// Ethnic Jewish uses the purple end; other non-European groups use
+// shades around that purple.
 (function (root) {
   "use strict";
 
-  const FINANCE_PENDING_COLOR = "#e6e8eb";
-  const FINANCE_ANTINONWHITE = "#8B2FC9";
-  const FINANCE_ANTIWHITE = "#2563EB";
-  const FINANCE_MID = "#f7f7f7";
-  const FINANCE_SCALE = [
-    [-2, [0x8b, 0x2f, 0xc9]],
-    [-4 / 3, [0xa8, 0x5e, 0xd9]],
-    [-2 / 3, [0xd0, 0xa8, 0xeb]],
-    [0, [0xf7, 0xf7, 0xf7]],
-    [2 / 3, [0xa8, 0xc2, 0xf5]],
-    [4 / 3, [0x6b, 0x8f, 0xec]],
-    [2, [0x25, 0x63, 0xeb]]
-  ];
+  const Media = root.HarmMediaScale || (typeof require !== "undefined" ? require("./media-scale.js") : null);
 
-  function rgbHex(c) {
-    return "#" + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
-  }
+  const FINANCE_PENDING_COLOR = "#e6e8eb";
+  const FINANCE_ANTINONWHITE = Media.MEDIA_ANTINONWHITE;
+  const FINANCE_ANTIWHITE = Media.MEDIA_ANTIWHITE;
+  const FINANCE_MID = Media.MEDIA_MID;
+  const FINANCE_SCALE = Media.MEDIA_SCALE;
 
   function colorForL(L) {
     if (L == null || !isFinite(L)) return FINANCE_PENDING_COLOR;
-    if (L <= FINANCE_SCALE[0][0]) return rgbHex(FINANCE_SCALE[0][1]);
-    const last = FINANCE_SCALE[FINANCE_SCALE.length - 1];
-    if (L >= last[0]) return rgbHex(last[1]);
-    for (let i = 1; i < FINANCE_SCALE.length; i++) {
-      if (L <= FINANCE_SCALE[i][0]) {
-        const [L0, c0] = FINANCE_SCALE[i - 1];
-        const [L1, c1] = FINANCE_SCALE[i];
-        const t = (L - L0) / (L1 - L0);
-        return rgbHex(c0.map((v, j) => v + (c1[j] - v) * t));
-      }
-    }
-    return FINANCE_PENDING_COLOR;
+    return Media.colorForL(L);
   }
 
-  // European receives less → L > 0 → blue (antiwhite).
+  // European receives less → L > 0 → cyan (antiwhite).
   // European receives more → L < 0 → purple (antinonwhite).
   // 1:1 is L = 0 (midpoint). Ends saturate at ±4× (L = ±2).
   function leanL(europeanValue, otherValue) {
@@ -55,7 +35,7 @@
     return 0;
   }
 
-  // Purple (Antinonwhite, L < 0) is on the left; blue (Antiwhite, L > 0) on the right.
+  // Purple (Antinonwhite, L < 0) is on the left; cyan (Antiwhite, L > 0) on the right.
   function markerLeftPercent(L) {
     if (L == null || !isFinite(Number(L))) return null;
     const t = Math.max(0, Math.min(1, (Number(L) + 2) / 4));
@@ -63,29 +43,33 @@
   }
 
   function barCssGradient() {
-    return "linear-gradient(to right, #8B2FC9, #A85ED9, #D0A8EB, #f7f7f7, #A8C2F5, #6B8FEC, #2563EB)";
+    const stops = FINANCE_SCALE.map(stop => colorForL(stop[0]));
+    return "linear-gradient(to right, " + stops.join(", ") + ")";
   }
 
+  // Uppercase so stored swatches match the data files. The digits are Media's.
+  function hex(value) {
+    return String(value).toUpperCase();
+  }
 
-  // Group colours for pies, tables, bars and legends.
-  // Blue marks the antiwhite / Ethnic European side; purple marks
-  // antinonwhite / non-European sides. When several non-European
-  // groups share a chart, shades of the scale purple are used.
+  // Shades around the Media purple end. #C68DFD and #E1C2FB are Media's
+  // intermediate purple stops. #8A3FE0 is darker than the end; the rest
+  // step between those so groups that share a chart stay distinct.
   const FINANCE_GROUP_COLORS = {
-    european: FINANCE_ANTIWHITE,          // #2563EB
-    jewish: FINANCE_ANTINONWHITE,         // #8B2FC9
-    muslim: "#C084E0",
-    african: "#A85ED9",
-    chinese: "#6D28D9",
-    japanese: "#D0A8EB",
-    "south-asian-hindu-sikh": "#9D4EDD",
-    roma: "#E9D5FF",
-    "roma-classification-problem": "#E9D5FF",
-    armenian: "#7E22CE",
-    "armenian-classification-problem": "#7E22CE",
-    "irish-traveller": "#B56CF0",
-    mixed: "#D8B4FE",
-    identity_advocacy: "#C084E0"
+    european: hex(FINANCE_ANTIWHITE),
+    jewish: hex(FINANCE_ANTINONWHITE),
+    muslim: "#B57AFC",
+    african: hex(colorForL(-4 / 3)),
+    chinese: "#8A3FE0",
+    japanese: hex(colorForL(-2 / 3)),
+    "south-asian-hindu-sikh": "#9A4EF0",
+    roma: "#EBD6FE",
+    "roma-classification-problem": "#EBD6FE",
+    armenian: "#6E28C8",
+    "armenian-classification-problem": "#6E28C8",
+    "irish-traveller": "#D4A6FC",
+    mixed: "#C9A0F8",
+    identity_advocacy: "#B57AFC"
   };
 
   function groupKey(id) {
@@ -107,9 +91,9 @@
 
   function colorForGroup(id) {
     const key = groupKey(id);
-    if (key === "european") return FINANCE_ANTIWHITE;
+    if (key === "european") return FINANCE_GROUP_COLORS.european;
     if (FINANCE_GROUP_COLORS[key]) return FINANCE_GROUP_COLORS[key];
-    return FINANCE_ANTINONWHITE;
+    return FINANCE_GROUP_COLORS.jewish;
   }
 
   const api = {
