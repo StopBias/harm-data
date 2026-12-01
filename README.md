@@ -298,6 +298,17 @@ Natural Earth codes to know: Kosovo = XKX, Northern Cyprus = CYN, Somaliland = S
   that one number.
 - `us-data.json` and `us.geojson` at the repo root are from the earlier version and are not used by `index.html`.
 
+
+## Finances tab
+
+Regional and Municipalities share a group-A vs group-B comparator. The default pair is ethnic Jewish vs ethnic European, so existing pages keep that comparison until you change it. The selected pair drives the comparison figures and, on Municipalities, the city-marker colours and the per-person ratio column.
+
+Finance-native groups: ethnic European; ethnic Jewish; Muslim; Chinese; Japanese; South Asian / Hindu / Sikh; African/Black. City- or region-specific extras (Roma, Armenian, Irish Traveller, Mixed) appear in the lists where they are present. African is shown as African/Black. The top presets in each menu are ethnic European, ethnic Jewish, and All (the mechanical sum of every non-selected group in that place).
+
+Per-person figures and ratios are shown only where both groups have Oracle denominators. For All, per-person is shown only if every summed group has a denominator; otherwise the view shows amounts only and says which groups lack one. A group that is not in the source file is grey “no data” on the map, never a typed zero, unless Oracle reports a true 0 (for example Lisbon). Comparisons stay within one city or one region; different money measures are not ranked across places.
+
+Demographics crosswalk: ethnic European → European descent; ethnic Jewish and Muslim → Semitic / Middle East and North Africa; Chinese and Japanese → East Asian; South Asian / Hindu / Sikh → South Asian; African/Black → Sub-Saharan African; Armenian → Caucasus. Roma, Irish Traveller and Mixed have no Demographics equivalent.
+
 ## Licence
 Natural Earth: public domain ("No permission is needed to use Natural Earth. Crediting the authors is unnecessary.")
 https://www.naturalearthdata.com/about/terms-of-use/ — credited anyway in the map attribution.

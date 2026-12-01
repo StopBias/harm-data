@@ -130,7 +130,9 @@
     const financesSection = finances || municipalities;
     const mediaSection = media || hollywood || racism;
     const standalone = about || demographics || financesSection;
-    if (layout) layout.hidden = about || demographics || hollywood || racism;
+    // The shared world map (heading, continent buttons, city markers) is
+    // Municipalities-only. Regional hides it and shows the gap view instead.
+    if (layout) layout.hidden = about || demographics || hollywood || racism || finances;
     if (explorer) explorer.hidden = mediaSection || standalone;
     view.hidden = !media;
     if (hollywoodView) hollywoodView.hidden = !hollywood;
@@ -154,6 +156,7 @@
     document.body.classList.toggle("racism-concepts-active", racism);
     document.body.classList.toggle("demographics-active", demographics);
     document.body.classList.toggle("finances-active", financesSection);
+    document.body.classList.toggle("municipalities-active", municipalities);
     const agePicker = document.getElementById("age-picker");
     if (agePicker) agePicker.hidden = mediaSection || demographics || financesSection;
     if (chrome) chrome.hidden = !mediaSection;
@@ -169,9 +172,9 @@
     if (finances && typeof window.renderFinancesView === "function") window.renderFinancesView();
     if (municipalities && typeof window.renderMunicipalFinancesView === "function") window.renderMunicipalFinancesView();
     if (window.HarmMap && typeof window.HarmMap.setMunicipalLayerVisible === "function") {
-      window.HarmMap.setMunicipalLayerVisible(financesSection);
+      window.HarmMap.setMunicipalLayerVisible(municipalities);
     }
-    if (financesSection && window.HarmMap && typeof window.HarmMap.resize === "function") {
+    if (municipalities && window.HarmMap && typeof window.HarmMap.resize === "function") {
       window.HarmMap.resize();
     }
     if (!media) window.dispatchEvent(new Event("resize"));
@@ -241,7 +244,10 @@
     if (mapH) {
       const s = window.t ? window.t("finances.map_h") : null;
       mapH.textContent = (s && s !== "finances.map_h") ? s : "Municipal funding cities";
+      mapH.hidden = current !== "municipalities";
     }
+    const views = document.getElementById("views");
+    if (views) views.hidden = current !== "municipalities";
   }
 
   finChrome.addEventListener("click", e => {

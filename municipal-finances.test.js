@@ -35,7 +35,7 @@ assert.ok(data.source_files.indexOf("europe_v2.json") !== -1);
 assert.ok(data.source_files.indexOf("australia_v2.json") !== -1);
 assert.ok(data.source_files.indexOf("capitals.json") !== -1);
 assert.strictEqual(data.default_city, "calgary");
-assert.ok(Array.isArray(data.cities) && data.cities.length === 44, "28 previous cities plus sixteen provisional capitals");
+assert.ok(Array.isArray(data.cities) && data.cities.length === 46, "28 previous cities plus eighteen provisional capitals");
 
 var calgary = api.byId(data.cities, "calgary");
 assert.ok(calgary, "calgary city missing");
@@ -177,7 +177,7 @@ assert.strictEqual(sum, 9438858 + 38763073 + 5032399 + 15381614 + 796915 + 23347
 
 var fc = api.cityFeatures(data);
 assert.strictEqual(fc.type, "FeatureCollection");
-assert.strictEqual(fc.features.length, 44);
+assert.strictEqual(fc.features.length, 46);
 var calgFeat = fc.features.filter(function (f) { return f.properties.id === "calgary"; })[0];
 assert.ok(calgFeat);
 assert.deepStrictEqual(calgFeat.geometry.coordinates, [-114.06444, 51.053338]);
@@ -189,7 +189,10 @@ assert.ok(mediaJs.indexOf('data-fin-sub="municipalities"') !== -1, "Municipaliti
 assert.ok(mediaJs.indexOf('data-fin-sub="regional"') !== -1, "Regional sub-button missing");
 assert.ok(mediaJs.indexOf("#finances/municipalities") !== -1);
 assert.ok(mediaJs.indexOf("renderMunicipalFinancesView") !== -1);
-assert.ok(mediaJs.indexOf("setMunicipalLayerVisible(financesSection)") !== -1, "layer visibility must follow the Finances section");
+assert.ok(mediaJs.indexOf("setMunicipalLayerVisible(municipalities)") !== -1, "city markers must follow the Municipalities sub-tab, not Regional");
+assert.ok(mediaJs.indexOf("layout.hidden") !== -1 && /layout\.hidden = .*finances/.test(mediaJs), "Regional must hide the shared map layout");
+assert.ok(mediaJs.indexOf('document.body.classList.toggle("municipalities-active", municipalities)') !== -1);
+assert.ok(mediaJs.indexOf("views.hidden = current !== \"municipalities\"") !== -1 || mediaJs.indexOf("views.hidden = current !== 'municipalities'") !== -1 || mediaJs.indexOf('views.hidden = current !== "municipalities"') !== -1, "continent buttons hidden off Municipalities");
 assert.ok(mediaJs.indexOf("setMunicipalLayerVisible") !== -1);
 
 var html = fs.readFileSync(path.join(root, "index.html"), "utf8");
@@ -274,7 +277,7 @@ var byIdCity = function (id) { return api.byId(data.cities, id); };
   assert.ok(isFinite(c.lat) && isFinite(c.lon));
   assert.strictEqual(c.currency, "AUD");
 });
-["wellington","canberra","oslo","copenhagen","berlin","bucharest","vienna","madrid","warsaw","stockholm","helsinki","budapest","amsterdam","prague","paris","brussels"].forEach(function (id) {
+["wellington","canberra","oslo","copenhagen","berlin","bucharest","vienna","madrid","warsaw","stockholm","helsinki","budapest","amsterdam","prague","paris","brussels","dublin","lisbon"].forEach(function (id) {
   var c = byIdCity(id);
   assert.ok(c, id + " missing");
   assert.strictEqual(c.status, "provisional");
@@ -284,7 +287,7 @@ var byIdCity = function (id) { return api.byId(data.cities, id); };
   assert.ok(c.money_measure);
   assert.ok(c.not_comparable);
 });
-["dublin","rome","lisbon","athens"].forEach(function (id) {
+["rome","athens"].forEach(function (id) {
   assert.ok(!byIdCity(id), id + " is not covered and must be omitted");
 });
 
@@ -344,9 +347,9 @@ assert.strictEqual(byIdCity("perth").totals.by_side.african.per_person, null);
 
 assert.deepStrictEqual(api.countriesOf(data).map(function (c) { return c.id; }), [
   "Australia", "Austria", "Belgium", "Canada", "Czech Republic", "Denmark",
-  "Finland", "France", "Germany", "Hungary", "Netherlands", "New Zealand",
-  "Norway", "Poland", "Romania", "Spain", "Sweden", "United Kingdom",
-  "United States"
+  "Finland", "France", "Germany", "Hungary", "Ireland", "Netherlands",
+  "New Zealand", "Norway", "Poland", "Portugal", "Romania", "Spain", "Sweden",
+  "United Kingdom", "United States"
 ]);
 assert.strictEqual(api.citiesInCountry(data, "Australia").length, 6);
 assert.ok(/antiwhite/.test(enMf.antiracism_headline_antiwhite));
@@ -618,6 +621,57 @@ assert.strictEqual(brussels.lat, 50.8467372);
 assert.strictEqual(brussels.lon, 4.3524930);
 assert.ok(brussels.coord_source && /58274/.test(brussels.coord_source.osm));
 
+var dublin = byIdCity("dublin");
+assert.strictEqual(dublin.country, "Ireland");
+assert.strictEqual(dublin.currency, "EUR");
+assert.strictEqual(dublin.show_per_person, true);
+assert.ok(/[Gg]ross income/.test(dublin.money_measure));
+assert.ok(/County Dublin/.test(dublin.geography));
+assert.strictEqual(dublin.totals.by_side.european.total, 4656956);
+assert.strictEqual(dublin.totals.by_side.european.per_person, 27.029);
+assert.strictEqual(dublin.totals.by_side.european.denominator, 172297);
+assert.strictEqual(dublin.totals.by_side.european.ratio_vs_european_per_person, 1.0);
+assert.strictEqual(dublin.totals.by_side.jewish.total, 1505141);
+assert.ok(dublin.totals.by_side.jewish.per_person == null);
+assert.ok(dublin.totals.by_side.jewish.ratio_vs_european_per_person == null);
+assert.strictEqual(dublin.totals.by_side.african.total, 961610);
+assert.strictEqual(dublin.totals.by_side.african.per_person, 29.928);
+assert.strictEqual(dublin.totals.by_side.african.ratio_vs_european_per_person, 1.11);
+assert.strictEqual(dublin.totals.by_side.muslim.total, 2987695);
+assert.strictEqual(dublin.totals.by_side.muslim.per_person, 81.212);
+assert.strictEqual(dublin.totals.by_side.muslim.ratio_vs_european_per_person, 3.0);
+assert.strictEqual(dublin.totals.by_side["irish-traveller"].total, 8910724);
+assert.ok(dublin.totals.by_side["irish-traveller"].ratio_vs_european_per_person == null);
+assert.ok(dublin.sides.some(function (s) { return s.label === "Irish Traveller"; }));
+assert.ok(dublin.sides.some(function (s) { return s.label === "ethnic Jewish"; }));
+assert.ok(dublin.sides.some(function (s) { return s.label === "ethnic European"; }));
+assert.ok(/extra line, not compared/.test(dublin.notes.irish_traveller_note));
+assert.strictEqual(dublin.organizations.length, 63);
+assert.ok(dublin.separately_listed.some(function (o) { return /Stratford/.test(o.name) && o.amount_display; }));
+assert.ok(dublin.separately_listed.some(function (o) { return /Islamic National School/.test(o.name); }));
+assert.strictEqual(dublin.lat, 53.4065148);
+assert.strictEqual(dublin.lon, -6.2866677);
+assert.ok(dublin.coord_source && /282800/.test(dublin.coord_source.osm));
+
+var lisbon = byIdCity("lisbon");
+assert.strictEqual(lisbon.country, "Portugal");
+assert.strictEqual(lisbon.currency, "EUR");
+assert.strictEqual(lisbon.show_per_person, false);
+assert.ok(/1,203/.test(lisbon.money_measure + " " + lisbon.coverage + " " + lisbon.geography));
+assert.strictEqual(lisbon.totals.by_side.european.total, 0);
+assert.strictEqual(lisbon.totals.by_side.jewish.total, 0);
+assert.strictEqual(lisbon.totals.by_side.muslim.total, 0);
+assert.strictEqual(lisbon.totals.by_side.african.total, 0);
+assert.ok(lisbon.totals.by_side.european.ratio_vs_european_per_person == null);
+assert.strictEqual(lisbon.organizations.length, 0);
+assert.strictEqual(lisbon.separately_listed[0].name, "Fundação Aga Khan Portugal");
+assert.strictEqual(lisbon.separately_listed[0].amount, 432016.43);
+assert.ok(/regeneration|not counted/i.test(lisbon.separately_listed[0].reason));
+assert.strictEqual(lisbon.lat, 38.7077507);
+assert.strictEqual(lisbon.lon, -9.1365919);
+assert.ok(lisbon.coord_source && /5400890/.test(lisbon.coord_source.osm));
+
+
 var capitalsJson = loadOracleSource("capitals.json");
 if (capitalsJson) {
   assert.strictEqual(wellington.organizations.length, capitalsJson.cities.Wellington.organisations.filter(function (o) { return o.counted !== false; }).length);
@@ -638,6 +692,21 @@ if (capitalsJson) {
   assert.strictEqual(madrid.totals.by_side.european.per_person, capitalsJson.cities.Madrid.totals_by_side.European.per_person_local);
   assert.strictEqual(paris.totals.by_side.jewish.total, capitalsJson.cities.Paris.totals_by_side.Jewish.total_local);
   assert.strictEqual(brussels.totals.by_side.jewish.total, capitalsJson.cities.Brussels.totals_by_side.Jewish.total_local);
+  assert.strictEqual(dublin.totals.by_side.european.total, capitalsJson.cities.Dublin.totals_by_side.European.total_local);
+  assert.strictEqual(dublin.totals.by_side.european.per_person, capitalsJson.cities.Dublin.totals_by_side.European.per_person_local);
+  assert.strictEqual(dublin.totals.by_side["irish-traveller"].total, capitalsJson.cities.Dublin.totals_by_side["Irish Traveller"].total_local);
+  assert.strictEqual(lisbon.totals.by_side.european.total, capitalsJson.cities.Lisbon.totals_by_side.European.total_local);
 }
 
 console.log("All municipal-finances checks passed.");
+
+var cmpApi = require("./finance-comparator.js");
+var feats = api.cityFeatures(data);
+assert.strictEqual(feats.features.length, 46);
+var lisbonF = feats.features.filter(function (f) { return f.properties.id === "lisbon"; })[0];
+var dublinF = feats.features.filter(function (f) { return f.properties.id === "dublin"; })[0];
+assert.ok(lisbonF && lisbonF.properties.compareStatus === "zero");
+assert.ok(dublinF && dublinF.properties.compareStatus === "amounts"); // jewish vs european default; jewish has no denom
+var romaF = api.cityFeatures(data, { a: "jewish", b: "roma" }).features.filter(function (f) { return f.properties.id === "dublin"; })[0];
+assert.ok(romaF && romaF.properties.compareStatus === "no-data");
+assert.ok(romaF.properties.compareColor === cmpApi.COLOR_NODATA);

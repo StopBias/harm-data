@@ -3,10 +3,15 @@ body.finances-active #explorer { display: none !important; }
 body.finances-active #crime-map-h,
 body.finances-active #media-map-h { display: none; }
 body.finances-active #finances-map-h {
-  display: block;
+  display: none;
   width: max-content;
   max-width: 100%;
 }
+body.municipalities-active #finances-map-h {
+  display: block;
+}
+/* Continent buttons belong on Municipalities only, not on Regional. */
+body.finances-active:not(.municipalities-active) #views { display: none; }
 
 #finances-view { padding: 22px 18px 40px; }
 .fv-inner { max-width: 1100px; margin: 0 auto; }
@@ -159,4 +164,67 @@ body.finances-active #finances-map-h {
 
 @media (max-width: 768px) {
   .fv-gap-pair { grid-template-columns: 1fr; }
+}
+
+/* Group A vs Group B comparator (Regional and Municipalities). */
+.fv-comparator { margin: 0 0 22px; max-width: 900px; }
+.fv-compare-h { margin: 0 0 10px; }
+.fv-comparator-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px 16px;
+  margin: 0 0 10px;
+}
+.fv-comparator-pick { display: flex; flex-direction: column; gap: 4px; min-width: 200px; }
+.fv-comparator-pick label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.fv-comparator-pick select {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  max-width: 100%;
+}
+.fv-compare-vs {
+  font-weight: 700;
+  padding-bottom: 8px;
+  color: var(--ink);
+}
+.fv-crosswalk {
+  margin: 0 0 14px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.fv-crosswalk-k { font-weight: 600; color: var(--ink); }
+.fv-compare-result { margin: 0 0 8px; }
+.fv-compare-nodata .fv-compare-status { font-weight: 700; margin: 0 0 4px; }
+body:not(.municipalities-active) #finances-compare-legend { display: none; }
+#finances-compare-legend { margin: 6px 0 10px; }
+.fv-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.fv-map-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.2);
+  display: inline-block;
+}
+.fv-map-swatch-scale {
+  width: 48px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #0b3a6e, #f4f1ea, #c01010);
 }
