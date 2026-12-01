@@ -9,7 +9,21 @@ var api = require("./municipal-finances.js");
 
 var root = __dirname;
 var data = JSON.parse(fs.readFileSync(path.join(root, "data/municipal_finances.json"), "utf8"));
-var src = JSON.parse(fs.readFileSync("/home/box/shared/stopbias-team/finance-data/calgary_v2.json", "utf8"));
+
+// Oracle's originals live on the box at /home/box/shared/stopbias-team/finance-data/.
+// CI does not have that folder. Cross-checks against those files run only when
+// the directory is present; override with FINANCE_DATA_DIR to point at another
+// path (including a missing one) so the skip can be tested.
+var FINANCE_DATA_DIR = process.env.FINANCE_DATA_DIR || "/home/box/shared/stopbias-team/finance-data";
+
+function loadOracleSource(name) {
+  var file = path.join(FINANCE_DATA_DIR, name);
+  if (!fs.existsSync(file)) {
+    console.log("Skipping Oracle cross-check for " + name + " (not found at " + file + ")");
+    return null;
+  }
+  return JSON.parse(fs.readFileSync(file, "utf8"));
+}
 
 assert.strictEqual(data.version, "0.1.0-draft");
 assert.strictEqual(data.draft, true);
@@ -71,52 +85,58 @@ var twoCountries = {
 assert.deepStrictEqual(api.countriesOf(twoCountries).map(function (c) { return c.id; }), ["Canada", "New Zealand"]);
 assert.strictEqual(api.citiesInCountry(twoCountries, "New Zealand").length, 1);
 
-// Every figure comes from calgary_v2.json
-assert.strictEqual(calgary.organizations.length, src.organisations.length);
-var byBn = {};
-src.organisations.forEach(function (o) { if (o.bn) byBn[o.bn] = o; });
-calgary.organizations.forEach(function (o) {
-  if (!o.bn) return;
-  var s = byBn[o.bn];
-  assert.ok(s, "missing source org " + o.bn);
-  var srcAmt = s.revenue_local === "" ? null : s.revenue_local;
-  assert.strictEqual(o.amount, srcAmt, "amount mismatch " + o.bn);
-  assert.strictEqual(o.fiscal_year, s.fiscal_year);
-  assert.strictEqual(o.source_url, s.source_url);
-  assert.strictEqual(o.name, s.name);
-});
+// Figures in data/municipal_finances.json are checked for internal consistency
+// always. A line-by-line cross-check against Oracle's calgary_v2.json runs
+// when that file is available.
+assert.strictEqual(calgary.organizations.length, 152);
+var calgaryV2 = loadOracleSource("calgary_v2.json");
+if (calgaryV2) {
+  assert.strictEqual(calgary.organizations.length, calgaryV2.organisations.length);
+  var byBn = {};
+  calgaryV2.organisations.forEach(function (o) { if (o.bn) byBn[o.bn] = o; });
+  calgary.organizations.forEach(function (o) {
+    if (!o.bn) return;
+    var s = byBn[o.bn];
+    assert.ok(s, "missing source org " + o.bn);
+    var srcAmt = s.revenue_local === "" ? null : s.revenue_local;
+    assert.strictEqual(o.amount, srcAmt, "amount mismatch " + o.bn);
+    assert.strictEqual(o.fiscal_year, s.fiscal_year);
+    assert.strictEqual(o.source_url, s.source_url);
+    assert.strictEqual(o.name, s.name);
+  });
 
-Object.keys(src.totals_by_side).forEach(function (sideName) {
-  var sid = calgary.sides.filter(function (s) { return s.source_side === sideName; })[0].id;
-  var tot = api.sideTotal(calgary, sid);
-  var srcTot = src.totals_by_side[sideName];
-  assert.strictEqual(tot.total, srcTot.total, sideName + " total");
-  assert.strictEqual(tot.org_count, srcTot.org_count);
-  assert.strictEqual(tot.per_person, srcTot.per_person);
-  assert.strictEqual(tot.total_excl_religious, srcTot.total_excl_religious);
-  var heritage = api.classCell(calgary, sid, "heritage-cultural");
-  var religious = api.classCell(calgary, sid, "religious");
-  var advocacy = api.classCell(calgary, sid, "advocacy");
-  if (srcTot.heritage_cultural_count === 0) {
-    assert.strictEqual(heritage.empty, true);
-    assert.strictEqual(heritage.total, null);
-  } else {
-    assert.strictEqual(heritage.empty, false);
-    assert.strictEqual(heritage.total, srcTot.heritage_cultural);
-  }
-  if (srcTot.advocacy_count === 0) {
-    assert.strictEqual(advocacy.empty, true);
-    assert.strictEqual(advocacy.total, null);
-  } else {
-    assert.strictEqual(advocacy.empty, false);
-    assert.strictEqual(advocacy.total, srcTot.advocacy);
-  }
-  if (srcTot.religious_count === 0) {
-    assert.strictEqual(religious.empty, true);
-  } else {
-    assert.strictEqual(religious.total, srcTot.religious);
-  }
-});
+  Object.keys(calgaryV2.totals_by_side).forEach(function (sideName) {
+    var sid = calgary.sides.filter(function (s) { return s.source_side === sideName; })[0].id;
+    var tot = api.sideTotal(calgary, sid);
+    var srcTot = calgaryV2.totals_by_side[sideName];
+    assert.strictEqual(tot.total, srcTot.total, sideName + " total");
+    assert.strictEqual(tot.org_count, srcTot.org_count);
+    assert.strictEqual(tot.per_person, srcTot.per_person);
+    assert.strictEqual(tot.total_excl_religious, srcTot.total_excl_religious);
+    var heritage = api.classCell(calgary, sid, "heritage-cultural");
+    var religious = api.classCell(calgary, sid, "religious");
+    var advocacy = api.classCell(calgary, sid, "advocacy");
+    if (srcTot.heritage_cultural_count === 0) {
+      assert.strictEqual(heritage.empty, true);
+      assert.strictEqual(heritage.total, null);
+    } else {
+      assert.strictEqual(heritage.empty, false);
+      assert.strictEqual(heritage.total, srcTot.heritage_cultural);
+    }
+    if (srcTot.advocacy_count === 0) {
+      assert.strictEqual(advocacy.empty, true);
+      assert.strictEqual(advocacy.total, null);
+    } else {
+      assert.strictEqual(advocacy.empty, false);
+      assert.strictEqual(advocacy.total, srcTot.advocacy);
+    }
+    if (srcTot.religious_count === 0) {
+      assert.strictEqual(religious.empty, true);
+    } else {
+      assert.strictEqual(religious.total, srcTot.religious);
+    }
+  });
+}
 
 // Only Calgary-specific advocacy with a T3010 figure is the UCCLF.
 var advOrgs = calgary.organizations.filter(function (o) { return o.class === "advocacy" && api.hasSourcedAmount(o.amount); });
@@ -254,18 +274,22 @@ var byIdCity = function (id) { return api.byId(data.cities, id); };
   assert.strictEqual(c.currency, "AUD");
 });
 
-var canadaCitiesJson = JSON.parse(fs.readFileSync("/home/box/shared/stopbias-team/finance-data/canada_cities.json", "utf8"));
 var tor = byIdCity("toronto");
-assert.strictEqual(tor.totals.by_side.jewish.total, canadaCitiesJson.cities.Toronto.totals.Jewish.total);
+var canadaCitiesJson = loadOracleSource("canada_cities.json");
+if (canadaCitiesJson) {
+  assert.strictEqual(tor.totals.by_side.jewish.total, canadaCitiesJson.cities.Toronto.totals.Jewish.total);
+}
 assert.strictEqual(tor.national_scope_name_amount, 300851647);
 assert.strictEqual(tor.totals.by_side.african.african_only, 22614618);
 assert.strictEqual(tor.totals.by_side.african.caribbean_haitian_black, 13913622);
 assert.strictEqual(byIdCity("ottawa-gatineau").national_scope_name_amount, 14390552);
 assert.strictEqual(byIdCity("ottawa-gatineau").added_for_completeness, true);
 
-var usCitiesJson = JSON.parse(fs.readFileSync("/home/box/shared/stopbias-team/finance-data/us_cities.json", "utf8"));
 var ny = byIdCity("new-york");
-assert.strictEqual(ny.totals.by_side.jewish.total, usCitiesJson.cities["New York"].sides.Jewish.total);
+var usCitiesJson = loadOracleSource("us_cities.json");
+if (usCitiesJson) {
+  assert.strictEqual(ny.totals.by_side.jewish.total, usCitiesJson.cities["New York"].sides.Jewish.total);
+}
 assert.strictEqual(ny.totals.by_side.jewish.per_person, 2059.79);
 assert.strictEqual(ny.totals.by_side.european.per_person, 33.04);
 assert.strictEqual(byIdCity("los-angeles").totals.by_side.jewish.per_person, null);
