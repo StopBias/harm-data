@@ -531,7 +531,7 @@
         `<span>${esc(s.label)} ${esc(fmtMoney(s.amount, { currency: regionCurrency(region) }))} (${esc(fmtPct(pcts[i]))})</span></li>`;
     }).join("");
     return `<figure class="fv-pie">
-      <figcaption class="fv-pie-sub">${esc(pie.subtitle || "")}</figcaption>
+      <figcaption class="fv-pie-sub">${esc(displayCopy(pie.subtitle || ""))}</figcaption>
       <svg class="fv-pie-svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="${esc(pie.subtitle || region.title || "")}">
         <circle cx="120" cy="120" r="100.6" fill="none" stroke="#2a2a2a" stroke-width="1.2"></circle>
         ${paths}
@@ -543,7 +543,7 @@
   function renderCharts(region, comparison) {
     const title = (comparison && comparison.title) || region.title || "";
     const pies = ((comparison && comparison.pies) || region.pies || []).map(p => renderPie(region, p)).join("");
-    const footer = (comparison && comparison.chart_footer) || region.chart_footer;
+    const footer = displayCopy((comparison && comparison.chart_footer) || region.chart_footer);
     return `<section class="fv-charts" aria-labelledby="fv-chart-title">
       <h3 id="fv-chart-title" class="fv-chart-title">${esc(title)}</h3>
       <div class="fv-pies">${pies}</div>
@@ -651,7 +651,6 @@
     const bits = [];
     if (tags.indexOf("daf") !== -1) bits.push(t("tag_daf"));
     if (tags.indexOf("affil") !== -1) bits.push(t("tag_affil"));
-    if (tags.indexOf("ins") !== -1) bits.push(t("tag_ins"));
     if (tags.indexOf("political") !== -1) bits.push(t("tag_political"));
     if (tags.indexOf("excluded") !== -1) bits.push(t("tag_excluded"));
     if (tags.indexOf("not_adjusted") !== -1) bits.push(t("tag_not_adjusted"));
@@ -686,8 +685,13 @@
   }
 
 
+  function displayCopy(text) {
+    if (!Cmp || typeof Cmp.scrubFraternalText !== "function") return text || "";
+    return Cmp.scrubFraternalText(text || "");
+  }
+
   function renderExcludedOrganizations(region) {
-    const list = region.excluded_organizations || [];
+    const list = (region.excluded_organizations || []).filter(item => !(Cmp && Cmp.isFraternalInsurerRecord && Cmp.isFraternalInsurerRecord(item)));
     if (!list.length) return "";
     const rows = list.map(item => {
       const tagged = Object.assign({}, item);
@@ -829,7 +833,7 @@
     const labels = { total: t("pie_totals") || "Totals", total_excl_religious: t("pie_excl_religious") || "Excluding religious" };
     const pies = kinds.map(k => renderSidePie(region, k, labels[k] || k)).join("");
     const title = (comparison && comparison.title) || region.title || "";
-    const footer = (comparison && comparison.chart_footer) || region.chart_footer;
+    const footer = displayCopy((comparison && comparison.chart_footer) || region.chart_footer);
     return `<section class="fv-charts" aria-labelledby="fv-chart-title">
       <h3 id="fv-chart-title" class="fv-chart-title">${esc(title)}</h3>
       <div class="fv-pies">${pies}</div>
@@ -973,7 +977,7 @@
   }
 
   function renderCaveats(region) {
-    const items = (region.caveats || []).map(c => `<li>${esc(c)}</li>`).join("");
+    const items = (region.caveats || []).map(c => displayCopy(c)).filter(Boolean).map(c => `<li>${esc(c)}</li>`).join("");
     if (!items) return "";
     return `<section class="fv-section" aria-labelledby="fv-caveats-h">
       <h3 class="fv-h" id="fv-caveats-h">${esc(t("caveats_h"))}</h3>
@@ -1031,7 +1035,7 @@
       }, locale(), (n) => fmtPerCapita(n, n != null && Number(n) < 1 ? eDec : jDec, currency)) : null;
       return `<article class="fv-gap">
         <h4>${esc(spec.label || "")}</h4>
-        ${spec.definition ? `<p class="fv-gap-def">${esc(spec.definition)}</p>` : ""}
+        ${displayCopy(spec.definition) ? `<p class="fv-gap-def">${esc(displayCopy(spec.definition))}</p>` : ""}
         <div class="fv-gap-pair">
           <div>
             <div class="fv-gap-k">${esc(t("gap_absolute"))}</div>

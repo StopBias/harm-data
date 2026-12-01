@@ -51,6 +51,32 @@
   const KNOWN = {};
   NATIVE_GROUPS.concat(EXTRA_GROUPS).forEach(g => { KNOWN[g.id] = g; });
 
+  function isFraternalInsurerRecord(item) {
+    if (!item || typeof item !== "object") return false;
+    const tags = item.tags || [];
+    if (tags.indexOf("ins") !== -1) return true;
+    return /fraternal\s+insurer/i.test(String(item.reason || ""));
+  }
+
+  // Drop fraternal-insurer clauses from display copy. The underlying record stays.
+  function scrubFraternalText(text) {
+    if (typeof text !== "string" || !/fraternal/i.test(text)) return text;
+    const sentences = text.split(/(?<=[.!?])\s+/);
+    const kept = [];
+    sentences.forEach(sentence => {
+      if (!/fraternal/i.test(sentence)) {
+        kept.push(sentence);
+        return;
+      }
+      const clauses = sentence.split(/;\s*/).filter(c => !/fraternal/i.test(c) && c.trim());
+      if (!clauses.length) return;
+      let rebuilt = clauses.join("; ").trim();
+      if (!/[.!?]$/.test(rebuilt)) rebuilt += ".";
+      kept.push(rebuilt);
+    });
+    return kept.join(" ").replace(/\s{2,}/g, " ").trim();
+  }
+
   function hasAmount(value) {
     return value != null && value !== "" && isFinite(Number(value));
   }
@@ -808,6 +834,7 @@
     CROSSWALK, COLOR_NODATA, COLOR_ZERO, COLOR_ALL,
     hasAmount, hasDenom, titleCaseEthnicLabel, normalizeAfricanLabel, knownLabel, normalizePair,
     formatSigRatio, formatCompareRatio, renderRatioHtml, pluralCategory, currencyUnit, europeanLean, allGroupNote,
+    isFraternalInsurerRecord, scrubFraternalText,
     isDefaultPair, crosswalkFor, crosswalkNote, optionsFor, presentIdsFromSides,
     groupsFromEntity, allGroup, resolveGroup, compareGroups, compareEntity,
     colorForRatio, getPair, setPair, onChange, escapeHtml, renderControls, bindControls, tooltipText, renderResult

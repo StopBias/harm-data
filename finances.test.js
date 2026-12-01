@@ -187,6 +187,22 @@ assert.strictEqual(na.organizations.filter(function (o) { return o.bucket === "j
 assert.strictEqual(na.organizations.filter(function (o) { return o.bucket === "european_heritage"; }).length, 24);
 assert.strictEqual(na.excluded_organizations && na.excluded_organizations.length, 12);
 assert.strictEqual(na.excluded_organizations.every(function (o) { return (o.tags || []).indexOf("ins") !== -1 && o.reason.indexOf("fraternal insurer") === 0; }), true);
+var cmpDisplay = require("./finance-comparator.js");
+assert.strictEqual(na.excluded_organizations.filter(function (o) { return !cmpDisplay.isFraternalInsurerRecord(o); }).length, 0);
+var jewishEuroBefore = {
+  jewish: Math.round(api.sumGroup(na, "jewish_communal_gross").sum),
+  european: Math.round(api.sumGroup(na, "european_heritage_gross").sum)
+};
+assert.strictEqual(jewishEuroBefore.jewish, 4453402230);
+assert.strictEqual(jewishEuroBefore.european, 63109523);
+var adjustedSub = na.comparisons.filter(function (c) { return c.id === "communal"; })[0].pies[1].subtitle;
+var scrubbedSub = cmpDisplay.scrubFraternalText(adjustedSub);
+assert.ok(/donor-advised funds/.test(scrubbedSub), scrubbedSub);
+assert.ok(!/fraternal/i.test(scrubbedSub), scrubbedSub);
+assert.strictEqual(Math.round(api.sumGroup(na, "jewish_communal_gross").sum), jewishEuroBefore.jewish);
+assert.strictEqual(Math.round(api.sumGroup(na, "european_heritage_gross").sum), jewishEuroBefore.european);
+assert.strictEqual(Math.round(api.sumGroup(na, "jewish_communal_adjusted").sum), 2956636517);
+assert.strictEqual(Math.round(api.sumGroup(na, "european_heritage_adjusted").sum), 63109523);
 
 // Wiki figure must not appear as the Canadian denominator
 var dump = JSON.stringify(na.populations);
