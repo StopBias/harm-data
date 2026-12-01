@@ -1,9 +1,13 @@
-# Racism concepts data
+# Racism coverage data
 
 This file describes `data/racism_concepts.json`, the summary loaded by the
-Media tab’s Racism concepts view. The view is provisional and is not a
+Media tab’s Racism coverage view. The view is provisional and is not a
 published finding. Do not invent counts or fill the JSON with example
 numbers; only coded rows belong here.
+
+The shared world map on this view colours a country by the antiwhite
+share of its news and opinion pieces combined (PROVISIONAL). Countries
+without coded counts stay grey as pending; they are never shown as 0.
 
 Joseph’s working files live outside the repo in
 `/home/box/shared/stopbias-team/audit/racism_concepts/` (the dashboard

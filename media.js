@@ -132,7 +132,7 @@
     const standalone = about || demographics || financesSection;
     // The shared world map (heading, continent buttons, city markers) is
     // Municipalities-only. Regional hides it and shows the gap view instead.
-    if (layout) layout.hidden = about || demographics || hollywood || racism || finances;
+    if (layout) layout.hidden = about || demographics || hollywood || finances;
     if (explorer) explorer.hidden = mediaSection || standalone;
     view.hidden = !media;
     if (hollywoodView) hollywoodView.hidden = !hollywood;
@@ -164,7 +164,11 @@
     if (modes) modes.hidden = !media;
     labelSubviews(tab);
     labelFinSubviews(tab);
-    if (window.HarmMap && !hollywood && !racism && !demographics && !financesSection) window.HarmMap.setMode(media ? "media" : "crime");
+    const viewsEl = document.getElementById("views");
+    if (viewsEl && !financesSection) viewsEl.hidden = false;
+    if (window.HarmMap && !hollywood && !demographics && !financesSection) {
+      window.HarmMap.setMode(racism ? "racism" : (media ? "media" : "crime"));
+    }
     if (media) load();
     if (hollywood && typeof window.renderHollywoodView === "function") window.renderHollywoodView();
     if (racism && typeof window.renderRacismConceptsView === "function") window.renderRacismConceptsView();
@@ -206,8 +210,8 @@
   chrome.hidden = true;
   chrome.innerHTML = `<div class="media-modes" role="group" aria-label="" id="media-subviews">
     <button type="button" data-sub="news"></button>
-    <button type="button" data-sub="hollywood"></button>
     <button type="button" data-sub="racism-concepts"></button>
+    <button type="button" data-sub="hollywood"></button>
   </div>
   <div class="media-modes" role="group" aria-label="" id="media-modes">
     <button type="button" data-mode="map"></button>

@@ -95,9 +95,24 @@
     return views().find(v => v.id === id) || views()[0] || null;
   }
 
+  // Official M49 Oceania subregions stay in the data file but are not
+  // offered as filter options. A request for one of those ids (a stored
+  // hash, or older code) falls back to the parent oceania group.
+  const HIDDEN_GEO_SUBGROUPS = {
+    australia_and_new_zealand: "oceania",
+    melanesia: "oceania",
+    micronesia: "oceania",
+    polynesia: "oceania"
+  };
+
+  function resolveGroupId(id) {
+    return HIDDEN_GEO_SUBGROUPS[id] || id;
+  }
+
   function groupDef(v, id) {
     if (!v || !Array.isArray(v.groups)) return null;
-    return v.groups.find(g => g.id === id) || v.groups.find(g => g.id === v.default_group) || v.groups[0] || null;
+    const resolved = resolveGroupId(id);
+    return v.groups.find(g => g.id === resolved) || v.groups.find(g => g.id === v.default_group) || v.groups[0] || null;
   }
 
   function groupLabel(g) {
@@ -458,9 +473,16 @@
       const all = groups.find(g => g.id === "all");
       if (all) items.push({ type: "option", id: all.id, label: groupLabel(all) });
       continents.forEach(cont => {
+        const children = groups.filter(g => g.parent === cont.id && !HIDDEN_GEO_SUBGROUPS[g.id]);
+        if (!children.length) {
+          // A continent with no visible subregions is a single option,
+          // not an "All …" heading with no children under it.
+          items.push({ type: "option", id: cont.id, label: groupLabel(cont) });
+          return;
+        }
         items.push({ type: "label", label: groupLabel(cont) });
         items.push({ type: "option", id: cont.id, label: t("geo_continent_all", { name: groupLabel(cont) }) });
-        groups.filter(g => g.parent === cont.id).forEach(g => {
+        children.forEach(g => {
           items.push({ type: "option", id: g.id, label: groupLabel(g) });
         });
       });
@@ -521,6 +543,7 @@
     if (hide) return;
     const items = groupOptions(v);
     const ids = items.filter(it => it.type === "option").map(it => it.id);
+    state.groupId = resolveGroupId(state.groupId);
     if (ids.indexOf(state.groupId) === -1) {
       state.groupId = v.default_group || (groups[0] && groups[0].id);
     }
@@ -1419,7 +1442,7 @@
 
   function setGroup(id) {
     const v = viewDef(state.viewId);
-    const g = groupDef(v, id);
+    const g = groupDef(v, resolveGroupId(id));
     if (!g) return;
     state.groupId = g.id;
     if (state.selected && !memberSet().has(state.selected)) state.selected = null;
