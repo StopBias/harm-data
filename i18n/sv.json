@@ -817,7 +817,7 @@
     "gap_per_person": "Gap per person",
     "gap_vs": "ethnic Jewish {jewish} mot ethnic European {european}",
     "gap_ratio": "omkring {ratio}:1",
-    "lede": "Publicerade finansieringssiffror för Nordamerika, Storbritannien, Australien, Nya Zeeland, Frankrike och Tyskland, plus en Kommunvy som börjar med Calgary. Summor för gemenskapsorganisationer är den huvudsakliga regionala jämförelsen; Nordamerika har också en enbart-JFNA-vy. Listor över regioner, städer och jämförelser kommer från datafilerna.",
+    "lede": "Publicerade finansieringssiffror för Nordamerika, Storbritannien, Australien, Nya Zeeland, Frankrike, Tyskland och Spanien, plus en Kommunvy som börjar med Calgary. Summor för gemenskapsorganisationer är den huvudsakliga regionala jämförelsen; Nordamerika har också en enbart-JFNA-vy. Listor över regioner, städer och jämförelser kommer från datafilerna.",
     "title": "Finances",
     "badge_provisional": "Provisional",
     "regions_label": "Region",
@@ -879,7 +879,14 @@
     "all_label": "Alla",
     "col_ratio_vs": "Kvot mot {group}",
     "map_legend_nodata": "Ingen data",
-    "map_legend_zero": "Båda 0"
+    "map_legend_zero": "Båda 0",
+    "region_spain": "Spanien",
+    "spain_measure": "Offentliga bidrag 2025, inte total inkomst; inte jämförbart med andra regioner",
+    "spain_side_european": "Etniska européer",
+    "spain_side_jewish": "Etniska judar",
+    "col_group": "Grupp",
+    "col_total": "Totalt",
+    "org_count": "{n} organisationer"
   },
   "municipal_finances": {
     "title": "Kommunala finanser",

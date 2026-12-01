@@ -214,6 +214,11 @@ var labels = {
 Object.keys(labels).forEach(function (lang) {
   var i18n = JSON.parse(fs.readFileSync(path.join(root, "i18n", lang + ".json"), "utf8"));
   assert.strictEqual(i18n.media.tab_finances, labels[lang], "tab label for " + lang);
+  assert.ok(i18n.finances.region_spain, "region_spain missing in " + lang);
+  assert.ok(i18n.finances.spain_measure, "spain_measure missing in " + lang);
+  assert.ok(i18n.finances.spain_side_european, "spain_side_european missing in " + lang);
+  assert.ok(i18n.finances.spain_side_jewish, "spain_side_jewish missing in " + lang);
+  assert.ok(/Spain|Spanien|España|Espagne|Spagna|Espanha|Испании|Іспанії|Hiszpanii|Spanyolországra|Spanien/.test(i18n.finances.lede), "lede should mention Spain in " + lang);
 });
 assert.ok(JSON.parse(fs.readFileSync(path.join(root, "i18n/en.json"), "utf8")).finances.title);
 
@@ -223,7 +228,8 @@ var requiredRegions = [
   { id: "australia", label: "Australia", currency: "AUD" },
   { id: "new-zealand", label: "New Zealand", currency: "NZD" },
   { id: "france", label: "France", currency: "EUR" },
-  { id: "germany", label: "Germany", currency: "EUR" }
+  { id: "germany", label: "Germany", currency: "EUR" },
+  { id: "spain", label: "Spain", currency: "EUR" }
 ];
 requiredRegions.forEach(function (spec) {
   var region = api.byId(data.regions, spec.id);
@@ -344,6 +350,58 @@ assert.strictEqual(germany.totals.by_side.european.total_usd, 105095710);
 assert.strictEqual(germany.totals.by_side.jewish.per_person, null);
 assert.strictEqual(germany.organizations.length, 4);
 
+var spain = api.byId(data.regions, "spain");
+assert.ok(spain, "spain region missing");
+assert.strictEqual(spain.label, "Spain");
+assert.strictEqual(spain.currency, "EUR");
+assert.strictEqual(spain.provisional, true);
+assert.strictEqual(spain.layout, "sides");
+assert.strictEqual(spain.show_per_person, true);
+assert.strictEqual(spain.m49_subregion, "Southern Europe");
+assert.ok(/UN M49 Southern Europe/.test(spain.geography));
+assert.strictEqual(spain.money_measure, "Public subsidies 2025, not total income; not comparable with other regions");
+assert.ok(/not comparable with other regions/.test(spain.comparisons[0].chart_footer));
+assert.ok(/Public subsidies 2025/.test(spain.comparisons[0].title + " " + spain.money_measure));
+assert.strictEqual(spain.organizations.length, 125);
+var spainEuro = spain.sides.filter(function (s) { return s.id === "european"; })[0];
+var spainJewish = spain.sides.filter(function (s) { return s.id === "jewish"; })[0];
+assert.strictEqual(spainEuro.label, "Ethnic European");
+assert.strictEqual(spainJewish.label, "Ethnic Jewish");
+assert.strictEqual(spain.totals.by_side.jewish.total, 543453.26);
+assert.strictEqual(spain.totals.by_side.jewish.total_excl_religious, 232169);
+assert.strictEqual(spain.totals.by_side.jewish.per_person, null);
+assert.ok(spain.totals.by_side.jewish.denominator == null);
+assert.strictEqual(spain.totals.by_side.muslim.total, 1215609.63);
+assert.strictEqual(spain.totals.by_side.muslim.total_excl_religious, 1062720.01);
+assert.strictEqual(spain.totals.by_side.muslim.per_person, null);
+assert.strictEqual(spain.totals.by_side.european.total, 895251.03);
+assert.strictEqual(spain.totals.by_side.european.per_person, 0.4069);
+assert.strictEqual(spain.totals.by_side.european.denominator, 2200419);
+assert.ok(/nationality|PROXY|padrón|padron/i.test(spain.totals.by_side.european.denominator_label));
+assert.strictEqual(spain.totals.by_side.african.total, 639736.88);
+assert.strictEqual(spain.totals.by_side.african.per_person, 2.4327);
+assert.strictEqual(spain.totals.by_side.african.ratio_vs_european_per_person, 5.979);
+assert.strictEqual(spain.totals.by_side["south-asian-hindu-sikh"].total, 360760.94);
+assert.strictEqual(spain.totals.by_side["south-asian-hindu-sikh"].per_person, 2.0468);
+assert.strictEqual(spain.totals.by_side.japanese.total, 12365.5);
+assert.strictEqual(spain.totals.by_side.japanese.per_person, 2.0378);
+assert.strictEqual(spain.totals.by_side.japanese.per_person_weak, true);
+assert.ok(spain.totals.by_side.chinese.none_found);
+assert.strictEqual(spain.totals.by_side.chinese.total, null);
+assert.strictEqual(spain.totals.by_side.chinese.org_count, 0);
+assert.ok(/not proof of zero/.test(spain.totals.by_side.chinese.per_person_note));
+assert.strictEqual(spain.separate_lines[0].id, "moroccan-secular");
+assert.strictEqual(spain.separate_lines[0].total, 2478877.9);
+assert.strictEqual(spain.separate_lines[0].compared, false);
+assert.strictEqual(spain.separate_lines[1].id, "roma");
+assert.strictEqual(spain.separate_lines[1].total, 28230331.15);
+assert.ok(spain.caveats.some(function (c) { return /CIE/.test(c) && /double count/i.test(c); }));
+assert.ok(spain.caveats.some(function (c) { return /Ceuta and Melilla/.test(c); }));
+assert.ok(spain.caveats.some(function (c) { return /UCIDE/.test(c) && /capitals\.json/.test(c); }));
+var listedNot = spain.organizations.filter(function (o) { return o.listed_not_counted; });
+assert.strictEqual(listedNot.length, 3);
+assert.ok(listedNot.some(function (o) { return /Sanmao/.test(o.name) && o.amount === 90000; }));
+
 // Official headline rounded per-person figures (local currency).
 function headlinePc(regionId, groupId, popId, expected, decimals) {
   var region = api.byId(data.regions, regionId);
@@ -405,5 +463,50 @@ console.log("All finances checks passed.");
   assert.ok(ukIds.indexOf("african") !== -1);
   const ukCmp = cmp.compareGroups(api.regionGroupsForComparator(uk), "jewish", "european");
   assert.ok(ukCmp.perCapitaRatio != null);
+  const spain = finances.regions.filter(r => r.id === "spain")[0];
+  const spainGroups = api.regionGroupsForComparator(spain);
+  assert.ok(spainGroups.some(g => g.id === "jewish" && g.label === "Ethnic Jewish"));
+  assert.ok(spainGroups.some(g => g.id === "european" && g.label === "Ethnic European"));
+  const spainJE = cmp.compareGroups(spainGroups, "jewish", "european");
+  assert.strictEqual(spainJE.aAmount, 543453.26);
+  assert.strictEqual(spainJE.bAmount, 895251.03);
+  assert.ok(spainJE.perCapitaRatio == null, "Jewish has no official denominator");
+  const spainAE = cmp.compareGroups(spainGroups, "african", "european");
+  assert.ok(spainAE.perCapitaRatio != null);
+  assert.ok(Math.abs(spainAE.perCapitaRatio - (2.4327 / 0.4069)) < 1e-9);
+  const spainCN = cmp.compareGroups(spainGroups, "chinese", "european");
+  assert.ok(spainCN.aAmount == null || spainCN.aGroup.status === "no-data");
+  assert.strictEqual(spainCN.mapStatus, "no-data");
   console.log("OK regional comparator groups");
+})();
+
+(function spainOracleCrossCheck() {
+  var dir = process.env.FINANCE_DATA_DIR || "/home/box/shared/stopbias-team/finance-data";
+  var file = path.join(dir, "europe_v2.json");
+  if (!fs.existsSync(file)) {
+    console.log("Skipping Oracle cross-check for europe_v2.json (not found at " + file + ")");
+    return;
+  }
+  // europe_v2.json contains bare NaN in some UK organization geo fields
+  // (not in the spain key). Replace them so JSON.parse can read the file.
+  var europe = JSON.parse(fs.readFileSync(file, "utf8").replace(/: NaN/g, ": null"));
+  var src = europe.spain;
+  assert.ok(src && src.totals, "Oracle spain key missing");
+  var region = api.byId(data.regions, "spain");
+  assert.strictEqual(region.totals.by_side.jewish.total, src.totals["Spain Jewish"].total_local);
+  assert.strictEqual(region.totals.by_side.jewish.total_excl_religious, src.totals["Spain Jewish"].total_local_excl_religious);
+  assert.strictEqual(region.totals.by_side.muslim.total, src.totals["Spain Muslim"].total_local);
+  assert.strictEqual(region.totals.by_side.muslim.total_excl_religious, src.totals["Spain Muslim"].total_local_excl_religious);
+  assert.strictEqual(region.totals.by_side.european.total, src.totals["Spain European"].total_local);
+  assert.strictEqual(region.totals.by_side.european.per_person, src.totals["Spain European"].per_person);
+  assert.strictEqual(region.totals.by_side.african.total, src.totals["Spain African"].total_local);
+  assert.strictEqual(region.totals.by_side.african.per_person, src.totals["Spain African"].per_person);
+  assert.strictEqual(region.totals.by_side["south-asian-hindu-sikh"].total, src.totals["Spain South Asian"].total_local);
+  assert.strictEqual(region.totals.by_side["south-asian-hindu-sikh"].per_person, src.totals["Spain South Asian"].per_person);
+  assert.strictEqual(region.totals.by_side.japanese.total, src.totals["Spain Japanese"].total_local);
+  assert.strictEqual(region.totals.by_side.japanese.per_person, src.totals["Spain Japanese"].per_person);
+  assert.strictEqual(region.separate_lines[0].total, src.totals["Spain Moroccan/Maghrebi (secular, separate line)"].total_local);
+  assert.strictEqual(region.separate_lines[1].total, src.roma_line.total_local);
+  assert.strictEqual(region.organizations.length, src.organisations.length);
+  console.log("OK Oracle cross-check spain vs europe_v2.json");
 })();
