@@ -72,7 +72,9 @@
     "sources": "Źródła",
     "planned": "Planowane: krzywda psychiczna (np. programy, które demonizują dzieci lub ich przodków)",
     "pending_detail": "Szczegółowe dane dla {country} nie zostały jeszcze dodane.",
-    "this_country": "Ten kraj"
+    "this_country": "Ten kraj",
+    "pacific_unavailable": "Ludność wysp Pacyfiku (jeszcze niedostępne)",
+    "pool_note": "Etykiety afrykańska i czarna oznaczają Afrykę Subsaharyjską. Północni Afrykanie liczą się w Semickiej / Bliskim Wschodzie i Afryce Północnej. Gdy opublikowana kategoria miesza Afrykę Północną z Afryką Subsaharyjską, liczba zostaje taka, jak ją opublikowano, i nie jest dzielona. Ludność wysp Pacyfiku pojawia się, gdy źródło ją publikuje, a w przeciwnym razie jest pokazana jako jeszcze niedostępna."
   },
   "status": {
     "published": "Opublikowano",
@@ -265,7 +267,9 @@
       "computed_microdata": "Policzone przez nas z oficjalnego pliku pojedynczych rekordów, z dokładnym wiekiem.",
       "estimated": "Publikowana jest tylko sąsiednia grupa wiekowa; jej liczba jest pokazana tak, jak ją opublikowano, bez korekty.",
       "unavailable": "Brak opublikowanych danych dla tej grupy wiekowej."
-    }
+    },
+    "pacific_unavailable": "Ludność wysp Pacyfiku nie jest jeszcze dostępna w tym podziale wiekowym. To źródło nie publikuje liczby, więc żadna nie jest pokazana.",
+    "ssa_note": "Etykiety afrykańska i czarna w tych tabelach oznaczają Afrykę Subsaharyjską. Północni Afrykanie liczą się w Semickiej / Bliskim Wschodzie i Afryce Północnej. Liczby pozostają bez zmian."
   },
   "countries": {
     "XKX": "Kosowo"
@@ -337,7 +341,7 @@
     "news_subs_aria": "Sekcja relacji prasowych",
     "sign_clarifier": "Wartości ujemne oznaczają antyniebiałą stronniczość; dodatnie — antybiałą stronniczość.",
     "fbi_race_caveat": "Rejestry zabójstw FBI kodują rasę, a nie dziedzictwo etniczne: kategoria „White” obejmuje białych Hiszpanów i nie pozwala osobno wyróżnić osób etnicznie żydowskich.",
-    "news_white_definition": "W tym indeksie „white” oznacza Europejczyków etnicznych. „Non-white” oznacza wszystkich, którzy nie są etnicznie Europejczykami, w tym ludność etnicznie żydowską, arabską, czarną i inną. Każde porównanie wskazuje konkretną niebiałą grupę, którą mierzy; amerykański audyt zabójstw porównuje sprawy białe i czarne.",
+    "news_white_definition": "W tym indeksie „white” oznacza Europejczyków etnicznych. „Non-white” oznacza wszystkich, którzy nie są etnicznie Europejczykami, w tym ludność etnicznie żydowską, arabską, subsaharyjską (czarną), z wysp Pacyfiku i inną. Północni Afrykanie liczą się w Semickiej / Bliskim Wschodzie i Afryce Północnej, nie w Czarnych. Każde porównanie wskazuje konkretną niebiałą grupę, którą mierzy; amerykański audyt zabójstw porównuje sprawy białe i czarne. Osobne liczenie ludności wysp Pacyfiku nie jest jeszcze dostępne.",
     "bias_antinonwhite_tip": "Antyniebiała stronniczość: uprzedzenie wobec wszystkich osób, które nie są etnicznie europejskiego pochodzenia, w tym wobec społeczności etnicznie żydowskiej, czarnych mieszkańców Afryki Subsaharyjskiej i innych grup nieeuropejskich.",
     "index_antinonwhite": "Indeks antyniebiałego nastawienia mediów",
     "toggle_to_antinonwhite": "Pokaż jako indeks antyniebiałego nastawienia mediów",
@@ -568,7 +572,8 @@
     "audit_generated": "Szkic zestawienia obliczony {d} przez {s}.",
     "audit_shr_note": "Te liczby z tabeli 6 są urzędową bazą zabójstw. Nie są mianownikiem szkicu indeksu, a schematu (a) nie stosuje się do badania.",
     "map_h": "W których krajach silniejsze jest antybiałe lub antyniebiałe nastawienie mediów?",
-    "bias_antiwhite_tip": "Antybiała stronniczość: uprzedzenie wobec osób etnicznie europejskiego pochodzenia."
+    "bias_antiwhite_tip": "Antybiała stronniczość: uprzedzenie wobec osób etnicznie europejskiego pochodzenia.",
+    "pool_note": "Ten indeks nie publikuje jeszcze osobnego liczenia ludności wysp Pacyfiku. Żadna liczba nie jest wymyślona. Czarny w porównaniu biały–czarny oznacza osoby z Afryki Subsaharyjskiej lub ich potomków. Północni Afrykanie liczą się w Semickiej / Bliskim Wschodzie i Afryce Północnej."
   },
   "hollywood": {
     "tab": "Hollywood",
@@ -582,7 +587,7 @@
     "rule_majority": "Partner większościowy",
     "rule_strict": "Tylko USA (odniesienie)",
     "at_least": "co najmniej",
-    "subject_a": "Etniczni Europejczycy jako zniewalający (ofiary afrykańskie lub pochodzenia afrykańskiego)",
+    "subject_a": "Etniczni Europejczycy jako zniewalający (ofiary z Afryki Subsaharyjskiej lub takiego pochodzenia)",
     "subject_e": "Etniczni Europejczycy zniewoleni przez nie-Europejczyków",
     "subject_holocaust": "Holokaust",
     "subject_armenian": "Ludobójstwo Ormian",
@@ -631,7 +636,8 @@
     "pending_badge": "Oczekuje na przegląd",
     "source_caption": "Liczby z podsumowania Hollywood v6.1 (20 listopada 2026).",
     "thermometer_not_measured": "Jeszcze nie zmierzone",
-    "thermometer_needed": "Indeks ze znakiem wymagałby porównywalnego zliczenia filmów po obu stronach porównania oraz opublikowanej linii bazowej. Tego zestawu danych jeszcze nie zebrano."
+    "thermometer_needed": "Indeks ze znakiem wymagałby porównywalnego zliczenia filmów po obu stronach porównania oraz opublikowanej linii bazowej. Tego zestawu danych jeszcze nie zebrano.",
+    "pool_note": "Temat afrykański to osoby z Afryki Subsaharyjskiej i ich potomkowie. Północni Afrykanie liczą się w Semickiej / Bliskim Wschodzie i Afryce Północnej, nie w tym temacie. Ludność wysp Pacyfiku nie jest tematem tego liczenia i nie jest jeszcze dostępna. Żadna suma filmów nie jest wymyślona."
   },
   "racism_concepts": {
     "title": "Relacje o rasizmie",
@@ -702,7 +708,8 @@
     "legend_high": "Wyższy",
     "tt_share": "Udział antiwhite: {pct} ({count} z {n} materiałów)",
     "tt_pending": "Jeszcze nie zmierzono",
-    "panel_pending_body": "Relacje o rasizmie nie zostały jeszcze zmierzone dla tego kraju."
+    "panel_pending_body": "Relacje o rasizmie nie zostały jeszcze zmierzone dla tego kraju.",
+    "pool_note": "Ludność wysp Pacyfiku nie jest zakodowanym tematem w tym pliku i nie jest jeszcze dostępna. Nie pokazuje się liczenia zerowego. Czarny i antiblack oznaczają osoby z Afryki Subsaharyjskiej lub osoby czarne. Północni Afrykanie liczą się w Semickiej / Bliskim Wschodzie i Afryce Północnej, która obejmuje ethnic Jewish. Ethnic Jewish pozostaje osobnym tematem."
   },
   "demographics": {
     "tab": "Demografia",
@@ -906,7 +913,9 @@
     "method_notes_h": "Uwagi o metodzie",
     "method_note_turkey": "Destatis zalicza Turcję do Europy. StopBias liczy pochodzenie tureckie (3.06 miliona w 2024 i 3.08 miliona w 2025, Mikrozensus) jako nieeuropejskie.",
     "method_note_working": "Liczba robocza: policzenie 1.79 miliona osób z pochodzeniem migracyjnym, ale nieznanym pochodzeniem („Ohne Angabe” 994,000 plus „Unbestimmt” 796,000) jako nieeuropejskich daje 86.13%. Odjęcie dodatkowo osób etnicznie żydowskich (Zensus 2011: 83,430) daje 86.03%. To wynik wstępny. Oficjalny zakres to 88.29% (pochodzenie migracyjne) do 89.41% (Einwanderungsgeschichte). Szacunek według reguły, który rozdziela osoby o nieznanym pochodzeniu według udziałów podanego pochodzenia, wynosi około 87.7%; ten szacunek pochodzi od StopBias, nie od Destatis.",
-    "method_note_generation": "Trzecie pokolenie jest w większości już policzone: Mikrozensus liczy każdego, kto sam albo którego rodzic nie był Niemcem przy urodzeniu, więc obejmuje większość wnuków gastarbeiterów urodzonych przed reformą obywatelstwa z 2000 roku. Odpadają tylko osoby, których oboje rodzice byli Niemcami przy urodzeniu, i żadne oficjalne źródło ich nie liczy."
+    "method_note_generation": "Trzecie pokolenie jest w większości już policzone: Mikrozensus liczy każdego, kto sam albo którego rodzic nie był Niemcem przy urodzeniu, więc obejmuje większość wnuków gastarbeiterów urodzonych przed reformą obywatelstwa z 2000 roku. Odpadają tylko osoby, których oboje rodzice byli Niemcami przy urodzeniu, i żadne oficjalne źródło ich nie liczy.",
+    "pool_nine_note": "Lista Pokaż obejmuje każdą populację założycielską z listy dziewięciu pul: Ethnic European, semicką / Bliski Wschód i Afrykę Północną (w tym ethnic Jewish oraz Afrykę Północną, na przykład Egipt, Libię, Tunezję, Algierię, Maroko i Izrael), Azję Południową, Azję Wschodnią, Azję Południowo-Wschodnią, Afrykę Subsaharyjską, wyspy Pacyfiku, ludność amerindiańską i rdzenną ludność Ameryki Północnej. Afryka Północna jest w puli Bliski Wschód i Afryka Północna, nie w puli subsaharyjskiej. Gdy spis wymienia inne kategorie etniczne, ale nie ma oficjalnej liczby dla ludności wysp Pacyfiku, kategoria jest pokazana jako jeszcze niedostępna. Żadna liczba nie jest wymyślona.",
+    "pac_omitted": "Jeszcze niedostępne:"
   },
   "finances": {
     "sub_aria": "Sekcja finansów",
@@ -973,7 +982,7 @@
     "compare_vs": "vs",
     "compare_aria": "Porównaj grupy finansowania",
     "crosswalk_h": "Odpowiednik demograficzny",
-    "crosswalk_note": "Ethnic European → European descent; Ethnic Jewish and Muslim → Semitic / Middle East and North Africa; Chinese and Japanese → East Asian; South Asian / Hindu / Sikh → South Asian; African/Black → Sub-Saharan African; Armenian → Caucasus. Roma, Irish Traveller and Mixed have no Demographics equivalent.",
+    "crosswalk_note": "Ethnic European → pochodzenie europejskie; Ethnic Jewish i muzułmanie → Semicka / Bliski Wschód i Afryka Północna; chiński i japoński → Azja Wschodnia; Azja Południowa / hindu / sikh → Azja Południowa; African/Black → Afryka Subsaharyjska. Północni Afrykanie liczą się w Semickiej / Bliskim Wschodzie i Afryce Północnej, nie w Afryce Subsaharyjskiej. Ethnic Jewish pozostaje osobną stroną porównania. Ormiański → Kaukaz. Finansowanie ludności wysp Pacyfiku nie jest jeszcze dostępne: nie opublikowano oficjalnej sumy organizacji dla tej puli, więc nie jest pokazywana jako zero. Roma, Irish Traveller i Mixed nie mają odpowiednika demograficznego.",
     "compare_no_data": "Brak danych",
     "compare_no_data_detail": "Brakująca grupa nie jest pokazywana jako zero.",
     "compare_zero": "Oracle podaje 0 dla obu grup.",
@@ -1046,7 +1055,8 @@
     "pop_pie_empty": "Niedostępne, bo ten kraj nie ma tego szeregu w pliku danych.",
     "pop_pie_tiny": "Small slices:",
     "pop_pie_omitted": "Not subtracted, no population figure:",
-    "residual_caveat": "Ethnic European to oficjalna łączna populacja minus każda grupa nieeuropejska, która ma liczbę ludności. Grup bez liczby nie odejmuje się, więc liczba Ethnic European jest wyższa, a kwota na osobę niższa niż przy pełnym odjęciu."
+    "residual_caveat": "Ethnic European to oficjalna łączna populacja minus każda grupa nieeuropejska, która ma liczbę ludności. Grup bez liczby nie odejmuje się, więc liczba Ethnic European jest wyższa, a kwota na osobę niższa niż przy pełnym odjęciu.",
+    "pool_note": "African/Black oznacza Afrykę Subsaharyjską. Północni Afrykanie liczą się w Semickiej / Bliskim Wschodzie i Afryce Północnej. Ethnic Jewish pozostaje osobną stroną porównania. Finansowanie ludności wysp Pacyfiku nie jest jeszcze dostępne: nie opublikowano oficjalnej sumy organizacji dla tej puli, więc nie jest pokazywana jako zero."
   },
   "municipal_finances": {
     "title": "Finansowanie organizacji etnicznych według miast",
@@ -1099,7 +1109,7 @@
     "pie_footer": "Wykresy kołowe używają rzeczywistych proporcji. Wycinki na osobę używają opublikowanego głównego mianownika każdej grupy. Biały to ethnic European; odcienie taupe to ethnic Jewish i inne grupy nieeuropejskie.",
     "side_european": "Ethnic European",
     "side_jewish": "Ethnic Jewish",
-    "side_african": "Afrykańska/czarna",
+    "side_african": "Afrykańska/czarna (Afryka Subsaharyjska)",
     "side_chinese": "Chińska",
     "side_japanese": "Japońska",
     "side_south_asian_hindu_sikh": "Południowoazjatycka (przybliżenia hinduskie/sikhijskie)",
@@ -1237,7 +1247,7 @@
     "compare_vs": "vs",
     "compare_aria": "Porównaj grupy finansowania",
     "crosswalk_h": "Odpowiednik demograficzny",
-    "crosswalk_note": "Ethnic European → European descent; Ethnic Jewish and Muslim → Semitic / Middle East and North Africa; Chinese and Japanese → East Asian; South Asian / Hindu / Sikh → South Asian; African/Black → Sub-Saharan African; Armenian → Caucasus. Roma, Irish Traveller and Mixed have no Demographics equivalent.",
+    "crosswalk_note": "Ethnic European → pochodzenie europejskie; Ethnic Jewish i muzułmanie → Semicka / Bliski Wschód i Afryka Północna; chiński i japoński → Azja Wschodnia; Azja Południowa / hindu / sikh → Azja Południowa; African/Black → Afryka Subsaharyjska. Północni Afrykanie liczą się w Semickiej / Bliskim Wschodzie i Afryce Północnej, nie w Afryce Subsaharyjskiej. Ethnic Jewish pozostaje osobną stroną porównania. Ormiański → Kaukaz. Finansowanie ludności wysp Pacyfiku nie jest jeszcze dostępne: nie opublikowano oficjalnej sumy organizacji dla tej puli, więc nie jest pokazywana jako zero. Roma, Irish Traveller i Mixed nie mają odpowiednika demograficznego.",
     "compare_no_data": "Brak danych",
     "compare_no_data_detail": "Brakująca grupa nie jest pokazywana jako zero.",
     "compare_zero": "Oracle podaje 0 dla obu grup.",
@@ -1251,6 +1261,9 @@
     "map_legend_zero": "Obie 0",
     "higher_european": "Antyniebiałe",
     "higher_non_european": "Antybiałe",
-    "higher_no_european": "Kolor dotyczy porównań z etnicznymi Europejczykami."
+    "higher_no_european": "Kolor dotyczy porównań z etnicznymi Europejczykami.",
+    "pool_note": "African/Black oznacza Afrykę Subsaharyjską. Północni Afrykanie liczą się w Semickiej / Bliskim Wschodzie i Afryce Północnej. Ethnic Jewish pozostaje osobną stroną porównania. Finansowanie ludności wysp Pacyfiku nie jest jeszcze dostępne: nie opublikowano oficjalnej sumy organizacji dla tej puli, więc nie jest pokazywana jako zero.",
+    "pacific_row": "Ludność wysp Pacyfiku (jeszcze niedostępne)",
+    "pacific_cell": "Jeszcze niedostępne"
   }
 }

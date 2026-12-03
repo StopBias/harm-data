@@ -1603,6 +1603,65 @@
           ]
         },
         {
+          "id": "PAC",
+          "level": "pool",
+          "label_key": "group_founding_PAC",
+          "label": "All countries founded by Pacific Islander populations",
+          "members": [
+            "FJI",
+            "MNP",
+            "NIU",
+            "TKL",
+            "PLW",
+            "COK",
+            "GUM",
+            "NRU",
+            "NCL",
+            "WLF",
+            "MHL",
+            "ASM",
+            "PYF",
+            "PNG",
+            "TUV",
+            "SLB",
+            "VUT",
+            "FSM",
+            "WSM",
+            "KIR",
+            "TON"
+          ]
+        },
+        {
+          "id": "AMI",
+          "level": "pool",
+          "label_key": "group_founding_AMI",
+          "label": "All countries founded by Amerindian populations",
+          "members": [
+            "BOL",
+            "MEX",
+            "BLZ",
+            "ECU",
+            "COL",
+            "GTM",
+            "PAN",
+            "PRY",
+            "VEN",
+            "PER",
+            "SLV",
+            "NIC",
+            "HND"
+          ]
+        },
+        {
+          "id": "NAI",
+          "level": "pool",
+          "label_key": "group_founding_NAI",
+          "label": "All countries founded by North American Indigenous populations",
+          "members": [
+            "GRL"
+          ]
+        },
+        {
           "id": "anglosphere",
           "level": "named",
           "label_key": "group_anglosphere",

@@ -496,7 +496,7 @@ console.log("All finances checks passed.");
   assert.strictEqual(spain.totals.by_side.european.per_person, 0.4069);
   assert.ok(Math.abs(spainAE.aPerPerson - 2.4327) < 5e-4);
   assert.ok(Math.abs(spainAE.perCapitaRatio - (spainAE.aPerPerson / spainAE.bPerPerson)) < 1e-9);
-  assert.strictEqual(spainAE.aGroup.label, "African/Black");
+  assert.strictEqual(spainAE.aGroup.label, "African/Black (Sub-Saharan African)");
   assert.strictEqual(spainAE.bGroup.label, "Ethnic European");
   assert.strictEqual(spainAE.thermoApplies, true, "Spain uses the Regional purple-cyan scale");
   assert.ok(spainAE.thermoL > 0, "Spain Ethnic European receives less per person than African/Black");

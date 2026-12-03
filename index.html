@@ -2268,6 +2268,16 @@
     function optionEl(g, ok) {
       return `<option value="${g.id}"${ok ? "" : " disabled"}>${esc(g.label)}</option>`;
     }
+    // Pacific Islander is a nine-pool category. Where the source publishes it, the
+    // country's own group is used. Where it does not, the option is shown disabled
+    // and no figure is invented.
+    function heritageOptions(groups, available) {
+      let html = (groups || []).map(g => optionEl(g, available.includes(g.id))).join("");
+      if (!CrimeMenu.hasPacificCategory(groups)) {
+        html += `<option value="pac_unavailable" disabled>${esc(t("explorer.pacific_unavailable"))}</option>`;
+      }
+      return html;
+    }
     // Snap any now-unavailable selection to the nearest available option, then refresh the dropdowns.
     function applyAvailability(changed) {
       if (!D) return;
@@ -2292,8 +2302,8 @@
       ex.perp = nearestAvailable(ex.perp, groupsAvailable(harm, "perpetrators", ex.victim, ex.measure));
       const vAvail = groupsAvailable(harm, "victims", ex.perp, ex.measure);
       const pAvail = groupsAvailable(harm, "perpetrators", ex.victim, ex.measure);
-      $("sel-victim").innerHTML = D.groups.map(g => optionEl(g, vAvail.includes(g.id))).join("");
-      $("sel-perp").innerHTML = D.groups.map(g => optionEl(g, pAvail.includes(g.id))).join("");
+      $("sel-victim").innerHTML = heritageOptions(D.groups, vAvail);
+      $("sel-perp").innerHTML = heritageOptions(D.groups, pAvail);
       $("sel-harm").value = ex.harm;
       $("sel-victim").value = ex.victim;
       $("sel-perp").value = ex.perp;
@@ -2490,6 +2500,7 @@
       if (!html.trim()) html = noDataHtml(t("nodata.none"), t("nodata.no_match_reason"));
       html += overallContext(harm);
       $("ex-result").innerHTML = html;
+      notes.push(`<p>${esc(t("explorer.pool_note"))}</p>`);
       const uniq = uniqueNotes(notes);
       $("ex-notes-body").innerHTML = uniq.join("");
       $("ex-notes").hidden = !uniq.length;

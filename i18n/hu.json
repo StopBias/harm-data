@@ -72,7 +72,9 @@
     "sources": "Források",
     "planned": "Tervezett: pszichológiai kár (pl. tantervek, amelyek démonizálják a gyermekeket vagy őseiket)",
     "pending_detail": "{country} részletes adatait még nem adtuk hozzá.",
-    "this_country": "Ez az ország"
+    "this_country": "Ez az ország",
+    "pacific_unavailable": "Csendes-óceáni szigeteki népesség (még nem áll rendelkezésre)",
+    "pool_note": "Az afrikai és fekete címkék szubszaharai Afrikát jelentenek. Az észak-afrikaiak a Sémi / Közel-Kelet és Észak-Afrika csoportba számítanak. Ha egy közzétett kategória keveri Észak-Afrikát és a szubszaharai Afrikát, a szám a közzétett marad, és nem bontjuk szét. A csendes-óceáni szigeteki népesség akkor szerepel, ha a forrás közzéteszi, egyébként még nem elérhetőként jelenik meg."
   },
   "status": {
     "published": "Közzétéve",
@@ -265,7 +267,9 @@
       "computed_microdata": "Általunk számolva a hivatalos egyedi adatfájlból, pontos életkorral.",
       "estimated": "Csak egy szomszédos korcsoportot közölnek; annak száma változatlanul látható.",
       "unavailable": "Nincs közölt adat erre a korcsoportra."
-    }
+    },
+    "pacific_unavailable": "A csendes-óceáni szigeteki népesség ebben a kor szerinti bontásban még nem áll rendelkezésre. Ez a forrás nem közöl rá számot, ezért egyet sem mutatunk.",
+    "ssa_note": "Az afrikai és fekete címkék ezekben a táblázatokban szubszaharai Afrikát jelentenek. Az észak-afrikaiak a Sémi / Közel-Kelet és Észak-Afrika csoportba számítanak. A számok nem változnak."
   },
   "countries": {
     "XKX": "Koszovó"
@@ -300,7 +304,7 @@
     "news_subs_aria": "Hírtudósítási szakasz",
     "sign_clarifier": "A negatív értékek nemfehérellenes elfogultságot jelentenek; a pozitívak fehérellenes elfogultságot.",
     "fbi_race_caveat": "Az FBI emberölési nyilvántartásai a rasszt kódolják, nem az etnikai származást: a „White” kategória a spanyolajkú fehéreket is magában foglalja, és nem választja le az etnikailag zsidó embereket.",
-    "news_white_definition": "Ebben az indexben a „white” etnikai európait jelent. A „non-white” mindenkit, aki nem etnikailag európai, beleértve az etnikailag zsidó, arab, fekete és egyéb népességeket. Minden összevetés megnevezi a mért konkrét nem fehér csoportot; az amerikai emberölési vizsgálat fehér és fekete eseteket hasonlít össze.",
+    "news_white_definition": "Ebben az indexben a „white” etnikai európait jelent. A „non-white” mindenkit, aki nem etnikailag európai, beleértve az etnikailag zsidó, arab, szubszaharai afrikai (fekete), csendes-óceáni szigeteki és egyéb népességeket. Az észak-afrikaiak a Sémi / Közel-Kelet és Észak-Afrika csoportba számítanak, nem a feketébe. Minden összevetés megnevezi a mért konkrét nem fehér csoportot; az amerikai emberölési vizsgálat fehér és fekete eseteket hasonlít össze. A csendes-óceáni szigeteki népesség külön összesítése még nem áll rendelkezésre.",
     "bias_antinonwhite_tip": "Nemfehérellenes elfogultság: elfogultság mindenki ellen, aki nem etnikai európai származású, ideértve az etnikailag zsidó közösséget, a szubszaharai fekete embereket és más nem európai csoportokat.",
     "index_antinonwhite": "Nemfehérellenes médiaelfogultsági index",
     "toggle_to_antinonwhite": "Megjelenítés nemfehérellenes médiaelfogultsági indexként",
@@ -531,7 +535,8 @@
     "audit_generated": "Vázlatos tally számítva {d}, szkript: {s}.",
     "audit_shr_note": "A 6. tábla számai a hivatalos emberölési alap. Nem a vázlatos index nevezői, és az (a) terv nem érvényes a vizsgálatra.",
     "map_h": "Mely országokban erősebb a fehérellenes vagy a nemfehérellenes médiabeli elfogultság?",
-    "bias_antiwhite_tip": "Fehérellenes elfogultság: elfogultság az etnikai európai származású emberekkel szemben."
+    "bias_antiwhite_tip": "Fehérellenes elfogultság: elfogultság az etnikai európai származású emberekkel szemben.",
+    "pool_note": "Ez az index még nem közöl külön összesítést a csendes-óceáni szigeteki népességről. Számot nem találunk ki. A fekete a fehér–fekete összevetésben szubszaharai afrikai vagy ilyen származású embereket jelent. Az észak-afrikaiak a Sémi / Közel-Kelet és Észak-Afrika csoportba számítanak."
   },
   "hollywood": {
     "tab": "Hollywood",
@@ -545,7 +550,7 @@
     "rule_majority": "Többségi partner",
     "rule_strict": "Csak USA (referencia)",
     "at_least": "legalább",
-    "subject_a": "Etnikai európaiak mint rabszolgatartók (afrikai vagy afrikai származású áldozatok)",
+    "subject_a": "Etnikai európaiak mint rabszolgatartók (szubszaharai afrikai vagy ilyen származású áldozatok)",
     "subject_e": "Etnikai európaiak, akiket nem európaiak rabszolgaságba taszítottak",
     "subject_holocaust": "A holokauszt",
     "subject_armenian": "Az örmény népirtás",
@@ -594,7 +599,8 @@
     "pending_badge": "Áttekintésre vár",
     "source_caption": "Számok a Hollywood-összefoglaló v6.1-ből (2026. november 20.).",
     "thermometer_not_measured": "Még nincs mérve",
-    "thermometer_needed": "Egy előjeles indexhez a összevetés mindkét oldalán hasonló filmösszeírás és egy közzétett alapvonal kellene. Ez az adategyüttes még nem készült el."
+    "thermometer_needed": "Egy előjeles indexhez a összevetés mindkét oldalán hasonló filmösszeírás és egy közzétett alapvonal kellene. Ez az adategyüttes még nem készült el.",
+    "pool_note": "Az afrikai téma a szubszaharai afrikai és ilyen származású emberek. Az észak-afrikaiak a Sémi / Közel-Kelet és Észak-Afrika csoportba számítanak, nem ebbe a témába. A csendes-óceáni szigeteki népesség nem témája ennek az összesítésnek, és még nem áll rendelkezésre. Filmszámot nem találunk ki."
   },
   "racism_concepts": {
     "title": "Rasszizmus a médiában",
@@ -665,7 +671,8 @@
     "legend_high": "Magasabb",
     "tt_share": "Antiwhite arány: {pct} ({count} / {n} cikk)",
     "tt_pending": "Még nem mérték",
-    "panel_pending_body": "Ebben az országban a rasszizmus médiavisszhangját még nem mérték."
+    "panel_pending_body": "Ebben az országban a rasszizmus médiavisszhangját még nem mérték.",
+    "pool_note": "A csendes-óceáni szigeteki népesség nem kódolt téma ebben a fájlban, és még nem áll rendelkezésre. Nulla darabszámot nem mutatunk rá. A fekete és az antiblack szubszaharai afrikai vagy fekete embereket jelent. Az észak-afrikaiak a Sémi / Közel-Kelet és Észak-Afrika csoportba számítanak, amelybe az ethnic Jewish is beletartozik. Az Ethnic Jewish saját téma marad."
   },
   "demographics": {
     "tab": "Demográfia",
@@ -869,7 +876,9 @@
     "method_notes_h": "Módszertani megjegyzések",
     "method_note_turkey": "A Destatis Törökországot Európához sorolja. A StopBias a török származást (3.06 millió 2024-ben és 3.08 millió 2025-ben, Mikrozensus) nem európaiként számolja.",
     "method_note_working": "A munkaszám: ha az 1.79 millió ismeretlen származású, migrációs hátterű embert („Ohne Angabe” 994,000 plusz „Unbestimmt” 796,000) nem európaiként számoljuk, 86.13% jön ki. Ha ebből levonjuk az etnikai zsidó népességet (2011-es Zensus: 83,430), 86.03% jön ki. Ez előzetes. A hivatalos tartomány 88.29% (migrációs háttér) és 89.41% (Einwanderungsgeschichte) között van. A megadott származási arányok szerint kiosztott ismeretlenek szabályalapú becslése körülbelül 87.7%; ez a becslés a StopBiastól származik, nem a Destatistól.",
-    "method_note_generation": "A harmadik nemzedék nagyrészt már benne van: a Mikrozensus mindenkit számol, aki maga, vagy akinek a szülője születésekor nem volt német, így a 2000-es állampolgársági reform előtt született vendégmunkások unokáinak többsége beleszámít. Csak azok esnek ki, akiknek mindkét szülője születésekor német volt, és egyetlen hivatalos forrás sem számolja őket."
+    "method_note_generation": "A harmadik nemzedék nagyrészt már benne van: a Mikrozensus mindenkit számol, aki maga, vagy akinek a szülője születésekor nem volt német, így a 2000-es állampolgársági reform előtt született vendégmunkások unokáinak többsége beleszámít. Csak azok esnek ki, akiknek mindkét szülője születésekor német volt, és egyetlen hivatalos forrás sem számolja őket.",
+    "pool_nine_note": "A Mutatás lista a kilenc csoport minden alapító népességét tartalmazza: Ethnic European, sémi / Közel-Kelet és Észak-Afrika (beleértve az ethnic Jewish népességet és Észak-Afrikát, például Egyiptomot, Líbiát, Tunéziát, Algériát, Marokkót és Izraelt), Dél-Ázsiát, Kelet-Ázsiát, Délkelet-Ázsiát, a szubszaharai Afrikát, a csendes-óceáni szigeteket, az amerindiai és az észak-amerikai őslakos népességet. Észak-Afrika a Közel-Kelet és Észak-Afrika csoportba tartozik, nem a szubszaharai csoportba. Ha egy népszámlálás más etnikai kategóriákat sorol, de nincs hivatalos száma a csendes-óceáni szigeteki népességnek, az a kategória még nem elérhetőként jelenik meg. Számot nem találunk ki.",
+    "pac_omitted": "Még nem áll rendelkezésre:"
   },
   "finances": {
     "sub_aria": "Pénzügyi szakasz",
@@ -936,7 +945,7 @@
     "compare_vs": "vs",
     "compare_aria": "Finanszírozási csoportok összehasonlítása",
     "crosswalk_h": "Demográfiai megfeleltetés",
-    "crosswalk_note": "Ethnic European → European descent; Ethnic Jewish and Muslim → Semitic / Middle East and North Africa; Chinese and Japanese → East Asian; South Asian / Hindu / Sikh → South Asian; African/Black → Sub-Saharan African; Armenian → Caucasus. Roma, Irish Traveller and Mixed have no Demographics equivalent.",
+    "crosswalk_note": "Ethnic European → európai származás; Ethnic Jewish és muszlim → Sémi / Közel-Kelet és Észak-Afrika; kínai és japán → Kelet-Ázsia; Dél-Ázsia / hindu / szikh → Dél-Ázsia; African/Black → szubszaharai Afrika. Az észak-afrikaiak a Sémi / Közel-Kelet és Észak-Afrika csoportba számítanak, nem a szubszaharai Afrikába. Az Ethnic Jewish külön összehasonlítási oldal marad. Örmény → Kaukázus. A csendes-óceáni szigeteki finanszírozás még nem áll rendelkezésre: erre a csoportra nincs közzétett hivatalos szervezeti összeg, ezért nem nullaként jelenik meg. A Roma, az Irish Traveller és a Mixed csoportnak nincs demográfiai megfelelője.",
     "compare_no_data": "Nincs adat",
     "compare_no_data_detail": "A hiányzó csoport nem jelenik meg nullaként.",
     "compare_zero": "Az Oracle mindkét csoportnál 0-t közöl.",
@@ -997,7 +1006,8 @@
     "pop_pie_empty": "Nem érhető el, mert ennek az országnak nincs ilyen sora az adatfájlban.",
     "pop_pie_tiny": "Small slices:",
     "pop_pie_omitted": "Not subtracted, no population figure:",
-    "residual_caveat": "Az Ethnic European a hivatalos teljes népesség mínusz minden nem európai csoport, amelynek van népességszáma. A számmal nem rendelkező csoportokat nem vonjuk le, ezért az Ethnic European létszám magasabb, a fejenkénti összeg pedig alacsonyabb, mint egy teljes levonásnál."
+    "residual_caveat": "Az Ethnic European a hivatalos teljes népesség mínusz minden nem európai csoport, amelynek van népességszáma. A számmal nem rendelkező csoportokat nem vonjuk le, ezért az Ethnic European létszám magasabb, a fejenkénti összeg pedig alacsonyabb, mint egy teljes levonásnál.",
+    "pool_note": "Az African/Black szubszaharai Afrikát jelent. Az észak-afrikaiak a Sémi / Közel-Kelet és Észak-Afrika csoportba számítanak. Az Ethnic Jewish külön összehasonlítási oldal marad. A csendes-óceáni szigeteki finanszírozás még nem áll rendelkezésre: erre a csoportra nincs közzétett hivatalos szervezeti összeg, ezért nem nullaként jelenik meg."
   },
   "municipal_finances": {
     "title": "Etnikai szervezetek finanszírozása városonként",
@@ -1050,7 +1060,7 @@
     "pie_footer": "A kördiagramok a valós arányokat használják. A fejenkénti szeletek az egyes csoportok közzétett elsődleges nevezőjét használják. A fehér az ethnic European; a taupe árnyalatok az ethnic Jewish és a többi nem európai csoport.",
     "side_european": "Ethnic European",
     "side_jewish": "Ethnic Jewish",
-    "side_african": "Afrikai/fekete",
+    "side_african": "Afrikai/fekete (szubszaharai Afrika)",
     "side_chinese": "Kínai",
     "side_japanese": "Japán",
     "side_south_asian_hindu_sikh": "Dél-ázsiai (hindu/szikh közelítések)",
@@ -1188,7 +1198,7 @@
     "compare_vs": "vs",
     "compare_aria": "Finanszírozási csoportok összehasonlítása",
     "crosswalk_h": "Demográfiai megfeleltetés",
-    "crosswalk_note": "Ethnic European → European descent; Ethnic Jewish and Muslim → Semitic / Middle East and North Africa; Chinese and Japanese → East Asian; South Asian / Hindu / Sikh → South Asian; African/Black → Sub-Saharan African; Armenian → Caucasus. Roma, Irish Traveller and Mixed have no Demographics equivalent.",
+    "crosswalk_note": "Ethnic European → európai származás; Ethnic Jewish és muszlim → Sémi / Közel-Kelet és Észak-Afrika; kínai és japán → Kelet-Ázsia; Dél-Ázsia / hindu / szikh → Dél-Ázsia; African/Black → szubszaharai Afrika. Az észak-afrikaiak a Sémi / Közel-Kelet és Észak-Afrika csoportba számítanak, nem a szubszaharai Afrikába. Az Ethnic Jewish külön összehasonlítási oldal marad. Örmény → Kaukázus. A csendes-óceáni szigeteki finanszírozás még nem áll rendelkezésre: erre a csoportra nincs közzétett hivatalos szervezeti összeg, ezért nem nullaként jelenik meg. A Roma, az Irish Traveller és a Mixed csoportnak nincs demográfiai megfelelője.",
     "compare_no_data": "Nincs adat",
     "compare_no_data_detail": "A hiányzó csoport nem jelenik meg nullaként.",
     "compare_zero": "Az Oracle mindkét csoportnál 0-t közöl.",
@@ -1202,6 +1212,9 @@
     "map_legend_zero": "Mindkettő 0",
     "higher_european": "Nemfehérellenes",
     "higher_non_european": "Fehérellenes",
-    "higher_no_european": "A szín az etnikai európaiakkal való összevetésekre vonatkozik."
+    "higher_no_european": "A szín az etnikai európaiakkal való összevetésekre vonatkozik.",
+    "pool_note": "Az African/Black szubszaharai Afrikát jelent. Az észak-afrikaiak a Sémi / Közel-Kelet és Észak-Afrika csoportba számítanak. Az Ethnic Jewish külön összehasonlítási oldal marad. A csendes-óceáni szigeteki finanszírozás még nem áll rendelkezésre: erre a csoportra nincs közzétett hivatalos szervezeti összeg, ezért nem nullaként jelenik meg.",
+    "pacific_row": "Csendes-óceáni szigeteki népesség (még nem áll rendelkezésre)",
+    "pacific_cell": "Még nem áll rendelkezésre"
   }
 }
