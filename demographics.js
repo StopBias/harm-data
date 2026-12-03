@@ -1309,14 +1309,26 @@
     const year = ce && ce.latest_year;
     const row = rows && (rows[String(year)] || rows.latest);
     if (!row || !Pie) return proxyList(c);
+    const poolIds = new Set((data.pools || []).map(p => p.id));
     const slices = Object.keys(row).filter(k => row[k] != null && isFinite(Number(row[k]))).map(k => ({
       id: k === (ce.founding_pool) ? "european" : k.toLowerCase(),
-      label: k === ce.founding_pool ? poolLabel(k) : k,
+      label: poolIds.has(k) ? poolLabel(k) : k,
       count: Number(row[k]),
       source: ce.source || "",
       badge: k === ce.founding_pool ? "" : ""
     }));
-    return Pie.render({ title: t("pie_h"), explainer: t("pie_share_note"), slices: slices, empty: t("section_na") }, n => fmt(n, { maximumFractionDigits: 1 }));
+    const presentPools = Object.keys(row).filter(k => poolIds.has(k) && row[k] != null && isFinite(Number(row[k])));
+    const omitted = presentPools.length >= 2 && presentPools.indexOf("PAC") === -1
+      ? [{ id: "PAC", label: poolLabel("PAC") }]
+      : [];
+    return Pie.render({
+      title: t("pie_h"),
+      explainer: t("pie_share_note"),
+      slices: slices,
+      omitted: omitted,
+      omittedLabel: omitted.length ? t("pac_omitted") : "",
+      empty: t("section_na")
+    }, n => fmt(n, { maximumFractionDigits: 1 }));
   }
 
   function proxyList(c) {
@@ -1725,6 +1737,7 @@
       <p>${esc(t("method_p1"))}</p>
       <p>${esc(t("method_p2"))}</p>
       <p>${esc(t("method_p3"))}</p>
+      <p>${esc(t("pool_nine_note"))}</p>
       <p>${esc(t("method_p4"))}</p>
       <ul>
         <li>${esc(t("quality_a"))}</li>

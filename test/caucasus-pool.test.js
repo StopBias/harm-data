@@ -49,7 +49,7 @@ assert.ok(/not part of the Caucasus pool/.test(byId.AZE.mapping_note));
 
 const founding = demo.views.find(v => v.id === "founding");
 const filterIds = founding.groups.map(g => g.id);
-assert.deepStrictEqual(filterIds, ["all", "EUR", "MENA", "SAS", "EAS", "SEA", "SSA", "anglosphere"]);
+assert.deepStrictEqual(filterIds, ["all", "EUR", "MENA", "SAS", "EAS", "SEA", "SSA", "PAC", "AMI", "NAI", "anglosphere"]);
 const eur = founding.groups.find(g => g.id === "EUR");
 assert.ok(!eur.members.includes("ARM"));
 assert.ok(!eur.members.includes("GEO"));

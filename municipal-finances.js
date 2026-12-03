@@ -368,14 +368,21 @@
     }) + ":1";
   }
 
+  function cityHasPacific(city) {
+    return (city && city.sides || []).some(side => {
+      const id = String(side && side.id || "").toLowerCase();
+      const label = String(side && side.label || "").toLowerCase();
+      return /pacific|nhpi|hawaiian/.test(id) || /pacific|hawaiian/.test(label);
+    });
+  }
+
   function sideLabel(city, side) {
     if (!side) return "";
     if (side.id === "african") {
       const key = i18nKey("side", side.id);
       const translated = t(key);
-      if (translated && translated !== key && translated !== "municipal_finances." + key
-          && /african\/black/i.test(translated)) return translated;
-      return "African/Black";
+      if (translated && translated !== key && translated !== "municipal_finances." + key) return translated;
+      return "African/Black (Sub-Saharan African)";
     }
     const key = i18nKey("side", side.id);
     const translated = t(key);
@@ -484,6 +491,12 @@
       <th class="num">${esc(t("col_total"))}</th>
       <th class="num">${esc(t("col_excl_religious"))}</th>
     </tr>`;
+    const pacificRow = cityHasPacific(city) ? "" : `<tr>
+        <th scope="row">${esc(t("pacific_row"))}</th>
+        ${classes.map(() => `<td class="mf-empty">${esc(t("pacific_cell"))}</td>`).join("")}
+        <td class="mf-empty">${esc(t("pacific_cell"))}</td>
+        <td class="mf-empty">${esc(t("pacific_cell"))}</td>
+      </tr>`;
     const rows = sides.map(side => {
       const tot = sideTotal(city, side.id);
       const cells = classes.map(cls => {
@@ -500,7 +513,7 @@
         <td class="num">${esc(fmtMoney(tot && tot.total, currency))}<div class="fv-row-note">${esc(t("org_count", { n: fmtCount(tot && tot.org_count) }))}</div></td>
         <td class="num">${esc(fmtMoney(tot && tot.total_excl_religious, currency))}</td>
       </tr>`;
-    }).join("");
+    }).join("") + pacificRow;
     return `<section class="fv-section" aria-labelledby="mf-totals-h">
       <h3 class="fv-h" id="mf-totals-h">${esc(t("totals_h"))}</h3>
       <p class="fv-desc">${esc(city.money_measure ? t("totals_desc_capital") : t("totals_desc"))}</p>
@@ -577,7 +590,14 @@
         ${exclCell}
         <td>${popLinks(pop, city)}</td>
       </tr>`;
-    }).join("");
+    }).join("") + (cityHasPacific(city) ? "" : `<tr>
+        <th scope="row">${esc(t("pacific_row"))}</th>
+        <td class="mf-empty">${esc(t("pacific_cell"))}</td>
+        <td class="mf-empty">${esc(t("pacific_cell"))}</td>
+        <td class="mf-empty">${esc(t("pacific_cell"))}</td>
+        ${showExclRatio && bIsEuropean ? `<td class="mf-empty">${esc(t("pacific_cell"))}</td>` : ""}
+        <td class="mf-empty">${esc(t("pacific_cell"))}</td>
+      </tr>`);
     let extra = "";
     const alt = city.jewish_alternates;
     if (alt && hasSourcedAmount(alt.per_person_by_ethnic_origin_7080)) {
@@ -1019,6 +1039,7 @@
       <h3 class="fv-h" id="mf-notes-h">${esc(t("notes_h"))}</h3>
       <ul class="fv-caveats">
         <li>${esc(footnote)}</li>
+        <li>${esc(t("pool_note"))}</li>
       </ul>
       ${renderNationalScope(city)}
       ${calgaryNotes}
