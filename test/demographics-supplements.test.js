@@ -200,7 +200,7 @@ const viewIds = demo.views.map(v => v.id);
 assert.deepStrictEqual(viewIds, ["geographic", "founding"]);
 const foundingView = demo.views.find(v => v.id === "founding");
 assert.strictEqual(foundingView.label, "Founding populations");
-assert.deepStrictEqual(foundingView.groups.map(g => g.id), ["all", "EUR", "MENA", "SAS", "EAS", "SEA", "SSA", "anglosphere"]);
+assert.deepStrictEqual(foundingView.groups.map(g => g.id), ["all", "EUR", "MENA", "SAS", "EAS", "SEA", "SSA", "PAC", "AMI", "NAI", "anglosphere"]);
 const anglo = foundingView.groups.find(g => g.id === "anglosphere");
 assert.deepStrictEqual(anglo.members, ["USA", "GBR", "CAN", "AUS", "NZL", "IRL"]);
 

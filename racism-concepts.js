@@ -537,6 +537,7 @@
       <section class="rc-section" aria-labelledby="rc-method-h">
         <h3 class="rc-h" id="rc-method-h">${esc(t("method_h"))}</h3>
         <p class="rc-desc">${esc(t("method_desc"))}${methodNote(country)}${enOnlyBadge()}</p>
+        <p class="rc-desc">${esc(t("pool_note"))}</p>
       </section>
     </div>`;
     if (window.refreshTermTips) window.refreshTermTips();

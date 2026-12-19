@@ -20,7 +20,8 @@
     { id: "chinese", label: "Chinese" },
     { id: "japanese", label: "Japanese" },
     { id: "south-asian-hindu-sikh", label: "South Asian / Hindu / Sikh" },
-    { id: "african", label: "African/Black" }
+    { id: "african", label: "African/Black (Sub-Saharan African)" },
+    { id: "pacific", label: "Pacific Islander (not yet available)" }
   ];
 
   const EXTRA_GROUPS = [
@@ -38,6 +39,7 @@
     { ids: ["chinese", "japanese"], demographics: "East Asian" },
     { ids: ["south-asian-hindu-sikh"], demographics: "South Asian" },
     { ids: ["african"], demographics: "Sub-Saharan African" },
+    { ids: ["pacific"], demographics: "Pacific Islander" },
     { ids: ["armenian"], demographics: "Caucasus" },
     { ids: ["roma", "irish-traveller", "mixed"], demographics: null }
   ];
@@ -99,7 +101,8 @@
   }
 
   function normalizeAfricanLabel(id, label) {
-    if (id === "african") return "African/Black";
+    if (id === "african") return "African/Black (Sub-Saharan African)";
+    if (id === "pacific") return "Pacific Islander (not yet available)";
     return titleCaseEthnicLabel(label || (KNOWN[id] && KNOWN[id].label) || id);
   }
 
@@ -140,15 +143,7 @@
   }
 
   function crosswalkNote() {
-    return [
-      "Ethnic European → European descent",
-      "Ethnic Jewish and Muslim → Semitic / Middle East and North Africa",
-      "Chinese and Japanese → East Asian",
-      "South Asian / Hindu / Sikh → South Asian",
-      "African/Black → Sub-Saharan African",
-      "Armenian → Caucasus",
-      "Roma, Irish Traveller and Mixed have no Demographics equivalent."
-    ].join(" ");
+    return "Ethnic European → European descent; Ethnic Jewish and Muslim → Semitic / Middle East and North Africa; Chinese and Japanese → East Asian; South Asian / Hindu / Sikh → South Asian; African/Black → Sub-Saharan African; North Africans count in Semitic / Middle East and North Africa, not under Sub-Saharan African. Ethnic Jewish stays a separate comparison side. Armenian → Caucasus; Pacific Islander funding is not yet available: no official organization total is published for that pool, so it is not shown as zero. Roma, Irish Traveller and Mixed have no Demographics equivalent.";
   }
 
   function optionsFor(presentIds) {
@@ -580,6 +575,8 @@
     (groups || []).forEach(g => {
       if (g && g.id && (g.status === "no-data" || !hasAmount(g.amount))) noData[g.id] = true;
     });
+    const pacificAmount = (groups || []).some(g => g && g.id === "pacific" && hasAmount(g.amount));
+    if (!pacificAmount) noData.pacific = true;
     const allSelected = p.a === ALL_ID || p.b === ALL_ID;
     const excludeId = p.a === ALL_ID ? p.b : p.a;
     const note = (allSelected && groups && groups.length)

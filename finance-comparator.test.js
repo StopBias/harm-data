@@ -26,7 +26,7 @@ assert.ok(opts.some(o => o.id === "irish-traveller"));
 assert.ok(!opts.some(o => o.id === "mixed")); // not present
 assert.ok(opts.findIndex(o => o.id === "roma") > opts.findIndex(o => o.id === "african"));
 
-assert.strictEqual(cmp.normalizeAfricanLabel("african", "African"), "African/Black");
+assert.strictEqual(cmp.normalizeAfricanLabel("african", "African"), "African/Black (Sub-Saharan African)");
 assert.strictEqual(cmp.normalizeAfricanLabel("jewish", "ethnic Jewish"), "Ethnic Jewish");
 
 // --- crosswalk ---
@@ -54,7 +54,7 @@ assert.ok(/no Demographics equivalent/.test(note));
 const calgary = city("calgary");
 assert.ok(calgary);
 const calGroups = cmp.groupsFromEntity(calgary);
-assert.strictEqual(calGroups.find(g => g.id === "african").label, "African/Black");
+assert.strictEqual(calGroups.find(g => g.id === "african").label, "African/Black (Sub-Saharan African)");
 
 const calJE = cmp.compareEntity(calgary, "jewish", "european");
 assert.strictEqual(calJE.aAmount, calgary.totals.by_side.jewish.total);

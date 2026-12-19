@@ -156,6 +156,7 @@
       <h3 class="hv-subh">${esc(t("definition_h"))}${enOnlyBadge()}</h3>
       <p class="hv-desc hv-en">${esc(def)}</p>
       ${rulings ? `<p class="hv-desc hv-en">${esc(rulings)}</p>` : ""}
+      <p class="hv-desc">${esc(t("pool_note"))}</p>
     </section>`;
   }
 

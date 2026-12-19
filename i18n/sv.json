@@ -72,7 +72,9 @@
     "sources": "Källor",
     "planned": "Planerat: psykisk skada (t.ex. läroplaner som demoniserar barn eller deras förfäder)",
     "pending_detail": "Detaljerade uppgifter för {country} har ännu inte lagts till.",
-    "this_country": "Detta land"
+    "this_country": "Detta land",
+    "pacific_unavailable": "Stillahavsöbefolkning (ännu inte tillgängligt)",
+    "pool_note": "Etiketterna afrikansk och svart betyder Afrika söder om Sahara. Nordafrikaner räknas under Semitisk / Mellanöstern och Nordafrika. När en publicerad kategori blandar Nordafrika och Afrika söder om Sahara lämnas siffran som den publicerades och delas inte. Stillahavsöbefolkning visas när källan publicerar den, och som ännu inte tillgänglig annars."
   },
   "status": {
     "published": "Publicerat",
@@ -265,7 +267,9 @@
       "computed_microdata": "Räknat av oss från den officiella filen med enskilda poster, med exakt ålder.",
       "estimated": "Bara en närliggande åldersgrupp publiceras; dess siffra visas som publicerad, utan justering.",
       "unavailable": "Ingen publicerad siffra för den här åldersgruppen."
-    }
+    },
+    "pacific_unavailable": "Stillahavsöbefolkning är ännu inte tillgänglig i denna åldersfördelning. Källan publicerar ingen siffra, så ingen visas.",
+    "ssa_note": "Etiketterna afrikansk och svart i dessa tabeller betyder Afrika söder om Sahara. Nordafrikaner räknas under Semitisk / Mellanöstern och Nordafrika. Siffrorna är oförändrade."
   },
   "countries": {
     "XKX": "Kosovo"
@@ -300,7 +304,7 @@
     "news_subs_aria": "Avsnitt för nyhetsbevakning",
     "sign_clarifier": "Negativa värden betyder en antiickevit slagsida; positiva värden en antivit slagsida.",
     "fbi_race_caveat": "FBI:s mordregister kodar ras, inte etniskt ursprung: kategorin ”White” inkluderar spansktalande vita och kan inte skilja ut etniskt judiska personer.",
-    "news_white_definition": "I detta index betyder ”white” etnisk europé. ”Non-white” betyder alla som inte är etniskt europeiska, inklusive etniskt judiska, arabiska, svarta och andra befolkningar. Varje jämförelse namnger den specifika icke-vita grupp den mäter; den amerikanska mordgranskningen jämför vita och svarta fall.",
+    "news_white_definition": "I detta index betyder ”white” etnisk europé. ”Non-white” betyder alla som inte är etniskt europeiska, inklusive etniskt judiska, arabiska, subsahariska (svarta), stillahavsö- och andra befolkningar. Nordafrikaner räknas under Semitisk / Mellanöstern och Nordafrika, inte under Svart. Varje jämförelse namnger den specifika icke-vita grupp den mäter; den amerikanska mordgranskningen jämför vita och svarta fall. En separat räkning för stillahavsöbefolkning är ännu inte tillgänglig.",
     "bias_antinonwhite_tip": "Antiickevit bias: bias mot alla som inte är av etniskt europeisk härkomst, inklusive den etniskt judiska gemenskapen, svarta personer från Afrika söder om Sahara och andra icke-europeiska grupper.",
     "index_antinonwhite": "Antiickevitt mediebiasindex",
     "toggle_to_antinonwhite": "Visa som antiickevitt mediebiasindex",
@@ -531,7 +535,8 @@
     "audit_generated": "Utkastets sammanställning beräknad {d} av {s}.",
     "audit_shr_note": "Dessa tal i tabell 6 är den officiella mordbasen. De är inte nämnaren i utkastets index, och design (a) tillämpas inte på granskningen.",
     "map_h": "I vilka länder är antivit eller antiickevit bias starkare i medierna?",
-    "bias_antiwhite_tip": "Antivit bias: bias mot människor av etniskt europeisk härkomst."
+    "bias_antiwhite_tip": "Antivit bias: bias mot människor av etniskt europeisk härkomst.",
+    "pool_note": "Detta index publicerar ännu ingen egen räkning för stillahavsöbefolkning. Ingen siffra är påhittad. Svart i jämförelsen vit–svart betyder personer från Afrika söder om Sahara eller med sådan härkomst. Nordafrikaner räknas under Semitisk / Mellanöstern och Nordafrika."
   },
   "hollywood": {
     "tab": "Hollywood",
@@ -545,7 +550,7 @@
     "rule_majority": "Majoritetspartner",
     "rule_strict": "Endast USA (referens)",
     "at_least": "minst",
-    "subject_a": "Etniska européer som förslavare (afrikanska offer eller offer av afrikansk härkomst)",
+    "subject_a": "Etniska européer som förslavare (offer från Afrika söder om Sahara eller med sådan härkomst)",
     "subject_e": "Etniska européer förslavade av icke-européer",
     "subject_holocaust": "Förintelsen",
     "subject_armenian": "Det armeniska folkmordet",
@@ -594,7 +599,8 @@
     "pending_badge": "Väntar på granskning",
     "source_caption": "Siffror från Hollywoodsammanfattningen v6.1 (20 november 2026).",
     "thermometer_not_measured": "Ännu inte mätt",
-    "thermometer_needed": "Ett signerat index skulle kräva en likvärdig räkning av filmer på båda sidor av jämförelsen, tillsammans med en publicerad baslinje. Den datamängden har inte sammanställts ännu."
+    "thermometer_needed": "Ett signerat index skulle kräva en likvärdig räkning av filmer på båda sidor av jämförelsen, tillsammans med en publicerad baslinje. Den datamängden har inte sammanställts ännu.",
+    "pool_note": "Det afrikanska ämnet är personer från Afrika söder om Sahara och med sådan härkomst. Nordafrikaner räknas under Semitisk / Mellanöstern och Nordafrika, inte i det ämnet. Stillahavsöbefolkning är inte ett ämne i den här räkningen och är ännu inte tillgänglig. Ingen filmsumma är påhittad."
   },
   "racism_concepts": {
     "title": "Rasismbevakning",
@@ -665,7 +671,8 @@
     "legend_high": "Högre",
     "tt_share": "Antiwhite-andel: {pct} ({count} av {n} artiklar)",
     "tt_pending": "Ännu inte mätt",
-    "panel_pending_body": "Rasismbevakning har ännu inte mätts för det här landet."
+    "panel_pending_body": "Rasismbevakning har ännu inte mätts för det här landet.",
+    "pool_note": "Stillahavsöbefolkning är inte ett kodat tema i den här filen och är ännu inte tillgänglig. Ingen nollräkning visas. Svart och antiblack betyder personer från Afrika söder om Sahara eller svarta personer. Nordafrikaner räknas under Semitisk / Mellanöstern och Nordafrika, som inkluderar ethnic Jewish. Ethnic Jewish förblir ett eget tema."
   },
   "demographics": {
     "tab": "Demografi",
@@ -869,7 +876,9 @@
     "method_notes_h": "Metodanteckningar",
     "method_note_turkey": "Destatis för Turkiet till Europa. StopBias räknar turkiskt ursprung (3.06 miljoner 2024 och 3.08 miljoner 2025, Mikrozensus) som icke-europeiskt.",
     "method_note_working": "Arbetsvärdet: att räkna de 1.79 miljoner med migrationsbakgrund men okänt ursprung (”Ohne Angabe” 994,000 plus ”Unbestimmt” 796,000) som icke-europeiska ger 86.13%. Att dessutom dra bort etniska judar (Zensus 2011: 83,430) ger 86.03%. Det är preliminärt. Det officiella intervallet är 88.29% (migrationsbakgrund) till 89.41% (Einwanderungsgeschichte). En regelbaserad skattning som fördelar de okända efter angivna ursprungsandelar är omkring 87.7%; den skattningen kommer från StopBias, inte från Destatis.",
-    "method_note_generation": "Den tredje generationen är till största delen redan räknad: Mikrozensus räknar var och en som själv, eller vars förälder, inte var tysk vid födseln, så de flesta barnbarn till gästarbetare födda före medborgarskapsreformen 2000 ingår. Bara personer vars båda föräldrar var tyska vid födseln faller bort, och ingen officiell källa räknar dem."
+    "method_note_generation": "Den tredje generationen är till största delen redan räknad: Mikrozensus räknar var och en som själv, eller vars förälder, inte var tysk vid födseln, så de flesta barnbarn till gästarbetare födda före medborgarskapsreformen 2000 ingår. Bara personer vars båda föräldrar var tyska vid födseln faller bort, och ingen officiell källa räknar dem.",
+    "pool_nine_note": "Listan Visa innehåller varje grundarbefolkning i niopoolslistan: Ethnic European, semitisk / Mellanöstern och Nordafrika (inklusive ethnic Jewish och Nordafrika, till exempel Egypten, Libyen, Tunisien, Algeriet, Marocko och Israel), Sydasien, Östasien, Sydostasien, Afrika söder om Sahara, Stillahavsöarna, amerindisk och nordamerikanska urfolk. Nordafrika ligger i poolen Mellanöstern och Nordafrika, inte i den subsahariska poolen. När en folkräkning listar andra etniska kategorier men saknar en officiell siffra för stillahavsöbefolkning visas den som ännu inte tillgänglig. Ingen siffra är påhittad.",
+    "pac_omitted": "Ännu inte tillgängligt:"
   },
   "finances": {
     "sub_aria": "Finansavsnitt",
@@ -936,7 +945,7 @@
     "compare_vs": "vs",
     "compare_aria": "Jämför finansieringsgrupper",
     "crosswalk_h": "Demografisk koppling",
-    "crosswalk_note": "Ethnic European → European descent; Ethnic Jewish and Muslim → Semitic / Middle East and North Africa; Chinese and Japanese → East Asian; South Asian / Hindu / Sikh → South Asian; African/Black → Sub-Saharan African; Armenian → Caucasus. Roma, Irish Traveller and Mixed have no Demographics equivalent.",
+    "crosswalk_note": "Ethnic European → europeiskt ursprung; Ethnic Jewish och muslim → Semitisk / Mellanöstern och Nordafrika; kinesisk och japansk → Östasien; Sydasien / hindu / sikh → Sydasien; African/Black → Afrika söder om Sahara. Nordafrikaner räknas under Semitisk / Mellanöstern och Nordafrika, inte under Afrika söder om Sahara. Ethnic Jewish förblir en egen jämförelsesida. Armenisk → Kaukasus. Finansiering för stillahavsöbefolkning är ännu inte tillgänglig: ingen officiell organisationssumma är publicerad för den poolen, så den visas inte som noll. Roma, Irish Traveller och Mixed har ingen demografisk motsvarighet.",
     "compare_no_data": "Ingen data",
     "compare_no_data_detail": "En saknad grupp visas inte som noll.",
     "compare_zero": "Oracle redovisar 0 för båda grupperna.",
@@ -997,7 +1006,8 @@
     "pop_pie_empty": "Inte tillgängligt eftersom landet saknar den serien i datafilen.",
     "pop_pie_tiny": "Small slices:",
     "pop_pie_omitted": "Not subtracted, no population figure:",
-    "residual_caveat": "Ethnic European är den officiella totalbefolkningen minus varje icke-europeisk grupp som har en befolkningssiffra. Grupper utan siffra dras inte av, så Ethnic European-talet blir högre och beloppet per person lägre än vid en fullständig subtraktion."
+    "residual_caveat": "Ethnic European är den officiella totalbefolkningen minus varje icke-europeisk grupp som har en befolkningssiffra. Grupper utan siffra dras inte av, så Ethnic European-talet blir högre och beloppet per person lägre än vid en fullständig subtraktion.",
+    "pool_note": "African/Black betyder Afrika söder om Sahara. Nordafrikaner räknas under Semitisk / Mellanöstern och Nordafrika. Ethnic Jewish förblir en egen jämförelsesida. Finansiering för stillahavsöbefolkning är ännu inte tillgänglig: ingen officiell organisationssumma är publicerad för den poolen, så den visas inte som noll."
   },
   "municipal_finances": {
     "title": "Finansiering av etniska organisationer per stad",
@@ -1050,7 +1060,7 @@
     "pie_footer": "Cirkeldiagrammen använder verkliga andelar. Sektorerna per person använder varje grupps publicerade primära nämnare. Vitt är ethnic European; taupe-nyanser är ethnic Jewish och andra icke-europeiska grupper.",
     "side_european": "Ethnic European",
     "side_jewish": "Ethnic Jewish",
-    "side_african": "Afrikansk/svart",
+    "side_african": "Afrikansk/svart (Afrika söder om Sahara)",
     "side_chinese": "Kinesisk",
     "side_japanese": "Japansk",
     "side_south_asian_hindu_sikh": "Sydasiatisk (hinduiska/sikhiska approximationer)",
@@ -1188,7 +1198,7 @@
     "compare_vs": "vs",
     "compare_aria": "Jämför finansieringsgrupper",
     "crosswalk_h": "Demografisk koppling",
-    "crosswalk_note": "Ethnic European → European descent; Ethnic Jewish and Muslim → Semitic / Middle East and North Africa; Chinese and Japanese → East Asian; South Asian / Hindu / Sikh → South Asian; African/Black → Sub-Saharan African; Armenian → Caucasus. Roma, Irish Traveller and Mixed have no Demographics equivalent.",
+    "crosswalk_note": "Ethnic European → europeiskt ursprung; Ethnic Jewish och muslim → Semitisk / Mellanöstern och Nordafrika; kinesisk och japansk → Östasien; Sydasien / hindu / sikh → Sydasien; African/Black → Afrika söder om Sahara. Nordafrikaner räknas under Semitisk / Mellanöstern och Nordafrika, inte under Afrika söder om Sahara. Ethnic Jewish förblir en egen jämförelsesida. Armenisk → Kaukasus. Finansiering för stillahavsöbefolkning är ännu inte tillgänglig: ingen officiell organisationssumma är publicerad för den poolen, så den visas inte som noll. Roma, Irish Traveller och Mixed har ingen demografisk motsvarighet.",
     "compare_no_data": "Ingen data",
     "compare_no_data_detail": "En saknad grupp visas inte som noll.",
     "compare_zero": "Oracle redovisar 0 för båda grupperna.",
@@ -1202,6 +1212,9 @@
     "map_legend_zero": "Båda 0",
     "higher_european": "Antiickevit",
     "higher_non_european": "Antivit",
-    "higher_no_european": "Färgen gäller jämförelser med etniska européer."
+    "higher_no_european": "Färgen gäller jämförelser med etniska européer.",
+    "pool_note": "African/Black betyder Afrika söder om Sahara. Nordafrikaner räknas under Semitisk / Mellanöstern och Nordafrika. Ethnic Jewish förblir en egen jämförelsesida. Finansiering för stillahavsöbefolkning är ännu inte tillgänglig: ingen officiell organisationssumma är publicerad för den poolen, så den visas inte som noll.",
+    "pacific_row": "Stillahavsöbefolkning (ännu inte tillgängligt)",
+    "pacific_cell": "Ännu inte tillgängligt"
   }
 }

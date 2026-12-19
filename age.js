@@ -215,9 +215,15 @@
     let primary = keys.filter(k => (d.harms[k].explorer_harms || []).includes(eh));
     if (!primary.length) primary = keys.slice(0, 1);
     const rest = keys.filter(k => !primary.includes(k));
+    const ageBlob = JSON.stringify(d.harms || {}) + " " + (d.race_notes || []).join(" ");
+    const ageHasPacific = /pacific|nhpi|hawaiian/i.test(ageBlob);
+    const ageHasBlack = /black|african/i.test(ageBlob);
+    const poolItems = [];
+    if (!ageHasPacific) poolItems.push(`<li>${esc(t("pacific_unavailable"))}</li>`);
+    if (ageHasBlack) poolItems.push(`<li>${esc(t("ssa_note"))}</li>`);
     section.innerHTML = head +
       `<p class="age-lede">${esc(t("lede", { country: countryName(), band: bandLabel(band) }))}</p>` +
-      `<ul class="age-race-notes">${(d.race_notes || []).map(n => `<li>${esc(n)}${enOnly()}</li>`).join("")}</ul>` +
+      `<ul class="age-race-notes">${(d.race_notes || []).map(n => `<li>${esc(n)}${enOnly()}</li>`).join("")}${poolItems.join("")}</ul>` +
       primary.map(k => harmBlock(d, k, d.harms[k], band, true)).join("") +
       (rest.length ? `<h4 class="age-more-head">${esc(t("more_harms"))}</h4>` + rest.map(k => harmBlock(d, k, d.harms[k], band, false)).join("") : "") +
       `<p class="age-legend"><sup class="age-small">†</sup> ${esc(t("small_n"))} · ${esc(t("suppressed"))}: ${esc(t("suppressed_help"))}</p>`;

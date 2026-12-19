@@ -358,6 +358,9 @@
       if (!side || isEuropeanSide(side.id) || seen[side.id]) return;
       omitted.push({ id: side.id, label: side.label || side.id });
     });
+    if (!seen.pacific) {
+      omitted.push({ id: "pacific", label: "Pacific Islander (not yet available)" });
+    }
     const subtracted = used.reduce((sum, pop) => sum + Number(pop.count), 0);
     return {
       total: total,
@@ -1159,10 +1162,10 @@
 
   function renderCaveats(region) {
     const items = (region.caveats || []).map(c => displayCopy(c)).filter(Boolean).map(c => `<li>${esc(c)}</li>`).join("");
-    if (!items) return "";
+    const pool = `<li>${esc(t("pool_note"))}</li>`;
     return `<section class="fv-section" aria-labelledby="fv-caveats-h">
       <h3 class="fv-h" id="fv-caveats-h">${esc(t("caveats_h"))}</h3>
-      <ul class="fv-caveats">${items}</ul>
+      <ul class="fv-caveats">${items}${pool}</ul>
     </section>`;
   }
 

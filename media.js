@@ -1552,6 +1552,7 @@
       view.innerHTML = `<div class="mv-inner">
         <div class="ex-head"><h2 id="mv-title">${esc(t("police_title"))}</h2>${badge}</div>
         <p class="ex-lede">${esc(t("police_lede"))}</p>
+        <p class="mv-desc" role="note">${esc(t("pool_note"))}</p>
         ${state.mode === "table" ? policeCardsHtml() : ""}
       </div>`;
       if (state.mode === "map") renderPolicePanel();
@@ -1578,6 +1579,7 @@
     view.innerHTML = `<div class="mv-inner">
       <div class="ex-head"><h2 id="mv-title">${esc(t("title"))}</h2>${badge}</div>
       <p class="ex-lede">${esc(t("lede"))}</p>
+      <p class="mv-desc" role="note">${esc(t("pool_note"))}</p>
       ${draftNote}
       ${!data.audit && s.pilot_notice ? `<p class="mv-pilot" id="mv-pilot" role="note">${esc(s.pilot_notice)}${enOnlyBadge()}</p>` : ""}
       ${findingsHtml()}

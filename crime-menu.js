@@ -122,6 +122,17 @@
   }
 
   // cross.groups first, then any extra offender column the matrix actually publishes.
+  function isPacificGroup(g) {
+    if (!g) return false;
+    var id = String(g.id || "").toLowerCase();
+    var label = String(g.label || "").toLowerCase();
+    return /pacific|nhpi|hawaiian/.test(id) || /pacific|hawaiian/.test(label);
+  }
+
+  function hasPacificCategory(groups) {
+    return (groups || []).some(isPacificGroup);
+  }
+
   function offenderIds(cross) {
     var ids = ((cross && cross.groups) || []).slice();
     var seen = {};
@@ -149,6 +160,8 @@
     measureOpen: measureOpen,
     matrixCell: matrixCell,
     columnRows: columnRows,
-    offenderIds: offenderIds
+    offenderIds: offenderIds,
+    isPacificGroup: isPacificGroup,
+    hasPacificCategory: hasPacificCategory
   };
 });
